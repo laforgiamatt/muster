@@ -1,0 +1,272 @@
+{
+  "edition": 11,
+  "topic": "Adeptus Custodes",
+  "as_of": "2026-12-30",
+  "scope": "Dated field reference. Check the current official errata before reuse. Filter entries to the actual roster and detachments.",
+  "pages": [
+    {
+      "group": "army",
+      "title": "The Emperor’s household",
+      "caption": "Use the rules on each model’s datasheet. Only units with Martial Ka’tah can spend a ready token.",
+      "items": [
+        {
+          "name": "Martial Ka’tah",
+          "meta": "Readiness",
+          "text": "At the start of your Command phase, friendly ADEPTUS CUSTODES units with this ability are readied. While a friendly unit is readied, you can select one of the ka’tah abilities presented below for that unit to use. If you do, that unit is no longer readied. Each ka’tah ability will tell you when that ka’tah ability can be used, and the effects that ka’tah ability has on the unit using it.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Aegis of the Emperor",
+          "meta": "Mortal wounds",
+          "text": "Friendly ADEPTUS CUSTODES units with this ability have Feel No Pain 5+ against mortal wounds.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Aquila Commander",
+          "meta": "Warlord",
+          "text": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1 CP.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Daughters of the Abyss",
+          "meta": "Prosecutors",
+          "text": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks. Friendly ANATHEMA PSYKANA units with this ability have the following ability: Psychic Null (Aura): Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Talon Sortie",
+          "meta": "Solar Watch",
+          "text": "When a friendly ADEPTUS CUSTODES unit makes a fall-back move, that fall-back move does not prevent that unit from being eligible to charge. Favoured ka’tah: CALISTUS Additional Effect: Your unit has +2\" M.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Solar-Watch"
+        }
+      ],
+      "note": "The Prosecutors are present in the sample armies only. Their Psychic Null aura protects eligible Custodes units within 6\". Trajann’s personal Feel No Pain 5+ applies to all wounds he would lose."
+    },
+    {
+      "group": "army",
+      "title": "The six ka’tahs",
+      "caption": "Spend readiness at the timing given. A technique costs no Command Points.",
+      "items": [
+        {
+          "name": "Conservai",
+          "meta": "Readied unit",
+          "text": "<b>When</b>    Your Command phase.      <b>Target</b>    One friendly readied unit. <br/><b>Effect</b>    Until the end of the turn: Being engaged/battle-shocked does not prevent your unit from being eligible to start an action. Starting an action does not prevent your unit from being eligible to shoot.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Calistus",
+          "meta": "Readied unit",
+          "text": "<b>When</b>    Your Movement phase, when a friendly readied unit is selected to move.      <b>Target</b>    That readied unit. <br/><b>Effect</b>    When your unit makes a normal/advance/fall-back move, your unit can move through all types of model.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Salvus",
+          "meta": "Readied unit",
+          "text": "<b>When</b>    Your Shooting phase, when a friendly readied unit is selected to shoot.      <b>Target</b>    That readied unit. <br/><b>Effect</b>    Your unit can ignore modifiers to your unit’s: BS. Hit rolls and wound rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Dacatarai",
+          "meta": "Readied unit",
+          "text": "<b>When</b>    Start of the Fight phase.      <b>Target</b>    One friendly readied unit. <br/><b>Effect</b>    Your unit’s melee attacks that target an enemy unit (excluding MONSTER/VEHICLE units) can re-roll hit rolls of 1.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Kaptaris",
+          "meta": "Readied unit",
+          "text": "<b>When</b>    Start of the Fight phase.      <b>Target</b>    One friendly readied unit. <br/><b>Effect</b>    Melee attacks that target your unit have -1 to hit rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        },
+        {
+          "name": "Rendax",
+          "meta": "Readied unit",
+          "text": "<b>When</b>    Fight phase, when a friendly readied unit is selected to fight.      <b>Target</b>    One friendly readied unit. <br/><b>Effect</b>    Your unit’s melee attacks have [Lethal Hits: Monster/Vehicle].",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/"
+        }
+      ],
+      "note": "Solar Watch adds 2\" to M when you select Calistus. Conservai allows action and shooting, but leaves the charge restriction in place. Check the timing before choosing."
+    },
+    {
+      "group": "army",
+      "title": "Wings and ancient iron",
+      "caption": "Both walkers have Moritoi Ancients. The Galatus alone bears Memento Moritoi. The Allarus use On Gilded Wings.",
+      "items": [
+        {
+          "name": "On Gilded Wings",
+          "meta": "Lions of the Emperor",
+          "text": "At the end of your opponent’s Fight phase, if a friendly ADEPTUS CUSTODES TERMINATOR unit is unengaged, you can place that unit in strategic reserves.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Lions-of-the-Emperor"
+        },
+        {
+          "name": "Moritoi Ancients",
+          "meta": "Might of the Moritoi",
+          "text": "While a friendly ADEPTUS CUSTODES DREADNOUGHT unit is at starting strength, that unit has +2 OC. While a friendly ADEPTUS CUSTODES DREADNOUGHT unit is below starting strength, that unit’s attacks can re-roll hit rolls of 1. While a friendly ADEPTUS CUSTODES DREADNOUGHT unit is below half-strength, that unit’s attacks can: Re-roll hit rolls of 1. Re-roll wound rolls of 1.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Might-of-the-Moritoi"
+        },
+        {
+          "name": "Memento Moritoi",
+          "meta": "Upgrade   /   30 pts",
+          "text": "ADEPTUS CUSTODES DREADNOUGHT model only. This model’s melee attacks have +1 A, S and D.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Might-of-the-Moritoi"
+        },
+        {
+          "name": "Persisting rules effects",
+          "meta": "Core 01.02.02",
+          "text": "If you have a rule that specifies when it is triggered (e.g. ‘In the Shooting phase’) and it does not specify how long it is active for, it is only active for the duration of that specified period (e.g. until the end of that Shooting phase). After that period, that effect is no longer applicable/active. If a rule or effect is given to a unit and it does not specify how long it is active for, it is only active for the phase in which it was given.",
+          "source": "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
+        }
+      ],
+      "note": "A unit exactly at half strength tests for Battle-shock but has yet to cross the lower Moritoi threshold. At full wounds, apply +2 OC again. The 1,000-point sample omits Lions of the Emperor."
+    },
+    {
+      "group": "det",
+      "title": "Lions of the Emperor",
+      "caption": "Use with the Strike Force lists only. Each of these Stratagems requires a Terminator unit.",
+      "items": [
+        {
+          "name": "Vigil Unending",
+          "meta": "2 CP",
+          "text": "<b>When</b>    Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS CUSTODES TERMINATOR unit. <br/><b>Target</b>    That ADEPTUS CUSTODES TERMINATOR unit. <br/><b>Effect</b>    Attacks that target your unit have -1 D until that enemy unit has attacked.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Lions-of-the-Emperor"
+        },
+        {
+          "name": "Unleash the Lions",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Command phase. <br/><b>Target</b>    One friendly ADEPTUS CUSTODES TERMINATOR unit that has 2+ models. <br/><b>Effect</b>    One model remains in your unit (that model must be a CHARACTER model if your unit is an attached unit), and the remaining models in your unit are split into separate new units, each containing one model. These units (including your original unit) each have a starting strength of 1. Any ‘once per battle’ abilities your original unit has already used cannot be used again by the new units. The new units do not have any of the persisting effects of your original unit (e.g. if your unit was selected as an enemy Blade Champion’s mark, only your original unit is that unit’s mark). Models from your original unit that had lost any wounds do not regain any lost wounds, models with enhancements still have those enhancements, and if one of those models was your WARLORD, that model is still your WARLORD.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Lions-of-the-Emperor"
+        },
+        {
+          "name": "Fury of the Emperor",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Charge phase, when a friendly ADEPTUS CUSTODES TERMINATOR unit that made an ingress move this turn is selected to declare a charge. <br/><b>Target</b>    That ADEPTUS CUSTODES TERMINATOR unit. <br/><b>Effect</b>    Your unit has +2 to charge rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Lions-of-the-Emperor"
+        }
+      ],
+      "note": "For Unleash the Lions, mark which Allarus remains in the original unit before moving either one. The other starts a new unit. The lost wounds on both models stay lost."
+    },
+    {
+      "group": "det",
+      "title": "Might of the Moritoi",
+      "caption": "All three Stratagems target an Adeptus Custodes Dreadnought. The aura can help other units.",
+      "items": [
+        {
+          "name": "Honoured Interred",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Shooting phase or the Fight phase. <br/><b>Target</b>    One friendly ADEPTUS CUSTODES DREADNOUGHT unit. <br/><b>Effect</b>    Your unit has the following ability: Honoured Interred (Aura): Friendly ADEPTUS CUSTODES units within 6\" of this unit can re-roll hit rolls of 1.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Might-of-the-Moritoi"
+        },
+        {
+          "name": "Unceasing Onslaught",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Movement phase, when a friendly ADEPTUS CUSTODES DREADNOUGHT unit ends an advance move. <br/><b>Target</b>    That ADEPTUS CUSTODES DREADNOUGHT unit. <br/><b>Effect</b>    Your unit’s ranged attacks have [Assault] until the end of the turn. That move does not prevent your unit from being eligible to declare a charge.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Might-of-the-Moritoi"
+        },
+        {
+          "name": "Unstoppable Momentum",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Movement/Charge phase, when a friendly ADEPTUS CUSTODES DREADNOUGHT unit is selected to move or declares a charge. <br/><b>Target</b>    That ADEPTUS CUSTODES DREADNOUGHT unit. <br/><b>Effect</b>    Your unit has MOBILE.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Might-of-the-Moritoi"
+        }
+      ],
+      "note": "Core 01.02.02 gives a phase limit to an effect with no stated duration. Honoured Interred and Mobile therefore expire at phase end. Unceasing Onslaught specifies a turn."
+    },
+    {
+      "group": "det",
+      "title": "Solar Watch",
+      "caption": "Solar Watch is the Shield Host in all three lists. Its Favoured Ka’tah is Calistus.",
+      "items": [
+        {
+          "name": "Inexorable",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Movement phase, when a friendly ADEPTUS CUSTODES unit is selected to move. <br/><b>Target</b>    That ADEPTUS CUSTODES unit. <br/><b>Effect</b>    Until the end of the turn, your unit can ignore modifiers to your unit’s: M. Advance rolls and charge rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Solar-Watch"
+        },
+        {
+          "name": "At Spear’s Length",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Movement phase, when a friendly ADEPTUS CUSTODES unit is selected to make a fall-back move. <br/><b>Target</b>    That ADEPTUS CUSTODES unit. <br/><b>Effect</b>    That fall-back move does not prevent your unit from being eligible to shoot.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Solar-Watch"
+        },
+        {
+          "name": "Gravimetric Grenade",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Start of your opponent’s Charge phase. <br/><b>Target</b>    One friendly unengaged ADEPTUS CUSTODES unit. <br/><b>Effect</b>    Select one visible enemy unit within 12\" of your unit. When that enemy unit declares a charge, that enemy unit has -1 to charge rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/#Solar-Watch"
+        }
+      ],
+      "note": "Talon Sortie already permits a charge after a Fall Back. At Spear’s Length adds shooting. These permissions do not by themselves let the unit start an action."
+    },
+    {
+      "group": "unit",
+      "title": "The Captain-General",
+      "caption": "While Trajann leads, use the bodyguards’ Toughness. Apply his aura to qualifying models through the eligible unit.",
+      "items": [
+        {
+          "name": "Trajann Valoris",
+          "meta": "",
+          "text": "<b>Captain-General (Aura)</b>   Friendly ADEPTUS CUSTODES units (excluding MONSTER/VEHICLE units) within 6\" of this model can: Re-roll hit rolls of 1. Re-roll wound rolls of 1.<br/><b>Moment Shackle (Once per battle, per army)</b>   At the start of any phase, you can select one of the following to take effect until the end of the phase.<br/>•  This model’s Watcher’s Axe weapon has +3 A.<br/>•  This model has 3+ InSv.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Trajann-Valoris"
+        },
+        {
+          "name": "Sentinel Guard Sodality",
+          "meta": "",
+          "text": "<b>Stand Vigil</b>   This unit’s attacks have [Lethal Hits: non-Monster/Vehicle] if any of the following apply: This unit is within range of an objective. The target of those attacks is within range of an objective.<br/><b>Praesidium Shield</b>   Attacks that target this unit with a S greater than this unit’s T have -1 to wound rolls.<br/><b>Vexilla</b>   This unit has +1 OC. This unit can ignore modifiers to this unit’s Ld.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Sentinel-Guard-Sodality"
+        }
+      ],
+      "note": "The Captain-General’s aura excludes Monster and Vehicle units. His own unrestricted Feel No Pain 5+ is separate from the protection Aegis gives against mortal wounds."
+    },
+    {
+      "group": "unit",
+      "title": "Lions and Moritoi",
+      "caption": "Allarus compare Toughness. The two walkers have different defensive rules.",
+      "items": [
+        {
+          "name": "Allarus Custodians",
+          "meta": "",
+          "text": "<b>Slayer of Tyrants</b>   This unit’s melee attacks that target a unit with a T greater than this unit’s T have +1 to wound rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Allarus-Custodians"
+        },
+        {
+          "name": "Contemptor-Galatus Dreadnought",
+          "meta": "",
+          "text": "<b>Unyielding Ancient</b>   Attacks that target this unit with a S greater than this unit’s T have -1 to wound rolls.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Contemptor-Galatus-Dreadnought"
+        },
+        {
+          "name": "Telemon Heavy Dreadnought",
+          "meta": "",
+          "text": "<b>Guardian Eternal</b>   Ranged attacks that target this unit have -1 D.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Telemon-Heavy-Dreadnought"
+        }
+      ],
+      "note": "The Allarus have spears and grenade launchers. Their optional Vexilla is absent. The Galatus carries Memento Moritoi, already included in the melee row marked for this roster."
+    },
+    {
+      "group": "unit",
+      "title": "The extended watch",
+      "caption": "These entries appear only in the sample armies. The original eight-model force remains unchanged.",
+      "items": [
+        {
+          "name": "Prosecutor Squad",
+          "meta": "",
+          "text": "<b>Purity of Execution</b>   In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. That unit is detected: While a unit is detected, that unit has +3\" detection range.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Prosecutor-Squad"
+        },
+        {
+          "name": "Custodian Guard Sodality",
+          "meta": "",
+          "text": "<b>Impenetrable Defence</b>   This unit’s attacks have [sustained Hits 1: non-Monster/Vehicle] if any of the following apply: This unit is within range of an objective. The target of those attacks is within range of an objective.<br/><b>Vexilla</b>   This unit has +1 OC. This unit can ignore modifiers to this unit’s Ld.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Custodian-Guard-Sodality"
+        },
+        {
+          "name": "Caladius Annihilator Grav-tank",
+          "meta": "",
+          "text": "<b>Advanced Firepower</b>   This unit’s ranged attacks that target a MONSTER/VEHICLE unit can: Re-roll one hit roll. Re-roll one wound roll. Re-roll one damage roll.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Caladius-Annihilator-Grav-Tank"
+        }
+      ],
+      "note": "The Prosecutors appear at 1,000 and 2,000. Only the 2,000-point list includes the spear Guard and the Caladius Annihilator. Keep the shield and spear units separate."
+    }
+  ]
+}

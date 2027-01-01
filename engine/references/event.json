@@ -1,0 +1,280 @@
+{
+  "orders": [
+    "Take and Hold",
+    "Purge the Foe",
+    "Disruption",
+    "Reconnaissance",
+    "Priority Assets"
+  ],
+  "raw": [
+    [
+      0,
+      0,
+      "Battlefield Dominance",
+      "Battlefield Dominance"
+    ],
+    [
+      0,
+      1,
+      "Immovable Object",
+      "Unstoppable Force"
+    ],
+    [
+      0,
+      2,
+      "Determined Acquisition",
+      "Death Trap"
+    ],
+    [
+      0,
+      3,
+      "Purge and Secure",
+      "Reconnaissance Sweep"
+    ],
+    [
+      0,
+      4,
+      "Inescapable Dominion",
+      "Secure Asset"
+    ],
+    [
+      1,
+      1,
+      "Meatgrinder",
+      "Meatgrinder"
+    ],
+    [
+      1,
+      2,
+      "Punishment",
+      "Delaying Action"
+    ],
+    [
+      1,
+      3,
+      "Consecrate",
+      "Triangulation"
+    ],
+    [
+      1,
+      4,
+      "Destroyer’s Wrath",
+      "Vital Link"
+    ],
+    [
+      2,
+      2,
+      "Outmanoeuvre",
+      "Outmanoeuvre"
+    ],
+    [
+      2,
+      3,
+      "Smoke and Mirrors",
+      "Surveil the Foe"
+    ],
+    [
+      2,
+      4,
+      "Locate and Deny",
+      "Extract Relic"
+    ],
+    [
+      3,
+      3,
+      "Gather Intel",
+      "Gather Intel"
+    ],
+    [
+      3,
+      4,
+      "Search and Scour",
+      "Vanguard Operation"
+    ],
+    [
+      4,
+      4,
+      "Sabotage",
+      "Sabotage"
+    ]
+  ],
+  "steps_primary": [
+    [
+      "Check 3 VP per objective you hold, including home. If you hold home, add 2 per other objective you hold. Turn end, rounds 1–2 only 2 VP if you hold more than your opponent.",
+      "Check 5 VP per objective you hold away from home. Turn end 3 VP if you hold at least one central objective. Two central objectives still earn 3 VP here.",
+      "Check 3 VP per objective you hold away from home. Add 3 for each of those in enemy territory. Turn end 2 VP if you hold any objective away from home that you lacked at turn start. See Event Companion v1.4, page 4.",
+      "Check 4 VP per objective held away from home. At your turn end, score 3 VP once if an enemy unit died this turn and either started in objective range or was destroyed by a friendly unit in objective range. From round 2, add 3 VP once if you now hold any objective away from home you lacked at turn start.",
+      "Check 5 VP for holding two or more objectives. Also score 4 if you hold more than your opponent. Turn end 4 VP for holding at least three objectives. Battle end 5 VP if you hold the enemy home objective."
+    ],
+    [
+      "Check 4 VP per objective held away from home. Turn end 3 VP if any enemy unit was destroyed this turn. From round 2 add 3 if you hold any objective away from home you lacked at turn start. Battle end 5 VP if you hold a central objective.",
+      "Check 4 VP if you hold any objective away from home. Turn end 3 VP if any enemy unit was destroyed this turn. From round 2 add 5 for holding enemy home and 5 if more enemy units died this turn than friendly units died in the previous turn.",
+      "Turn start Condemn 1–3 enemy units on the field in objective range or that destroyed a friendly unit last turn. If none qualify, choose one on the field. Mark until your next turn starts. Either turn end 5 VP if any condemned unit was destroyed, embarked or otherwise removed from the battlefield this turn. Check 4 VP for holding any away from home and 5 for holding more. Battle end 8 for enemy home.",
+      "Each friendly unit that destroys a unit gains consecration status. At your turn end, each may spend it to place a marker in range of one unconsecrated objective it is in range of, excluding home. Score 3 VP for 1–2 consecrated sites or 6 for 3+. Check 4 VP for holding any away from home and 4 for holding more. Battle end 5 if enemy home is consecrated.",
+      "Check 4 VP if you hold any away from home and 6 for holding more than your opponent. Turn end 3 VP if an enemy unit was destroyed this turn. From round 2 add 4 if more enemy units died this turn than friendly units died in the previous turn."
+    ],
+    [
+      "Booby Trap In range of an objective away from home or in terrain outside your deployment zone. Choose untrapped areas, one unit per area. Mark immediately. Turn end 2 VP per area trapped this turn, +3 per such objective. Add 3 once if an enemy destroyed this turn started it in a now-trapped area. Check 4 for holding any away from home.",
+      "Turn end 2 VP per enemy unit destroyed this turn. From round 2 add 3 if you hold both a central objective and an expansion objective. Check 4 VP if you hold at least one objective excluding both home objectives.",
+      "Special timing Score per objective held away from home. Round 1 at turn end, 4 VP each. Rounds 2–3 at Command end, 5 each. Rounds 4–5 at turn end, 6 each. Turn end, all rounds Add 10 VP for holding enemy home. Apply the round cap.",
+      "Decoy Each unit starts in range of a different undecoyed objective away from home. Place a marker in range at your turn end if that unit controls it. Turn end 2 VP per decoyed objective, +2 per such objective in enemy territory. Check 4 for holding any away from home. Battle end 10 for four or more decoyed objectives. Enemy moves can clear them.",
+      "Battle start Mark five terrain areas outside your deployment zone, or all if fewer. Both sides can use Sensor Sweep (see Actions and markers). Turn end 4 VP if any enemy unit destroyed this turn started in objective range. Also 4 for sole possession of the last marker’s area (see Actions and markers). Check 4 for holding any away from home. Battle end 5 for sole possession."
+    ],
+    [
+      "Turn end Put friendly units wholly in different quarters, each unit more than 6\" from the centre. Score 3 VP for three qualifying quarters or 6 for four. Add 1 per enemy unit destroyed this turn. Check 3 VP if you hold any objective away from home.",
+      "Triangulate From round 2, once per turn, one unit in range of an objective away from home. Mark at turn end if the unit controls it. Turn end from round 2 3, 6 or 10 VP for 1, 2 or 3+ triangulated objectives respectively. Check 4 for holding any away from home. Battle end 10 for holding four or more.",
+      "Surveil Each acting unit immediately marks a different visible enemy within 18\" as surveilled for this turn. Turn end 4 VP if at least one surveilled enemy is outside the range of all marked objectives. From round 2 add 5 if no enemy markers remain. Check 4 for holding any away from home and 4 for holding more. See marker removal in Actions and markers.",
+      "Round 1 turn end 6 VP for holding any central objective. From round 2 each unit starts Extract Intelligence in range of a different objective away from home with no friendly marker in range. At turn end each acting unit controlling its site places a marker and earns 7. Check 4 for holding any away from home. Battle end 5 for 3+ markers in play and 5 for one in range of enemy home.",
+      "Check 4 VP per objective held away from home. Turn end 3 for holding at least one central objective and 2 if any enemy unit destroyed this turn started it in terrain. Battle end 5 if no enemy unit is wholly in your territory."
+    ],
+    [
+      "Secure Asset Once per turn, one unit in range of an objective away from home. It secures the asset at turn end if it controls the site. Turn end 4 VP for success and 2 if any enemy destroyed this turn began in central objective range. Check 4 for holding any away from home and 4 for holding at least three objectives.",
+      "Maintain Control Once per turn at a central objective. At turn end place a marker there if the unit controls it. Turn end 2 VP if you hold any central objective, +1 per friendly marker in range of central objectives you hold. Check 4 for holding any away from home, +4 if one is central. Battle end 10 for holding enemy home.",
+      "Sensor Sweep Use the shared operation in Actions and markers. Turn end 4 VP for completing a sweep this turn, 3 if any enemy destroyed this turn began in objective range, and 4 for sole possession of the last enemy marker’s area. Check 4 for holding any away from home. Battle end 5 for sole possession.",
+      "Vanguard Operation Once per turn, one unit in terrain in enemy territory. Complete at turn end if no enemy is in that area. Turn end 4 VP for success and 2 if any enemy unit was destroyed this turn. Check 4 for holding any away from home. Battle end 10 for holding enemy home.",
+      "Sabotage Each unit starts in range of a different objective away from home. Each completes at turn end if it controls its site. Turn end 3 VP per successful unit, +2 for each of those units in range of at least one objective in enemy territory. Check 4 for holding any away from home."
+    ]
+  ],
+  "dual": [
+    [
+      "Assassination",
+      "Active Fixed / Tactical either turn end",
+      "While active, 3 VP per enemy Character model destroyed this turn. Add 1 for each with W 4 or more.",
+      "5 VP if an enemy Character model died this turn or if every enemy Character model has been destroyed during the battle.",
+      "Precision can earn this while the bodyguards live. Use the Character’s Wounds characteristic for the Fixed bonus, regardless of wounds remaining."
+    ],
+    [
+      "Bring It Down",
+      "Either turn end",
+      "4 VP for each enemy model destroyed this turn with a Wounds characteristic of 10 or more.",
+      "5 VP for one or more such models destroyed this turn. If none are on the field when drawn, you may discard and draw a replacement.",
+      "Use the Wounds characteristic. An enemy with W 12 and only one wound remaining is still a valid target."
+    ],
+    [
+      "A Grievous Blow",
+      "Either turn end",
+      "4 VP per enemy unit destroyed this turn that started at 13 or more models.",
+      "5 VP if at least one such unit died this turn. If none are on the field when drawn, you may discard and draw a replacement.",
+      "Count models, including attached Leaders. Even a model with 13 wounds counts as one model."
+    ],
+    [
+      "Engage on All Fronts",
+      "Your turn end",
+      "Have a presence in three table quarters for 2 VP or all four for 4 VP.",
+      "Have a presence in three table quarters for 3 VP or all four for 5 VP. Take just one tier.",
+      "A quarter needs a friendly unit wholly inside it and entirely more than 6\" from the battlefield centre. Exclude Aircraft and Battle-shocked units. An attached Leader must fit too."
+    ]
+  ],
+  "tactical": [
+    [
+      "A Tempting Target",
+      "5 VP",
+      "Your turn end",
+      "When drawn, your opponent chooses one objective in No Man’s Land, excluding both home objectives. Score if you control the chosen objective at the end of your turn.",
+      "Mark the chosen objective as soon as the card is drawn."
+    ],
+    [
+      "Secure No Man’s Land",
+      "5 VP",
+      "Your turn end",
+      "Control at least two objectives within No Man’s Land. Exclude your own home objective. You need both at the same scoring check.",
+      "The two objectives can be held by different units. Check the total OC within range of each."
+    ],
+    [
+      "No Prisoners",
+      "2 / 4 / 5",
+      "Either turn end",
+      "Gain 2 VP for each enemy unit destroyed during this turn, capped at 5 VP. One unit earns 2, two earn 4 and three or more earn 5.",
+      "An enemy lost to Overwatch can count on its own turn. Start a fresh count each turn."
+    ],
+    [
+      "Overwhelming Force",
+      "3 or 5",
+      "Either turn end",
+      "Gain 3 VP per enemy unit destroyed this turn that was in range of at least one objective at the start of this turn. Cap the result at 5 VP.",
+      "Check the starting position. The target can move away before being destroyed."
+    ],
+    [
+      "Forward Position",
+      "5 VP",
+      "Your turn end",
+      "Control the enemy home objective, every expansion objective, or both. Score 5 once. If drawn in round one, you may draw a replacement and shuffle this card back into your deck.",
+      "Check the expansion symbols on the map. A central objective is not automatically an expansion objective."
+    ],
+    [
+      "Centre Ground",
+      "3 or 5",
+      "Your turn end",
+      "Get a friendly unit within 3\" of the battlefield centre. Exclude friendly Aircraft and Battle-shocked units. No enemies within 3\" earns 3 VP. Clear all enemies from within 6\" for 5 VP instead.",
+      "Any enemy in the inner circle blocks both scores. Mark the exact centre before deploying."
+    ],
+    [
+      "Behind Enemy Lines",
+      "3 or 5",
+      "Your turn end",
+      "Each friendly unit wholly inside the enemy deployment zone earns 3 VP, to a maximum of 5. Exclude Aircraft and Battle-shocked units. In round one you may draw a replacement and shuffle this card back.",
+      "Lay out the bases first. One trailing model can cost the entire squad its score."
+    ],
+    [
+      "Outflank",
+      "3 or 5",
+      "Your turn end",
+      "3 VP for a friendly unit within 6\" of an edge and outside your territory. For 5 VP, put two or more units within 6\" of opposite edges, covering both, with at least one outside your territory. Exclude Aircraft and Battle-shocked units.",
+      "Opposite edges run parallel. Two edges meeting at a corner are adjacent."
+    ],
+    [
+      "Display of Might",
+      "2 or 5",
+      "Your turn end or enemy turn end",
+      "Count units wholly within No Man’s Land, ignoring Aircraft and Battle-shocked units on both sides. If you have more units, take 2 VP at your turn end or wait and try for 5 at the end of theirs.",
+      "One attached squad counts once, regardless of its models or OC. Waiting risks losing the lead."
+    ],
+    [
+      "Burden of Trust",
+      "2 / 4 / 5",
+      "Enemy turn end or round 5 end, first to occur",
+      "When drawn and at each of your turn starts, assign up to one friendly unit on the field per objective. Until your next turn, it guards that objective while in range and you control it. Earn 2 VP per guarded objective, up to 5.",
+      "Securing a marker does not replace the assigned unit. It must still be there."
+    ],
+    [
+      "Beacon",
+      "3 or 5",
+      "Enemy turn end or round 5 end, first to occur",
+      "When drawn, nominate one friendly unit on the field or embarked in a transport on the field. It must be on the battlefield to score. Outside your deployment zone earns 3 VP. Outside your entire territory earns 5 instead.",
+      "If the chosen unit dies, you cannot replace it. Measure the entire unit, including any attached Leader."
+    ],
+    [
+      "Defend Stronghold",
+      "3 or 5",
+      "Enemy turn end or round 5 end, first to occur",
+      "If drawn in round one, draw another card and shuffle this one back. From round two, control your home objective for 3 VP. Add 2 VP if no enemy unit is within your deployment zone.",
+      "Check the entire zone for enemy bases. A lone intruder can cost the extra 2 VP."
+    ]
+  ],
+  "actions": [
+    [
+      "Who can act?",
+      "In your Shooting phase choose a unit on the field with positive OC. It cannot be an Aircraft or Fortification, be Battle-shocked, have Advanced or Fallen Back this turn, have shot this phase or have started another action this turn. It must be unengaged unless Titanic. Check the card’s location and use limit."
+    ],
+    [
+      "What does it cost?",
+      "Starting an action prevents shooting and declaring a charge for the rest of the turn. Titanic units may still shoot. Leaving the battlefield, becoming Battle-shocked or moving before completion spoils the action. Pile-ins and consolidations are exceptions. Immediate actions finish as soon as they start."
+    ],
+    [
+      "One pool of markers",
+      "The Locate and Deny player puts out the markers. Either player can use Sensor Sweep once per own turn. One unit starts within range of a central objective. It cannot start with only one marker left. At turn end, if the unit controls that objective, remove one marker."
+    ],
+    [
+      "Sole possession",
+      "Exactly one marker from Locate and Deny remains. You need a unit in its terrain area and no enemies there. Test at your turn end for 4 VP, then separately at battle end for 5. Only Extract Relic awards the 4 VP for actually completing a sweep."
+    ],
+    [
+      "Surveil the Foe",
+      "When a friendly unit ends a move in range of an objective, remove enemy operation markers in range of it. An enemy you surveilled earlier can still count if you clear the interfering marker before the turn ends. The decoy status goes with it."
+    ],
+    [
+      "Death Trap",
+      "An enemy starts in an untrapped ruin. You destroy it, then another unit traps that ruin before turn end. The kill qualifies for the 3 VP because the ruin is trapped at the check. The new trap also earns 2 VP, plus 3 more if the area is an objective."
+    ]
+  ]
+}

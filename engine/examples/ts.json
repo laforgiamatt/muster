@@ -1,0 +1,217 @@
+{
+  "edition": 11,
+  "faction": "Thousand Sons",
+  "format": "Strike Force",
+  "as_of": "2026-12-30",
+  "source": "Archived field manual. Points checked against Wahapedia and Warp Nexus. Live official points unavailable.",
+  "points": 1250,
+  "models": 39,
+  "warlord": "1",
+  "disposition": "Priority Assets or Purge the Foe",
+  "detachments": [
+    {
+      "name": "Grand Coven",
+      "dp": 3
+    }
+  ],
+  "units": [
+    {
+      "id": "1",
+      "name": "Magnus the Red",
+      "models": 1,
+      "base": 440,
+      "epic": true,
+      "character": true,
+      "must_lead": true,
+      "gear": [
+        "Fixed equipment"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 0
+      }
+    },
+    {
+      "id": "2",
+      "name": "Ahriman",
+      "models": 1,
+      "base": 95,
+      "joins": "4",
+      "epic": true,
+      "character": true,
+      "gear": [
+        "Fixed equipment"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 1
+      }
+    },
+    {
+      "id": "3",
+      "name": "Infernal Master",
+      "models": 1,
+      "base": 100,
+      "joins": "5",
+      "character": true,
+      "gear": [
+        "Fixed equipment"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 2
+      }
+    },
+    {
+      "id": "4",
+      "name": "Rubric Marines",
+      "models": 5,
+      "base": 105,
+      "battleline": true,
+      "gear": [
+        "Warpflame pistol, force weapon, Malefic Curse, 3 warpflamers, soulreaper cannon, 4 close combat weapons and Icon of Flame"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 3
+      }
+    },
+    {
+      "id": "5",
+      "name": "Rubric Marines",
+      "models": 5,
+      "base": 105,
+      "battleline": true,
+      "gear": [
+        "Inferno bolt pistol, force weapon, Malefic Curse, 3 inferno boltguns, soulreaper cannon, 4 close combat weapons and Icon of Flame"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 4
+      }
+    },
+    {
+      "id": "6",
+      "name": "Tzaangor Shaman",
+      "models": 1,
+      "base": 65,
+      "joins": "7",
+      "character": true,
+      "gear": [
+        "Fixed equipment"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 5
+      }
+    },
+    {
+      "id": "7",
+      "name": "Tzaangors",
+      "models": 10,
+      "base": 75,
+      "gear": [
+        "Herd A • Equipment left open"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 6
+      }
+    },
+    {
+      "id": "8",
+      "name": "Tzaangors",
+      "models": 10,
+      "base": 75,
+      "gear": [
+        "Herd B • Equipment left open"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 7
+      }
+    },
+    {
+      "id": "9",
+      "name": "Scarab Occult Terminators",
+      "models": 5,
+      "base": 190,
+      "gear": [
+        "4 inferno combi-bolters, 4 khopeshes, 1 soulreaper cannon, hellfyre rack, force weapon and Malefic Curse"
+      ],
+      "art": {
+        "asset": "ts1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 8
+      }
+    }
+  ],
+  "title": "The Missing Minute",
+  "briefing": "Check each caster’s line of sight. Reserve the hardest test for Magnus if his position allows it. Resolve Rituals before choosing units for actions.",
+  "cover": {
+    "asset": "ts0.jpg",
+    "grid": [
+      1,
+      1
+    ],
+    "cell": 0
+  },
+  "story": [
+    {
+      "title": "The mason’s hand",
+      "text": "Isetekh remembered the particular cruelty of his brother’s whistle. He would give a tune all but its last note and leave it there. Half the yard would be at their blocks, mallets poised, waiting for the little wretch to finish.\nIt had been a hot yard. The men wore cloths over their mouths against the white dust. His brother had learned to whistle through his teeth.\nBeneath the Choir Clock a hand was forming in the dust on Isetekh’s palm. It bore the old chisel scar, on the wrong side. Already he felt his memories accommodating the error.\n‘Let it finish,’ Magnus said.\nThe tiny fingers closed about the red thread. A wrist appeared. White grains ran uphill to make the bones of an arm.\nFor the first time since Prospero, Isetekh whistled."
+    },
+    {
+      "title": "The missing note",
+      "text": "A tooth of brass hung between two wheels of the clock. In its polished flank Isetekh saw the great red finger that held it there and, beyond the finger, the single eye of his father.\nHe whistled the tune as far as his brother had ever taken it.\nA mouth formed in the dust. The lips drew back from a row of small, familiar teeth.\nThe last note was sweet, exact and wholly wrong. In all the summers of his youth no one had ever heard it.\n‘It knows what I wish to hear,’ he said.\n‘Yes.’\n‘And you, my lord?’\nThe tooth slipped a hair’s breadth. Somewhere far below, a length of chain took up its slack with the noise of a gun going off.\n‘I have been listening to it for a very long time,’ said Magnus."
+    }
+  ],
+  "trackers": [
+    {
+      "title": "Rituals of the cabal",
+      "instructions": "Enter the caster and result under each attempted Ritual, even if it fails. A blank cell means that Ritual is still available.",
+      "columns": [
+        "Destiny’s Ruin",
+        "Surge",
+        "Doombolt",
+        "Twist of Fate"
+      ]
+    }
+  ],
+  "series": "New Year’s Eve 2026   /   Field manual"
+}

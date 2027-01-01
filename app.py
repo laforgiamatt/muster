@@ -1,0 +1,234 @@
+import sys,os,json,re,random,itertools,io,tempfile,threading,traceback
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+ROOT=Path(__file__).resolve().parent
+E=ROOT/'engine'
+sys.path.insert(0,str(E/'scripts'))
+from manual import build,load
+from equipment import equip,attach,compare
+from roster import resolve
+import checks,collections,tabletop,orders
+db=load()
+arts=json.loads((E/'assets/portraits.json').read_text(encoding='utf8'))
+def sid(i):return str(i).zfill(9)
+stock={
+'AC':('Adeptus Custodes','Lions of the Emperor','ac0.jpg',{1446:1,2518:1,1453:6,1557:1,4251:2,1450:5,4252:5,4255:4,1479:1,1454:3,884:1,1461:1}),
+'GK':('Grey Knights','Warpbane Task Force','gk0.jpg',{374:1,380:1,389:1,382:5,387:5,388:5,381:5,383:5}),
+'CSM':('Black Legion','Veterans of the Long War','bl0.jpg',{924:1,929:2,936:3,939:1,928:2,966:5,965:2,2570:10,954:1,2572:1,947:10,1586:1,959:5,956:2}),
+'TS':('Thousand Sons','Grand Coven','ts0.jpg',{1031:1,1032:1,1472:2,1036:1,1034:20,1035:5,1020:10,1022:2}),
+'QT':('Chaos Knights','Traitoris Lance','qt.jpg',{1660:1,2567:1,2564:2,2562:2,2566:2})}
+orders.setup(db,stock)
+titles={'AC':'The Auric Watch','GK':'The Silver Vigil','CSM':'The Iron Debt','TS':'The Ninth Seal','QT':'The Dread March'}
+lore={'AC':'The order came on a strip of vellum bearing the oldest seal on Terra. One gate was to remain open until the last pilgrim had crossed. The rest of the wall could fall.','GK':'A dead astropath spoke through the teeth of every man in the choir. By the third word the silver warriors had sealed the doors. By the fourth they had drawn their blades.','CSM':'The governor offered his crown in exchange for the lives of his sons. The warriors in black and gold had come for the names engraved inside it.','TS':'Dust rose from the books before the shelves caught fire. Each grain carried a syllable of the spell that had bound a legion to its armour.','QT':'Each stride drove another foundation stone into the mud. Inside the first engine, a choir of long-dead pilots argued over who would take the honour of breaking the keep.'}
+def card(i):return db['cards'][sid(i)]
+def flags(i):return {a.get('keyword','').lower() for a in card(i)['keywords']}
+def char(i):return 'character' in flags(i)
+def rates(i,n):
+ tier=1;out={}
+ for a in card(i)['prices']:
+  s=a['description']
+  if s.startswith('YOUR'):
+   m=re.match(r'YOUR (\d+)',s);tier=int(m[1]) if m else 1
+  m=re.fullmatch(r'(\d+) models?',s)
+  if m and tier<=n:out[int(m[1])]=int(a['cost'])
+ return out
+def public():
+ return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[dict(id=i,name=card(i)['name'],owned=num,role=card(i)['role'],rates=rates(i,1),art=arts.get(sid(i))) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
+def require(test,msg):
+ if not test:raise ValueError(msg)
+def plan(x):
+ f=x['army'];name,det,pic,units=stock[f];limit=int(x['limit'])
+ require(100<=limit<=2000,'Choose a budget between 100 and 2,000 points.')
+ own={i:int(x.get('owned',{}).get(str(i),v)) for i,v in units.items()}
+ require(all(0<=v<=200 for v in own.values()),'Use model counts from 0 to 200.')
+ pins={int(i) for i in x.get('pins',[])}
+ require(pins<=units.keys(),'Choose units from this army.')
+ rng=random.Random(int(x.get('seed',0)))
+ groups=[[i] for i in units]
+ if f=='AC' and x.get('shared',True):
+  groups.remove([884]);groups.remove([1461]);groups.append([884,1461])
+  require(not {884,1461}<=pins,'These vehicles share a hull. Disable shared vehicle in Collection to use both.')
+ ally=int(x.get('ally',0))
+ require(not ally or (f=='CSM' and ally in (1660,2567)),'Invalid allied Knight')
+ if ally:require(int(x.get('knights',{}).get(str(ally),stock['QT'][3][ally]))>=1,'The selected allied Knight is not in your collection.')
+ surcharge=rates(ally,1)[1] if ally else 0
+ edits=x.get('edits',{})
+ required=collections.Counter()
+ dets=orders.select(db,f,det,x,limit)
+ names={q['name'] for q in dets}
+ pack='Houndpack Lance' in names
+ det=dets[0]['name']
+ fee=0; chosen={}
+ for slot,a in edits.items():
+  i,seq=map(int,slot.split('-'))
+  require(slot==f'{i}-{seq}' and (i in units or i==ally and ally) and 1<=seq<=6,'Reconfigure the selected unit.')
+  if i in units:
+   pins.add(i);required[i]=max(required[i],seq)
+  else:require(seq==1,'Only one allied Knight.')
+  n=int(a['size']);require(n in rates(i,seq),'Unknown squad size.')
+  fee+=equip(dict(base=0,models=n),card(i),int(a.get('kit',0)))
+  if a.get('enh'):
+   choices=orders.marks(i,flags(i),names)
+   mark=a.get('mark') or (choices[0] if choices else '')
+   e=next((q for q in orders.offers(i,card,flags,dets,mark,pack and i in orders.DOGS) if q['name']==a['enh']),None)
+   require(e and sum(v['name']==e['name'] for v in chosen.values())<orders.repeats(e),'Invalid or duplicate enhancement.')
+   chosen[slot]=e;fee+=int(e['cost'])
+  if a.get('target','auto') not in ('auto',''):
+   j,num=map(int,a['target'].split('-'));require(j in units,'Invalid attachment.')
+   pins.add(j);required[j]=max(required[j],num)
+ require(len({v["name"] for v in chosen.values()})<=(2 if limit<=1000 else 4),'Enhancement limit reached.')
+ require(not (f=='AC' and x.get('shared',True) and {884,1461}<=pins),'Only one shared vehicle can be configured.')
+ # Count only formation roots that fit the Rhino. Attached Leaders do
+ # not provide a second passenger unit, even before automatic attachment.
+ attached=collections.Counter()
+ for slot,lock in edits.items():
+  target=lock.get('target')
+  if target and target!='auto':attached[target]+=int(lock['size'])
+ def seats(rows):
+  result=0
+  for j,(i,n,_) in enumerate(rows,1):
+   if i in orders.RHINOS:result-=1
+   if i in orders.RIDERS:
+    slot=f'{i}-{j}'
+    if edits.get(slot,{}).get('target','auto') in ('auto','') and n+attached[slot]<=12:result+=1
+  return result
+ dp={(surcharge+fee,False,0):(0,[])}
+ for group in groups:
+  options=[] if pins.intersection(group) else [(0,False,0,[])]
+  for i in group:
+   if pins.intersection(group) and i not in pins:continue
+   cap=1 if 'epic hero' in flags(i) else (2 if limit<=1000 else 3)*(2 if 'battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names) else 1)
+   bias=rng.uniform(3,22)+(12 if 'battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names) else 0)+(8 if char(i) else 0)
+   for count in range(1,cap+1):
+    if count<required[i]:continue
+    costs=[rates(i,k+1) for k in range(count)]
+    if sum(min(c) for c in costs)>own[i]:break
+    for sizes in itertools.product(*costs):
+     if sum(sizes)>own[i] or any(int(edits.get(f'{i}-{j}',{}).get('size',n))!=n for j,n in enumerate(sizes,1)):continue
+     rows=[(i,n,c[n]) for n,c in zip(sizes,costs)]
+     options.append((sum(z[2] for z in rows),char(i),bias+sum(sizes)*.45-3*(count-1),rows))
+  require(options,'Not enough models for a full unit of '+card(group[0])['name']+'.')
+  nxt={}
+  options=[(*o,seats(o[-1])) for o in options]
+  for (spent,leader,counted),(score,rows) in dp.items():
+   for add,isleader,weight,units2,capacity in options:
+    count=counted
+    if pack:count=min(3,counted+sum(v[0] in orders.DOGS for v in units2))
+    if f in ('CSM','TS'):
+     count=min(6,counted+capacity)
+    k=(spent+add,leader or isleader or (pack and count>=3),count)
+    if k[0]<=limit and (k not in nxt or nxt[k][0]<score+weight):nxt[k]=(score+weight,rows+units2)
+  dp=nxt
+ valid=[k for k in dp if k[1] and k[2]>=(3 if pack else 0)]
+ if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every Rhino and a Warlord.')
+ if pack:require(valid,'Houndpack Lance needs three War Dog units within budget.')
+ require(valid,'No fit with a Warlord. Raise the limit, check your collection or remove a required unit.')
+ total=max(valid,key=lambda k:(k[0],dp[k][0]));rows=dp[total][1]
+ rows.sort(key=lambda z:(z[0] not in [924,1031,1446],not char(z[0])))
+ if ally:rows=rows+[(ally,1,surcharge)]
+ d=dets[0]
+ us=[]
+ for pos,(i,count,cost) in enumerate(rows,1):
+  u=card(i)
+  us.append(dict(id=str(pos),sheet_id=sid(i),models=count,base=cost,name=u['name'],gear=[u.get('loadout') or 'Check the standard weapons on the model.'],lore=u.get('legend') or 'The warriors of this formation bear the campaign mark of '+titles[f]+'.',note='Use only weapons carried by the models. Check paid options before play.'))
+ if ally:
+  us[-1].update(allied=True,faction_id='QT',ally_rule='Dreadblade. Use eligible datasheet abilities and ordinary Vehicle movement. This model gains neither Dark Pacts nor Focus of Hatred.')
+  if ally==2567:
+   rfile=json.loads((E/'references/bl-11.json').read_text(encoding='utf8'))
+   compact=rfile['pages'][1]['items'][0]
+   us[-1]['notes']=[compact]
+ lord=us[0]['name']
+ r=dict(edition=11,format='Incursion' if limit<=1000 else 'Strike Force',faction=name,faction_id=f,points=total[0],models=sum(z[1] for z in rows),warlord='1',units=us,disposition=d['force_disposition'].split(',')[0].strip(),detachments=[dict(name=det,dp=int(d['dp']))],title=titles[f],series='Muster   /   Collection field manual',source='Collection draft. Indexed base costs as of '+db['as_of']+'. Confirm current points, detachment restrictions, equipment and attachments before play. Extra wargear and enhancements are excluded.',briefing='Budget '+str(limit)+' points. '+str(limit-total[0])+' unspent. Confirm your weapons, mandatory assignments and Warlord eligibility before play. No paid upgrades included.',story=[dict(title=titles[f],text=lore[f]+'\n\nThe vox broke its silence. The first name on the order of battle was '+lord+'. The second transmission was a recitation of coordinates, repeated until the guns drowned it out.',after='Identify the route to your first objective. Check lines of sight from the actual models before deploying.')],trackers=[dict(title=det,instructions='Record your chosen effects, eligible units and remaining command points at the end of each round.',columns=['Active effect','Unit','Result','CP left'])])
+ if f=='QT':r['cover']=arts.get(sid(1660))
+ else:r['cover']={'asset':pic}
+ r['detachments']=[dict(name=t['name'],dp=int(t['dp'])) for t in dets]
+ counter=collections.Counter()
+ for u in us:
+  i=int(u['sheet_id']);counter[i]+=1
+  slot=u['slot']=f'{i}-{counter[i]}'
+  equip(u,card(i),int(edits.get(slot,{}).get('kit',0)))
+  if i==924:
+   pack_url=json.loads((ROOT/'sources.json').read_text(encoding='utf8'))['Official Faction Pack: Chaos Space Marines'][0]
+   u['notes']=[dict(name='Dark Destiny • updated rule',meta='Rules update',
+     text='Use Tactical Leader. The Chaos Space Marines pack v1.4 marks this replacement in red on p. 38, indicating a later change. Ignore the older Dark Destiny entry on that page that awards CP for a Dark Pact roll of 7+. Strategic Commander is separate.',
+     source=pack_url+'#page=38')]
+ orders.assign(us,edits,names,card,flags,dets)
+ if pack and not char(int(us[0]['sheet_id'])):
+  r['warlord']=next(u['id'] for u in us if u.get('packLeader'))
+  r['story'][0]['text']=r['story'][0]['text'].replace(lord,next(u['name'] for u in us if u['id']==r['warlord']))
+ attach(us,card,edits)
+ orders.embark(us,edits)
+ spent=collections.Counter(e['name'] for e in chosen.values())
+ groups={u['slot']:u.get('joins',u['id']) for u in us}
+ used={groups[slot] for slot in chosen}
+ require(len(used)==len(chosen),'Only one enhancement or upgrade per attached formation.')
+ require(all(any(e['name']==chosen[u['slot']]['name'] for e in u['offers']) for u in us if u['slot'] in chosen),'Invalid enhancement bearer.')
+ for u in us:
+  slot=u['slot'];e=chosen.get(slot)
+  if not e and x.get('auto',True) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
+   e=max((e for e in u['offers'] if spent[e['name']]<orders.repeats(e) and (spent[e['name']] or len(spent)<(2 if limit<=1000 else 4)) and int(e['cost'])<=limit-r['points']),key=lambda a:int(a['cost']),default=None)
+   if e:
+    spent[e['name']]+=1;used.add(groups[slot]);r['points']+=int(e['cost']);u['automatic']=True
+  if e:u['enhancement']=dict(name=e['name'],points=int(e['cost']),upgrade=e.get('upgrade')=='true',unique=orders.repeats(e)==1)
+  if e and int(u['sheet_id'])==936:u['gear'].append('The Dark Apostle bears '+e['name']+'.')
+  u['total']=u['base']+u.get('enhancement',{}).get('points',0)
+  u['note']='Follow the selected equipment above. Check individual bearers and declare attack modes before rolling.'
+ r['briefing']=f"Budget {limit} points. {limit-r['points']} unspent. {sum('joins' in u for u in us)} attached Leaders. Selected equipment and enhancements are included in the totals."
+ r['source']='Indexed costs from 30 December 2026. Confirm current points and any changes to the active Codex or faction pack before play.'
+ r['comparison']=compare(x.get('export',''),r)
+ rr,selected,calc,choices,warnings=resolve(r,db)
+ tabletop.add_event(r,selected,choices,x,rr["units"])
+ r["chapters"]=[tabletop.chapter(r)]+orders.guides(r,selected)
+ require(not warnings,' '.join(warnings))
+ r['formations']=calc['formations']
+ require(r['points']<=limit,'Exceeds your requested budget.')
+ return r
+def add_checks(r):
+ status=checks.check()
+ items=checks.relevant(status,r['faction_id'],any(u.get('allied') for u in r['units']))
+ r['sources']=[dict(name=q['name'],text=q['status'],source=q['url']) for q in items]
+ r['source']+=' Checked '+status['date']+'. Matching files do not prove that newer publications are absent. '+r['comparison']
+ if r['faction_id']=='AC':r['source']+=' Custodes Codex requires a separate check.'
+lock=threading.Lock()
+class Handler(BaseHTTPRequestHandler):
+ def send(self,data,mime='application/json',code=200):
+  self.send_response(code);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(data)))
+  if mime=='application/pdf':self.send_header('Content-Disposition','attachment; filename="Field-Manual.pdf"')
+  self.end_headers();self.wfile.write(data)
+ def do_GET(self):
+  url=self.path.split('?')[0]
+  if url=='/':return self.send((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+  if url in ('/status','/refresh'):return self.send(json.dumps(checks.check(url=='/refresh')).encode())
+  if url=='/guide.json' or re.fullmatch(r'/guide[0-9]{1,3}\.webp',url):
+   page=E/'assets'/url[1:]
+   if page.is_file():return self.send(page.read_bytes(),'application/json' if url.endswith('.json') else 'image/webp')
+  if url=='/learn.pdf':
+   data=(ROOT/'learn.pdf').read_bytes()
+   disposition='attachment' if self.path.endswith('?download=1') else 'inline'
+   self.send_response(200)
+   self.send_header('Content-Type','application/pdf')
+   self.send_header('Content-Length',str(len(data)))
+   self.send_header('Content-Disposition',f'{disposition}; filename="Muster-How-to-Play.pdf"')
+   self.end_headers();return self.wfile.write(data)
+  if url=='/desktop':return self.send(b'{}')
+  if url=='/data':return self.send(json.dumps(public()).encode())
+  if re.fullmatch(r'/[a-zA-Z0-9]+\.(jpg|png|ttf)',url):
+   p=E/'assets'/('fonts' if url.endswith('ttf') else '')/url[1:]
+   if p.exists():return self.send(p.read_bytes(),{'.jpg':'image/jpeg','.png':'image/png','.ttf':'font/ttf'}[p.suffix])
+  self.send_error(404)
+ def do_POST(self):
+  try:
+   require(self.headers.get_content_type()=='application/json','Expected JSON.')
+   n=int(self.headers['Content-Length']);require(0<n<32768,'Request too large.')
+   r=plan(json.loads(self.rfile.read(n)))
+   if self.path=='/plan':return self.send(json.dumps(r).encode())
+   if self.path=='/tts':return self.send(json.dumps(tabletop.export(r,db,resolve),ensure_ascii=False).encode())
+   require(self.path=='/pdf','Unknown action')
+   add_checks(r)
+   with lock,tempfile.TemporaryDirectory() as tmp:
+    p=Path(tmp)/'manual.pdf';build(r,db,ROOT,p,draft=True);data=p.read_bytes()
+   self.send(data,'application/pdf')
+  except Exception as e:
+   if not isinstance(e,ValueError):traceback.print_exc()
+   self.send(json.dumps({'error':str(e)}).encode(),code=400)
+if __name__=='__main__':ThreadingHTTPServer(('0.0.0.0' if '--cloud' in sys.argv else '127.0.0.1',3000),Handler).serve_forever()

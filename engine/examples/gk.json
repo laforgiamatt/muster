@@ -1,0 +1,178 @@
+{
+  "edition": 11,
+  "faction": "Grey Knights",
+  "format": "Strike Force",
+  "as_of": "2026-12-30",
+  "source": "Archived field manual. Points checked against Wahapedia and Warp Nexus. Live official points unavailable.",
+  "points": 1175,
+  "models": 28,
+  "warlord": "1",
+  "disposition": "Purge the Foe",
+  "detachments": [
+    {
+      "name": "Warpbane Task Force",
+      "dp": 3
+    }
+  ],
+  "units": [
+    {
+      "id": "1",
+      "name": "Grand Master Voldus",
+      "models": 1,
+      "base": 120,
+      "joins": "2",
+      "epic": true,
+      "character": true,
+      "gear": [
+        "Fixed equipment"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 0
+      }
+    },
+    {
+      "id": "2",
+      "name": "Brotherhood Terminator Squad",
+      "models": 5,
+      "base": 185,
+      "battleline": true,
+      "gear": [
+        "Example • 5 force weapons, 3 storm bolters, 1 banner, 1 incinerator, 1 narthecium"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 1
+      }
+    },
+    {
+      "id": "3",
+      "name": "Castellan Crowe",
+      "models": 1,
+      "base": 105,
+      "joins": "4",
+      "epic": true,
+      "character": true,
+      "gear": [
+        "Fixed equipment"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 2
+      }
+    },
+    {
+      "id": "4",
+      "name": "Purifier Squad",
+      "models": 10,
+      "base": 290,
+      "gear": [
+        "10 storm bolters, force weapons and Purifying Flame"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 3
+      }
+    },
+    {
+      "id": "5",
+      "name": "Purifier Squad",
+      "models": 5,
+      "base": 145,
+      "gear": [
+        "5 storm bolters, force weapons and Purifying Flame"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 3
+      }
+    },
+    {
+      "id": "6",
+      "name": "Interceptor Squad",
+      "models": 5,
+      "base": 135,
+      "gear": [
+        "5 storm bolters and force weapons"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 4
+      }
+    },
+    {
+      "id": "7",
+      "name": "Nemesis Dreadknight",
+      "models": 1,
+      "base": 195,
+      "gear": [
+        "Example • Gatling psilencer, heavy incinerator and daemon greathammer"
+      ],
+      "art": {
+        "asset": "gk1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 5
+      }
+    }
+  ],
+  "title": "The Silver Watch",
+  "briefing": "Before using Gate of Infinity, check who will still hold the marker after the unit leaves. Place the smaller Purifier squad where its presence matters at the next phase start.",
+  "cover": {
+    "asset": "gk0.jpg",
+    "grid": [
+      1,
+      1
+    ],
+    "cell": 0
+  },
+  "story": [
+    {
+      "title": "The sword at rest",
+      "text": "The severed rope came down in coils. Crowe watched the last of it twitch against his greave.\nIn the dark of the lower foundry the second bell swung to and fro on its bearings. It bore the name of the sword in his hand. Someone had gone to extraordinary trouble to spell that name correctly.\nAntwyr offered him a small, quite reasonable amendment to his grip.\nA finger’s breadth would do it. A fraction more pressure from his thumb and the point would lift clear of the stone. The rest was simply the weight of the blade and the return of the bronze.\nThrough the floor he felt two knocks, a pause, then one.\n‘Garran,’ said the sword in his own voice. ‘There are people under there.’\nThat was the worst of it. There were."
+    },
+    {
+      "title": "The reply",
+      "text": "He heard singing overhead. A poor sound at first, thin with fear and quite without a common key. He had heard the like aboard stricken troopships, when the lights went out on the embarkation decks.\nThe signal came again. Two blows, then one.\nCrowe knew what would answer if he touched the blade to the bell. He could feel it waiting for him to be kind.\nHe laid his free hand flat on the flags and followed the tremor to a narrow brass pipe. He put a knuckle to it.\nOne tap. A pause. Two more.\nSomewhere below, a hammer fell from somebody’s hand. There was a brief, furious scrabble for it. Then a voice, so close to the pipe that he could hear the speaker take breath, began to sing.\nThe point of the Black Blade had never left the stone."
+    }
+  ],
+  "trackers": [
+    {
+      "title": "Gate of Infinity",
+      "instructions": "Record units picked up and their arrival locations. Check the limits, timing and enemy exclusion distance before setting anything up.",
+      "columns": [
+        "Selected units",
+        "Arrival",
+        "Objective",
+        "CP spent"
+      ]
+    }
+  ],
+  "series": "New Year’s Eve 2026   /   Field manual"
+}

@@ -1,0 +1,254 @@
+{
+  "edition": 11,
+  "topic": "Thousand Sons",
+  "as_of": "2026-12-30",
+  "scope": "Dated field reference. Check the current official errata before reuse. Filter entries to the actual roster and detachments.",
+  "pages": [
+    {
+      "group": "army",
+      "title": "Cabal of Sorcerers",
+      "caption": "Resolve one attempt fully before choosing another caster. An unsuccessful attempt still uses that Ritual for the turn.",
+      "items": [
+        {
+          "name": "Cabal of Sorcerers",
+          "meta": "Army rule",
+          "text": "If your Army Faction is THOUSAND SONS, at the start of your Shooting phase, one or more models from your army with this ability can attempt Rituals from those listed below. To do so, select one model from your army with this ability that has not yet attempted a Ritual this turn and select one Ritual no model from your army has attempted to manifest this turn, then take a Psychic test for that model by following the sequence below.",
+          "source": "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_thousand_sons-9luon1qxnc-5upbggcjr3.pdf#page=9"
+        },
+        {
+          "name": "Cabal of Sorcerers eligibility",
+          "meta": "Reviewed Grand Coven example / seven casters",
+          "text": "Magnus, Ahriman, the Infernal Master, the Tzaangor Shaman, two Aspiring Sorcerers and the Scarab Occult Sorcerer share up to four different Ritual attempts per turn. Magnus can attempt two at +2 each. Ahriman adds 1 to his own test. Each other caster gets one attempt. Measure from the caster. An eligible attached Leader casts independently. A failed attempt uses that Ritual for the army this turn. Check actual model assignments and any specific exceptions for a different roster.",
+          "source": "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_thousand_sons-9luon1qxnc-5upbggcjr3.pdf#page=11"
+        },
+        {
+          "name": "Psychic test sequence",
+          "meta": "2D6   /   Optional channel",
+          "text": "<b>1</b>   Roll 2D6.     <b>2</b>   Channel the Warp (optional).<br/>If you channelled and one or more doubles or triples were rolled during this test, that model’s unit suffers D3 mortal wounds. If that model is not destroyed, the combined total of all the dice rolled during this test is the Psychic test result. If this equals or exceeds the Warp Charge value of the Ritual being attempted, that model manifests that Ritual and you resolve its effects.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/"
+        },
+        {
+          "name": "Channel the Warp",
+          "meta": "Faction FAQ",
+          "text": "Roll the first two dice before you decide. If you channel, add one D6. Only a channelled test can trigger the mortal wounds for doubles or triples. Resolve any mortal wounds before the Ritual takes effect.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/"
+        },
+        {
+          "name": "Kindred Sorcery",
+          "meta": "Grand Coven",
+          "text": "In your Command phase, you can select one of the abilities listed below to take effect until the start of your next Command phase. You can only select each of these abilities once per battle.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "group": "army",
+      "title": "The four Rituals",
+      "caption": "Measure visibility and distance from the manifesting model. The number at right is the Warp Charge.",
+      "items": [
+        {
+          "name": "Destiny’s Ruin (Psychic)",
+          "meta": "Warp Charge   /   5+",
+          "text": "Select one enemy unit within 24\" of and visible to the manifesting model. Until the end of the phase, each time a THOUSAND SONS or SCINTILLATING LEGIONS model from your army makes an attack that targets that unit, re-roll a Hit roll of 1. If the Psychic test result for this Ritual was 10+, you can re-roll the Hit roll instead.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/"
+        },
+        {
+          "name": "Temporal Surge (Psychic)",
+          "meta": "Warp Charge   /   6+",
+          "text": "Select one friendly THOUSAND SONS or SCINTILLATING LEGIONS unit that is not within Engagement Range of one or more enemy units and is within 24\" of and visible to the manifesting model. That unit can make a Normal move of up to D6\". If the Psychic test result for this Ritual was 10+, that unit can make a Normal move of up to 6\" instead. In either case, until the end of the turn, that unit is not eligible to declare a charge.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/"
+        },
+        {
+          "name": "Doombolt (Psychic)",
+          "meta": "Warp Charge   /   7+",
+          "text": "Select one enemy unit within 24\" of and visible to the manifesting model (excluding units with the Lone Operative ability that are not part of an Attached unit and are not within 12\" of the manifesting model); that unit suffers D3 mortal wounds. If the Psychic test result for this Ritual was 11+, that unit suffers D3+3 mortal wounds instead.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/"
+        },
+        {
+          "name": "Twist of Fate (Psychic)",
+          "meta": "Warp Charge   /   9+",
+          "text": "Select one enemy unit within 24\" of and visible to the manifesting model. Until the end of the phase, each time a THOUSAND SONS or SCINTILLATING LEGIONS model from your army makes an attack that targets that unit, improve the Armour Penetration characteristic of that attack by 1. If the Psychic test result for this Ritual was 12+, improve the Armour Penetration characteristic of that attack by 2 instead.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/"
+        }
+      ],
+      "note": "Your roster has no Scintillating Legions. Greater results replace the normal effect. Under Core 22.03, wounds caused by a Psychic ability such as Doombolt count as wounds from a Psychic attack."
+    },
+    {
+      "group": "army",
+      "title": "Kindred Sorcery",
+      "caption": "Grand Coven gives a single army-wide choice in your Command phase. Choose each benefit at most once per battle.",
+      "items": [
+        {
+          "name": "Imbued Manifestation",
+          "meta": "Grand Coven",
+          "text": "Add 6\" to the Range characteristic of ranged Psychic weapons equipped by THOUSAND SONS models from your army.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Psychic Maelstrom",
+          "meta": "Grand Coven",
+          "text": "Each time a THOUSAND SONS model from your army makes an attack with a Psychic weapon, add 1 to the Wound roll.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Wrath of the Immaterium",
+          "meta": "Grand Coven",
+          "text": "Psychic weapons equipped by THOUSAND SONS models from your army have the [devastating wounds] ability.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Strategic Commander",
+          "meta": "Warlord",
+          "text": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1 CP.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Magnus-The-Red"
+        }
+      ],
+      "note": "An extra 6\" applies to ranged Psychic weapons. The 24\" range of a Ritual stays at 24\". Ahriman has Strategic Commander but only Magnus is Warlord."
+    },
+    {
+      "group": "det",
+      "title": "Grand Coven   /   I",
+      "caption": "Only the selected Psyker model qualifies for Destined by Fate. Check the target line on each Stratagem.",
+      "items": [
+        {
+          "name": "Psychic Dominion",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Any phase, just after an enemy unit has selected its targets. <br/><b>Target</b>    One THOUSAND SONS unit from your army that was selected as the target of one or more of the attacking unit’s attacks. <br/><b>Effect</b>    Until the end of the phase, all attacks made against your unit with Psychic weapons have the [hazardous] ability and all models in your unit have the Feel No Pain 4+ ability against Psychic Attacks.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Destined by Fate",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Any phase, just after a saving throw is failed for a THOUSAND SONS PSYKER model from your army. If you are using fast dice rolling, this Stratagem can still be used after rolling multiple saving throws at once. <br/><b>Target</b>    That PSYKER model. <br/><b>Effect</b>    Change the Damage characteristic of that attack to 0. If you are using fast dice rolling, select one of those attacks you failed a saving throw for.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Egotistical Power",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Command phase. <br/><b>Target</b>    One THOUSAND SONS PSYKER unit from your army. <br/><b>Effect</b>    Select the Imbued Manifestation, Psychic Maelstrom or Wrath of the Immaterium ability. Until the start of your next Command phase, that ability applies to your unit instead of any other Kindred Sorcery ability, even if you have already selected that ability this battle.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        }
+      ],
+      "note": "A Psyker unit can contain models without the Psyker keyword. Egotistical Power affects the selected unit. It replaces any other Kindred Sorcery benefit for that unit."
+    },
+    {
+      "group": "det",
+      "title": "Grand Coven   /   II",
+      "caption": "A marker can remain yours after you leave. The other two Stratagems below use different windows in your Shooting phase.",
+      "items": [
+        {
+          "name": "Desecration of Worlds",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Command phase. <br/><b>Target</b>    One THOUSAND SONS PSYKER unit from your army within range of an objective marker you control. <br/><b>Effect</b>    That objective marker remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Arcane Focus",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Shooting phase, just after you take a Psychic test for a THOUSAND SONS model from your army that Channelled the Warp (before resolving that Ritual). <br/><b>Target</b>    That THOUSAND SONS model. <br/><b>Effect</b>    Re-roll all of the D6 rolled for that Psychic test (including the additional D6 for Channelling the Warp).",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        },
+        {
+          "name": "Devastating Sorcery",
+          "meta": "2 CP",
+          "text": "<b>When</b>    Your Shooting phase. <br/><b>Target</b>    One THOUSAND SONS PSYKER unit from your army that has not been selected to shoot this phase. <br/><b>Effect</b>    Until the end of the phase, add 9\" to the Range characteristic of Psychic weapons equipped by models in your unit, and each time a model in your unit makes an attack with a Psychic weapon, you can re-roll the Hit roll and you can re-roll the Wound roll.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/#Grand-Coven"
+        }
+      ],
+      "note": "Arcane Focus re-rolls every die in the channelled test. Re-roll all three before resolving the Ritual. Devastating Sorcery targets a unit that has yet to be selected to shoot."
+    },
+    {
+      "group": "unit",
+      "title": "The Crimson King",
+      "caption": "Choose one Crimson King ability at the start of the battle round. The individual entries below give its effects.",
+      "items": [
+        {
+          "name": "Magnus the Red",
+          "meta": "",
+          "text": "<b>Unearthly Power</b>   At the start of the battle round, select one of the abilities in the Crimson King section below. Until the start of the next battle round, this model has that ability.<br/><b>Lord of the Planet of the Sorcerers (Psychic)</b>   This model can attempt up to two Rituals per turn instead of one, and each time this model attempts a Ritual, add 2 to the Psychic test result.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Magnus-The-Red"
+        },
+        {
+          "name": "Impossible Form (Psychic)",
+          "meta": "Crimson King   /   Choose one",
+          "text": "Each time an attack is made against this PSYKER (excluding Psychic Attacks), subtract 1 from the Damage characteristic of that attack.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Magnus-The-Red"
+        },
+        {
+          "name": "Treason of Tzeentch (Psychic)",
+          "meta": "Crimson King   /   Choose one",
+          "text": "At the start of your opponent’s Shooting phase, select one enemy unit within 24\" of this PSYKER. Until the end of the phase, ranged weapons equipped by models in that unit have the [HAZARDOUS] ability.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Magnus-The-Red"
+        },
+        {
+          "name": "Time Flux (Aura, Psychic)",
+          "meta": "Crimson King   /   Choose one",
+          "text": "While a friendly THOUSAND SONS unit is within 6\" of this PSYKER, add 2\" to the Move characteristic of models in that unit.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Magnus-The-Red"
+        }
+      ],
+      "note": "Impossible Form excludes Psychic Attacks. Treason of Tzeentch selects the enemy unit later, at the start of its Shooting phase. Time Flux applies to models in a qualifying unit."
+    },
+    {
+      "group": "unit",
+      "title": "The two masters",
+      "caption": "Ahriman leads A. The Infernal Master leads B. Each unit retains its own Aspiring Sorcerer.",
+      "items": [
+        {
+          "name": "Ahriman",
+          "meta": "",
+          "text": "<b>Scryer of Fates (Psychic)</b>   If your army includes this model, after both players have deployed their armies, you can select up to three THOUSAND SONS units from your army and redeploy them. When doing so, you can set those units up in Strategic Reserves if you wish, regardless of how many units are already in Strategic Reserves.<br/><b>Arch-Sorcerer of Tzeentch (Psychic)</b>   Each time this model attempts a Ritual, add 1 to the Psychic test result.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Ahriman"
+        },
+        {
+          "name": "Infernal Master",
+          "meta": "",
+          "text": "<b>Malefic Maelstrom (Psychic)</b>   While this model is leading a unit, weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability.<br/><b>Glimpse of Eternity (Psychic)</b>   Once per turn, you can change the result of one Hit roll, one Wound roll or one saving throw made for this model to an unmodified 6.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Infernal-Master"
+        }
+      ],
+      "note": "Glimpse of Eternity can change the Infernal Master’s own roll once per turn. A Psychic test, a hazard roll and the number of attacks are outside its scope."
+    },
+    {
+      "group": "unit",
+      "title": "Armour full of dust",
+      "caption": "Read the unit’s keyword and the individual model’s keyword separately. Both Rubric squads carry an Icon of Flame.",
+      "items": [
+        {
+          "name": "Rubric Marines",
+          "meta": "",
+          "text": "<b>Bringers of Change</b>   Each time a model in this unit makes a ranged attack, re-roll a Wound roll of 1. If that attack targets a unit within range of an objective marker you do not control, you can re-roll the Wound roll instead.<br/><b>Icon of Flame</b>   Ranged weapons equipped by models in the bearer’s unit (excluding CHARACTERS) have the [IGNORES COVER] ability.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Rubric-Marines"
+        },
+        {
+          "name": "Scarab Occult Terminators",
+          "meta": "",
+          "text": "<b>Rites of Coalescence</b>   While this unit contains one or more PSYKER models, each time an attack targets this unit, subtract 1 from the Wound roll.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Scarab-Occult-Terminators"
+        }
+      ],
+      "note": "The icon does not apply to the attached Character. A Rubric unit has an Aspiring Sorcerer and a Scarab Occult unit has a Scarab Occult Sorcerer. Track their wounds separately."
+    },
+    {
+      "group": "unit",
+      "title": "The two herds",
+      "caption": "Herd A has the Shaman. Herd B has no Leader. Only B has Scouts on every model at deployment.",
+      "items": [
+        {
+          "name": "Tzaangor Shaman",
+          "meta": "",
+          "text": "<b>Bestial Prophet</b>   While this model is leading a unit, each time a model in that unit makes an attack, add 1 to the Hit roll.<br/><b>Sacrificial Blessing</b>   While this model is leading a unit, in your Shooting phase and the Fight phase, each time that unit is selected to shoot or fight, this model can use this ability. If it does, select one Bodyguard model in that unit; that Bodyguard model is destroyed and, until the end of the phase, add D3 to the Attacks and Strength characteristics of Psychic weapons equipped by this model.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Tzaangor-Shaman"
+        },
+        {
+          "name": "Tzaangors",
+          "meta": "Horn and banner optional",
+          "text": "<b>Ambushing Hunters</b>   At the end of your opponent’s turn, if this unit is more than 6\" horizontally away from all enemy units, you can remove this unit from the battlefield and place it into Strategic Reserves.<br/><b>Brayhorn</b>   You can re-roll Advance and Charge rolls made for the bearer’s unit.<br/><b>Herd Banner</b>   While the bearer’s unit is within range of one or more objective markers you control, improve the Leadership characteristic of models in the bearer’s unit by 1.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/thousand-sons/Tzaangors"
+        }
+      ],
+      "note": "The brayhorn and banner are optional. Record the bearers separately if present. The Shaman can sacrifice a Bodyguard from A only. No member of B receives his Hit bonus."
+    }
+  ]
+}

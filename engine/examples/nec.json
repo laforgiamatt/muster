@@ -1,0 +1,112 @@
+{
+  "edition": 11,
+  "faction": "Necrons",
+  "faction_id": "NEC",
+  "format": "Incursion",
+  "source": "Illustrative understrength Incursion roster. Wahapedia 11th Edition costs, 30 December 2026. Official live points unavailable. Necrons faction pack v1.4 checked for the Overlord and Reanimation Protocols.",
+  "as_of": "2026-12-30",
+  "disposition": "Take and Hold",
+  "detachments": [
+    {
+      "name": "Awakened Dynasty",
+      "dp": 3
+    }
+  ],
+  "units": [
+    {
+      "id": "1",
+      "name": "Overlord",
+      "base": 90,
+      "gear": [
+        "1x Tachyon arrow",
+        "1x Overlord’s blade"
+      ],
+      "models": 1,
+      "joins": "2",
+      "note": "Choose the moment for the tachyon arrow. It fires once. Mark it used in the register. This list has no Resurrection Orb.",
+      "weapons": [
+        "Tachyon arrow",
+        "Overlord’s blade"
+      ],
+      "exclude_rules": [
+        "Resurrection Orb (Once per battle, per unit)"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Necron Warriors",
+      "base": 80,
+      "gear": [
+        "10x Necron Warrior",
+        "10x Gauss flayer",
+        "10x Close combat weapon"
+      ],
+      "models": 10,
+      "note": "Keep the Overlord in the formation. Command Protocols rewards the led unit. Count only models in reach of the marker.",
+      "weapons": [
+        "Gauss flayer",
+        "Close combat weapon"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Immortals",
+      "base": 65,
+      "gear": [
+        "5x Immortal",
+        "5x Gauss blaster",
+        "5x Close combat weapon"
+      ],
+      "models": 5,
+      "note": "Fire at enemies in objective range to use the full Wound re-roll. The blasters make ten attacks when all five can fire.",
+      "weapons": [
+        "Gauss blaster",
+        "Close combat weapon"
+      ],
+      "lore": "The Immortals once formed the shock troops of the Necrontyr. They remember enough of their soldiering to recognise a firing lane, a feint and the value of an enemy who believes himself safe behind a low wall."
+    },
+    {
+      "id": "4",
+      "name": "Canoptek Scarab Swarms",
+      "base": 40,
+      "gear": [
+        "3x Canoptek Scarab Swarm",
+        "3x Feeder mandibles"
+      ],
+      "models": 3,
+      "note": "Screen a charge lane. Reduce enemy control while engaged and check Self-destruction before the Fight sequence.",
+      "weapons": [
+        "Feeder mandibles"
+      ]
+    }
+  ],
+  "title": "The Salt Meridian",
+  "warlord": "1",
+  "points": 275,
+  "models": 19,
+  "briefing": "The Overlord leads the ten Warriors. Their task is to hold a contested site and keep a survivor on the field for Reanimation Protocols. Five Immortals fire into enemies near objectives. The three Scarab bases screen the approach. With no Cryptek present they bring no OC.",
+  "trackers": [
+    {
+      "title": "Reanimation log",
+      "instructions": "In Command, activate Reanimation Protocols for each eligible unit on the battlefield. Record wounds healed. The Warriors can re-roll their reanimation die. Keep the Overlord’s one-shot tachyon arrow separate from this log.",
+      "columns": [
+        "Warriors + Lord",
+        "Immortals",
+        "Scarabs",
+        "CP spent"
+      ]
+    }
+  ],
+  "story": [
+    {
+      "title": "The Salt Meridian",
+      "text": "When the tide went out it left a road of black glass across the bed of the sea. Surveyor Vael put a boot on it. The stone rang like the rim of a cup.\n\nShe had been sent to find the missing survey stakes. All ten stood along the middle of the road, each with its brass head hammered flat. A company of silent silver figures stood behind them.\n\nHer rangefinder gave her the distance to the first figure. Then its height. Then its name.\n\nVael wiped salt off the lens. She knew the name. It was on the foundation charter of the port, beside the mark of the thing the first settlers had agreed never to wake.\n\nOut on the white flats, the head of a gilded giant turned to look at her. The rangefinder gave her a second reading. It was the distance from where she stood to the city wall.",
+      "after": "Check which models can see the target from the coast road. The rangefinder in the story gives no bonus to Hit rolls."
+    },
+    {
+      "title": "One measure short",
+      "text": "The Overlord had last inspected the boundary on a morning when the sea had been blue. Since then an entire species had learned to light fires, build boats and make a legal claim to his harbour.\n\nThe creatures had moved his meridian by the width of a finger.\n\nA jet of flame tore three of his Warriors apart. He raised his blade. Silver hands found their wrists beneath the salt. The first Warrior stood and retrieved its weapon. The second stood and waited for its head. The third had fallen across the line.\n\nHe sent the scarabs to fetch it. His Immortals turned their guns towards the wall.\n\nFar above, in a shuttered room, a surveyor began to draw a new map. She left a careful gap where the port had been.",
+      "after": "Keep one Warrior alive to give Reanimation Protocols a unit to restore. A destroyed unit cannot activate this rule on its own."
+    }
+  ]
+}

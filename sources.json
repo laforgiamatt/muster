@@ -1,0 +1,58 @@
+{
+  "Official points": [
+    "https://40k-rules.warhammer-community.com/en",
+    ""
+  ],
+  "Official downloads": [
+    "https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/",
+    "2026-12-09"
+  ],
+  "Official Core Rules": [
+    "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+    "f6a2443a44627ac5f0ef08407d29aa5ec7e97339998f05bc35f3ae37bf276833"
+  ],
+  "Official Universal Rules Updates": [
+    "https://assets.warhammer-community.com/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
+    "e9368c75bf4c9040fa978e7f792080e71d140997def77182dd41e71959185a72"
+  ],
+  "Official Warhammer Event Companion": [
+    "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf",
+    "a71bb5889d3b254ce8e76aaee99f0a4fca9b1fe651d5fe8798ad505de135114c"
+  ],
+  "Official Faction Pack: Grey Knights": [
+    "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_grey_knights-r8eqv1lhwz-eowsyoemht.pdf",
+    "d3584de55ab768457de87b261fd8f9d963426bad0fe0a1b5a1eed53c4ebff08f"
+  ],
+  "Official Faction Pack: Thousand Sons": [
+    "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_thousand_sons-9luon1qxnc-5upbggcjr3.pdf",
+    "64ae5d8f3510d33950331034813a71480145a38851a05104990b32c69719543a"
+  ],
+  "Official Faction Pack: Chaos Space Marines": [
+    "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_space_marines-ogecatfbce-zfeeb9fpbp.pdf",
+    "5e330ba863fe78be27161f8e5916ac3fae187e64efd377a5f0de6c6009e1ebc0"
+  ],
+  "Official Faction Pack: Chaos Knights": [
+    "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_knights-bhrr78q4tc-a8ipwgohad.pdf",
+    "b90dd5ccfd0540b70a9f75270cf8bd3082814e9dbb3555e2a96f3f881cf4e8b1"
+  ],
+  "Wahapedia unit prices": [
+    "https://wahapedia.ru/wh40k11ed/Datasheets_models_cost.csv",
+    "19da269197721b19235257759474b8fbd3e13562897a0dbb09491c1e063584af"
+  ],
+  "Wahapedia enhancements": [
+    "https://wahapedia.ru/wh40k11ed/Enhancements.csv",
+    "f7cf8ac1e61f7b0c2324dea319619239cbc7eb49ef82e67f796a9601a2f8bd10"
+  ],
+  "Wahapedia detachments and Force Dispositions": [
+    "https://wahapedia.ru/wh40k11ed/Detachments.csv",
+    "824f975248c49fed9449ec95201518a1437d287531d53cf43a4fe82586ee5e8b"
+  ],
+  "Wahapedia detachment abilities": [
+    "https://wahapedia.ru/wh40k11ed/Detachment_abilities.csv",
+    "5ab2227cb5be4a9fd8b6fe6f1299516d7beae9f44aa829a58a6ddb4dceb0f587"
+  ],
+  "Wahapedia stratagems": [
+    "https://wahapedia.ru/wh40k11ed/Stratagems.csv",
+    "78b789d99167af29ac69d665b65722cd1d79966492a569890c0bb871673919cd"
+  ]
+}

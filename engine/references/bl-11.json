@@ -1,0 +1,190 @@
+{
+  "edition": 11,
+  "topic": "Black Legion",
+  "as_of": "2026-12-30",
+  "scope": "Dated field reference. Check the current official errata before reuse. Filter entries to the actual roster and detachments.",
+  "pages": [
+    {
+      "group": "army",
+      "title": "Pacts and hatred",
+      "caption": "Choose your focus before resolving attacks. Making a pact and using the focus are separate decisions.",
+      "items": [
+        {
+          "name": "Dark Pacts",
+          "meta": "Army rule",
+          "text": "If your Army Faction is HERETIC ASTARTES, each time a unit with this ability is selected to shoot or fight, it can make a Dark Pact. If it does, it must first take a Leadership test before any effects of that Dark Pact are resolved; if that test is failed, that unit suffers D3 mortal wounds. Then, select one of the following abilities for that unit’s weapons to gain until the end of the phase: [LETHAL HITS] [SUSTAINED HITS 1]",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/"
+        },
+        {
+          "name": "Focus of Hatred",
+          "meta": "Veterans of the Long War",
+          "text": "At the start of your Command phase, select one unit from your opponent’s army to be your focus of hatred. Until the start of your next Command phase, each time a HERETIC ASTARTES model from your army (excluding DAMNED models) makes an attack that targets your focus of hatred, you can re-roll the Hit roll.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        },
+        {
+          "name": "Selection and re-rolls",
+          "meta": "Faction FAQ",
+          "text": "A unit needs an eligible target to be selected to shoot. It may make a pact when selected for Fire Overwatch. Snap shooting forbids Hit re-rolls and does not generate critical hits.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/"
+        },
+        {
+          "name": "If the target changes",
+          "meta": "Detachment FAQ",
+          "text": "You may select an embarked unit as your focus. If an attached unit marked as the focus splits, each resulting unit remains your focus until the start of your next Command phase.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/"
+        }
+      ],
+      "note": "The allied Dreadblade has neither rule. The Legionaries’ datasheet ability is also called Veterans of the Long War. That ability re-rolls melee Wound rolls. Focus of Hatred affects Hit rolls."
+    },
+    {
+      "group": "army",
+      "title": "The Dreadblade compact",
+      "caption": "Dreadblades allows this ally. The Knight keeps its Chaos Knights faction keyword in a Heretic Astartes army.",
+      "items": [
+        {
+          "name": "Dreadblades",
+          "meta": "Ally rule",
+          "text": "If every model in your army has the CHAOS keyword, you can include either 1 TITANIC CHAOS KNIGHTS model or up to 3 WAR DOG models in your army, even if they do not have the Faction keyword you selected in the Select Army Faction step. None of these models can be your WARLORD, and they cannot be given Enhancements.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-knights/"
+        },
+        {
+          "name": "Knight Desecrator and Super-heavy Walker",
+          "meta": "Reviewed interpretation / standard play",
+          "text": "This allied Dreadblade uses Vehicle movement under 17.01. The faction version of Super-heavy Walker is inactive under 22.02. Check a current official datasheet for any independent Core grant. The Thirteenth Toll alone grants this ally the ability by house rule in all three missions. Mobile lets it pass horizontally through taller Dense walls for that move (13.06).",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=72"
+        },
+        {
+          "name": "Super-heavy Walker",
+          "meta": "Chaos Knights v1.3 / faction ability / check eligibility",
+          "text": "Each time a unit with this ability makes a normal, advance or fall-back move: Models in that unit can move through enemy models (including MONSTER/VEHICLE models, but excluding TITANIC models) and can move horizontally through sections of terrain features that are 4\" or less in height. Before moving that unit, you can select for all models in that unit to have the MOBILE keyword until that move ends. If you do, when that move ends, roll one D6: on a 1, that unit suffers D3 mortal wounds.",
+          "source": "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_knights-bhrr78q4tc-a8ipwgohad.pdf#page=25"
+        },
+        {
+          "name": "Knight Desecrator",
+          "meta": "",
+          "text": "<b>Obsessive Ruthlessness</b>   This unit’s ranged attacks that target a MONSTER/VEHICLE unit can ignore modifiers to this unit’s: BS and WS. Hit rolls and wound rolls.<br/><b>Taskmaster (Aura)</b>   While a friendly WAR DOG model is within 9\" of this model, each time that WAR DOG model makes a ranged attack, re-roll a Hit roll of 1.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-knights/Knight-Desecrator"
+        }
+      ],
+      "note": "There are no War Dogs here for Taskmaster. Obsessive Ruthlessness does not cancel Damage reductions. The laser gains Devastating Wounds only against Monsters and Vehicles. The 5+ invulnerable save applies at range."
+    },
+    {
+      "group": "det",
+      "title": "Veterans of the Long War   /   I",
+      "caption": "The Sorcerer leads the Terminators. The Apostle and his Disciples join the melee Legionaries. These Stratagems cannot target the allied Knight.",
+      "items": [
+        {
+          "name": "Endless Ire",
+          "meta": "2 CP",
+          "text": "<b>When</b>    Any phase, just after your focus of hatred is destroyed. <br/><b>Target</b>    One HERETIC ASTARTES CHARACTER unit from your army (excluding DAMNED units) <br/><b>Effect</b>    Select one enemy unit within 12\" of and visible to your unit. Until the start of your next Command phase, that enemy unit is considered to be your focus of hatred.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        },
+        {
+          "name": "Contemptuous Disregard",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets. <br/><b>Target</b>    One HERETIC ASTARTES unit from your army (excluding DAMNED units) that was selected as the target of one or more of the attacking unit’s attacks. <br/><b>Effect</b>    Until the attacking unit has finished making its attacks, each time an attack targets your unit, worsen the Armour Penetration characteristic of that attack by 1.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        },
+        {
+          "name": "Bringers of Despair",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Fight phase. <br/><b>Target</b>    One HERETIC ASTARTES unit from your army (excluding DAMNED units) that is within Engagement Range of your focus of hatred. <br/><b>Effect</b>    Until the end of the phase, your unit has the Fights First ability.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        }
+      ],
+      "note": "Only your Heretic Astartes units qualify. Bringers of Despair costs 1 CP and works in the Fight phase. Apply Contemptuous Disregard only for the attacking unit’s attacks."
+    },
+    {
+      "group": "det",
+      "title": "Veterans of the Long War   /   II",
+      "caption": "Declare a move or firing bonus in its stated phase. The reactive move follows the specified enemy move immediately.",
+      "items": [
+        {
+          "name": "Black Crusade",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Movement phase <br/><b>Target</b>    One HERETIC ASTARTES INFANTRY unit or HERETIC ASTARTES MOUNTED unit from your army (excluding DAMNED units). <br/><b>Effect</b>    Until the end of the turn, your unit is eligible to shoot in a turn in which it Advanced or Fell Back, and bolt pistols, boltguns and combi-bolters equipped by models in your unit have the [DEVASTATING WOUNDS] ability while your unit has not already inflicted 6 wounds this turn using that ability.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        },
+        {
+          "name": "Let the Galaxy Burn",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your Shooting phase. <br/><b>Target</b>    One HERETIC ASTARTES unit from your army (excluding TZEENTCH units) that has not been selected to shoot this phase <br/><b>Effect</b>    Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability, and change the Attacks characteristic of Torrent weapons equipped by models in your unit to 6.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        },
+        {
+          "name": "Millennia of Experience",
+          "meta": "1 CP",
+          "text": "<b>When</b>    Your opponent’s Movement phase, just after an enemy unit ends a Normal, Advance or Fall Back move. <br/><b>Target</b>    One HERETIC ASTARTES INFANTRY or HERETIC ASTARTES MOUNTED unit from your army (excluding DAMNED units) that is within 8\" of that enemy unit and not within Engagement Range of one or more enemy units. <br/><b>Effect</b>    Your unit can make a Normal move of up to 6\".",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/#Veterans-of-the-Long-War"
+        }
+      ],
+      "note": "The bearer of a combi-weapon gets no Devastating Wounds from Black Crusade. The Warlord’s combi-bolter is on the list. Millennia of Experience triggers within 8\", measured when the enemy finishes its move."
+    },
+    {
+      "group": "unit",
+      "title": "The Terminator escort",
+      "caption": "The Warlord leads the five Terminators. His Chaos Familiar protects him personally.",
+      "items": [
+        {
+          "name": "Sorcerer in Terminator Armour",
+          "meta": "",
+          "text": "<b>Warptime (Psychic)</b>   While this model is leading a unit, you can re-roll Advance and Charge rolls made for that unit.<br/><b>Death Hex (Psychic)</b>   At the start of your Shooting phase, one PSYKER with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that PSYKER and roll one D6: on a 1, that PSYKER’s unit suffers D3 mortal wounds; on a 2+, until the start of your next Movement phase, each time an attack targets that enemy unit, improve the Armour Penetration characteristic of that attack by 1.<br/><b>Chaos Familiar</b>   Once per battle, when an attack is allocated to the bearer, you can change the Damage characteristic to 0.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Sorcerer-In-Terminator-Armour"
+        },
+        {
+          "name": "Chaos Terminator Squad",
+          "meta": "",
+          "text": "<b>Despoilers</b>   Each time this unit makes a Dark Pact, until the end of the phase, each time a model in this unit makes an attack, you can re-roll the Hit roll.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Chaos-Terminator-Squad"
+        }
+      ],
+      "note": "Death Hex measures from the Psyker. A pact grants Despoilers even if the Leadership test failed. Focus of Hatred cannot generate a second re-roll for the same Hit roll."
+    },
+    {
+      "group": "unit",
+      "title": "The Apostle’s congregation",
+      "caption": "The Apostle and his Disciples join the melee squad. The ranged squad has its own Champion and Chaos Icon.",
+      "items": [
+        {
+          "name": "Dark Apostle",
+          "meta": "",
+          "text": "<b>Dark Zealotry</b>   While this unit is leading a unit and contains a DARK APOSTLE model, each time a model in that unit makes a melee attack, add 1 to the Wound roll.<br/><b>Demagogue</b>   Once per battle, at the start of any phase, you can select one friendly HERETIC ASTARTES unit that is Battle-shocked and within 12\" of this unit’s DARK APOSTLE model. That unit is no longer Battle-shocked.<br/><b>Malign Sacrifice</b>   At the start of the Fight phase, if this unit contains one or more Dark Disciple models, you can select one of those models and one enemy unit within Engagement Range of this unit, then roll one D6: on a 2-5, that enemy unit suffers 1 mortal wound; on a 6, that enemy unit suffers D3 mortal wounds. That Dark Disciple model is then destroyed.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Dark-Apostle"
+        },
+        {
+          "name": "Legionaries",
+          "meta": "",
+          "text": "<b>Veterans of the Long War</b>   Each time a model in this unit targets an enemy unit with a melee attack, re-roll a Wound roll of 1. If that enemy unit is within range of an objective marker, you can re-roll the Wound roll instead.<br/><b>Chaos Icon</b>   Each time the bearer’s unit takes a Leadership test for the Dark Pacts ability, you can re-roll that test.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Legionaries"
+        }
+      ],
+      "note": "Veterans of the Long War on this datasheet affects melee Wound rolls. The detachment rule Focus of Hatred affects Hit rolls. The two rules can apply to the same attack."
+    },
+    {
+      "group": "unit",
+      "title": "Fire and pursuit",
+      "caption": "",
+      "items": [
+        {
+          "name": "Havocs",
+          "meta": "",
+          "text": "<b>Stabilisation Talons</b>   Each time a model in this unit makes an attack with a ranged weapon, you can ignore any or all modifiers to the Hit roll and any or all modifiers to the Ballistic Skill characteristic of that weapon.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Havocs"
+        },
+        {
+          "name": "Obliterators",
+          "meta": "GW p. 39",
+          "text": "<b>Warp Rift Firepower (Once per battle, per unit)</b>   In your Shooting phase, when this unit is selected to shoot, you can use this ability. If you do, this unit’s ranged attacks have [INDIRECT FIRE].",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Obliterators"
+        },
+        {
+          "name": "Warp Talons",
+          "meta": "",
+          "text": "<b>Warp Strike</b>   At the end of the Fight phase, if this unit destroyed one or more enemy units this phase and is not within Engagement Range of one or more enemy units, you can remove this unit from the battlefield and place it into Strategic Reserves.",
+          "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-space-marines/Warp-Talons"
+        }
+      ],
+      "note": "The short datasheet entry for Warp Rift Firepower gives a broader Shooting phase window. Use the corrected trigger above. Warp Strike requires destroying a whole enemy unit that phase."
+    }
+  ]
+}

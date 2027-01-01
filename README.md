@@ -1,2 +1,44 @@
-# muster
+# Muster • Field manual builder
+
 40K Army Builder
+
+## Download Muster 3.2.1
+
+Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
+
+- **Windows x64** — open the Muster folder and double-click Muster.exe.
+- **Mac** — choose Apple Silicon or Intel and open Muster.app. The app is not Apple-notarized.
+
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.2.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+
+This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in engine/references/official. The app does not require those files.
+
+## Running from source
+
+Extract the entire ZIP first. Install Python 3.11 or newer from https://www.python.org/downloads/ if needed. Keep all the app files together.
+
+- **Windows** — open the extracted folder, type powershell in its address bar and press Enter. Run `py Start.py` or `python Start.py`.
+- **macOS** — open Terminal, type `cd `, drag the extracted folder into Terminal and press Return. Run `python3 Start.py`.
+- **Linux** — from the extracted folder run `python3 Start.py`. Install your distribution's Python venv package if necessary.
+
+The launcher opens the app in your browser. If needed it installs ReportLab and Pillow from PyPI into a private .muster-env folder on first launch. Internet access is needed for that installation and for update checks. Keep the terminal open. Stop the app with Ctrl+C. Reopen it from the same folder using the same command.
+
+The launcher listens only on this computer, normally at http://127.0.0.1:8765. If that port is busy the launcher prints the next available address. Collection changes are stored by browser and address. Save a CSV before changing browsers or ports.
+
+## Build a manual
+
+1. Select one of the five armies. Open My collection and edit the individual model counts for that army. Export the CSV as a template for importing changes. Do this for each army you use. Each friend's copy starts with the same original model counts.
+2. Choose a budget from 100 to 2,000. Incursion is used up to 1,000 and Strike Force above. Pin required units. The builder maximizes base points within the limit after reserving locked upgrades. Reroll varies equally priced alternatives. Available models, size tiers, rising costs for repeat units and ordinary copy limits apply.
+3. Configure a unit to select an equipment package, change a Leader's bodyguard or select a qualifying enhancement. A locked loadout reserves the squad and its size. Applying a change can replace other unlocked units. Clear locks to start over. Automatic enhancements spend spare points on eligible bearers. Turn that option off to leave points unused.
+4. Open Rules & points check and paste your current Warhammer 40,000 app export. Review the result before exporting. The comparison checks selected unit names and prices including upgrades. It cannot authenticate the export or prove that gear, attachments and edition match. Recheck it when you change your force.
+5. Download the PDF. Use a reader with AcroForm support. The interactive tracker and score fields use manual arithmetic. Save a copy for each battle.
+
+## Scope
+
+Muster contains 47 collection entries across five armies. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
+
+The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. At startup in the browser and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
+
+PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 56 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
+
+For developers, install engine/requirements.txt and run python verify.py to exercise the builder and check example PDFs.

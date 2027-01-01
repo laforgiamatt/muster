@@ -1,0 +1,418 @@
+{
+  "000001446": {
+    "asset": "ac1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 0
+  },
+  "000004255": {
+    "asset": "ac1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 1
+  },
+  "000001453": {
+    "asset": "ac1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 2
+  },
+  "000001557": {
+    "asset": "ac1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 3
+  },
+  "000001479": {
+    "asset": "ac1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 4
+  },
+  "000000374": {
+    "asset": "gk1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 0
+  },
+  "000000382": {
+    "asset": "gk1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 1
+  },
+  "000000380": {
+    "asset": "gk1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 2
+  },
+  "000000383": {
+    "asset": "gk1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 3
+  },
+  "000000387": {
+    "asset": "gk1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 4
+  },
+  "000000389": {
+    "asset": "gk1.jpg",
+    "grid": [
+      2,
+      3
+    ],
+    "cell": 5
+  },
+  "000000939": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 0
+  },
+  "000000936": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 1
+  },
+  "000000947": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 2
+  },
+  "000002570": {
+    "asset": "bl2.jpg",
+    "grid": [
+      2,
+      1
+    ],
+    "cell": 0
+  },
+  "000000965": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 5
+  },
+  "000000966": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 6
+  },
+  "000000959": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 7
+  },
+  "000001660": {
+    "asset": "bl1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 8
+  },
+  "000001031": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 0
+  },
+  "000001032": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 1
+  },
+  "000002500": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 2
+  },
+  "000001020": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 3
+  },
+  "000001472": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 5
+  },
+  "000001034": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 6
+  },
+  "000001035": {
+    "asset": "ts1.jpg",
+    "grid": [
+      3,
+      3
+    ],
+    "cell": 8
+  },
+  "000000523": {
+    "asset": "nec0.jpg",
+    "grid": [
+      2,
+      2
+    ],
+    "cell": 0
+  },
+  "000000534": {
+    "asset": "nec0.jpg",
+    "grid": [
+      2,
+      2
+    ],
+    "cell": 1
+  },
+  "000000535": {
+    "asset": "nec0.jpg",
+    "grid": [
+      2,
+      2
+    ],
+    "cell": 2
+  },
+  "000002114": {
+    "asset": "nec0.jpg",
+    "grid": [
+      2,
+      2
+    ],
+    "cell": 3
+  },
+  "000002567": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 0
+  },
+  "000002564": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 1
+  },
+  "000002562": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 2
+  },
+  "000002566": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 3
+  },
+  "000000954": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 4
+  },
+  "000002572": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 5
+  },
+  "000000924": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 6
+  },
+  "000001586": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 7
+  },
+  "000000928": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 8
+  },
+  "000000929": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 9
+  },
+  "000001036": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 10
+  },
+  "000002518": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 11
+  },
+  "000004251": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 12
+  },
+  "000001450": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 13
+  },
+  "000004252": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 14
+  },
+  "000001454": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 15
+  },
+  "000000884": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 16
+  },
+  "000001461": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 17
+  },
+  "000000388": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 18
+  },
+  "000000381": {
+    "asset": "reinforcements.png",
+    "grid": [
+      4,
+      5
+    ],
+    "cell": 19
+  },
+  "000000956": {
+    "asset": "rhinos.png",
+    "grid": [
+      2,
+      1
+    ],
+    "cell": 0
+  },
+  "000001022": {
+    "asset": "rhinos.png",
+    "grid": [
+      2,
+      1
+    ],
+    "cell": 1
+  }
+}

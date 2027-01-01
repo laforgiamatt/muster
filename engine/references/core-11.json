@@ -1,0 +1,98 @@
+{
+  "edition": 11,
+  "topic": "Core Stratagems",
+  "as_of": "2026-12-30",
+  "scope": "Dated field reference. Check the current official errata before reuse. Filter entries to the actual roster and detachments.",
+  "pages": [
+    {
+      "group": "core",
+      "title": "Re-rolls and resolve",
+      "caption": "Core Stratagems apply only when their target and timing requirements are met. The number before the CP cost is the Core Rules section.",
+      "items": [
+        {
+          "name": "Command Re-roll",
+          "meta": "15.02   /   1 CP",
+          "text": "<b>When</b>    Any phase, just after you make one of the following rolls for a friendly unit or model: Advance roll, Charge roll, Damage roll, Hazard roll, Hit roll, Save roll, Wound roll, a roll to determine the number of attacks generated with a weapon. <br/><b>Target</b>    That unit or model. <br/><b>Effect</b>    You re-roll that roll. If you are rolling more than one dice together, select one of those dice to re-roll (excluding charge rolls, which you must re-roll in full).",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+        },
+        {
+          "name": "Insane Bravery",
+          "meta": "15.04   /   1 CP",
+          "text": "<b>When</b>    Battle-shock step of your Command phase, just before you make a battle-shock roll for a friendly unit. <br/><b>Target</b>    That unit. <br/><b>Effect</b>    That battle-shock roll is automatically successful. <br/><b>Limit</b>    You cannot use this stratagem more than once per battle.",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+        },
+        {
+          "name": "Epic Challenge",
+          "meta": "15.03   /   1 CP",
+          "text": "<b>When</b>    Fight phase, just after a friendly CHARACTER unit is selected to fight. <br/><b>Target</b>    That CHARACTER unit. <br/><b>Effect</b>    Select one CHARACTER model in your unit. Until the end of the phase, that model’s melee weapons have the [PRECISION] ability.",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+        },
+        {
+          "name": "Smokescreen",
+          "meta": "15.10   /   1 CP",
+          "text": "<b>When</b>    Start of your opponent’s Shooting phase. <br/><b>Target</b>    One friendly SMOKE unit. <br/><b>Effect</b>    Until the end of the phase, each time an attack targets either your SMOKE unit, or a unit that is not fully visible to the attacking model because of one or more models in your SMOKE unit, the target has the benefit of cover against that attack (13.08).",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+        }
+      ],
+      "note": "You cannot target a friendly Battle-shocked unit with a Stratagem. Insane Bravery must be used before rolling. A model without the Smoke keyword cannot supply the target for Smokescreen."
+    },
+    {
+      "group": "core",
+      "title": "Impact and intervention",
+      "caption": "Explosives requires a qualifying model. Crushing Impact uses the selected model’s Toughness. Heroic Intervention has two modes.",
+      "items": [
+        {
+          "name": "Explosives",
+          "meta": "15.05   /   1 CP",
+          "text": "<b>When</b>    Your Shooting phase. <br/><b>Target</b>    One friendly unengaged EXPLOSIVES/GRENADES unit that is eligible to shoot and did not make an advance move this turn. <br/><b>Effect</b>    Resolve the following sequence: Select one EXPLOSIVES/GRENADES model in your unit. Select one unengaged enemy unit within 8\" of and visible to that model. Roll six D6: for each 4+, that enemy unit suffers 1 mortal wound (06.02).",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+        },
+        {
+          "name": "Crushing Impact",
+          "meta": "15.06   /   1 CP",
+          "text": "<b>When</b>    Your Charge phase, just after a friendly MONSTER/VEHICLE unit ends a charge move. <br/><b>Target</b>    That MONSTER/VEHICLE unit. <br/><b>Effect</b>    Resolve the following sequence: Select one enemy unit engaged with your unit. Select one model in your unit engaged with that enemy unit. Roll a number of D6 equal to the T characteristic of that model: for each 1, your unit suffers 1 mortal wound; for each 5+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds per unit).",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=56"
+        },
+        {
+          "name": "Heroic Intervention",
+          "meta": "15.11   /   1 CP",
+          "text": "<b>When</b>    End of your opponent’s Charge phase. <br/><b>Target</b>    One friendly unengaged unit within 12\" of one or more enemy units. You can only select a VEHICLE unit if it is a CHARACTER/WALKER unit. <br/><b>Effect</b>    Resolve a charge with your unit (11.02). While doing so, before making the charge roll, you must select one of the following modes: <b>Leap to Defend</b>   When selecting charge targets, you can only select enemy units that made a charge move this phase and are within the maximum distance. <br/><b>+1 CP   Into the Fray</b>   When making the charge roll, if the result is greater than 6 (after modifiers), change it to 6. When selecting charge targets, you can select any enemy units that are within 6\" of your unit and within the maximum distance.",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+        }
+      ],
+      "note": "Older references to Grenade or Tank Shock point to Explosives and Crushing Impact respectively. For Heroic Intervention, choose the mode before rolling. Into the Fray costs 2 CP in total."
+    },
+    {
+      "group": "core",
+      "title": "Reaction windows",
+      "caption": "Rapid Ingress and Fire Overwatch share a timing window. Counteroffensive has its own trigger during the opponent’s Fight step.",
+      "items": [
+        {
+          "name": "Rapid Ingress",
+          "meta": "15.07   /   1 CP",
+          "text": "<b>When</b>    End of your opponent’s Movement phase. <br/><b>Target</b>    One friendly unit that is in strategic reserves (excluding AIRCRAFT). <br/><b>Effect</b>    Your unit makes an ingress move (20.04). <br/><b>Limit</b>    You cannot use this stratagem during the first battle round.",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+        },
+        {
+          "name": "Fire Overwatch",
+          "meta": "15.08   /   1 CP",
+          "text": "<b>When</b>    End of your opponent’s Movement phase. <br/><b>Target</b>    One friendly unengaged unit (excluding TITANIC units). <br/><b>Effect</b>    Your unit shoots using snap shooting.",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+        },
+        {
+          "name": "Counteroffensive",
+          "meta": "15.12   /   2 CP",
+          "text": "<b>When</b>    Fight step of your opponent’s Fight phase, just after an enemy unit has resolved its attacks. <br/><b>Target</b>    One friendly unit that is eligible to fight. <br/><b>Effect</b>    Until the end of the phase, your unit has the Fights First ability and it must be the next unit you select to fight (12.04).",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+        },
+        {
+          "name": "Snap shooting",
+          "meta": "15.09",
+          "text": "<b>Effect</b>    Your unit shoots as described in Making Attacks (04). <br/><b>While shooting</b>    You can only target one visible enemy unit within 24\" of your unit (and each weapon must still be in range and have an eligible target). Torrent hits automatically. When rolling to hit, an attack only hits on an unmodified hit roll of 6 (irrespective of the attacking weapon’s BS characteristic or any modifiers). Those hits are not critical hits. You cannot re-roll hit rolls. <br/><b>After shooting</b>    Until the end of the phase, your unit is not eligible to start an action.",
+          "source": "https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf#page=57"
+        }
+      ],
+      "note": "For snap shooting select one visible eligible target within 24\". Each weapon must still reach it. An unmodified 6 hits without scoring a critical hit. No Hit re-rolls. Torrent hits automatically."
+    }
+  ]
+}

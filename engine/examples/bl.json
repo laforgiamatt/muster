@@ -1,0 +1,213 @@
+{
+  "edition": 11,
+  "faction": "Black Legion",
+  "format": "Strike Force",
+  "as_of": "2026-12-30",
+  "source": "Archived field manual. Points checked against Wahapedia and Warp Nexus. Live official points unavailable.",
+  "points": 1250,
+  "models": 32,
+  "warlord": "1",
+  "disposition": "Take and Hold",
+  "detachments": [
+    {
+      "name": "Veterans of the Long War",
+      "dp": 2
+    }
+  ],
+  "units": [
+    {
+      "id": "1",
+      "name": "Sorcerer in Terminator Armour",
+      "models": 1,
+      "base": 85,
+      "joins": "3",
+      "character": true,
+      "gear": [
+        "Combi-bolter, Chaos familiar, Infernal Gaze and force weapon"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 0
+      }
+    },
+    {
+      "id": "2",
+      "name": "Dark Apostle",
+      "models": 3,
+      "base": 70,
+      "joins": "4",
+      "character": true,
+      "gear": [
+        "Apostle with crozius and bolt pistol, 2 Disciples with close combat weapons"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 1
+      }
+    },
+    {
+      "id": "3",
+      "name": "Chaos Terminator Squad",
+      "models": 5,
+      "base": 185,
+      "gear": [
+        "4 combi-weapons, Reaper autocannon, 3 power fists, chainfist and accursed weapon"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 2
+      }
+    },
+    {
+      "id": "4",
+      "name": "Legionaries",
+      "models": 5,
+      "base": 85,
+      "battleline": true,
+      "gear": [
+        "Melee • Plasma pistol, 4 bolt pistols, 2 heavy melee weapons, 3 chainswords, icon and 5 close combat weapons"
+      ],
+      "art": {
+        "asset": "bl2.jpg",
+        "grid": [
+          2,
+          1
+        ],
+        "cell": 0
+      }
+    },
+    {
+      "id": "5",
+      "name": "Legionaries",
+      "models": 5,
+      "base": 85,
+      "battleline": true,
+      "gear": [
+        "Ranged • Plasma pistol, 4 bolt pistols, heavy melee weapon, lascannon, 3 boltguns, icon and 5 close combat weapons"
+      ],
+      "art": {
+        "asset": "bl2.jpg",
+        "grid": [
+          2,
+          1
+        ],
+        "cell": 1
+      }
+    },
+    {
+      "id": "6",
+      "name": "Obliterators",
+      "models": 2,
+      "base": 150,
+      "gear": [
+        "2 fleshmetal guns and 2 crushing fists"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 5
+      }
+    },
+    {
+      "id": "7",
+      "name": "Havocs",
+      "models": 5,
+      "base": 125,
+      "gear": [
+        "4 lascannons, plasma gun, power fist, 4 close combat weapons"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 6
+      }
+    },
+    {
+      "id": "8",
+      "name": "Warp Talons",
+      "models": 5,
+      "base": 115,
+      "gear": [
+        "5 sets of warp claws"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 7
+      }
+    },
+    {
+      "id": "9",
+      "name": "Knight Desecrator",
+      "models": 1,
+      "base": 350,
+      "character": true,
+      "allied": true,
+      "gear": [
+        "Desecrator laser destructor, Diabolus heavy stubber and Warpstrike claw"
+      ],
+      "art": {
+        "asset": "bl1.jpg",
+        "grid": [
+          3,
+          3
+        ],
+        "cell": 8
+      }
+    }
+  ],
+  "title": "The Iron Debt",
+  "briefing": "Name a Focus of Hatred before choosing firing lanes. Your Dreadblade gains neither the focus nor Dark Pacts. Send the Legionaries where their control will matter.",
+  "cover": {
+    "asset": "bl0.jpg",
+    "grid": [
+      1,
+      1
+    ],
+    "cell": 0
+  },
+  "story": [
+    {
+      "title": "By your leave",
+      "text": "Oth Var had watched the candle seller cross the threshold three times. On the fourth she ran. The basket struck a bollard and seven hundred ends of yellow wax went rattling down the slope.\nBeyond her lay the launch deck of a warship two hundred light years from Terra. A deckhand was still waving a pair of luminous wands. Var could see the frost on his visor.\nMagnus had stolen the last minute of the year and laid the deck against the freight doors through which the Palace bells had come. The black iron bulk of the Desecrator filled them almost to the lintel.\n‘By your leave,’ said its pilot.\nVar stepped aside. For a moment the deckhand continued to direct the great engine, quite professionally, into the Imperial Palace.\nThe Knight’s name was Debt of Iron."
+    },
+    {
+      "title": "One for the road",
+      "text": "The first footfall drove a hundred candles into the joints of the paving. A mooring chain paid out behind the Knight, links as long as a man’s arm skipping across the stones. The sorcerer gave the word. Five Terminators went through.\nThen the minute shut.\nThe chain parted. A red-hot link struck the step at Var’s feet and rolled round and round on its edge.\nWhen it fell flat, one of the candle ends was burning inside it.\n‘A year to you,’ the woman had said on her first crossing. On the second she had said it again. On the third he had almost answered.\nVar had filed his old name off his plate with his own hands. Under the rasp marks the wax was settling into letters.\nHe put his thumb over the flame."
+    }
+  ],
+  "trackers": [
+    {
+      "title": "Pacts and targets",
+      "instructions": "Name the Focus of Hatred each round. Note which units made a Dark Pact, the pact selected and any failed tests. Keep the allied Knight separate.",
+      "columns": [
+        "Focus",
+        "Pacts",
+        "Failed tests",
+        "Knight W"
+      ]
+    }
+  ],
+  "series": "New Year’s Eve 2026   /   Field manual"
+}

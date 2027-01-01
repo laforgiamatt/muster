@@ -1,0 +1,157 @@
+{
+  "edition": 11,
+  "faction": "Adeptus Custodes",
+  "format": "Strike Force",
+  "as_of": "2026-12-30",
+  "source": "Archived field manual. Points checked against Wahapedia and Warp Nexus. Live official points unavailable.",
+  "points": 1240,
+  "models": 8,
+  "warlord": "1",
+  "disposition": "Take and Hold",
+  "detachments": [
+    {
+      "name": "Lions of the Emperor",
+      "dp": 1
+    },
+    {
+      "name": "Might of the Moritoi",
+      "dp": 1
+    },
+    {
+      "name": "Solar Watch",
+      "dp": 1
+    }
+  ],
+  "units": [
+    {
+      "id": "1",
+      "name": "Trajann Valoris",
+      "models": 1,
+      "base": 280,
+      "joins": "2",
+      "epic": true,
+      "character": true,
+      "must_lead": true,
+      "gear": [
+        "Eagle’s Scream, Watcher’s Axe"
+      ],
+      "art": {
+        "asset": "ac1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 0
+      }
+    },
+    {
+      "id": "2",
+      "name": "Sentinel Guard Sodality",
+      "models": 3,
+      "base": 230,
+      "battleline": true,
+      "gear": [
+        "3 Sentinel Blades, 3 Praesidium Shields, 1 Vexilla"
+      ],
+      "art": {
+        "asset": "ac1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 1
+      },
+      "lore": "The shield wall closes around the Captain-General. Each Custodian can name the gates their comrades have defended, and each bears the marks left by those who tried to pass."
+    },
+    {
+      "id": "3",
+      "name": "Allarus Custodians",
+      "models": 2,
+      "base": 180,
+      "gear": [
+        "2 Guardian Spears, 2 Balistus Grenade Launchers"
+      ],
+      "art": {
+        "asset": "ac1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 2
+      }
+    },
+    {
+      "id": "4",
+      "name": "Contemptor-Galatus Dreadnought",
+      "models": 1,
+      "base": 230,
+      "enhancement": {
+        "name": "Memento Moritoi",
+        "points": 30,
+        "upgrade": true,
+        "unique": true
+      },
+      "gear": [
+        "Warblade"
+      ],
+      "art": {
+        "asset": "ac1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 3
+      }
+    },
+    {
+      "id": "5",
+      "name": "Telemon Heavy Dreadnought",
+      "models": 1,
+      "base": 290,
+      "gear": [
+        "Dual Caestus Fists, 1 Spiculus Bolt Launcher, 2 Twin Neutronium Cascade Projectors"
+      ],
+      "art": {
+        "asset": "ac1.jpg",
+        "grid": [
+          2,
+          3
+        ],
+        "cell": 4
+      }
+    }
+  ],
+  "title": "Auric Watch",
+  "briefing": "Carry the Vexilla into range before counting control. Keep the two Dreadnoughts far enough apart to cover different approaches.",
+  "cover": {
+    "asset": "ac0.jpg",
+    "grid": [
+      1,
+      1
+    ],
+    "cell": 0
+  },
+  "story": [
+    {
+      "title": "The width of a shield",
+      "text": "The Captain-General had given him the stair. At the first stroke of the bell the Custodian measured it in the old way, by the number of men he could kill upon it before the press of their dead became an obstacle.\nHe revised his estimate.\nA little procession of foundry hands was coming up, six abreast, bearing their injured on doors. The last door had a brass knob. It kept catching on the rail.\n‘Turn it over,’ he told them.\nThe woman on the door opened one eye. ‘I shall fall off.’\nHe had meant the knob. For the first time in a considerable while, a mortal had misunderstood an order of his. He found that he was pleased she had thought fit to say so.\nHe set his shield against the oncoming fire, reached behind him and unscrewed the knob.\nHe gave it to her. It appeared to be a thing of some value."
+    },
+    {
+      "title": "A hand for the knot",
+      "text": "The woman had tied a strip of red silk about her wrist. As the bearers carried her past she held it out to him.\n‘Third upright from the top. Beside my husband’s.’\nHundreds of ribbons hung there. He could see the weave of each, the cheap dye in the fibres, the minute variations in the knots. He asked which was her husband’s.\n‘You’ll know. He had one hand.’\nThere it was. A loop doubled back on itself, pulled tight by teeth. The silk bore a little crescent of rust where a bleeding gum had touched it.\nHe had learned a thousand knots in the course of his education. He copied this one. Then he raised his shield again.\nAcross the vox came the voice of Valoris. ‘Report.’\n‘The stair is open, lord.’"
+    }
+  ],
+  "trackers": [
+    {
+      "title": "The Emperor’s watch",
+      "instructions": "Record the stance used and the remaining wounds of each Dreadnought. Mark a spent ability in the unit register.",
+      "columns": [
+        "Stance",
+        "Galatus W",
+        "Telemon W",
+        "CP spent"
+      ]
+    }
+  ],
+  "series": "New Year’s Eve 2026   /   Field manual"
+}
