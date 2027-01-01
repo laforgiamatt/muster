@@ -134,6 +134,15 @@ section{padding:16px}
 <style>
 .tools{display:flex;gap:8px;margin:17px 0 -5px;flex-wrap:wrap}.tools button{flex:1;white-space:nowrap;font-size:14px;padding:9px 10px}.tools button:last-child{flex:1}
 #toolbox{width:min(620px,96vw)}#toolbox .item{margin-top:8px}#toolbox .item span{flex:1;overflow-wrap:anywhere;min-width:0}
+#toolbox .goldAction{background:#e5bd76;color:#161412;font-weight:bold}
+.league{border:1px solid #725e3b;background:#191818;border-radius:9px;padding:12px;margin:10px 0 20px;overflow-wrap:anywhere}
+.league h3{color:#f2cd88;margin:4px 0 10px}
+#standings table{width:100%;border-collapse:collapse;font-size:clamp(13px,3vw,16px);font-variant-numeric:tabular-nums}
+#standings th,#standings td{padding:9px 3px;text-align:center;border-bottom:1px solid #55452f}
+#standings td:nth-child(2),#standings th:nth-child(2){text-align:left;width:42%;overflow-wrap:anywhere}
+#standings td:last-child,#standings th{color:#f1c67e;font-weight:bold}
+#groupForm input,#groupForm textarea{display:block;box-sizing:border-box;width:100%;margin:6px 0 14px;padding:10px;background:#18181a;color:white;border:1px solid #776546;border-radius:5px;font:16px sans-serif}
+#invite,#clubKey{font-family:monospace;letter-spacing:2px}
 #gameForm fieldset{margin:14px 0;border:1px solid #796245;min-width:0}#gameForm input,#gameForm textarea,#gameForm select,#clubKey{display:block;width:100%;margin:6px 0 12px;padding:9px;font:16px sans-serif;color:#eee;background:#171719;border:1px solid #78664a;border-radius:4px}#matches details{padding:14px 0;border-bottom:1px solid #534934;overflow-wrap:anywhere}#toolbox summary{cursor:pointer;color:#edca87}
 #toolbox input[type=checkbox]{flex:none;width:19px;height:19px}.toolBtns{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.toolBtns button{flex:auto}.scoregrid{display:grid;grid-template-columns:25px repeat(3,1fr) 8px repeat(3,1fr);gap:4px;text-align:center;align-items:center}.scoregrid input[type=number]{width:100%;padding:3px;text-align:center}.scoregrid input::-webkit-inner-spin-button{appearance:none}.scoregrid input{appearance:textfield}.calc{font:28px C;color:var(--gold);margin:16px 0}#toolError{color:#ffc58f}#toolbox .item button{padding:6px}#quit[hidden]{display:none}#rosterName{margin-top:10px}@media(max-width:520px){#toolbox{padding:14px}.tools button{font-size:13px}.scoregrid{font-size:13px}}
 </style>
@@ -551,17 +560,20 @@ function packing(){
 const token32=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
 async function clubRequest(code,action,fields={}){
  const res=await fetch('https://muster-battle-log.aquatickite129.chatgpt.site/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,action,code}),signal:AbortSignal.timeout(15000)})
- if(!res.ok)throw Error('Game service unavailable. Check your connection and retry.')
+ if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Game service unavailable. Check your connection and retry.')
  return res.json()
 }
 function recordGame(){
- if(!db)return showTool('Game history','Waiting for army data. Please try again.')
- let code=cacheGet('club',''),saved=cacheGet('rosters',[]),choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
- const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend><label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
- showTool('Record game','<form id=gameForm><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends the date, armies, units and scores to everyone with this group code.':'Create or join a group in Game history to share results.')+'</p></form>')
+ // Manual game entry works before the roster engine starts.
+ let code=cacheGet('club',''),saved=db?cacheGet('rosters',[]):[],choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
+ const group=groupState(code)
+ const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
+ showTool('Record game','<form id=gameForm><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, the date, armies, units and scores to everyone with this group code.':'Create or join a group in Game history to share results.')+'</p></form>')
+ $('gameDestination').textContent=code?group.name+' · '+(group.members.length<2?'Add players in Game history first':'Choose both players to update the ladder'):'On this device'
  const now=new Date()
  $('played').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
  for(let i of [0,1]){
+  if(code)for(const member of group.members)$('player'+i).add(new Option(member,member))
   const select=$('roster'+i),a=$('force'+i),units=$('pieces'+i)
   choices.forEach((v,j)=>select.add(new Option(v.title,j)))
   select.onchange=()=>{
@@ -575,7 +587,7 @@ function recordGame(){
  const id=token32(),secret=token32(),form=$('gameForm')
  form.onsubmit=async e=>{
   e.preventDefault()
-  let shared=e.submitter?.id==='sendGame',read=i=>({army:$('force'+i).value.trim(),units:$('pieces'+i).value.trim(),vp:+$('vp'+i).value})
+  let shared=e.submitter?.id==='sendGame',read=i=>({player:$('player'+i)?.value||'',army:$('force'+i).value.trim(),units:$('pieces'+i).value.trim(),vp:+$('vp'+i).value})
   const game={id,date:$('played').value,a:read(0),b:read(1)}
   if([game.a,game.b].some(v=>!v.army||!v.units))return $('toolError').textContent='Enter both armies and their units.'
   const buttons=form.querySelectorAll('button')
@@ -583,6 +595,7 @@ function recordGame(){
   try{
    if(shared){
     if(cacheGet('club','')!==code){$('toolError').textContent='Game not sent. Your group changed in another tab. Reopen Game history and check the group before sharing.';return}
+    if(!game.a.player||!game.b.player||game.a.player===game.b.player){$('toolError').textContent='Select two different players before sharing.';return}
     cachePut('delete.'+id,secret)
     if(!(await clubRequest(code,'add',{...game,secret})).saved)throw Error('Could not confirm save.')
    }else cachePut('games',[game,...cacheGet('games',[])])
@@ -591,22 +604,73 @@ function recordGame(){
   finally{buttons.forEach(b=>b.disabled=false)}
  }
 }
-async function gameLog(){
- const code=cacheGet('club','')
- showTool('Game history','<div class=toolBtns><button id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div>'+(code?'<details><summary>Group connected · Show code</summary><input readonly id=clubKey aria-label="Group code"><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div></details>':'<div class=toolBtns><button id=createGroup>Create group</button><button id=joinGroup>Join with code</button></div>')+'<p class=muted>Anyone with the code can read and add group games. Keep it private. Only the original browser can delete a shared entry. Device games stay in this browser.</p><div id=clubStatus role=status></div><div id=matches></div>')
- const list=$('matches'),status=$('clubStatus')
- const join=c=>{cachePut('club',c);gameLog()}
- if(!code){
-  $('createGroup').onclick=()=>{join(token32());$('clubKey').parentElement.open=true}
-  $('joinGroup').onclick=()=>{
-   const key=prompt('Paste your group code')?.trim().toLowerCase()
-   if(key&&/^[a-f0-9]{32}$/.test(key))join(key)
-   else if(key)status.textContent='Enter the complete 32-character code.'
+function standings(members,games){
+ const table=new Map(members.map(player=>[player,{player,w:0,d:0,l:0,diff:0,pts:0}]))
+ for(const {a,b} of games){
+  if(!table.has(a.player)||!table.has(b.player)||a.player===b.player)continue
+  for(const [us,them] of [[a,b],[b,a]]){
+   const row=table.get(us.player),margin=us.vp-them.vp
+   row.diff+=margin
+   if(margin>0){row.w++;row.pts+=3}
+   else if(!margin){row.d++;row.pts++}
+   else row.l++
   }
+ }
+ return [...table.values()].sort((a,b)=>b.pts-a.pts||b.diff-a.diff||a.player.localeCompare(b.player))
+}
+function renderLadder(el,members,games){
+ el.replaceChildren()
+ if(!members.length){el.textContent='Add players to start the ladder.';return}
+ const table=document.createElement('table')
+ table.innerHTML='<thead><tr><th>#</th><th>Player</th><th>W</th><th>D</th><th>L</th><th>VP ±</th><th>Pts</th></tr></thead>'
+ let previous,rank
+ standings(members,games).forEach((r,i)=>{
+  if(!previous||r.pts!==previous.pts||r.diff!==previous.diff)rank=i+1
+  previous=r
+  const row=table.insertRow(-1)
+  for(const v of [rank,r.player,r.w,r.d,r.l,r.diff>0?'+'+r.diff:r.diff,r.pts])row.insertCell().textContent=v
+ })
+ el.append(table)
+}
+const groupState=code=>{const g=cacheGet('groupInfo',{});return g.code===code?g:{members:[],name:'Playgroup'}}
+function groupForm(mode){
+ const create=mode==='create',add=mode==='add',currentCode=cacheGet('club','')
+ showTool(create?'Create a group':add?'Add player':'Join a group',
+ '<form id=groupForm>'+(create?'<label>Group name<input id=groupName maxlength=32 required placeholder="Thursday league"></label><label>Players, separated by commas<textarea id=members rows=3 placeholder="Add players now or later"></textarea></label>':'')+
+ (add?'<label>Player name<input id=newPlayer required maxlength=32></label>':'<label>Invite code'+(create?' · optional':'')+'<input id=invite autocomplete=off autocapitalize=characters maxlength='+(create?7:32)+(create?' placeholder="Generate automatically"':' required placeholder="Enter your group code"')+'></label>')+
+ '<p class=muted>'+(add?'Use a distinct nickname. Players are visible to the group.':'Use seven letters or digits. Anyone with the code can see results, add players and record games. Keep it private.'+(create?'':' Older 32-character codes still work.'))+'</p><div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=confirmGroup class=goldAction>'+(create?'Create group':add?'Add player':'Join group')+'</button></div></form>')
+ const form=$('groupForm')
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const invite=add?currentCode:$('invite').value.trim().toUpperCase()
+  const code=invite.length===32?invite.toLowerCase():invite
+  const fields=create?{name:$('groupName').value.trim(),members:$('members').value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean),invite}:add?{player:$('newPlayer').value.trim()}:{}
+  const submit=$('confirmGroup');submit.disabled=true
+  try{
+   const g=await clubRequest(code,create?'create':'join',fields)
+   if(!form.isConnected||!$('toolbox').open)return
+   cachePut('groupInfo',g);cachePut('club',g.code);gameLog(create)
+  }catch(e){if(form.isConnected)$('toolError').textContent=e.message}
+  finally{submit.disabled=false}
+ }
+}
+async function gameLog(reveal=false){
+ const code=cacheGet('club','')
+ showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div>'+
+ (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep this code private. Anyone with it can read games and add results.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
+ '<div class=league><h3>Play with friends</h3><p>Join your group to compare standings and share battles.</p><div class=toolBtns><button id=joinGroup>Join with code</button><button id=createGroup>Create group</button></div></div>')+
+ '<h3>Recent games</h3><div id=clubStatus role=status></div><div id=matches></div>')
+ const list=$('matches'),status=$('clubStatus')
+ if(!code){
+  $('createGroup').onclick=()=>groupForm('create')
+  $('joinGroup').onclick=()=>groupForm('join')
  }else{
+  $('leagueTitle').textContent=groupState(code).name
+  $('invitation').hidden=!reveal
+  $('inviteBtn').onclick=()=>$('invitation').hidden=!$('invitation').hidden
   $('clubKey').value=code
   $('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(code);status.textContent='Code copied'}catch{$('clubKey').select()}}
-  $('leave').onclick=()=>{if(confirm('Save your code before leaving. You need it to rejoin.'))join('')}
+  $('leave').onclick=()=>{if(confirm('Keep your code to rejoin. Leave this group on this device?')){cachePut('club','');localStorage.removeItem('muster.groupInfo');gameLog()}}
  }
  const local=cacheGet('games',[])
  function render(remote){
@@ -615,11 +679,11 @@ async function gameLog(){
   if(!games.length)list.textContent='No games to display.'
   for(const g of games){
    const card=document.createElement('details'),heading=document.createElement('summary')
-   heading.textContent=g.date+' · '+(g.shared?'Group':'Device')+' · '+g.a.army+'  '+g.a.vp+' – '+g.b.vp+'  '+g.b.army+(g.a.vp===g.b.vp?' · Draw':'')
+   heading.textContent=g.date+' · '+(g.shared?'Group':'Device')+' · '+(g.a.player||g.a.army)+'  '+g.a.vp+' – '+g.b.vp+'  '+(g.b.player||g.b.army)+(g.a.vp===g.b.vp?' · Draw':'')
    card.append(heading)
    for(const side of [g.a,g.b]){
     const p=document.createElement('p')
-    p.style.whiteSpace='pre-line';p.textContent=side.army+' · '+side.vp+' VP\n'+side.units;card.append(p)
+    p.style.whiteSpace='pre-line';p.textContent=(side.player?side.player+' · ':'')+side.army+' · '+side.vp+' VP\n'+side.units;card.append(p)
    }
    const secret=cacheGet('delete.'+g.id,'')
    if(!g.shared||secret){
@@ -644,6 +708,10 @@ async function gameLog(){
   try{
    let all=[],page
    do{page=await clubRequest(code,'list',{offset:all.length});all.push(...page.games)}while(page.more&&list.isConnected)
+   if(!list.isConnected||cacheGet('club','')!==code)return
+   cachePut('groupInfo',{code,name:page.name,members:page.members})
+   $('leagueTitle').textContent=page.name
+   renderLadder($('standings'),page.members,all)
    status.textContent=all.length+' shared · '+local.length+' on this device';render(all)
   }catch{status.textContent='Shared history unavailable. Check your connection and refresh.'}
  }
