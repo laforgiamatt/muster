@@ -36,14 +36,23 @@ starter=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\
 # Generate each common selection with the same planner that handles custom lists.
 data_files={}
 for army, info in data['armies'].items():
-    for limit in (500,1000,1500,2000):
-        if army=='AC' and limit==1000:
-            continue
-        result=app.plan(dict(army=army,limit=limit,detachments=info['defaults']))
-        raw=json.dumps(result,ensure_ascii=False,separators=(',',':')).encode()
-        name=f'{army}-{limit}-{hashlib.sha256(raw).hexdigest()[:12]}.json'
-        (out/name).write_bytes(raw)
-        data_files[f'{army}-{limit}']=name
+    limits=(500,1000,1500,2000)
+    def preset(limit, slot=''):
+        return app.plan(dict(army=army,limit=limit,detachments=info['defaults'],warlordSlot=slot))
+    defaults={limit:preset(limit) for limit in limits}
+    # Changing points retains the previous Warlord. Only reuse an identical result.
+    slots=sorted({slot for r in defaults.values() for slot in r['warlordOptions']})
+    for limit, default in defaults.items():
+        for slot in ['', *slots]:
+            result=preset(limit,slot) if slot else default
+            key=f'{army}-{limit}-{slot}'
+            if army=='AC' and limit==1000 and result==data['first']:
+                data_files[key]='inline'
+                continue
+            raw=json.dumps(result,ensure_ascii=False,separators=(',',':')).encode()
+            name=f'{army}-{limit}-{hashlib.sha256(raw).hexdigest()[:12]}.json'
+            (out/name).write_bytes(raw)
+            data_files[key]=name
 s=(root/'index.html').read_text().replace('.ttf)', '.woff2)')
 # Small UI renditions are independent of the full-resolution print assets.
 s=s.replace('<title>', '<link rel="preload" href="./ac0.jpg.webp" as="image" fetchpriority="high"><title>')

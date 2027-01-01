@@ -25,7 +25,7 @@ const mobileRequest=(()=>{
  function defaultList(x){
   const data=starter.armies[x.army]
   return data&&!x.manual&&x.auto&&x.shared&&x.seed===0&&
-   !x.warlordSlot&&!x.ally&&!x.disposition&&!x.opponent&&!x.export&&!x.pins.length&&
+   !x.ally&&!x.disposition&&!x.opponent&&!x.export&&!x.pins.length&&
    !Object.keys(x.edits).length&&JSON.stringify(x.detachments)===JSON.stringify(data.defaults)&&
    data.units.every(u=>x.owned[u.id]===u.owned)
  }
@@ -38,8 +38,8 @@ const mobileRequest=(()=>{
   if(route==='/plan'&&!ready){
    const x=JSON.parse(payload)
    if(defaultList(x)){
-    if(x.army==='AC'&&x.limit===1000)return Response.json(starter.first)
-    const file=presetsByArmy[x.army+'-'+x.limit]
+    const file=presetsByArmy[x.army+'-'+x.limit+'-'+(x.warlordSlot||'')]
+    if(file==='inline')return Response.json(starter.first)
     if(file){
      try{
       const response=await fetch('./'+file)

@@ -23,6 +23,9 @@ with sync_playwright() as pw:
     for faction in ['GK','TS','CSM','QT','AC']:
         page.select_option('#army',faction)
         page.wait_for_function("valid && current.faction_id === document.querySelector('#army').value")
+        for budget in [500,1500,2000,1000]:
+            page.tap(f'#presets button[value="{budget}"]')
+            page.wait_for_function(f'valid && current.briefing.startsWith("Budget {budget} ")')
     assert not workers, 'Preset lists should not require the Python worker'
     with page.expect_download(timeout=180000) as pdf:
         page.tap('#download')
