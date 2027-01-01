@@ -1,6 +1,6 @@
 # Muster • Field manual builder
 
-40K Army Builder
+40K Army Builder · [How to open a pull request](#how-to-open-a-pull-request)
 
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
 
@@ -51,4 +51,30 @@ For developers, install engine/requirements.txt and run python verify.py to exer
 
 ## Contributing
 
-Pull requests are welcome! Please describe what changed and how you tested it. For rules corrections, include a link to the official source and the relevant page or section.
+Pull requests are welcome! A pull request (PR) asks the maintainer to review a change you made in your own copy of Muster. You need a GitHub account, but you can do everything in a browser without installing Git or getting write access.
+
+**Already committed your changes on GitHub?** Skip to step 4 and use the branch where you saved them.
+
+### How to open a pull request
+
+1. **Make your own copy.** Sign in to GitHub and [fork Muster](https://github.com/laforgiamatt/muster/fork). Choose your account as the owner and select **Create fork**. If you already have a fork, open it and use **Sync fork → Update branch** if offered.
+2. **Create a branch.** In your fork, open the **main** dropdown, type a short name like `fix-rhino-points`, then select **Create branch**. Check that the dropdown shows your new branch.
+3. **Save your change.** Open the file, select the pencil icon, and edit it. Select **Commit changes**, write a short summary, and confirm the commit on your new branch. A commit saves the edit. You still need to submit it for review.
+4. **Compare your branch with Muster.** In your fork, select your branch and choose **Contribute → Open pull request**. You can also [open the comparison page](https://github.com/laforgiamatt/muster/compare) and select **compare across forks**. Check these four settings.
+
+   | GitHub field | Select |
+   | --- | --- |
+   | Base repository | `laforgiamatt/muster` |
+   | Base | `main` |
+   | Head repository | Your fork, usually `YOUR-USERNAME/muster` |
+   | Compare | The branch containing your commit, such as `fix-rhino-points` |
+
+5. **Submit for review.** Check the file differences, then choose **Create pull request**. Give it a title, explain what changed and how you tested it, and include the official source and page or section for rules corrections. Select **Create pull request** again to submit.
+6. **Confirm it arrived.** Look for your title and PR number in [Muster’s open pull requests](https://github.com/laforgiamatt/muster/pulls). GitHub requests review from @laforgiamatt when the PR is ready. If you made a draft, select **Ready for review**. Further commits to the same branch update the same PR.
+
+### Trouble opening a PR?
+
+- **“There isn’t anything to compare”** — Check that your commit appears in your fork on GitHub. If you edited locally, push your branch to your fork first. If you committed to your fork’s `main`, use that as **Compare** and keep the original Muster repository as **Base repository**.
+- **Permission denied** — Check the repository owner at the top of the page. Save edits in your own fork. If you edited a downloaded ZIP, copy your changes into the matching files in step 3.
+- **No green button** — Use the comparison link in step 4. On a phone, try the browser’s **Request Desktop Site** option. If GitHub links to an existing PR for your branch, open that PR instead.
+- **Still stuck or just reporting a bug?** [Open an issue](https://github.com/laforgiamatt/muster/issues/new) with the step where you got stuck and the exact error message. Remove private information from screenshots before posting.
