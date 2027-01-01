@@ -4,7 +4,7 @@ from pathlib import Path
 import fitz
 from pypdf import PdfReader, PdfWriter
 
-GUIDE = Path(__file__).with_name("learn.pdf")
+GUIDE = (Path(__file__).resolve().parents[1]/'src/learn.pdf')
 
 
 def test_walkthrough():

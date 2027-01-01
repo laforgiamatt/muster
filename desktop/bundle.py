@@ -4,7 +4,7 @@ here=Path(__file__).resolve().parent
 root=here.parent
 work=Path(sys.argv[1]).resolve()
 out=root.parent/'output'
-subprocess.run([sys.executable,root/'pack.py',work/'src.zip'],check=True)
+subprocess.run([sys.executable,root/'scripts/pack.py',work/'src.zip'],check=True)
 for arch,platform,label in [('win','win_amd64','Windows-x64'),('aarch64','macosx_11_0_arm64','Mac-Apple-Silicon'),('x86_64','macosx_10_15_x86_64','Mac-Intel')]:
  if len(sys.argv)>2 and arch not in sys.argv[2:]:continue
  win=arch=='win'
@@ -28,8 +28,8 @@ for arch,platform,label in [('win','win_amd64','Windows-x64'),('aarch64','macosx
    with zipfile.ZipFile(f) as z:z.extractall(folder/'packages')
  with zipfile.ZipFile(work/'src.zip') as z:
   for name in z.namelist():
-   if name.split('/')[-1] in ('Start.py','verify.py','README.md','requirements.txt'):continue
-   p=folder/name[7:];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(name))
+   if not name.startswith('Muster/src/') or name.endswith('/requirements.txt'):continue
+   p=folder/name.removeprefix('Muster/src/');p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(name))
  shutil.copy(here/'run.py',folder)
  shutil.copy(work/'go/LICENSE',folder/'Go-LICENSE.txt')
  if win:shutil.copy(work/'Muster.exe',app/'Muster.exe')
@@ -39,8 +39,8 @@ for arch,platform,label in [('win','win_amd64','Windows-x64'),('aarch64','macosx
   (content/'Info.plist').write_bytes(plistlib.dumps(dict(CFBundleName='Muster',CFBundleDisplayName='Muster',CFBundleExecutable='Muster',CFBundlePackageType='APPL',CFBundleIdentifier='local.muster.fieldmanual',CFBundleVersion='11',CFBundleShortVersionString='3.4.0',LSMinimumSystemVersion='11.0',NSHighResolutionCapable=True)))
   signer=next(work.glob('apple-codesign-*/rcodesign'))
   with (work/(arch+'.sign')).open('w') as log:subprocess.run([signer,'sign',app],check=True,stdout=log,stderr=log)
- (stage/'Read me.txt').write_text(('Windows 10 or 11 on x64. Extract the entire ZIP, open Muster and double-click Muster.exe. Keep Resources beside it.' if win else 'macOS 11 or newer. Extract the ZIP and double-click Muster.app. Choose the build for your Mac processor.')+'\n\n'+(here/'guide.txt').read_text()+'\n'+(root/'README.md').read_text().split('## Build a manual')[1].split('For developers')[0].replace(' Run python checks.py in the app folder to refresh that local cache separately.',''),encoding='utf8')
- shutil.copy(root/'learn.pdf',stage/'How to play.pdf')
+ (stage/'Read me.txt').write_text(('Windows 10 or 11 on x64. Extract the entire ZIP, open Muster and double-click Muster.exe. Keep Resources beside it.' if win else 'macOS 11 or newer. Extract the ZIP and double-click Muster.app. Choose the build for your Mac processor.')+'\n\n'+(here/'guide.txt').read_text()+'\n'+(root/'README.md').read_text().split('## Build a manual')[1].split('For developers')[0].replace(' Run python src/checks.py in the app folder to refresh that local cache separately.',''),encoding='utf8')
+ shutil.copy(root/'src/learn.pdf',stage/'How to play.pdf')
  archive=out/('Muster-3.4.0-'+label+'.zip')
  with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for f in stage.rglob('*'):

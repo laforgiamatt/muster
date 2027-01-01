@@ -44,7 +44,7 @@ Link your invite code and the name you use in that group. Profiles collect up to
 
 ## Proposing new units
 
-A PR adding a new datasheet ID to the collection in `app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
+A PR adding a new datasheet ID to the collection in `src/app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
 
 ## Download just your datasheets
 
@@ -59,7 +59,7 @@ Choose the ZIP for your computer from the [latest release](https://github.com/la
 
 Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
-This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in engine/references/official. The app does not require those files.
+This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
 ## Running from source
 
@@ -85,11 +85,11 @@ The launcher listens only on this computer, normally at http://127.0.0.1:8765. I
 
 Muster contains 47 collection entries across five armies. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
 
-The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. At startup in the browser and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
+The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. At startup in the browser and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 
 PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 56 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
-For developers, install engine/requirements.txt and run python verify.py to exercise the builder and check example PDFs.
+For developers, install src/engine/requirements.txt and run python tests/verify.py to exercise the builder and check example PDFs.
 
 ## Contributing
 
@@ -194,3 +194,17 @@ git push origin improve-guide
 - **Permission denied** — Check the repository owner at the top of the page. Save edits in your own fork. If you edited a downloaded ZIP, copy your changes into the matching files in step 3.
 - **No green button** — Use the comparison link in step 4. On a phone, try the browser’s **Request Desktop Site** option. If GitHub links to an existing PR for your branch, open that PR instead.
 - **Still stuck or just reporting a bug?** [Open an issue](https://github.com/laforgiamatt/muster/issues/new) with the step where you got stuck and the exact error message. Remove private information from screenshots before posting.
+
+
+## Project layout
+
+Run `python Start.py` from an extracted checkout with Python 3.11 or newer.
+
+| Folder | Contents |
+| --- | --- |
+| [src](src/) | App, interface, rules, artwork and printable guide |
+| [mobile](mobile/) | GitHub Pages build and browser worker |
+| [desktop](desktop/) | Windows and macOS packaging |
+| [scripts](scripts/) | Reader and source archive builders |
+| [tests](tests/) | Roster, rules, UI and PDF checks |
+| [docs](docs/) | Player and contributor guides |

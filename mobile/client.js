@@ -12,7 +12,7 @@ const mobileRequest=(()=>{
  }
  function start(){
   if(worker||failed)return
-  worker=new Worker('./worker.js?v=340')
+  worker=new Worker('./worker.js?v=340b')
   worker.onerror=failure
   worker.onmessage=({data:{id,result,error}})=>{
    if(id==='ready'){ready=true;boot().textContent=message;return}
@@ -23,8 +23,8 @@ const mobileRequest=(()=>{
   }
  }
  function defaultList(x){
-  const data=starter.armies.AC
-  return x.army==='AC'&&x.limit===1000&&!x.manual&&x.auto&&x.shared&&x.seed===0&&
+  const data=starter.armies[x.army]
+  return data&&!x.manual&&x.auto&&x.shared&&x.seed===0&&
    !x.warlordSlot&&!x.ally&&!x.disposition&&!x.opponent&&!x.export&&!x.pins.length&&
    !Object.keys(x.edits).length&&JSON.stringify(x.detachments)===JSON.stringify(data.defaults)&&
    data.units.every(u=>x.owned[u.id]===u.owned)
@@ -32,11 +32,22 @@ const mobileRequest=(()=>{
  return async(route,payload)=>{
   if(route==='/data'){
    boot().textContent=message
-   if(!navigator.connection?.saveData)setTimeout(start,1600)
    return Response.json(starter.armies)
   }
   if(route==='/gallery')return Response.json(starter.gallery)
-  if(route==='/plan'&&defaultList(JSON.parse(payload)))return Response.json(starter.first)
+  if(route==='/plan'&&!ready){
+   const x=JSON.parse(payload)
+   if(defaultList(x)){
+    if(x.army==='AC'&&x.limit===1000)return Response.json(starter.first)
+    const file=presetsByArmy[x.army+'-'+x.limit]
+    if(file){
+     try{
+      const response=await fetch('./'+file)
+      if(response.ok)return Response.json(await response.json())
+     }catch{} // An old tab may refer to a previous build. Use the live planner.
+    }
+   }
+  }
   if(failed)throw Error('Engine unavailable')
   if(!ready)boot().textContent='Loading army rules for your selection…'
   start()

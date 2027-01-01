@@ -1,4 +1,4 @@
-"""Run with python test_buttons.py [port] against a local Muster build."""
+"""Run with python tests/test_buttons.py [port] against a local Muster build."""
 from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
@@ -31,7 +31,7 @@ def check(browser, port, width):
     page.screenshot(path=f'/tmp/reader{width}.png')
     with page.expect_download() as d:
         page.click('#reader a[download]')
-    assert d.value.path().read_bytes() == Path(__file__).with_name('learn.pdf').read_bytes()
+    assert d.value.path().read_bytes() == (Path(__file__).resolve().parents[1]/'src/learn.pdf').read_bytes()
     page.click('#guideClose')
     page.click('#guideOpen')
     page.keyboard.press('Escape')

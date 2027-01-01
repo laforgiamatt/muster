@@ -5,6 +5,8 @@ with sync_playwright() as pw:
     page = b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
     page.on('pageerror', lambda exc: print('Browser error',exc))
     page.on('console', lambda msg: print(msg.text[:200]) if msg.type=='error' else None)
+    workers=[]
+    page.on('worker',lambda worker: workers.append(worker.url))
     page.goto('http://127.0.0.1:8090/')
     page.tap('#guideOpen')
     page.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
@@ -14,6 +16,7 @@ with sync_playwright() as pw:
     for faction in ['GK','TS','CSM','QT','AC']:
         page.select_option('#army',faction)
         page.wait_for_function("valid && current.faction_id === document.querySelector('#army').value")
+    assert not workers, 'Preset lists should not require the Python worker'
     with page.expect_download(timeout=180000) as pdf:
         page.tap('#download')
     assert pdf.value.path().read_bytes().startswith(b'%PDF-')

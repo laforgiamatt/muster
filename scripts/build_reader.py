@@ -5,7 +5,7 @@ import fitz
 from PIL import Image
 from pypdf import PdfReader
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]/'src'
 pdf = root / "learn.pdf"
 out = root / "engine/assets"
 reader = PdfReader(pdf)

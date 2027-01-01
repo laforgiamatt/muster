@@ -1,6 +1,8 @@
-"""Run from the project root with python test_manual.py."""
+"""Run from the project root with python tests/test_manual.py."""
 import runpy
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import app
 
 for faction,first,second,mandatory in [
@@ -24,7 +26,7 @@ for faction,first,second,mandatory in [
 
 assert app.warlord_rule(dict(rules=[dict(description='This model '+s+' be your Warlord.') for s in ['must','cannot']]))=='barred'
 bot=runpy.run_path('.github/scripts/new_units.py')
-source=Path('app.py').read_text()
+source=(app.ROOT/'app.py').read_text()
 old=bot['stock'](source)
 new=bot['stock'](source.replace('1446:1','1446:2,999999:1')+'\nraise Exception()')
 units=bot['additions'](old,new,app.db['cards'],'New unit: Trajann Valoris\nNew unit: Example Squad\n<!--\nNew unit: Ignore\n-->')
@@ -69,12 +71,12 @@ from manual import plan_art
 from voices import write_voices
 from pathlib import Path
 from copy import deepcopy
-variants=__import__('json').loads(Path('engine/assets/variants.json').read_text())
+variants=__import__('json').loads((app.ROOT/'engine/assets/variants.json').read_text())
 for faction,(_,_,_,units) in app.stock.items():
     for i in units:
         assets=[app.arts[app.sid(i)],*variants[app.sid(i)]]
         assert len({(q['asset'],q['cell']) for q in assets})==5
-        assert all((Path('engine/assets')/q['asset']).is_file() for q in assets)
+        assert all(((app.ROOT/'engine/assets')/q['asset']).is_file() for q in assets)
     raw=app.plan(dict(army=faction,limit=2000))
     r=app.resolve(raw,app.db)[0]
     plan_art(raw,r,app.ROOT)
