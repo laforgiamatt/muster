@@ -225,3 +225,66 @@ def guides(r,ds):
  page('Enhancement guide','Options only unless equipped. Check formation limits and available points before changing.',enh),
  page('Stratagem timing','Detachment options by phase. Consult Orders for exact triggers and targets.',[entry(k,'\n'.join(v),'Open orders','orders') for k,v in sorted(bytime.items())]),
  page('Your matchups',r['disposition']+' • Check at Command end in rounds 2–4 and turn end in round 5 unless specified.',match)]
+
+# Evaluate roster facts only. Board state and timing remain on the source card.
+def stratagem_targets(q,keywords):
+ import re
+ text=q['description'].partition('TARGET:')[2].partition('EFFECT:')[0].lower()
+ if not text or text.startswith(' that enemy'):return False
+ for exclusion in re.findall(r'excluding ([^)]+)',text):
+  if any(k in keywords for k in re.split(r'/| and ',exclusion.replace(' units','').replace('monsters','monster').replace('vehicles','vehicle'))):return False
+ subject=re.split(r'\b(?:units?|models?)\b',text)[0].strip()
+ subject=re.sub(r'^(?:up to two |one of those |one |that |two or more )','',subject)
+ subject=re.sub(r'^(?:friendly |engaged |unengaged )+','',subject).split(' (')[0]
+ subject=subject.replace('jump pack','jump packs')
+ # Slash and comma groups are alternatives, space-separated terms are conjunctive.
+ alternatives={
+ 'heretic astartes terminator, obliterators or mutilators':['terminator','obliterators','mutilators'],
+ 'heretic astartes psyker/daemon':['psyker','daemon'],
+ 'unengaged thousand sons psyker/scintillating legions':['thousand sons psyker','scintillating legions'],
+ 'thousand sons psyker/scintillating legions':['thousand sons psyker','scintillating legions'],
+ 'adeptus custodes infantry/mounted':['adeptus custodes infantry','adeptus custodes mounted'],
+ 'infantry/mounted mutant':['infantry mutant','mounted mutant'],
+ 'infantry/mounted thousand sons psyker':['infantry thousand sons psyker','mounted thousand sons psyker']}
+ def matches(s):
+  while s:
+   token=next((k for k in sorted(keywords,key=len,reverse=True) if k and (s==k or s.startswith(k+' '))),None)
+   if not token:return False
+   s=s[len(token):].strip()
+  return True
+ if ' or one titanic chaos knights unit' in text and 'titanic' in keywords:return True
+ if 'or heretic astartes mounted unit' in text and 'mounted' in keywords:return True
+ if 'war dog units' in text and 'war dog' in keywords:return True
+ if 'and one friendly thousand sons psyker unit' in text and 'psyker' in keywords:return True
+ return bool(subject) and any(matches(term) for term in alternatives.get(subject,re.split(' or |/',subject)))
+
+def unit_tactics(r,ds,core,flags):
+ from catalog import clean
+ filters={'Epic Challenge':{'character'},'Smokescreen':{'smoke'},'Explosives':{'grenades','explosives'},'Crushing Impact':{'monster','vehicle'}}
+ omit={'Rapid Ingress':'aircraft','Fire Overwatch':'titanic'}
+ cards={}
+ for page in core['pages']:
+  for q in page['items']:
+   if ' CP' in q.get('meta',''):
+    cards[q['name']]=dict(title=q['name'],source='Core',meta=q['meta'],text=clean(q['text']))
+ core_names=list(cards)
+ for u in r['units']:
+  root=u.get('joins') or u['id']
+  formation=[v for v in r['units'] if (v.get('joins') or v['id'])==root]
+  def tags(v):
+   return flags(int(v['sheet_id']))|{v['name'].lower(),*(s.lower() for s in v.get('grants',[]))}
+  keywords=set().union(*(tags(v) for v in formation))
+  picks=[name for name in core_names if (name not in filters or filters[name]&keywords) and omit.get(name) not in keywords]
+  if not u.get('allied'):
+   for d in ds:
+    for q in d['stratagems']:
+     target=q['description'].partition('TARGET:')[2].partition('EFFECT:')[0].lower()
+     if not stratagem_targets(q,tags(u) if ' model ' in target or ' model.' in target else keywords):continue
+     if '2+ models' in target and sum(v['models'] for v in formation)<2:continue
+     if 'two or more war dog' in target and sum('war dog' in tags(v) for v in r['units'])<2:continue
+     name=d['name']+'/'+q['id']
+     cards[name]=dict(title=q['name'],source=d['name'],meta=q['cp_cost']+' CP · '+q.get('phase',''),text=q['description'])
+     picks.append(name)
+  u['tactics']=picks
+  u['formation']=', '.join('#'+v['id']+' '+v['name'] for v in formation)
+ r['tactics']=cards

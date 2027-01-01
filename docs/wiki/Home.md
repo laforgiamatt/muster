@@ -2,7 +2,7 @@
 
 ## Muster player handbook
 
-**Version 3.4.0** · Warhammer 40,000 · 11th Edition
+**Version 3.4.1** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
@@ -39,3 +39,14 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 [Rules sources and limitations](Rules-and-collection.md) · [Contributing](Contributing.md) · [Maintaining the wiki](Maintaining-the-wiki.md)
 
 > Muster is an unofficial player aid. The bundled rules snapshot is dated 30 December 2026. Check current official publications and event rulings before play.
+
+## Mobile, roster tools and accounts
+
+- [Install and update Muster](Mobile-shortcuts.md)
+- [Transfer a collection](Account-collections.md)
+- [Record Battle Honours](Battle-Honours.md)
+- [Control usage reporting](Usage-reporting.md)
+- [Check a unit’s Stratagems](Stratagems.md)
+- [Share images and keep private notes](Roster-images-and-notes.md)
+- [Look up a keyword](Keyword-glossary.md)
+- [Choose a PDF layout](PDF-layouts.md)

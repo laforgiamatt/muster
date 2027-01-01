@@ -227,8 +227,19 @@ def unitfile(b,r,u,n,calc,db,sheets=False):
         if ran.isdigit():ran+='"'
         rows.append([w['name'],ran,w.get('A','–'),plus(w.get('BS_WS')),w.get('S','–'),w.get('AP','–'),w.get('D','–'),w.get('description','–')])
     if rows:
-        f.room(104);f.text('Equipped weapon profiles' if 'weapons' in u else 'Profile library   /   Use only equipped weapons. Alternative profiles are listed for reference.',11.2,'Strong',b.accent)
-        f.table(['Weapon','Range','A','Skill','S','AP','D','Abilities'],rows,[157,49,40,41,33,35,49,132],10.6)
+        heading=('Equipped weapon profiles' if 'weapons' in u else 'Profile library   /   Use only equipped weapons. Alternative profiles are listed for reference.')
+        f.table(['Weapon','Range','A','Skill','S','AP','D','Abilities'],rows,[157,49,40,41,33,35,49,132],10.6,heading)
+    composition=' • '.join(row.get('description','') for row in c.get('composition',[]))
+    f.card('Unit composition',composition+'\n'+c.get('loadout',''),'Default equipment',link,11.1)
+    options=c.get('options',[])
+    f.card('Wargear options',('\n'.join('• '+o for o in options) if options else 'No alternatives in the index. Check the current datasheet.')+'\nOnly the roster equipment above is selected. Verify points and options before changing it.','Check current sheet',link,11)
+    if u.get('formation'):f.card('Attached formation',u['formation'],'Roster IDs')
+    if u.get('tactics'):
+        entries=[r['tactics'][k] for k in u['tactics']]
+        text='Check timing, distance, CP, other targets and restrictions at play. Unit keywords can change when a Leader is lost.'
+        for q in entries:
+            text+='\n'+q['title']+' • '+q['meta']+' • '+q['source']
+        f.card('Stratagem matches',text,'Check live conditions',None,10.7)
     if u.get('note'):f.card('On the table',u['note'],'Play note')
     if more:f.card('Unit background',more,'Continued',link,12.9,'Story')
     if u.get('enh_rule'):f.card(u['enh_rule']['name'],ruletext(u['enh_rule']),'Selected enhancement',link)
@@ -295,6 +306,35 @@ def aid(b,r,calc):
     f.card('Spend and record','Read the CP cost, phase, target and restrictions before rolling. Mark one-use abilities and changes in strength. Save a separate copy for each game.','Unit register','watch')
     f.card('Close the round','Cap primary and secondary at 15 VP each per round. Add end-of-battle points separately. Cap each category at 45 VP per battle and each Fixed card at 20.','Score sheet','score')
     if f.n!=1:raise ValueError('Shorten the quick reference')
+def summary_sheet(b,r,u,n,calc):
+    c=u['card']
+    info=f"#{n}   /   {u['models']} models   /   {calc['prices'][u['id']]} points"+('   /   WARLORD' if u['id']==r['warlord'] else '')
+    f=Flow(b,'u'+str(n),u['name'],'Unit files',info)
+    p=f.p
+    if b.r.get('layout')!='print':
+        p.img(u['art'],38,109,92,92)
+        p.para(143,112,420,u.get('voice') or r['faction'],11.8,'Story')
+        p.y=211
+    p.small(38,p.y+10,'Quick reference   /   See detailed sheets for full rules and alternatives',530)
+    p.y+=20
+    profiles=[[m.get('name',u['name']),m.get('M','–'),m.get('T','–'),m.get('Sv','–'),plus(m.get('inv_sv')),m.get('W','–'),m.get('Ld','–'),m.get('OC','–')] for m in c['profiles']]
+    f.table(['Profile','M','T','Sv','InSv','W','Ld','OC'],profiles,[225,47,41,47,47,41,46,42],10)
+    selected=set(map(key,u.get('weapons',[])))
+    rows=[[w['name'],w.get('range','–'),w.get('A','–'),plus(w.get('BS_WS')),w.get('S','–'),w.get('AP','–'),w.get('D','–'),w.get('description','–')] for w in c.get('weapons',[]) if not selected or key(w['name']) in selected]
+    if rows:f.table(['Weapon','Range','A','Skill','S','AP','D','Abilities'],rows,[157,49,40,41,33,35,49,132],9.3)
+    def block(title,body):
+        if not body:return
+        p.small(38,p.y+10,title,536)
+        p.y=p.para(38,p.y+14,536,body,10.5)+7
+    block('Roster equipment',' • '.join(u.get('gear',[])+[u['enhancement']['name']] if u.get('enhancement') else u.get('gear',[])))
+    block('Formation',u.get('formation'))
+    block('Abilities',', '.join(unique([rulename(q) for q in c.get('rules',[]) if q.get('name') not in u.get('exclude_rules',[]) and not (u.get('allied') and q.get('type')=='Faction')])))
+    block('Keywords',', '.join(unique([k.get('keyword') for k in c.get('keywords',[])])))
+    if f.n!=1:raise ValueError('Use full sheets for this exceptionally large weapon list.')
+    if p.y>735:
+        # A summary is a single sheet. Fit its body between the title and footer.
+        p.fit_body=619/(p.y-105)
+
 def build(raw,db,base,path,draft=False,*,datasheets=False):
     r,ds,calc,choices,warnings=resolve(raw,db);plan_art(raw,r,base)
     if r.get('series')=='Muster   /   Collection field manual':
@@ -317,7 +357,8 @@ def build(raw,db,base,path,draft=False,*,datasheets=False):
     if warnings:print('Proof • '+' / '.join(warnings))
     if datasheets:
         for n,u in enumerate(r['units'],1):
-            unitfile(b,r,u,n,calc,db,sheets=True)
+            if r.get('compact'):summary_sheet(b,r,u,n,calc)
+            else:unitfile(b,r,u,n,calc,db,sheets=True)
         b.render(path,None)
         return
     cover(b,r,calc);muster(b,r,calc)

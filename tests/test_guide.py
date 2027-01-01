@@ -26,7 +26,9 @@ def test_walkthrough():
         assert "B removes B3" in doc[3].get_text()
         assert "A wins control 3–2" in doc[4].get_text()
         assert "One model is destroyed" in doc[titles["Roll a volley"]-1].get_text()
-        circles = [d["rect"].width for d in doc[-1].get_drawings() if d["items"][0][0]=="c"]
+        glossary = " ".join(p.get_text() for p in list(doc)[40:])
+        assert all(f"24.{i:02d}" in glossary for i in range(1,39))
+        circles = [d["rect"].width for d in doc[titles['Practice pieces']-1].get_drawings() if d["items"][0][0]=="c"]
         for diameter, count in [(72, 6), (40*72/25.4, 1)]:
             assert sum(abs(x - diameter) < .01 for x in circles) == count
 

@@ -93,6 +93,79 @@ def training(b):
  y=step(p,y,'4   B fights back','B survived and is still engaged. B chooses a Normal fight, rolls 3 to hit and 4 to wound. A rolls 2 to save and loses its last wound. Remove A. B can stay put during consolidation, the final movement step. This is why charging first does not guarantee winning the fight.')
  nxt(p,y,'build','Move on to a full game')
 
+def keyword_reference(b):
+ groups=[
+ ('Abilities to Cleave',[
+ ('Abilities and target tags','Square brackets identify weapon abilities. A keyword after a colon limits the effect to targets with that keyword. With a slash, either listed keyword qualifies. Check unit versus model wording.'),
+ ('Duplicated abilities','Choose one instance, even if the numbers or target tags differ. For weapons, choose during Select Weapons. Scouts uses the shared distance or the limiting distance of a mixed unit.'),
+ ('Anti-X Y+','Against a unit with keyword X, an unmodified wound roll of Y or higher is a critical wound. Anti-Vehicle 4+ triggers on a natural 4, 5 or 6 against a Vehicle.'),
+ ('Assault','An unengaged unit that Advanced can use assault shooting. Select only Assault weapons. The unit cannot start an action for the rest of this phase. See 10.05.'),
+ ('Blast / Blast X','At target selection, count full groups of five target models. Add one attack per group, or X per group for Blast X. Twelve models give Blast 2 four extra attacks. Check engagement restrictions.'),
+ ('Cleave X','If this weapon directs every attack into one unit, add X attacks for each full five models in that target at selection. Splitting the weapon’s attacks forfeits the bonus.')]),
+ ('Close-quarters to Extra Attacks',[
+ ('Close-quarters','Engaged and did not Advance? Use 10.06. Ordinary models fire only these weapons at engaged enemies. Monsters and Vehicles normally suffer −1 to hit except with these weapons into their engagement. Blast still cannot shoot into it. No new action this phase. For other shooting, ordinary models choose these weapons or their other guns.'),
+ ('Deadly Demise X','After emergency disembarkation, roll a D6 for the destroyed model. On a 6, each unit within 6" suffers X mortal wounds. Include friends and roll any random amount separately per unit.'),
+ ('Deep Strike','If every model qualifies, an ingress move can place the unit anywhere more than 8" horizontally from every enemy unit, even in enemy deployment. Check mission timing and reserves first.'),
+ ('Devastating Wounds','On a critical wound, end this attack sequence. After ordinary damage, deal mortal wounds equal to Damage. Only one model can be damaged by each such attack. Excess is lost.'),
+ ('Extra Attacks','When fighting, select every weapon with this tag and also one other melee weapon if possible. The extra weapons use their own profiles.')]),
+ ('Feel No Pain to Heavy',[
+ ('Feel No Pain X+','Whenever this model would lose a wound, roll one D6 per wound. Each X+ prevents one loss. A Damage 3 attack can therefore require three rolls after the save.'),
+ ('Fights First','Every model must qualify. Resolve eligible combats in the Fights First step under 12.04. Check the order of selection before moving models.'),
+ ('Firing Deck X','When this Transport shoots in your Shooting phase, choose up to X passengers whose units have not already shot. Borrow one ranged weapon per model, excluding One Shot. The Transport uses them for its attacks. Embarked units cannot shoot again this turn.'),
+ ('Hazardous','After the unit finishes shooting or fighting, roll one D6 per selected Hazardous weapon together. Each 1–2 causes one mortal wound, or three if every model is a Monster or Vehicle. See 06.03.'),
+ ('Heavy','Add 1 to hit in your Shooting phase if your unit is unengaged, was not set up this turn and no model in it moved more than 3" this turn. Check the whole unit.')]),
+ ('Hover to Leader',[
+ ('Hover','When taking to the skies under 21.03, omit the usual 2" reduction to maximum distance. Check the other movement and landing restrictions as normal.'),
+ ('Ignores Cover','The target cannot benefit from cover against this attack, even if another rule such as Stealth would grant it. Other protections still apply.'),
+ ('Indirect Fire','Under 10.07 an unengaged unit that did not Advance may use indirect shooting. These weapons can target unseen units. The target gets cover and hits cannot be re-rolled. Natural 1–5 fails, reduced to 1–3 if stationary with a friendly unit seeing the target. No new action this phase.'),
+ ('Infiltrators','If every model has it, deploy more than 8" horizontally from both the opposing deployment zone and all enemy units. Do not measure only to enemy models.'),
+ ('Lance','Add 1 to wound for attacks with this weapon if the bearer’s unit made a charge move this turn. Declaring a failed charge is insufficient.'),
+ ('Leader','During muster choose a permitted Bodyguard for this Leader. The formation counts as one unit. While Bodyguards survive, use their highest Toughness when targeted. See section 19.')]),
+ ('Lethal Hits to Precision',[
+ ('Lethal Hits','On a critical hit you may automatically wound. Taking this option skips the wound roll, so you cannot score a critical wound with that hit. You can decline and roll instead.'),
+ ('Lone Operative','While unattached, the unit is invisible to enemy models beyond 12" and cannot be targeted by Indirect Fire from beyond that distance. Replace 12" with the printed distance if given.'),
+ ('Melta X','If the target is within half range at target selection, add X to the weapon’s Damage for those attacks. A D6 Damage weapon with Melta 2 deals D6+2 at half range.'),
+ ('One Shot','Each weapon can be selected once per battle. Returning a destroyed bearer does not restore a spent shot. A new unit added to the army has its own allowance.'),
+ ('Pistol','Treat Pistol and Close-quarters identically for every rule. Older profiles can still use this label. See 24.07.'),
+ ('Precision','At the start of Allocation Order the active player can choose one allocation group containing a Character visible to an attacking model. Use that group until these attacks finish or the group is destroyed.')]),
+ ('Psychic to Support',[
+ ('Psychic','For this attack you may ignore any or all BS, WS and hit-roll modifiers. The attack counts as psychic. Wounds lost to a Psychic ability also count as inflicted by a psychic attack.'),
+ ('Rapid Fire X','If within half range at target selection, add X attacks. An A 2 profile with Rapid Fire 1 makes three attacks at half range.'),
+ ('Scouts X','If every model qualifies, in the pre-battle step set the unit up from strategic reserves wholly inside your deployment zone or make a scout move from wholly inside it. A Dedicated Transport wholly inside may move instead if every passenger has Scouts.'),
+ ('Scout move','Use the Scouts distance and normal movement procedure in section 03. Finish more than 8" horizontally from every enemy unit. For mixed 6" and 8" Scouts use 6" unless all share the longer option.'),
+ ('Stealth','Every model must have the ability. The unit then has the benefit of cover against ranged attacks. Ignores Cover can remove that benefit.'),
+ ('Support','Like Leader, select a permitted Bodyguard during muster. Normally a Bodyguard may receive one Leader and one Support. Check the datasheet and app first. Muster has a narrower attachment editor.')]),
+ ('Super-heavy Walker to Twin-linked',[
+ ('Super-heavy Walker','During normal, Advance and Fall Back moves, cross models other than Titanic models and move horizontally through terrain sections up to 4" tall. Before moving, you can grant the models Mobile for the move. If you do, roll one D6 afterwards. A 1 causes Battle-shock.'),
+ ('Sustained Hits X','Each critical hit generates X extra hits. These additional hits are ordinary hits. Roll to wound for them separately from any original hit that automatically wounded.'),
+ ('Torrent','The attack automatically hits. Without a hit roll it cannot roll a critical hit. You still roll to wound.'),
+ ('Twin-linked','You may re-roll the wound roll. You cannot re-roll a die that was already re-rolled.')])]
+ number=0
+ for i,(title,entries) in enumerate(groups):
+  f=Flow(b,'terms'+str(i),title,'Glossary','Core abilities   /   Tap any heading to open the corresponding Core Rules page.')
+  for name,body in entries:
+   number+=1
+   pg=next(p for end,p in [(2,78),(6,79),(10,80),(15,81),(23,82),(27,83),(32,84),(38,85)] if number<=end)
+   f.card(name,body,'24.%02d'%number,CORE+'#page='+str(pg),11.15)
+ assert number==38
+ f.card('Combining two abilities','A critical hit with Lethal Hits and Sustained Hits 1 can give one automatic wound and one extra hit. Roll to wound for that extra hit. Only an actual critical wound triggers Devastating Wounds.','Worked example')
+ f=Flow(b,'keywordtags','Reading unit keywords','Glossary','Core Rules 02.05, 19, 21–23   /   Check faction and mission rules for additional uses.')
+ for name,body in [
+ ('Model, unit and faction','An attached unit has the keywords of its components. Individual models keep their own. A Psyker Leader makes the unit a Psyker target for Anti-Psyker. The other models do not each become Psykers. Singular and plural match.'),
+ ('Character, Epic Hero, Battleline','Character matters for command and Precision. Epic Hero affects copies and enhancements. Battleline changes muster limits. Check whether a detachment grants a keyword and when the grant begins.'),
+ ('Infantry, Mounted, Beasts and Swarm','These labels can govern movement, targeting or transport restrictions. Check terrain and capacity before moving. A named unit, regiment, mark or allegiance matters only when a rule refers to it.'),
+ ('Monster, Vehicle, Walker and Titanic','Check close-quarters shooting and Hazardous. A Walker label alone does not grant Super-heavy Walker. Titanic affects movement and reactions. Check the exact Stratagem target.'),
+ ('Transport and Dedicated Transport','Read capacity, exclusions and how many spaces each model takes. Include attached models. Check who starts aboard. Dedicated Transport matters for Scouts and muster limits.'),
+ ('Smoke, Explosives and Grenades','Check Smokescreen or Explosives in the Core Stratagems. Having a keyword does not waive timing, eligibility, CP, distance or target requirements.')]:f.card(name,body,'Unit tags',CORE,11.2)
+ f=Flow(b,'specialtags','Movement and ability tags','Glossary','Read the model’s actual profile and apply the specific exceptions in your mission.')
+ for name,body in [
+ ('Fly and Flying','For a normal, Advance, Fall Back or charge move, declare taking to the skies before moving. Reduce maximum distance by 2" unless Hover applies. Flying models ignore vertical distance and can pass through models and terrain. Check legal end positions.'),
+ ('Aircraft','Use section 23 for special movement, shooting and engagement rules. Aircraft cannot declare charges. Only Flying units may charge them and their own melee attacks can target only Flying units.'),
+ ('Mobile and Towering','Mobile affects movement through dense terrain. Towering can qualify for Plunging Fire at 12" or less. Against a visible unit with a ground-level model, improve BS by 1 if Towering and in that range or firing from terrain at least 3" high. Apply once.'),
+ ('Aura','Measure from the source and check the required keywords. A source on the battlefield is in range of its own aura but must still qualify. Different auras can apply together. Identical copies apply only once.'),
+ ('Wargear, Faction and Psychic','A wargear ability requires its item. Check army rules for faction ability access. Psyker is a keyword. Psychic marks attacks and abilities. Read caster restrictions on the actual datasheet.'),
+ ('Where to look next','These pages cover the universal entries in section 24. Army-specific names, marks, detachment grants and unit abilities use their own documents. Follow the current official changes if the printed text differs.')]:f.card(name,body,'See sections 21–23',CORE,11.2)
+
 def guide(path):
  r=dict(faction='Muster',title='How to play Warhammer 40,000',faction_id='GUIDE',units=[],palette=('#192838','#8D3827'),disposition='Choose one unlocked by your detachments')
  b=Book(r,ROOT)
@@ -102,7 +175,7 @@ def guide(path):
  p.text(38,260,'MUSTER    /    WARHAMMER 40,000    •    11TH EDITION','Cap',13,HONEY)
  p.text(37,296,'How to play','Title',33,WHITE)
  p.para(38,332,536,'New to the game? Start on page 2 with six paper circles, a 40 mm marker and an inch ruler. Play both sides with the printed dice results. Then use the linked reference pages for your first full game.',14,'Story')
- rows=[('demo','01    Play your first round','Set up six tokens and take both turns'),('keys','02    Read a datasheet','Decode the numbers on a unit'),('melee','03    Try close combat','Charge, fight and strike back'),('build','04    Prepare an army','Points, attachments and equipment'),('turn','05    Play the phases','Both players’ jobs in a round'),('fire','06    Resolve attacks','Wounds, saves and damage'),('deployment','07    Set up a game','Event sequence and reserves'),('victory','08    Keep score','Command points and missions'),('missions','09    Find a mission','All five Force Dispositions'),('checklist','10    Play aids','Turn checklist, planner and score sheet'),('sources','11    Check a rule','Official links and scope')]
+ rows=[('demo','01    Play your first round','Set up six tokens and take both turns'),('keys','02    Read a datasheet','Decode the numbers on a unit'),('melee','03    Try close combat','Charge, fight and strike back'),('build','04    Prepare an army','Points, attachments and equipment'),('turn','05    Play the phases','Both players’ jobs in a round'),('fire','06    Resolve attacks','Wounds, saves and damage'),('deployment','07    Set up a game','Event sequence and reserves'),('victory','08    Keep score','Command points and missions'),('missions','09    Find a mission','All five Force Dispositions'),('checklist','10    Play aids','Turn checklist, planner and score sheet'),('sources','11    Check a rule','Official links and scope'),('terms0','12    Keyword glossary','Core abilities 24.01–24.38 and unit tags')]
  for j,(key,title,desc) in enumerate(rows):
   y=398+28*j
   p.box(38,y,536,27,WHITE if j%2==0 else WHITE2)
@@ -162,5 +235,6 @@ def guide(path):
   if not i%4:p.text(x,682,str(i//4),'Strong',12,b.ink,.5)
  p.text(306,726,'RETURN TO PAGE 2    /    SET UP THE RELAY','Cap',12,b.accent,.5)
  p.jump(38,700,536,35,'demo')
- b.render(path,[('Start','index'),('Phases','turn'),('Attack','fire'),('Setup','deployment'),('Missions','missions'),('Terms','glossary'),('Turn list','checklist'),('Score','score')])
+ keyword_reference(b)
+ b.render(path,[('Start','index'),('Phases','turn'),('Attack','fire'),('Setup','deployment'),('Missions','missions'),('Terms','terms0'),('Turn list','checklist'),('Score','score')])
 if __name__=='__main__':guide(ROOT.parent/'learn.pdf')

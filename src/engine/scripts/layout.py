@@ -79,6 +79,7 @@ class Flow:
         self.n+=1
         suffix='' if self.n==1 else '   /   '+str(self.n).zfill(2)
         self.p=self.b.add(self.dest+('' if self.n==1 else '-'+str(self.n)),self.title+suffix,self.section,self.detail)
+        self.p.flow=True
     def room(self,h):
         if self.p.y+h>734:self.new()
     def card(self,title,s,meta='',link=None,sz=11.75,font='Body'):
@@ -103,14 +104,23 @@ class Flow:
             sec,s=split_text(s,536,730-self.p.y,z,f)
             self.p.y=self.p.para(38,self.p.y,536,sec,z,f,color)+12
             if s:self.new()
-    def table(self,head,rows,widths,z=10.8):
+    def table(self,head,rows,widths,z=10.8,heading=None):
         assert sum(widths)==536
         first=True
+        def measure(row):
+            return max(23,max(height(str(v),w-12,z,'Strong' if j==0 else 'Body') for j,(v,w) in enumerate(zip(row,widths)))+9)
+        if rows:
+            need=23+sum(measure(row) for row in rows[:2])
+            if heading:need+=height(heading,536,11.2,'Strong')+12
+            if need<620:self.room(need)
+            if heading:self.text(heading,11.2,'Strong',self.b.accent)
         for i,row in enumerate(rows):
-            rh=max(23,max(height(str(v),w-12,z,'Strong' if j==0 else 'Body') for j,(v,w) in enumerate(zip(row,widths)))+9)
+            rh=measure(row)
             if rh>580:raise ValueError('Long table cell. Move the details into an accompanying note.')
             if self.p.y+rh+23*first>735:self.new();first=True
             p=self.p
+            if not hasattr(p,'tabular'):p.tabular={}
+            p.tabular[len(p.items)]=(head,row,(1+len(widths))*(2 if first else 1))
             if first:
                 p.box(38,p.y,536,22,self.b.accent);x=38
                 for title,w in zip(head,widths):
@@ -156,6 +166,12 @@ class Book:
         c.restoreState()
     def draw(self,c,item):
         k,*a=item
+        if self.r.get('layout')=='print':
+            if k=='img':return
+            if k=='text':a[5]='#101010'
+            if k=='box' and a[4]:
+                a[4]='#EEEEEE' if a[3]<30 else '#FFFFFF'
+            if k=='para':a[0].style.textColor=color('#161616')
         if k=='text':
             x,y,s,f,z,co,align,w=a
             if w:z=fit(s,f,z,w)
@@ -229,6 +245,60 @@ class Book:
                     if active:frame.box(x+5,746,step-10,2,self.accent)
                     frame.jump(x,750,step,31,d)
                 frame.text(574,770,str(i).zfill(2),'Title',15,self.accent,1,45)
-            for item in frame.items+p.items:self.draw(c,item)
+            if self.r.get('layout')=='phone' and getattr(p,'flow',False) and not any(it[0] in ('field','polygon','circle','target') for it in p.items):
+                self.reading_page(c,p,i,sheets)
+            else:
+                c.setPageSize((612,792))
+                for item in frame.items:self.draw(c,item)
+                c.saveState()
+                for j,item in enumerate(p.items):
+                    if j==2 and hasattr(p,'fit_body'):
+                        c.translate(38,687);c.scale(p.fit_body,p.fit_body);c.translate(-38,-687)
+                    self.draw(c,item)
+                c.restoreState()
             c.showPage()
         c.save()
+
+    def reading_page(self,c,p,num,sheets):
+        # Rewrap prose and turn wide rows into labelled blocks on narrow pages.
+        import html
+        blocks=[]
+        y=18
+        def add(s,size,font='Body',ink=None):
+            nonlocal y
+            if not s:return
+            paragraph,h=par(s,304,size,font,ink or self.ink)
+            blocks.append(('paragraph',paragraph,y,h))
+            y+=h+7
+        add(self.r['faction'].upper()+'   /   '+p.section.upper()+'   ·   '+str(num)+'   /   DRAFT',11,'Cap',self.accent)
+        skip=0
+        for j,it in enumerate(p.items):
+            if j<skip:continue
+            if j in getattr(p,'tabular',{}):
+                head,row,length=p.tabular[j]
+                add(str(row[0]),15,'Strong')
+                add('  ·  '.join(str(k)+' '+str(v) for k,v in zip(head[1:],row[1:])),13)
+                skip=j+length
+            elif it[0]=='text':
+                add(it[3],21 if j==0 else 14,'Strong',self.accent if j else self.ink)
+            elif it[0]=='para':
+                add(html.unescape(it[1].text.replace('<br/>','\n')),14)
+            elif it[0]=='img':
+                blocks.append(('photo',it[1],y,180));y+=190
+            elif it[0]=='jump':
+                blocks.append(('link',it[-1],max(0,y-41),41))
+        page_height=max(540,y+52)
+        c.setPageSize((340,page_height))
+        for kind,data,top,h in blocks:
+            bottom=page_height-top-h
+            if kind=='paragraph':data.drawOn(c,18,bottom)
+            elif kind=='photo':self.photo(c,data,18,792-bottom-h,304,h,.5,.4)
+            elif kind=='link':self.draw(c,('jump',18,792-bottom-h,304,h,data))
+        links=[]
+        if num>1:links.append(('Previous',self.pages[num-2].dest))
+        if not sheets:links.append(('Index','index'))
+        if num<len(self.pages):links.append(('Next',self.pages[num].dest))
+        c.setFont('Strong',14);c.setFillColor(color(self.accent))
+        for i,(title,dest) in enumerate(links):
+            x=18+i*103
+            c.drawString(x,17,title);c.linkRect('',dest,(x,6,x+97,42),thickness=0)

@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Muster Field Manual",
+  "short_name": "Muster",
+  "scope": "./",
+  "start_url": "./?launch=home",
+  "display": "standalone",
+  "theme_color": "#181719",
+  "background_color": "#111214",
+  "icons": [
+    {"src":"./muster-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./muster-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"./muster-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

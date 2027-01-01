@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a change to Muster
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: This request will be public. Leave out invite codes, player details, passkeys and dashboard keys.
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Which part of Muster do you use, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would you like it to work?
+      description: Describe an example and the result you would expect.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where would you use this?
+      multiple: true
+      options: [Android, iPhone or iPad, Desktop browser, Windows download, Mac download]

@@ -4,7 +4,9 @@
 
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
 
-Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. For a shortcut, use **Share → Add to Home Screen** on iPhone or **Menu → Add to Home screen** on Android.
+Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. In Android Chrome choose **Install Muster** or **Menu → Add to Home screen → Install**. In iPhone Safari choose **Share → Add to Home Screen**, then **Open as Web App** if offered. [Installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
+
+Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or opt into usage reporting. Reporting starts off.
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
@@ -71,14 +73,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.4.0
+## Download Muster 3.4.1
 
 Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
 
 - **Windows x64** — open the Muster folder and double-click Muster.exe.
 - **Mac** — choose Apple Silicon or Intel and open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
@@ -233,3 +235,7 @@ Run `python Start.py` from an extracted checkout with Python 3.11 or newer.
 ## Keeping the handbook current
 
 Update the [player handbook](docs/wiki/Home.md) alongside changes to player-facing features. Give new tasks their own pages and link them from Home and the sidebar. Run `python scripts/wiki.py --refresh` after army data changes, then `python scripts/wiki.py` to check navigation and tables. The handbook workflow publishes reviewed pages from main. See [Maintaining the wiki](docs/wiki/Maintaining-the-wiki.md).
+
+## Account extras
+
+**My collection → Save to account** stores a snapshot per army. **Restore from account** lets you review counts before saving locally. On your profile, import a roster JSON from **Rosters → Share file** to record private Battle Honours by unit. Deleting your profile also removes these backups and awards. [Collection transfers](https://github.com/laforgiamatt/muster/wiki/Account-collections) · [Battle Honours](https://github.com/laforgiamatt/muster/wiki/Battle-Honours) · [Optional reporting](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)

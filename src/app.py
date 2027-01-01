@@ -12,6 +12,8 @@ from equipment import equip,attach,compare,gear
 from roster import resolve,warlord_rule
 import checks,collections,tabletop,orders
 db=load()
+for sheet,options in json.loads((E/'references/options.json').read_text()).items():
+ db['cards'][sheet]['options']=options
 arts=json.loads((E/'assets/portraits.json').read_text(encoding='utf8'))
 def sid(i):return str(i).zfill(9)
 stock={
@@ -41,7 +43,7 @@ def copy_cap(i,limit,names):
  return (2 if limit<=1000 else 3)*(2 if double else 1)
 def unit_info(i,num):
  c=card(i)
- return dict(id=i,name=c['name'],owned=num,role=c['role'],rates=rates(i,1),
+ return dict(id=i,name=c['name'],keywords=sorted({k['keyword'] for k in c['keywords'] if k.get('keyword')}),owned=num,role=c['role'],rates=rates(i,1),
              tiers=[rates(i,n) for n in range(1,7)],character=char(i),epic='epic hero' in flags(i),
              caps=[copy_cap(i,n,set()) for n in (1000,2000)],
              extraCopies=[d['name'] for d in orders.menu(db,c['faction_id']) if copy_cap(i,1000,{d['name']})>copy_cap(i,1000,set())],
@@ -231,6 +233,9 @@ def plan(x):
  tabletop.add_event(r,selected,choices,x,rr["units"])
  r["chapters"]=[tabletop.chapter(r)]+orders.guides(r,selected)
  require(not warnings,' '.join(warnings))
+ orders.unit_tactics(r,selected,tabletop.core,flags)
+ r['layout']=x.get('layout') if x.get('layout') in ('phone','print') else 'classic'
+ r['compact']=x.get('compact') is True
  r['formations']=calc['formations']
  require(r['points']<=limit,'Exceeds your requested budget.')
  return r
