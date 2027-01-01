@@ -2,6 +2,12 @@
 
 40K Army Builder
 
+## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
+
+Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. For a shortcut, use **Share → Add to Home Screen** on iPhone or **Menu → Add to Home screen** on Android.
+
+The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
+
 ## Download Muster 3.2.1
 
 Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
