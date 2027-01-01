@@ -193,7 +193,9 @@ lock=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
  def send(self,data,mime='application/json',code=200):
   self.send_response(code);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(data)))
-  if mime=='application/pdf':self.send_header('Content-Disposition','attachment; filename="Field-Manual.pdf"')
+  if mime=='application/pdf':
+   name='Datasheets' if self.path=='/datasheets' else 'Field-Manual'
+   self.send_header('Content-Disposition',f'attachment; filename="{name}.pdf"')
   self.end_headers();self.wfile.write(data)
  def do_GET(self):
   url=self.path.split('?')[0]
@@ -223,10 +225,10 @@ class Handler(BaseHTTPRequestHandler):
    r=plan(json.loads(self.rfile.read(n)))
    if self.path=='/plan':return self.send(json.dumps(r).encode())
    if self.path=='/tts':return self.send(json.dumps(tabletop.export(r,db,resolve),ensure_ascii=False).encode())
-   require(self.path=='/pdf','Unknown action')
+   require(self.path in ('/pdf','/datasheets'),'Unknown action')
    add_checks(r)
    with lock,tempfile.TemporaryDirectory() as tmp:
-    p=Path(tmp)/'manual.pdf';build(r,db,ROOT,p,draft=True);data=p.read_bytes()
+    p=Path(tmp)/'manual.pdf';build(r,db,ROOT,p,draft=True,datasheets=self.path=='/datasheets');data=p.read_bytes()
    self.send(data,'application/pdf')
   except Exception as e:
    if not isinstance(e,ValueError):traceback.print_exc()
