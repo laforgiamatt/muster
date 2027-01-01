@@ -2,14 +2,14 @@ name: Muster mobile
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md']
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: muster-mobile
   cancel-in-progress: false
 jobs:
   build:
@@ -35,5 +35,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Let any default branch publication finish first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..60}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=100" --jq '[.workflow_runs[] | select(.path=="dynamic/pages/pages-build-deployment" and .status!="completed")] | length')
+            if [ "$count" = 0 ]; then exit 0; fi
+            sleep 5
+          done
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
