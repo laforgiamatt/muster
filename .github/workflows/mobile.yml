@@ -1,0 +1,39 @@
+name: Muster mobile
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 mobile/build.py
+      - run: |
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip install playwright
+          /tmp/qa/bin/playwright install chromium
+          python3 -m http.server 8090 --bind 127.0.0.1 --directory dist &
+          /tmp/qa/bin/python mobile/smoke.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

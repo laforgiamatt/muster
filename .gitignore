@@ -3,3 +3,4 @@ __pycache__/
 .last-check.json
 .last-check.tmp
 .muster-env/
+/dist/
