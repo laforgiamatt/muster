@@ -10,12 +10,24 @@ def sources(*args):
 
 app.checks.check = sources
 
+prepared=None
+
 def handle(route, payload):
+    global prepared
     if route == "/gallery":
         return json.dumps(app.gallery())
     if route == "/data":
         return json.dumps(app.public())
-    roster = app.plan(json.loads(payload))
+    if route in ('/pdf','/datasheets') and prepared and prepared[0]==payload:
+        roster=prepared[1]
+        prepared=None
+    else:
+        roster=app.plan(json.loads(payload))
+    if route=='/prepare':
+        from manual import plan_art
+        plan_art(roster,roster,app.ROOT)
+        prepared=(payload,roster)
+        return json.dumps(sorted({v['art']['asset'] for v in roster['units']} | {roster['cover']['asset']}))
     if route == "/plan":
         return json.dumps(roster)
     if route == "/tts":

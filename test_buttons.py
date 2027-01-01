@@ -35,7 +35,10 @@ def check(browser, port, width):
     page.click('#guideClose')
     page.click('#guideOpen')
     page.keyboard.press('Escape')
-    for button in page.locator('.tools button:visible:not(#guideOpen):not(#quit)').all():
+    if page.is_visible('#moreTools'):
+        page.click('#moreTools')
+        assert page.is_visible('#extraTools')
+    for button in page.locator('.tools button:visible:not(#guideOpen):not(#quit):not(#moreTools)').all():
         button.click()
         page.wait_for_selector('dialog[open]')
         print(width, button.inner_text(), page.locator('dialog[open] h2').first.inner_text())

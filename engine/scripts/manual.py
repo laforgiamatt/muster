@@ -1,7 +1,7 @@
 """Build an illustrated, linked field manual or plan its editorial and art pass."""
 from chapters import *
 from roster import load,read,resolve,key
-import argparse, copy, sys, os
+import argparse, copy, sys, os, random
 from collections import defaultdict
 
 def unique(items):return list(dict.fromkeys(s for s in items if s))
@@ -9,9 +9,18 @@ def archive(faction,n):return json.loads((ROOT/'references'/(faction+'-11.json')
 def initials(r):return next(u for u in r['units'] if u['id']==r['warlord'])
 def plan_art(raw,r,base):
     assets=json.loads((ROOT/'assets/portraits.json').read_text())
+    variants=json.loads((ROOT/'assets/variants.json').read_text())
+    remaining={}
+    rng=random.SystemRandom()
     r.setdefault('title','The muster')
     for u in r['units']:
-        if 'art' not in u and u['card']['id'] in assets:u['art']=assets[u['card']['id']]
+        sheet=u.get('sheet_id') or u['card']['id']
+        if 'art' in u or sheet not in assets:continue
+        # Draw without replacement for duplicate squads within this PDF.
+        if not remaining.get(sheet):
+            remaining[sheet]=[assets[sheet],*variants.get(sheet,[])]
+            rng.shuffle(remaining[sheet])
+        u['art']=remaining[sheet].pop()
     if 'cover' not in r and initials(r).get('art'):r['cover']=initials(r)['art']
 def prepare(raw,r,db,warnings,target,base):
     target.mkdir(exist_ok=True,parents=True)
@@ -186,9 +195,12 @@ def unitfile(b,r,u,n,calc,db,sheets=False):
     if u.get('allied'):info.append('Allied')
     f=Flow(b,'u'+str(n),u['name'],'Unit files','    /    '.join(unique(info)))
     p=f.p;p.box(38,110,169,169,b.ink,GOLD);p.img(u.get('art'),39,111,167,167);p.jump(38,110,169,169,link)
-    p.small(222,123,'File '+str(n).zfill(2)+'   /   '+c['name'],352)
+    p.small(222,123,'File '+str(n).zfill(2)+'   /   '+('Field fiction' if u.get('voice') else c['name']),352)
     lore=u.get('lore') or c.get('legend') or u.get('note') or r['faction']
-    frag,more=split_text(lore,350,135,13.3,'Story')
+    if u.get('voice'):
+        frag,more=u['voice'],lore
+    else:
+        frag,more=split_text(lore,350,135,13.3,'Story')
     p.para(222,134,350,frag,13.3,'Story')
     p.y=294
     rows=[];notes=[]
@@ -285,6 +297,9 @@ def aid(b,r,calc):
     if f.n!=1:raise ValueError('Shorten the quick reference')
 def build(raw,db,base,path,draft=False,*,datasheets=False):
     r,ds,calc,choices,warnings=resolve(raw,db);plan_art(raw,r,base)
+    if r.get('series')=='Muster   /   Collection field manual':
+        from voices import write_voices
+        write_voices(r)
     b=Book(r,base,draft)
     missing=[]
     for obj,k,unit in [(r,'cover','cover')]+[(u,'art',u['name']) for u in r['units']]+[(c,'art',c['title']) for c in r.get('story',[])+r.get('chapters',[]) if 'art' in c]:

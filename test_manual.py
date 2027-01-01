@@ -64,3 +64,21 @@ assert len(bot['additions'](old,old,app.db['cards'],'New unit: First\r\nNew unit
 assert app.copy_cap(2566,1000,{'Houndpack Lance'})==4
 assert app.copy_cap(1453,1000,set())==2
 print('Promotion, keyword scope, export and CRLF tests passed')
+
+from manual import plan_art
+from voices import write_voices
+from pathlib import Path
+from copy import deepcopy
+variants=__import__('json').loads(Path('engine/assets/variants.json').read_text())
+for faction,(_,_,_,units) in app.stock.items():
+    for i in units:
+        assets=[app.arts[app.sid(i)],*variants[app.sid(i)]]
+        assert len({(q['asset'],q['cell']) for q in assets})==5
+        assert all((Path('engine/assets')/q['asset']).is_file() for q in assets)
+    raw=app.plan(dict(army=faction,limit=2000))
+    r=app.resolve(raw,app.db)[0]
+    plan_art(raw,r,app.ROOT)
+    write_voices(r)
+    assert all(u['voice'].split('—')[-1].strip() in [v['name'] for v in r['units']] for u in r['units'])
+    assert len({(u['art']['asset'],u['art']['cell']) for u in r['units']})==len(r['units'])
+print('All five factions have illustrated units and roster-specific speakers')
