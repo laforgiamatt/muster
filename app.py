@@ -4,7 +4,10 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 ROOT=Path(__file__).resolve().parent
 E=ROOT/'engine'
 sys.path.insert(0,str(E/'scripts'))
-from manual import build,load
+from catalog import load
+def build(*args,**kwargs):
+ from manual import build as render
+ return render(*args,**kwargs)
 from equipment import equip,attach,compare,gear
 from roster import resolve,warlord_rule
 import checks,collections,tabletop,orders
@@ -42,7 +45,7 @@ def unit_info(i,num):
              tiers=[rates(i,n) for n in range(1,7)],character=char(i),epic='epic hero' in flags(i),
              caps=[copy_cap(i,n,set()) for n in (1000,2000)],
              extraCopies=[d['name'] for d in orders.menu(db,c['faction_id']) if copy_cap(i,1000,{d['name']})>copy_cap(i,1000,set())],
-             mandate=warlord_rule(c),kitCosts={n:[o[2] for o in gear(i,n,c)] for n in rates(i,1)},art=arts.get(sid(i)))
+             mandate=warlord_rule(c),kits={n:gear(i,n,c) for n in rates(i,1)},kitCosts={n:[o[2] for o in gear(i,n,c)] for n in rates(i,1)},art=arts.get(sid(i)))
 
 def name_warlord(r,requested):
  eligible=[]
@@ -62,7 +65,10 @@ def name_warlord(r,requested):
  r['story'][0]['text']=r['story'][0]['text'].replace(r['units'][0]['name'],selected['name'])
 
 def gallery():
- return [dict(name=db['cards'][i]['name'],art=art) for i,art in arts.items() if i in db['cards']]
+ variants=json.loads((E/'assets/variants.json').read_text())
+ return [dict(name=db['cards'][i]['name'],art=art)
+         for n in range(5) for i,original in arts.items() if i in db['cards']
+         for art in [original,*variants.get(i,[])][n:n+1]]
 def public():
  return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[unit_info(i,num) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
 def require(test,msg):

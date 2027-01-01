@@ -1,23 +1,25 @@
 ## Shared game history
 
-Use **Game history** in the toolbar of [Muster on the web](https://laforgiamatt.github.io/muster/) or the 3.3.1 desktop app. One player records each game for the group. No GitHub account is needed.
+Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.4 desktop app. Guests can play without signing in.
 
-### Start or join a group
+### Join or start a playgroup
 
-1. One player selects **Game history → Create group**. Expand **Group connected · Show code** and select **Copy code**. Keep a backup and send it privately to the other players.
-2. Everyone else selects **Game history → Join with code** and pastes the same 32-character code. Repeat on each phone, browser or computer. Pasting a different valid code opens a separate history.
-3. Select **Refresh** to fetch recent results. The **Group** and **Device** labels show which entries everyone can see.
+- **Join with code** accepts seven letters or digits. Older 32-character codes still work. If you only see a prompt for a long code, reload the site or update the desktop app.
+- **Create group** lets you name a group, list players separated by commas and optionally choose an unused seven-character code. Leave the code blank to generate one.
+- **Invite → Copy code** copies your group code. Share it privately. Anyone with it can see the games, add members and report results. Use nicknames. A code is intended for friendly groups and is not proof of identity.
+- Choose **Add player** to add a new nickname. Pick **Invite → Leave group** to switch groups. Save the code first so you can get back in.
 
-### Record a battle
+### Record a game
 
-1. Build your army. To reuse lists, save them under **Rosters**. Use **Score** during play to track VP.
-2. Choose **Record game** from **Score** or **Game history**. Check the date and both scores. Your current valid roster fills in automatically.
-3. Pick a saved opponent roster, or enter their army and units manually. Include counts such as “5 × Rubric Marines”. You can also edit either side to match what actually took the field.
-4. Select **Share with group** to store the result online, or **Save on device** to keep it in this browser. Only the shared option uploads a match. Check the history before retrying a failed connection to avoid duplicates.
-5. Expand a result to see each side’s VP and pieces. To start fresh, use **Score → New game**. Resetting the scorecard leaves recorded games intact.
+1. Use **Score** during play. Select **Record game** from the scorecard or Game history. Have one player record the match.
+2. Check the date, select two different players and confirm the final victory points. Your current army fills in automatically. Pick a saved opposing roster or enter the army and pieces by hand.
+3. **Share with group** stores both nicknames, armies, unit lists, date and VP online. **Save on device** keeps the result in this browser only. Resetting the scorecard leaves saved games intact.
+4. Choose **Refresh** for the latest standings. Expand a game to see the army lists. To correct a result, use the original browser to delete that game and record it again. Clearing browser data removes your device history and the ability to delete your shared entries.
 
-### Privacy and corrections
+The ladder awards 3 points for a win, 1 for a draw and 0 for a loss. Ties use total VP scored minus total VP conceded. Equal records on both metrics share a rank. Games without two named players and device-only results do not count.
 
-The shared database stores a snapshot of the date, both army labels, unit text and final VP, plus record identifiers and access controls. Roster selections include points, models and the Warlord where available. Later edits to a roster do not change old games. Avoid personal details in the fields. Group sharing needs internet access. Device games and saved rosters stay in browser storage.
+### Optional Muster profiles
 
-Treat the group code like a password. Anyone who has it can read and add games. To correct a game, expand it in the original browser, choose **Delete for group** or **Delete game**, and record the corrected result. Clearing browser data loses local games, membership and the ability to delete your shared entries. **Leave group** disconnects this browser without erasing shared history. Keep the code to rejoin.
+Select **Cloud profile** to open [Muster profiles](https://muster-battle-log.aquatickite129.chatgpt.site/profile). Create a profile with your own display name and approve the passkey prompt. Use a synced passkey to sign in on more than one device. Losing the passkey can make the profile inaccessible. No AI login, password or subscription is needed.
+
+Link your invite code and the name you use in that group. Profiles collect up to 100 recent shared results across linked groups. Linking a nickname filters your view and does not claim the name. **Unlink** leaves the shared games in place. **Delete profile** removes your Muster profile, passkey registration and links. Shared matches remain with the group.

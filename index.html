@@ -1,6 +1,6 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Muster • Field Manual Builder</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon id=tabIcon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjZjVjZjdhIiBkPSJNMjkgNCAyMiAxNyAyNyAxOCAyNyA0NiAzMiA2MCAzNiA0NCAzMyAxNyAzOCAxNloiLz4KPHBhdGggZmlsbD0iI2ZmZjBiYyIgZD0iTTIgMTIgMjMgMTggMjMgMjUgNiAyMVpNNSAyNSAyMyAyOSAyMyAzNSAxMCAzM1pNMTAgMzcgMjMgMzkgMjUgNDhaIi8+CjxwYXRoIGZpbGw9IiNlMzQzMmIiIGQ9Ik00MCA3IDQ4IDIwIDQzIDIwIDQzIDI3IDUxIDIwIDQ4IDE3IDYyIDEwIDU5IDI3IDU1IDI0IDQ5IDMxIDU2IDMxIDU2IDI3IDY0IDM3IDUyIDQzIDUzIDM4IDQ1IDM3IDUxIDQ2IDU0IDQzIDU2IDU3IDQyIDUyIDQ2IDUwIDM4IDM5IDM3IDI1WiIvPgo8cGF0aCBmaWxsPSIjMTAwZTEyIiBkPSJNMTYgMzAgMzEgMjIgNDYgMzIgMzIgNDNaIi8+CjxwYXRoIGZpbGw9IiNmZmQzODAiIGQ9Ik0yMCAzMSAzMSAyNiA0MiAzMiAzMiAzOFoiLz4KPHBhdGggZmlsbD0iIzhlMTAwYyIgZD0iTTMxIDI1IDM1IDMyIDMxIDM5IDI4IDMyWiIvPjwvc3ZnPg=="><title>Muster • Field Manual Builder</title>
 <style>
-@font-face{font-family:C;src:url(/Cinzel700n.ttf)}@font-face{font-family:B;src:url(/BarlowCondensed600n.ttf)}@font-face{font-family:S;src:url(/SourceSans3400n.ttf)}
+@font-face{font-display:swap;font-family:C;src:url(/Cinzel700n.ttf)}@font-face{font-display:swap;font-family:B;src:url(/BarlowCondensed600n.ttf)}@font-face{font-display:swap;font-family:S;src:url(/SourceSans3400n.ttf)}
 *{box-sizing:border-box}body{margin:0;color:#ede8db;background:radial-gradient(ellipse at 70% 10%,#282526,transparent 62%),#111214;font:16px S,sans-serif;min-height:100vh;--gold:#ddb979;--muted:#b2ada3;color-scheme:dark}
 header,footer,.row,.item,.tags,button,.brand{display:flex;align-items:center;gap:12px}header,footer,.row{justify-content:space-between}main,header,footer{width:min(1130px,92%);margin:auto}header{height:80px}.brand{font:24px C;letter-spacing:3px}.small,label,button,.stamp,.num{font:15px B;letter-spacing:1.45px;text-transform:uppercase}.brand svg{width:52px;height:44px;fill:var(--gold)}.small,.num{color:var(--gold)}button,input,select{font-family:inherit;border:1px solid #514a40;border-radius:4px;padding:10px 14px;background:#131417;color:inherit;font-size:16px}button{font:15px B;justify-content:center;cursor:pointer;transition:.18s;background:#222225;letter-spacing:1.1px}button:hover,.active{background:#393127;color:var(--gold);border-color:#c59958}button:disabled{opacity:.48;cursor:default}svg{height:19px;width:19px;flex-shrink:0}button svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}header button{background:transparent;border-color:#63543f;color:#ead3a8}
 .hero{border:1px solid #796145;position:relative;isolation:isolate;overflow:hidden;background:#181618;padding:37px 40px;border-radius:6px}.hero:before{content:'';position:absolute;inset:6px;border:1px solid #dabc772f;pointer-events:none}.art{position:absolute;right:0;top:0;width:68%;height:100%;z-index:-2;background-size:cover;background-position:50% 29%}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#181719 8%,#181719fa 32%,#181719c7 45%,transparent 77%),linear-gradient(0deg,#100f12aa,transparent 50%);z-index:-1}.stamp{color:var(--gold);letter-spacing:3px;display:flex;align-items:center;gap:10px}.stamp:before{content:'';width:28px;height:1px;background:var(--gold)}h1,h2,h3{font-family:C;margin:0}h1{font-size:clamp(34px,4.3vw,62px);line-height:1.15;margin:12px 0 6px;letter-spacing:-2px}.hero p{margin:0;font-size:17px;color:#d4cfc6}.hero .seal{position:absolute;right:26px;bottom:17px;font:14px B;letter-spacing:2px;text-shadow:0 1px 4px #000;text-transform:uppercase}
@@ -64,7 +64,8 @@ section{padding:16px}
 </style>
 <header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></header>
 <main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
-<nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button onclick="rosters()">Rosters</button><button onclick="packing()">Packing</button><button onclick="score()">Score</button><button onclick="gameLog()">Game history</button><button onclick="odds()">2D6 odds</button><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button><button hidden id=quit>Quit</button></nav>
+<nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button onclick="rosters()">Rosters</button><button onclick="packing()">Packing</button><button onclick="score()">Score</button><button onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
+<nav class=tools id=extraTools aria-label="More tools"><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="odds()">2D6 odds</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button></nav>
 <div class=grid>
 <section id=setupPanel><div class=title><span class=num>I</span><h2>Army setup</h2></div>
 <div class="mode" role="group" aria-label="List building mode">
@@ -77,8 +78,11 @@ section{padding:16px}
 <div id=picker hidden>
 <div class="row"><label for=pickUnit>Add a unit</label><button id=emptyList class=plain>Start over</button></div>
 <select id=pickUnit></select>
-<div class="row addRow"><select id=pickSize aria-label="Squad size and points"></select><button id=addUnit>+ Add unit</button></div>
-<div class=muted id=available></div>
+<label for=pickSize>Squad size</label><select id=pickSize></select>
+<label for=pickKit>Weapons &amp; equipment</label><select id=pickKit></select>
+<div class=muted id=kitDetail></div>
+<button id=addUnit style="width:100%;margin:10px 0">+ Add unit</button>
+<div class=muted id=available></div><div role=status id=added></div>
 <div id=chosenUnits></div>
 <div id=manualTotal aria-live=polite></div>
 <div id=manualError class=error role=status></div>
@@ -91,7 +95,7 @@ section{padding:16px}
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.3.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a></footer>
+</main><footer><span>Muster 3.4.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -117,7 +121,7 @@ section{padding:16px}
 <div id="guideScroll"><div id="guideSheet"></div><div id="guideText" hidden></div></div>
 <div class="muted">Use the downloaded PDF to fill in worksheets or print the pieces on page 40.</div>
 </dialog>
-<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter individual model counts. Your changes stay in this browser.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><div id=notice class=muted></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
+<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter individual model counts. Your changes stay in this browser.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><details style="margin:12px 0"><summary style="color:#f0ca85;cursor:pointer">Browser tab icon</summary><div id=iconOptions class=toolBtns></div></details><div id=notice class=muted></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
 <dialog id=edit><div class=row><h2 id=ename></h2><button onclick="$('edit').close()" aria-label="Close">×</button></div>
 <p class=muted id=base></p>
 <label for=kit>Equipment package</label><select id=kit></select><p id=gear></p>
@@ -145,6 +149,36 @@ section{padding:16px}
 #invite,#clubKey{font-family:monospace;letter-spacing:2px}
 #gameForm fieldset{margin:14px 0;border:1px solid #796245;min-width:0}#gameForm input,#gameForm textarea,#gameForm select,#clubKey{display:block;width:100%;margin:6px 0 12px;padding:9px;font:16px sans-serif;color:#eee;background:#171719;border:1px solid #78664a;border-radius:4px}#matches details{padding:14px 0;border-bottom:1px solid #534934;overflow-wrap:anywhere}#toolbox summary{cursor:pointer;color:#edca87}
 #toolbox input[type=checkbox]{flex:none;width:19px;height:19px}.toolBtns{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.toolBtns button{flex:auto}.scoregrid{display:grid;grid-template-columns:25px repeat(3,1fr) 8px repeat(3,1fr);gap:4px;text-align:center;align-items:center}.scoregrid input[type=number]{width:100%;padding:3px;text-align:center}.scoregrid input::-webkit-inner-spin-button{appearance:none}.scoregrid input{appearance:textfield}.calc{font:28px C;color:var(--gold);margin:16px 0}#toolError{color:#ffc58f}#toolbox .item button{padding:6px}#quit[hidden]{display:none}#rosterName{margin-top:10px}@media(max-width:520px){#toolbox{padding:14px}.tools button{font-size:13px}.scoregrid{font-size:13px}}
+#moreTools{display:none}
+#extraTools{margin-top:12px}
+#toolbox>.row:first-child{position:sticky;top:-1px;background:#222224;z-index:4;padding:7px 0;gap:10px}
+#toolbox>.row:first-child button{min-width:44px;min-height:44px}
+#toolbox .toolBtns button,#matches button{min-height:44px}
+#toolError:not(:empty){padding:10px 0}
+.profileLink{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#edca87;text-decoration:none;padding:10px 0 14px;border-bottom:1px solid #514630}
+#kitDetail{padding:8px 0;overflow-wrap:anywhere}
+#added{font-size:15px;color:var(--gold);margin:7px 0}
+#added:empty{display:none}
+#picker select,#toolbox select{min-width:0;max-width:100%}
+#toolbox #body{overflow-wrap:anywhere}
+@media(min-width:801px) and (max-width:1150px){nav.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav.tools button{white-space:normal}}
+@media(max-width:800px){
+ #moreTools{display:block}
+ #extraTools:not(.expanded){display:none}
+ nav.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ nav.tools button{min-height:44px;white-space:normal;line-height:1.15;padding:5px}
+ #extraTools button:last-child{grid-column:span 2}
+ .hero{padding:17px 14px 64px}.hero p{display:none}
+ .stamp{font-size:11px;letter-spacing:1px}
+ .hero h1{font-size:clamp(25px,7.5vw,34px);margin-bottom:0}
+ #gallery{left:12px;right:12px;bottom:9px}
+ #toolbox{padding:10px 14px 16px}
+ #toolbox input,#toolbox textarea,select{font-size:16px}
+ #toolbox .item{flex-wrap:wrap}
+ #toolbox .item span{flex-basis:50%}
+ #toolbox .scoregrid{grid-template-columns:22px repeat(3,minmax(0,1fr)) 2px repeat(3,minmax(0,1fr))}
+ #toolbox .scoregrid input{min-width:0;padding:1px}
+}
 </style>
 <dialog id=toolbox><div class=row><h2 id=toolTitle></h2><button onclick="$('toolbox').close()" aria-label="Close tools">×</button></div><div id=body></div><div id=toolError role=status></div></dialog>
 <script>
@@ -152,6 +186,26 @@ const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pin='<s
 let prev="",db,army,pins=[],seed=0,version=0,busy=false,valid=false,storage=JSON.parse(localStorage.musterV1||'{}')
 const cur=()=>db[army],physical=(u,f=army)=>storage[f]?.[u.id]??u.owned,owned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:storage.QT||{},auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
 function thumb(u){let {asset,grid:[w,h],cell}=u.art;return '<div class="thumb" style="background-image:url(/'+asset+');background-size:'+w*100+'% '+h*100+'%;background-position:'+(cell%w)*100/(w-1)+'% '+Math.floor(cell/w)*100/Math.max(1,h-1)+'%"></div>'}
+$('moreTools').onclick=()=>{
+ const on=$('extraTools').classList.toggle('expanded')
+ $('moreTools').setAttribute('aria-expanded',on)
+ $('moreTools').textContent=on?'Fewer tools −':'More tools +'
+}
+const favicons=['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjZjVjZjdhIiBkPSJNMjkgNCAyMiAxNyAyNyAxOCAyNyA0NiAzMiA2MCAzNiA0NCAzMyAxNyAzOCAxNloiLz4KPHBhdGggZmlsbD0iI2ZmZjBiYyIgZD0iTTIgMTIgMjMgMTggMjMgMjUgNiAyMVpNNSAyNSAyMyAyOSAyMyAzNSAxMCAzM1pNMTAgMzcgMjMgMzkgMjUgNDhaIi8+CjxwYXRoIGZpbGw9IiNlMzQzMmIiIGQ9Ik00MCA3IDQ4IDIwIDQzIDIwIDQzIDI3IDUxIDIwIDQ4IDE3IDYyIDEwIDU5IDI3IDU1IDI0IDQ5IDMxIDU2IDMxIDU2IDI3IDY0IDM3IDUyIDQzIDUzIDM4IDQ1IDM3IDUxIDQ2IDU0IDQzIDU2IDU3IDQyIDUyIDQ2IDUwIDM4IDM5IDM3IDI1WiIvPgo8cGF0aCBmaWxsPSIjMTAwZTEyIiBkPSJNMTYgMzAgMzEgMjIgNDYgMzIgMzIgNDNaIi8+CjxwYXRoIGZpbGw9IiNmZmQzODAiIGQ9Ik0yMCAzMSAzMSAyNiA0MiAzMiAzMiAzOFoiLz4KPHBhdGggZmlsbD0iIzhlMTAwYyIgZD0iTTMxIDI1IDM1IDMyIDMxIDM5IDI4IDMyWiIvPjwvc3ZnPg==', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjNzA0MjFkIiBkPSJNNyAxMEwzMSAyNCA1NyA5IDU0IDQ2IDMyIDYxIDEwIDQ2WiIvPgo8cGF0aCBkPSJNMTUgMTAgMjYgNiAzMiAzIDM4IDYgNDkgMTAgMzIgMjNaIi8+CjxwYXRoIGZpbGw9IiNmZmYyYzUiIGQ9Ik0zIDYgMzEgMjYgMzIgNTYgMjUgNTAgMjMgMzQgMTQgMjkgMTYgNDMgOSA0MFoiLz4KPHBhdGggZD0iTTYxIDYgMzMgMjYgMzIgNTYgMzkgNTAgNDEgMzQgNTAgMjkgNDggNDMgNTUgNDBaIi8+CjxwYXRoIGZpbGw9IiMxMzBlMTEiIGQ9Ik05IDIwIDI2IDI5IDI2IDM3IDExIDMxWk01NSAyMCAzOCAyOSAzOCAzNyA1MyAzMVoiLz4KPHBhdGggZmlsbD0iI2ZmNDQyNiIgZD0iTTEyIDI0IDI0IDMxIDI0IDM0IDEzIDI5Wk01MiAyNCA0MCAzMSA0MCAzNCA1MSAyOVoiLz4KPHBhdGggZmlsbD0iI2ZmZmFlMSIgZD0iTTMyIDQgMzUgMTIgMzIgMTkgMjkgMTJaIi8+PC9zdmc+', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjOWE2NzMzIiBkPSJNNCAxMFEyMCA3IDMyIDE1UTQ0IDcgNjAgMTBWNTJRNDQgNDggMzIgNTZRMTggNDggNCA1MloiLz4KPHBhdGggZmlsbD0iI2ZmZTFhNSIgZD0iTTUgNlExOCA1IDI5IDEyVjQ2UTE3IDM5IDUgNDJaTTU5IDZRNDYgNSAzNSAxMlY0NlE0NyAzOSA1OSA0MloiLz4KPHBhdGggZmlsbD0iIzQ3MzAyYyIgZD0iTTEwIDEzIDI1IDE4VjI5TDEwIDI0Wk00MCAxOCA1NCAxM1YyNEw0MCAyOVoiLz4KPHBhdGggZmlsbD0iI2ZmZGU5NSIgZD0iTTEwIDE2IDIwIDIwIDE3IDIyIDEwIDIwWk01NCAxNiA0NCAyMCA0NyAyMiA1NCAyMFoiLz4KPHBhdGggZmlsbD0iI2QyMjIyNyIgZD0iTTI1IDQyIDM5IDQyIDQyIDYzIDMyIDU4IDIzIDYzWiIvPgo8cGF0aCBmaWxsPSIjODcxMzI0IiBzdHJva2U9IiNmZjY5NDAiIHN0cm9rZS13aWR0aD0iMyIgZD0iTTMyIDI2IDQyIDI5IDQ2IDM5IDQyIDQ4IDMyIDUyIDIyIDQ4IDE4IDM5IDIyIDI5WiIvPgo8cGF0aCBmaWxsPSIjZmZlMGEyIiBkPSJNMzIgMzAgMzUgMzYgNDEgMzkgMzUgNDIgMzIgNDggMjkgNDIgMjMgMzkgMjkgMzZaIi8+PC9zdmc+']
+function tabStyle(i){
+ $('tabIcon').href=favicons[i]||favicons[0]
+ for(const [n,b] of [...$('iconOptions').children].entries()){
+  b.setAttribute('aria-pressed',n===i)
+  b.style.borderColor=n===i?'#ffd179':''
+ }
+}
+favicons.forEach((src,i)=>{
+ const b=document.createElement('button'),img=new Image()
+ img.src=src;img.width=28;img.height=28;img.alt=''
+ b.append(img,['Schism','Vigil','Oathbound'][i]);b.onclick=()=>{tabStyle(i);localStorage.setItem('muster.icon',String(i))}
+ $('iconOptions').append(b)
+})
+tabStyle(Number(localStorage.getItem('muster.icon')||0))
 let manual=false,warlordSlot='',previousAuto=true
 let slides=[],slide=0,artToken=0
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -205,6 +259,7 @@ function showMode(){
  $('clear').textContent=manual?'Reset equipment & attachments':'Clear roster & equipment locks'
 }
 function switchMode(on){
+ $('added').textContent=''
  if(on===manual)return
  if(manual && Object.keys(edits).length && !confirm('Switch to automatic building? Save your list in Rosters first if you want to keep it.'))return
  if(on)previousAuto=$('auto').checked
@@ -216,6 +271,7 @@ $('manualMode').onclick=()=>switchMode(true)
 $('generateMode').onclick=()=>switchMode(false)
 $('jumpRoster').onclick=()=>$('rosterPanel').scrollIntoView()
 $('emptyList').onclick=()=>{
+ $('added').textContent=''
  if(Object.keys(edits).length&&!confirm('Remove all units from this list?'))return
  edits={};warlordSlot='';$('ally').value='0';update()
 }
@@ -235,16 +291,33 @@ function drawSizes(){
  const {sizes,left,capped}=sizesFor(u)
  formOptions($('pickSize'),sizes.length?sizes.map(([n,c])=>[n,n+(+n===1?' model':' models')+' · '+c+' pts']):[['','Unavailable']])
  $('addUnit').disabled=$('pickSize').disabled=!sizes.length
+ drawKits()
  $('available').textContent=left+' of '+owned(u)+' models left'+(capped?' · Unit limit reached':'')+(u.mandate==='required'?' · Must be Warlord':u.character?' · Character':'')
 }
+function drawKits(){
+ const u=unit(+$('pickUnit').value),kits=u.kits[$('pickSize').value]||[]
+ formOptions($('pickKit'),kits.length?kits.map(([label,,cost],i)=>[i,label+(cost?' +'+cost+' pts':'')]):[['','Unavailable']])
+ $('pickKit').disabled=kits.length<2
+ previewKit()
+}
+function previewKit(){
+ const u=unit(+$('pickUnit').value),size=$('pickSize').value
+ const kit=u.kits[size]?.[+$('pickKit').value]
+ $('kitDetail').textContent=kit?kit[1]:''
+ $('addUnit').textContent=kit?'+ Add unit · '+(u.tiers[slotRows(u.id).length][size]+kit[2])+' pts':'+ Add unit'
+}
+$('pickSize').onchange=drawKits
+$('pickKit').onchange=previewKit
 $('pickUnit').onchange=drawSizes
 $('addUnit').onclick=()=>{
  const u=unit(+$('pickUnit').value),{sizes,number}=sizesFor(u)
  if(!sizes.some(([n])=>n===$('pickSize').value))return
- edits[u.id+'-'+number]={size:+$('pickSize').value}
+ $('added').textContent='Added '+$('pickSize').value+' × '+u.name
+ edits[u.id+'-'+number]={size:+$('pickSize').value,kit:+$('pickKit').value}
  update()
 }
 function removeSlot(slot){
+ $('added').textContent=''
  const [id,n]=slot.split('-').map(Number)
  const shift=s=>{
   if(s===slot)return ''
@@ -279,7 +352,7 @@ function drawPicker(){
   const cost=u.tiers[n-1][a.size]+(u.kitCosts[a.size]?.[a.kit]||0)+Number(e?.cost||0)
   sum+=cost
   const row=document.createElement('div'),name=document.createElement('span'),price=document.createElement('span'),del=document.createElement('button')
-  price.dataset.slot=slot;row.className='row';name.textContent=a.size+' × '+u.name;price.textContent=cost+' pts'
+  price.dataset.slot=slot;row.className='row';name.textContent=a.size+' × '+u.name+(a.kit?' · '+u.kits[a.size][a.kit][0]:'');price.textContent=cost+' pts'
   del.textContent='×';del.setAttribute('aria-label','Remove '+u.name+' '+n)
   del.onclick=()=>removeSlot(slot);row.append(name,price,del);box.append(row)
  }
@@ -299,7 +372,7 @@ function showLord(r){
  $('lordPanel').hidden=false
 }
 $('lordChoice').onchange=()=>{warlordSlot=$('lordChoice').value;update()}
-function selectArmy(skip=false){fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
+function selectArmy(skip=false){$('added').textContent='';fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
  army=$('army').value;detachments=[...cur().defaults];pins=[];edits={};$('exportText').value='';seed=0;$('seal').textContent=cur().name
  $('dispo').replaceChildren();$('enemy').replaceChildren()
  $('allies').hidden=army!=='CSM'
@@ -491,6 +564,7 @@ const cachePut=(k,v)=>localStorage.setItem('muster.'+k,JSON.stringify(v))
 function showTool(title,markup){
  $('toolTitle').textContent=title;$('body').innerHTML=markup;$('toolError').textContent=''
  if(!$('toolbox').open)$('toolbox').showModal()
+ $('toolbox').scrollTop=0
 }
 function saveFile(name,txt,type='application/json'){
  let a=document.createElement('a')
@@ -599,7 +673,10 @@ function recordGame(){
     cachePut('delete.'+id,secret)
     if(!(await clubRequest(code,'add',{...game,secret})).saved)throw Error('Could not confirm save.')
    }else cachePut('games',[game,...cacheGet('games',[])])
-   if(form.isConnected)gameLog()
+   if(form.isConnected){
+    gameLog()
+    $('matches').before(Object.assign(document.createElement('p'),{textContent:shared?'Game shared with '+group.name+'.':'Game saved on this device.',role:'status'}))
+   }
   }catch(e){if(form.isConnected)$('toolError').textContent='Save unconfirmed. Retry here. '+e.message}
   finally{buttons.forEach(b=>b.disabled=false)}
  }
@@ -656,7 +733,7 @@ function groupForm(mode){
 }
 async function gameLog(reveal=false){
  const code=cacheGet('club','')
- showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div>'+
+ showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create ↗</span></a>'+
  (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep this code private. Anyone with it can read games and add results.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
  '<div class=league><h3>Play with friends</h3><p>Join your group to compare standings and share battles.</p><div class=toolBtns><button id=joinGroup>Join with code</button><button id=createGroup>Create group</button></div></div>')+
  '<h3>Recent games</h3><div id=clubStatus role=status></div><div id=matches></div>')
@@ -676,7 +753,7 @@ async function gameLog(reveal=false){
  function render(remote){
   list.replaceChildren()
   let games=[...remote.map(g=>({...g,shared:true})),...local].sort((x,y)=>y.date.localeCompare(x.date))
-  if(!games.length)list.textContent='No games to display.'
+  if(!games.length)list.textContent='No games yet. Choose Record game to log the first battle.'
   for(const g of games){
    const card=document.createElement('details'),heading=document.createElement('summary')
    heading.textContent=g.date+' · '+(g.shared?'Group':'Device')+' · '+(g.a.player||g.a.army)+'  '+g.a.vp+' – '+g.b.vp+'  '+(g.b.player||g.b.army)+(g.a.vp===g.b.vp?' · Draw':'')

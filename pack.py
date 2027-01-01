@@ -7,7 +7,7 @@ if reader['sha256']!=hashlib.sha256((base/'learn.pdf').read_bytes()).hexdigest()
 ):
  raise RuntimeError('Run python build_reader.py to refresh the in-app guide before packaging.')
 files=['learn.pdf','orders.py','tabletop.py','app.py','equipment.py','checks.py','Start.py','README.md','sources.json','index.html','verify.py','engine/requirements.txt']
-files+=['engine/scripts/'+n+'.py' for n in ('learn','manual','layout','chapters','muster','roster','catalog')]
+files+=['engine/scripts/'+n+'.py' for n in ('learn','manual','layout','chapters','muster','roster','catalog','voices')]
 files+=[str(p.relative_to(base)) for p in (base/'engine/references').glob('*.json')]
 files+=[str(p.relative_to(base)) for p in (base/'engine/assets').rglob('*') if p.is_file()]
 path=Path(sys.argv[1])

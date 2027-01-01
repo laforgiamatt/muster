@@ -1,6 +1,8 @@
 ## Build Your Own List
 
-Choose **Build Your Own List**, an army and a points limit. Select each unit and squad size, then choose **Add unit**. The points display tracks what you picked. Add an eligible Character to unlock the full roster. Configure gear and attachments, choose your detachments, then save or export as usual. **Auto build** can still fill a budget for you.
+Choose **Build Your Own List**, an army and a points limit. Choose a unit, squad size and **Weapons & equipment** package. Check the equipped price and select **Add unit**. The points display tracks what you picked. Add an eligible Character to unlock the full roster. Configure gear and attachments, choose your detachments, then save or export as usual. **Auto build** can still fill a budget for you.
+
+On phones, **More tools** opens rules, comparison, calculators and Tabletop Simulator export. Each new PDF draws one of five illustrations for each supported unit and includes a short in-character remark labelled Field fiction. Saved PDFs keep the same art and text.
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 

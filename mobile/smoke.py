@@ -21,8 +21,21 @@ with sync_playwright() as pw:
         page.tap('#datasheets')
     assert sheets.value.suggested_filename.endswith('Datasheets.pdf')
     assert sheets.value.path().read_bytes().startswith(b'%PDF-')
-    assert sheets.value.path().stat().st_size < pdf.value.path().stat().st_size
+    # Image choices differ between exports. Compare page counts, not byte sizes.
+    import re
+    def pages(path):
+        return len(re.findall(rb'/Type\s*/Page\b',path.read_bytes()))
+    assert 0 < pages(sheets.value.path()) < pages(pdf.value.path())
     page.tap('#manualMode')
+    page.select_option('#army','GK')
+    for i in ['374','389']:
+        page.select_option('#pickUnit',i)
+        if i=='389':
+            page.select_option('#pickKit','2')
+        page.tap('#addUnit')
+        page.wait_for_function('valid')
+    assert page.evaluate("current.units.find(u=>u.slot==='389-1').gearPts===15")
+    page.select_option('#army','AC')
     for i, points in [(2518,165),(1453,345),(1453,525),(1446,805)]:
         page.select_option('#pickUnit',str(i))
         page.tap('#addUnit')
