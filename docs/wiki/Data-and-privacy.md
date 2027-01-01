@@ -4,7 +4,7 @@
 
 | Item | Storage | How to move it |
 | --- | --- | --- |
-| Model counts | Browser | Export a CSV for each army in **My collection**. |
+| Model counts | Browser and optional account snapshot | Export a CSV for each army in **My collection**. |
 | Saved army | Browser | Use **Rosters → Share file** and **Open file**. |
 | PDF worksheets | Downloaded file | Save a copy in a form-capable reader and transfer that file. |
 | Scorecard, checklists, local games | Browser | Keep the original browser. Save important details separately before clearing it. |
@@ -22,3 +22,7 @@ Anyone holding a group code can read its shared battles and submit results. Use 
 ---
 
 Related guide · [Global profiles and passkeys](Global-profiles.md) · [All topics](Home.md)
+
+## Account extras
+
+**My collection → Save to account** stores a snapshot per army. **Restore from account** lets you review counts before saving locally. On your profile, import a roster JSON from **Rosters → Share file** to record private Battle Honours by unit. Deleting your profile also removes these backups and awards. [Collection transfers](https://github.com/laforgiamatt/muster/wiki/Account-collections) · [Battle Honours](https://github.com/laforgiamatt/muster/wiki/Battle-Honours) · [Optional reporting](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)

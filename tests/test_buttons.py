@@ -23,7 +23,7 @@ def check(browser, port, width):
     page.click('#guideMode')
     assert 'take the relay' in page.inner_text('#guideText').lower()
     page.click('#guideMode')
-    for i in range(40):
+    for i in range(page.locator('#guidePages option').count()):
         page.select_option('#guidePages',index=i)
         page.wait_for_function("document.querySelector('#guideSheet img').naturalWidth===1224")
         assert not page.inner_text('#guideError')

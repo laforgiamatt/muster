@@ -46,3 +46,14 @@
 - [Rules sources and limitations](Rules-and-collection.md)
 - [Contributing](Contributing.md)
 - [Maintaining the wiki](Maintaining-the-wiki.md)
+
+## Mobile, roster tools and accounts
+
+- [Install and update Muster](Mobile-shortcuts.md)
+- [Transfer a collection](Account-collections.md)
+- [Record Battle Honours](Battle-Honours.md)
+- [Control usage reporting](Usage-reporting.md)
+- [Check a unit’s Stratagems](Stratagems.md)
+- [Share images and keep private notes](Roster-images-and-notes.md)
+- [Look up a keyword](Keyword-glossary.md)
+- [Choose a PDF layout](PDF-layouts.md)

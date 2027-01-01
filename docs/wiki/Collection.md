@@ -21,3 +21,7 @@ Other builds do not reserve models. Before bringing two lists to one table, comp
 ---
 
 Related guide · [Building armies](Building-armies.md) · [All topics](Home.md)
+
+## Account extras
+
+**My collection → Save to account** stores a snapshot per army. **Restore from account** lets you review counts before saving locally. On your profile, import a roster JSON from **Rosters → Share file** to record private Battle Honours by unit. Deleting your profile also removes these backups and awards. [Collection transfers](https://github.com/laforgiamatt/muster/wiki/Account-collections) · [Battle Honours](https://github.com/laforgiamatt/muster/wiki/Battle-Honours) · [Optional reporting](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)

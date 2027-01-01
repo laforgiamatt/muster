@@ -66,4 +66,43 @@ s=s.replace('Check again','Reload source links').replace('Refresh unavailable','
 s=s.replace('Checks published file contents against the 30 December 2026 snapshot on opening and before PDF export. Results are cached for one hour.', 'On mobile, open the official sources below to check for updates. The app uses a bundled snapshot.')
 s=s.replace('<nav class=tools>', '<p id="boot" role="status"></p><nav class=tools>')
 s=s.replace('<script>', '<script>\nconst starter='+starter+';const presetsByArmy='+json.dumps(data_files)+';\n'+(repo/'mobile/client.js').read_text()+'\n',1)
+
+# Scope installation to this repository on a shared github.io origin.
+for path in (repo/'mobile').glob('muster*'):
+    if path.suffix in ('.png','.webmanifest'):
+        shutil.copy(path,out/path.name)
+s=s.replace('<title>', '''<link rel="manifest" href="./muster.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./muster-180.png">
+<meta name="apple-mobile-web-app-title" content="Muster">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#181719"><title>''')
+s=s.replace('</header>', '''</header>
+<aside id="versionBar" hidden role="status" style="margin:0 auto 1rem;padding:14px;background:#302719;width:min(1130px,92%);border:1px solid #a38752;border-radius:6px">
+<strong>New version available</strong>
+<p id="versionNote">Save any unfinished list in Rosters before reloading. Saved lists and game history stay on this device.</p>
+<button id="applyVersion">Update now</button> <button id="laterVersion">Later</button></aside>''')
+s=s.replace('</footer>', '''</footer><div style="width:min(1130px,92%);margin:0 auto 32px">
+<button id="installApp" hidden>Install Muster</button>
+<div id="installHelp" hidden><p><b>Android</b> · Open this site directly in Chrome. Choose ⋮ → Add to Home screen → Install. If only a shortcut appears, refresh once and check that Muster is not already installed.</p>
+<p><b>iPhone or iPad</b> · In Safari, choose Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p></div>
+<button id="checkVersion">Check for updates</button> <span id="versionStatus" role="status"></span>
+<a style="color:#edca87" href="https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts">Phone setup</a></div>''')
+update=(repo/'mobile/updates.js').read_text()
+# Hash decompressed entries in a stable order to ignore checkout timestamps.
+sw=(repo/'mobile/sw.js').read_text()
+digest=hashlib.sha256((s+update+sw).encode())
+for name in ('engine.zip','print-fonts.zip'):
+    with zipfile.ZipFile(out/name) as archive:
+        for entry in sorted(archive.namelist()):
+            digest.update(entry.encode())
+            digest.update(archive.read(entry))
+for name in ('worker.js','muster.webmanifest','status.json','guide.json'):
+    digest.update((out/name).read_bytes())
+build=digest.hexdigest()[:16]
+worker=(out/'worker.js').read_text().replace('?v=340b','?v='+build).replace("bytes('print-fonts.zip')",f"bytes('print-fonts.zip?v={build}')")
+(out/'worker.js').write_text(worker)
+s=s.replace('./worker.js?v=340b','./worker.js?v='+build)
+s=s.replace('</html>','<script>'+update.replace('BUILD_ID',build)+'</script></html>')
+(out/'sw.js').write_text(sw.replace('BUILD_ID',build))
+(out/'version.json').write_text(json.dumps(dict(build=build)))
 (out/'index.html').write_text(s)
