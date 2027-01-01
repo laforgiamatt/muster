@@ -8,6 +8,13 @@ with sync_playwright() as pw:
     workers=[]
     page.on('worker',lambda worker: workers.append(worker.url))
     page.goto('http://127.0.0.1:8090/')
+    page.tap('#moreTools')
+    page.tap('#accountTools')
+    page.tap('#showLink')
+    assert page.is_visible('#linkHelp')
+    assert page.locator('#toolbox .profileLink').get_attribute('href').endswith('/profile')
+    page.keyboard.press('Escape')
+    page.tap('#moreTools')
     page.tap('#guideOpen')
     page.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
     page.tap('#guideClose')
@@ -70,6 +77,13 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Cancel').tap()
     page.route('**/games', lambda route: route.fulfill(json={'games':[], 'name':'League', 'members':['One','Two']}))
     page.evaluate("localStorage.setItem('muster.club',JSON.stringify('EXAMPLE'))")
+    page.evaluate("gameLog()")
+    page.wait_for_selector('#standings table')
+    page.get_by_role('button',name='Link existing player').tap()
+    assert 'One' in page.inner_text('#memberList')
+    assert page.get_attribute('#profileInvite','type')=='password'
+    page.tap('#profileReveal')
+    assert page.input_value('#profileInvite')=='EXAMPLE'
     page.evaluate("gameLog()")
     page.tap('#record')
     page.fill('#force1','Test army')
