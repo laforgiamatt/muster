@@ -27,7 +27,7 @@ def additions(old, new, cards, text):
     for i in sorted(new-old):
         name = cards.get(str(i).zfill(9), {}).get('name', f'Datasheet {i}')
         units[key(name)] = name
-    for name in re.findall(r'(?im)^\s*new unit:[ \t]*([^\r\n]{1,100})$', re.sub('<!--.*?-->', '', text, flags=re.S)):
+    for name in re.findall(r'(?im)^\s*new unit:[ \t]*([^\r\n]{1,100})$', re.sub('<!--.*?-->', '', text.replace('\r\n','\n'), flags=re.S)):
         name = re.sub(r"[^\w ’'()–-]", '', name).strip()
         if key(name) and key(name) not in known:
             units.setdefault(key(name), name)
@@ -56,8 +56,25 @@ def api(path, payload=None):
 
 
 def main():
-    number = int(json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['number'])
+    event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+    if 'workflow_run' in event:
+        run = event['workflow_run']
+        if run['event'] != 'pull_request' or run['conclusion'] != 'success':
+            return
+        sha = run['head_sha']
+        if not re.fullmatch('[0-9a-f]{40}',sha):
+            raise ValueError('Invalid event SHA')
+        for pr in api(f'commits/{sha}/pulls'):
+            if pr['head']['sha']==sha and pr['state']=='open':
+                compare(pr['number'])
+    else:
+        compare(int(event['inputs']['number']))
+
+
+def compare(number):
     pr = api(f'pulls/{number}')
+    if pr['base']['ref']!='main':
+        return
     sha = pr['head']['sha']
     if not re.fullmatch('[0-9a-f]{40}',sha):
         raise ValueError('Invalid SHA')

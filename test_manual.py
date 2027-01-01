@@ -33,3 +33,34 @@ body=bot['extend']('',units).replace('[ ]','[x]')
 assert bot['extend'](body,units)==body
 assert not bot['additions'](old,old,app.db['cards'],'')
 print('intake OK')
+
+# A promotion already in use must survive adding earlier-sorted War Dogs.
+dogs={s:dict(size=1) for s in ['2564-1','2564-2','2566-1','2566-2']}
+for new in (False,True):
+    if new:
+        dogs['2562-1']=dict(size=1)
+    r=app.plan(dict(army='QT',manual=True,limit=2000,edits=dogs,
+                    warlordSlot='2566-1',detachments=['Houndpack Lance']))
+    assert len(r['warlordOptions'])==3
+    assert next(u for u in r['units'] if u['id']==r['warlord'])['slot']=='2566-1'
+
+def warlord_keywords(u):
+    return [a for a in u['card']['keywords'] if a.get('keyword')=='Warlord']
+
+r=app.plan(dict(army='CSM',limit=1000,manual=True,warlordSlot='929-2',
+                edits={'929-1':dict(size=1),'929-2':dict(size=1)}))
+first,second=app.resolve(r,app.db)[0]['units']
+assert not warlord_keywords(first) and len(warlord_keywords(second))==1
+assert not warlord_keywords(dict(card=app.card(929)))
+bags=app.tabletop.export(r,app.db,app.resolve)['ObjectStates'][0]['ContainedObjects']
+assert 'Warlord • #2 Chaos Lord' in bags[0]['Description']
+for bag in bags[1:3]:
+    assert ['Warlord' in obj['Nickname'] for obj in bag['ContainedObjects']]==[False,True]
+
+for i,size,model in [(936,3,'DARK APOSTLE ONLY'),(928,2,'FABIUS BILE ONLY')]:
+    r=app.plan(dict(army='CSM',manual=True,limit=1000,edits={f'{i}-1':dict(size=size)}))
+    assert warlord_keywords(app.resolve(r,app.db)[0]['units'][0])[0]['model']==model
+assert len(bot['additions'](old,old,app.db['cards'],'New unit: First\r\nNew unit: Second\r\n'))==2
+assert app.copy_cap(2566,1000,{'Houndpack Lance'})==4
+assert app.copy_cap(1453,1000,set())==2
+print('Promotion, keyword scope, export and CRLF tests passed')

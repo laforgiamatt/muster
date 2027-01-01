@@ -11,6 +11,8 @@ def sources(*args):
 app.checks.check = sources
 
 def handle(route, payload):
+    if route == "/gallery":
+        return json.dumps(app.gallery())
     if route == "/data":
         return json.dumps(app.public())
     roster = app.plan(json.loads(payload))

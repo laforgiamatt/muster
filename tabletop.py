@@ -50,10 +50,13 @@ def export(r,db,resolve):
  def caption(u):return '#'+u['id']+' '+u['name']
  def rule(q):return q['name']+'\n'+html.unescape(re.sub('<[^>]*>','',q['text']))
  title=r['faction']+' • '+str(r['points'])+' pts • '+r['disposition']
- lines=[title,r['format'],'Collection draft • Confirm points and loadouts before play.',*r['unlock'],'Warlord • '+next(u['name'] for u in us if u['id']==r['warlord']),*[d['name']+' • '+str(d['dp'])+' DP' for d in ds]]
+ lines=[title,r['format'],'Collection draft • Confirm points and loadouts before play.',*r['unlock'],'Warlord • '+next(caption(u) for u in us if u['id']==r['warlord']),*[d['name']+' • '+str(d['dp'])+' DP' for d in ds]]
  units=[];army={};tokens=[]
  for u in us:
   c=u['card'];name=caption(u);label=name+' • '+str(u['models'])+(' model • ' if u['models']==1 else ' models • ')+str(u['total'])+' pts'
+  if u['id']==r['warlord']:
+   name+=' • Warlord'
+   label+=' • Warlord'
   if u.get('joins'):label+=' • Leads #'+u['joins']
   if u.get('allied'):label+=' • Dreadblade'
   lines.append(label+'\n'+' / '.join(u['gear'])+('\n'+u['enhancement']['name'] if 'enhancement' in u else ''))

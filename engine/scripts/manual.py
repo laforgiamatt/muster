@@ -91,7 +91,7 @@ def muster(b,r,calc):
     by={u['id']:u['name'] for u in units}
     for j in range(0,len(units),10):
         p=b.add('roster' if not j else 'roster'+str(j),'Muster roll','Muster',r['format']+'   /   '+str(calc['points'])+' points   /   '+str(calc['models'])+' models   /   '+str(calc['formations'])+' formations with declared attachments')
-        p.bar(111,'Warlord   /   '+calc['warlord'],str(calc['dp'])+' DP   •   '+str(calc['reserve'])+' pts in reserve')
+        p.bar(111,'Warlord   /   #'+r['warlord']+' '+calc['warlord'],str(calc['dp'])+' DP   •   '+str(calc['reserve'])+' pts in reserve')
         p.text(39,158,'   /   '.join(d['name'] for d in r['detachments']) or 'No detachment recorded','Strong',12,b.accent,0,534)
         for x,s in [(44,'ID'),(78,'Unit and assignment'),(414,'Size'),(470,'Points'),(533,'Page')]:p.small(x,182,s,48 if x!=78 else 290)
         for i,u in enumerate(units[j:j+10],j+1):

@@ -143,13 +143,13 @@ def pact_marks(us,edits,flags,names):
  fixed=match(0,riders)
  need(fixed is not None,'Each Rhino needs its own eligible unit with the same Mark of Chaos. Check locked Marks and attachments.')
  return {slot:fixed.get(k,allowed[k][0]) for k,g in groups.items() for slot in g}
-def assign(us,edits,names,card,flags,ds):
+def assign(us,edits,names,card,flags,ds,warlord=None):
  assigned=pact_marks(us,edits,flags,names)
  pack='Houndpack Lance' in names
  dogs=[u for u in us if int(u['sheet_id']) in DOGS and pack]
  priority=lambda u:bool(edits.get(u['slot'],{}).get('commander') or edits.get(u['slot'],{}).get('enh') and any(e['name']==edits[u['slot']]['enh'] and e['upgrade']!='true' for d in ds for e in d['enhancements']))
  need(sum(priority(u) for u in dogs)<=3,'Only three War Dogs can be promoted.')
- for u in sorted(dogs,key=priority,reverse=True)[:3]:
+ for u in sorted(dogs,key=lambda u:(priority(u),u['slot']==warlord),reverse=True)[:3]:
   mod(u,'Character');u['packLeader']=True;u['gear'].append('Houndpack Character • Strategic Commander')
  for u in us:
   i=int(u['sheet_id']);kw=flags(i);lock=edits.get(u['slot'],{})
