@@ -43,6 +43,7 @@
 
 **Reference and maintenance**
 
+- [Check official points](Checking-points.md)
 - [Rules sources and limitations](Rules-and-collection.md)
 - [Contributing](Contributing.md)
 - [Maintaining the wiki](Maintaining-the-wiki.md)

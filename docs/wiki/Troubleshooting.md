@@ -4,6 +4,8 @@
 
 | Symptom | What to try first |
 | --- | --- |
+| Official points gives HTTP 403 | Use the [official faction links and app comparison](Checking-points.md). Keep the roster as a draft until you resolve differences. |
+| My phone offers only a shortcut or shows an older version | Open Muster directly in Chrome or Safari. Follow [installation and updates](Mobile-shortcuts.md) before deleting any saved data. |
 | The first army loads but my custom list stalls | Keep the tab open for the engine download. Try a connection that allows jsDelivr. Check whether the standard presets work. |
 | I cannot find a tool on my phone | Expand **More tools**. For account access, you can also open **Game history → Cloud profile**. |
 | No legal list fits | Check character availability, pinned units, locked equipment, minimum squad sizes and the budget. Test a saved copy before clearing locks. |

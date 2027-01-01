@@ -2,6 +2,8 @@
 
 Check Guard and Sentinel Guard counts separately. If a single chassis represents the Land Raider or Coronus, keep vehicle sharing on. Include Trajann Valoris to see compulsory Warlord selection.
 
+> **Legends** · The official [Custodes points table](https://40k-rules.warhammer-community.com/en/adeptus-custodes) lists the Venerable Land Raider at 230 points under **Show Legends** in v1.7. Confirm that your event or opponent allows Legends before including it. [How to check points](Checking-points.md)
+
 For a Dreadnought upgrade, select its granting detachment first. Check the actual bearer and army-wide copy limit before applying it to a second chassis. A Shield Host choice can exclude another Shield Host even when DP remain.
 
 <!-- collection -->

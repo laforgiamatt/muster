@@ -36,7 +36,7 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 
 **Reference and maintenance**
 
-[Rules sources and limitations](Rules-and-collection.md) · [Contributing](Contributing.md) · [Maintaining the wiki](Maintaining-the-wiki.md)
+[Check official points](Checking-points.md) · [Rules sources and limitations](Rules-and-collection.md) · [Contributing](Contributing.md) · [Maintaining the wiki](Maintaining-the-wiki.md)
 
 > Muster is an unofficial player aid. The bundled rules snapshot is dated 30 December 2026. Check current official publications and event rulings before play.
 

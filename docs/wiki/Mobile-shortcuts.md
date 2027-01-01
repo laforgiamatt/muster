@@ -19,3 +19,7 @@ Use **Check for updates** while online. Muster also checks at launch, on return 
 ---
 
 [All topics](Home.md) · [Troubleshooting](Troubleshooting.md)
+
+## Installation checks
+
+A [clean Chromium test on GitHub Actions](https://github.com/laforgiamatt/muster/actions/runs/53216836509) loaded the published site with a Pixel 7 browser profile. The manifest and installation checks reported no errors, the service worker controlled the page and **Install Muster** appeared. Browser simulations also checked saved rosters across updates on Android and iPhone. The final installation prompt depends on your device and browser.
