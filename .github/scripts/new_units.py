@@ -78,9 +78,14 @@ def compare(number):
     sha = pr['head']['sha']
     if not re.fullmatch('[0-9a-f]{40}',sha):
         raise ValueError('Invalid SHA')
-    source = base64.b64decode(api('contents/app.py?ref='+sha)['content'])
-    cards = json.loads(Path('engine/references/catalog.json').read_text())['cards']
-    units = additions(stock(Path('app.py').read_bytes()), stock(source), cards,
+    try:
+        entry = api('contents/src/app.py?ref='+sha)
+    except subprocess.CalledProcessError:
+        # Older forks still have the collection at the repository root.
+        entry = api('contents/app.py?ref='+sha)
+    source = base64.b64decode(entry['content'])
+    cards = json.loads(Path('src/engine/references/catalog.json').read_text())['cards']
+    units = additions(stock(Path('src/app.py').read_bytes()), stock(source), cards,
                       pr['title']+'\n'+(pr['body'] or ''))
     if not units:
         return

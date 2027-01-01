@@ -1,4 +1,7 @@
 """Exercise legal combinations, restrictions, keywords and transport manifests."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from app import *
 def roster(f,names,limit=2000,**opts):
  return plan(dict(army=f,limit=limit,detachments=names,**opts))

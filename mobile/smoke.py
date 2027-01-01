@@ -5,7 +5,16 @@ with sync_playwright() as pw:
     page = b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
     page.on('pageerror', lambda exc: print('Browser error',exc))
     page.on('console', lambda msg: print(msg.text[:200]) if msg.type=='error' else None)
+    workers=[]
+    page.on('worker',lambda worker: workers.append(worker.url))
     page.goto('http://127.0.0.1:8090/')
+    page.tap('#moreTools')
+    page.tap('#accountTools')
+    page.tap('#showLink')
+    assert page.is_visible('#linkHelp')
+    assert page.locator('#toolbox .profileLink').get_attribute('href').endswith('/profile')
+    page.keyboard.press('Escape')
+    page.tap('#moreTools')
     page.tap('#guideOpen')
     page.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
     page.tap('#guideClose')
@@ -14,6 +23,10 @@ with sync_playwright() as pw:
     for faction in ['GK','TS','CSM','QT','AC']:
         page.select_option('#army',faction)
         page.wait_for_function("valid && current.faction_id === document.querySelector('#army').value")
+        for budget in [500,1500,2000,1000]:
+            page.tap(f'#presets button[value="{budget}"]')
+            page.wait_for_function(f'valid && current.briefing.startsWith("Budget {budget} ")')
+    assert not workers, 'Preset lists should not require the Python worker'
     with page.expect_download(timeout=180000) as pdf:
         page.tap('#download')
     assert pdf.value.path().read_bytes().startswith(b'%PDF-')
@@ -67,6 +80,13 @@ with sync_playwright() as pw:
     page.get_by_role('button',name='Cancel').tap()
     page.route('**/games', lambda route: route.fulfill(json={'games':[], 'name':'League', 'members':['One','Two']}))
     page.evaluate("localStorage.setItem('muster.club',JSON.stringify('EXAMPLE'))")
+    page.evaluate("gameLog()")
+    page.wait_for_selector('#standings table')
+    page.get_by_role('button',name='Link existing player').tap()
+    assert 'One' in page.inner_text('#memberList')
+    assert page.get_attribute('#profileInvite','type')=='password'
+    page.tap('#profileReveal')
+    assert page.input_value('#profileInvite')=='EXAMPLE'
     page.evaluate("gameLog()")
     page.tap('#record')
     page.fill('#force1','Test army')

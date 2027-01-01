@@ -5,7 +5,7 @@ async function bytes(name){
  return res.arrayBuffer()
 }
 async function boot(){
- const engine=bytes('./engine.zip?v=340')
+ const engine=bytes('./engine.zip?v=340b')
  importScripts(base+'pyodide.js')
  const py=await loadPyodide({indexURL:base})
  await Promise.all([py.loadPackage(['hashlib','ssl']),engine.then(data=>py.unpackArchive(data,'zip'))])
@@ -17,7 +17,7 @@ const ready=boot()
 ready.catch(()=>postMessage({id:'failed'}))
 let renderer
 async function renderTools(py){
- await Promise.all([py.loadPackage(['pillow','charset-normalizer']),bytes('reportlab.zip').then(data=>py.unpackArchive(data,'zip'))])
+ await Promise.all([py.loadPackage(['pillow','charset-normalizer']),bytes('print-fonts.zip').then(data=>py.unpackArchive(data,'zip')),bytes('reportlab.zip').then(data=>py.unpackArchive(data,'zip'))])
 }
 let queue=Promise.resolve()
 self.onmessage=({data:{id,route,payload}})=>{

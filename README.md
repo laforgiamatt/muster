@@ -36,15 +36,34 @@ Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the
 
 The ladder awards 3 points for a win, 1 for a draw and 0 for a loss. Ties use total VP scored minus total VP conceded. Equal records on both metrics share a rank. Games without two named players and device-only results do not count.
 
-### Optional Muster profiles
+### Accounts, passkeys and local play
 
-Select **Cloud profile** to open [Muster profiles](https://muster-battle-log.aquatickite129.chatgpt.site/profile). Create a profile with your own display name and approve the passkey prompt. Use a synced passkey to sign in on more than one device. Losing the passkey can make the profile inaccessible. No AI login, password or subscription is needed.
+| Where you play | What gets saved | What you need |
+| --- | --- | --- |
+| On this device | Games saved in this browser, your collection and saved rosters | No account. Clearing browser data can erase these records. |
+| With a playgroup | Shared results, player names and standings for your group | A private invite code. Even a group playing around one table uses the online service for shared games. |
+| With a Muster account | A personal view of recent shared battles from linked groups | A passkey and the nickname you use in each group |
 
-Link your invite code and the name you use in that group. Profiles collect up to 100 recent shared results across linked groups. Linking a nickname filters your view and does not claim the name. **Unlink** leaves the shared games in place. **Delete profile** removes your Muster profile, passkey registration and links. Shared matches remain with the group.
+A **passkey** is a sign-in credential saved by your device or password manager. Approve the prompt with your normal device unlock, such as a PIN, fingerprint or face scan. Muster receives proof of the sign-in. Your PIN and biometric data stay with your device. No ChatGPT login, AI tokens or subscription are required.
+
+#### Set up an account
+
+1. Choose **Set up account** in the toolbar. On phones, open **More tools** first.
+2. Choose **Sign in or create profile** to open [Muster profiles](https://muster-battle-log.aquatickite129.chatgpt.site/profile). Under **New to Muster?**, enter your display name and select **Create profile**.
+3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
+4. Returning players choose **Sign in with a passkey**. If the prompt does not appear, open the profile link in a current Safari, Chrome or Edge browser with device unlock enabled.
+
+#### Link an existing player
+
+1. Open **Game history → Link existing player**. If you have already joined the group, check the player list and choose **Copy code**. Otherwise ask a member for the invite code.
+2. Choose **Sign in or create profile**. Under **My groups**, paste the invite code and enter your existing nickname in **My name in this group**. Replace the suggested display name if necessary.
+3. Choose **Link group**. Previous shared games under that nickname appear in **Recent battles**. Keep selecting that same player when recording new games. There is no need to add a second player or re-enter matches.
+
+Repeat for other groups. Each account links one nickname per group. Linking another name for the same group changes the filter. The profile shows up to 100 recent shared games across linked groups. Linking does not verify identity, reserve a nickname, merge accounts or upload device-only games. **Unlink** removes the connection. **Delete profile** removes the profile, passkey registration and links. Both leave shared games and standings intact.
 
 ## Proposing new units
 
-A PR adding a new datasheet ID to the collection in `app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
+A PR adding a new datasheet ID to the collection in `src/app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
 
 ## Download just your datasheets
 
@@ -59,7 +78,7 @@ Choose the ZIP for your computer from the [latest release](https://github.com/la
 
 Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
-This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in engine/references/official. The app does not require those files.
+This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
 ## Running from source
 
@@ -85,11 +104,11 @@ The launcher listens only on this computer, normally at http://127.0.0.1:8765. I
 
 Muster contains 47 collection entries across five armies. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
 
-The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. At startup in the browser and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
+The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. At startup in the browser and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 
 PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 56 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
-For developers, install engine/requirements.txt and run python verify.py to exercise the builder and check example PDFs.
+For developers, install src/engine/requirements.txt and run python tests/verify.py to exercise the builder and check example PDFs.
 
 ## Contributing
 
@@ -194,3 +213,17 @@ git push origin improve-guide
 - **Permission denied** — Check the repository owner at the top of the page. Save edits in your own fork. If you edited a downloaded ZIP, copy your changes into the matching files in step 3.
 - **No green button** — Use the comparison link in step 4. On a phone, try the browser’s **Request Desktop Site** option. If GitHub links to an existing PR for your branch, open that PR instead.
 - **Still stuck or just reporting a bug?** [Open an issue](https://github.com/laforgiamatt/muster/issues/new) with the step where you got stuck and the exact error message. Remove private information from screenshots before posting.
+
+
+## Project layout
+
+Run `python Start.py` from an extracted checkout with Python 3.11 or newer.
+
+| Folder | Contents |
+| --- | --- |
+| [src](src/) | App, interface, rules, artwork and printable guide |
+| [mobile](mobile/) | GitHub Pages build and browser worker |
+| [desktop](desktop/) | Windows and macOS packaging |
+| [scripts](scripts/) | Reader and source archive builders |
+| [tests](tests/) | Roster, rules, UI and PDF checks |
+| [docs](docs/) | Player and contributor guides |

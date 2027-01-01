@@ -20,6 +20,7 @@ def main():
             subprocess.run([str(python),'-m','pip','install','reportlab>=4.2,<5','Pillow>=10'],check=True)
         subprocess.run([str(python),'-B',str(root/'Start.py'),'--installed',*sys.argv[1:]],check=True)
         return
+    sys.path.insert(0,str(root/'src'))
     import app
     address='127.0.0.1'
     for port in range(8765,8785):

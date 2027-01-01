@@ -65,7 +65,7 @@ section{padding:16px}
 <header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></header>
 <main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button onclick="rosters()">Rosters</button><button onclick="packing()">Packing</button><button onclick="score()">Score</button><button onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
-<nav class=tools id=extraTools aria-label="More tools"><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="odds()">2D6 odds</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button></nav>
+<nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account</button><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="odds()">2D6 odds</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button></nav>
 <div class=grid>
 <section id=setupPanel><div class=title><span class=num>I</span><h2>Army setup</h2></div>
 <div class="mode" role="group" aria-label="List building mode">
@@ -161,13 +161,13 @@ section{padding:16px}
 #added:empty{display:none}
 #picker select,#toolbox select{min-width:0;max-width:100%}
 #toolbox #body{overflow-wrap:anywhere}
-@media(min-width:801px) and (max-width:1150px){nav.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav.tools button{white-space:normal}}
+@media(min-width:801px) and (max-width:1150px){nav.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav#extraTools{grid-template-columns:repeat(3,minmax(0,1fr))}nav.tools button{white-space:normal}}
 @media(max-width:800px){
  #moreTools{display:block}
  #extraTools:not(.expanded){display:none}
  nav.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  nav.tools button{min-height:44px;white-space:normal;line-height:1.15;padding:5px}
- #extraTools button:last-child{grid-column:span 2}
+
  .hero{padding:17px 14px 64px}.hero p{display:none}
  .stamp{font-size:11px;letter-spacing:1px}
  .hero h1{font-size:clamp(25px,7.5vw,34px);margin-bottom:0}
@@ -731,9 +731,47 @@ function groupForm(mode){
   finally{submit.disabled=false}
  }
 }
+function accountToolsDialog(link=false){
+ const code=cacheGet('club','')
+ const group=groupState(code)
+ showTool('Muster account',`
+  <p>Play as a guest, or use a passkey to see your shared results across devices. Your device handles the unlock. No password or ChatGPT account required.</p>
+  <a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Sign in or create profile ↗</b></a>
+  <p class=muted>New player? Enter a display name on the profile page, choose Create profile and save your passkey. Keep it synced or backed up for future access.</p>
+  <button id=showLink aria-controls=linkHelp aria-expanded=false>Link existing player</button>
+  <div id=linkHelp hidden>
+   <p>On your profile, open My groups. Paste the invite code, enter your existing group nickname and choose Link group. Your display name can be different.</p>
+   <div id=linkCurrent></div>
+   <p class=muted>Shared games already under that name will appear in your profile. Linking does not reserve the nickname or upload device-only games.</p>
+  </div>
+  <div class=toolBtns><button onclick="gameLog()">Game history</button></div>`)
+ const toggle=()=>{
+  $('linkHelp').hidden=!$('linkHelp').hidden
+  $('showLink').setAttribute('aria-expanded',String(!$('linkHelp').hidden))
+ }
+ $('showLink').onclick=toggle
+ const area=$('linkCurrent')
+ if(code){
+  area.innerHTML='<h3></h3><label>Private invite code<input readonly id=profileInvite type=password></label><div class=toolBtns><button id=profileCopy>Copy code</button><button id=profileReveal>Show code</button></div><p id=copyStatus role=status></p><p id=memberList></p>'
+  area.querySelector('h3').textContent=group.name
+  $('profileInvite').value=code
+  $('memberList').textContent=group.members.length?'Existing players · '+group.members.join(', '):'Refresh Game history to see players.'
+  $('profileReveal').onclick=()=>{
+   const show=$('profileInvite').type==='password'
+   $('profileInvite').type=show?'text':'password'
+   $('profileReveal').textContent=show?'Hide code':'Show code'
+  }
+  $('profileCopy').onclick=async()=>{
+   const status=$('copyStatus')
+   try{await navigator.clipboard.writeText(code);status.textContent='Copied. Keep your code private.'}
+   catch{status.textContent='Choose Show code and copy the code manually.'}
+  }
+ }else area.textContent='Ask a player for the private code. You can also join in Game history to see the existing names.'
+ if(link)toggle()
+}
 async function gameLog(reveal=false){
  const code=cacheGet('club','')
- showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create ↗</span></a>'+
+ showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create ↗</span></a><div class=toolBtns><button onclick="accountToolsDialog(true)">Link existing player</button></div>'+
  (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep this code private. Anyone with it can read games and add results.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
  '<div class=league><h3>Play with friends</h3><p>Join your group to compare standings and share battles.</p><div class=toolBtns><button id=joinGroup>Join with code</button><button id=createGroup>Create group</button></div></div>')+
  '<h3>Recent games</h3><div id=clubStatus role=status></div><div id=matches></div>')

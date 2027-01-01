@@ -1,4 +1,7 @@
 """Collection eligibility by datasheet, independently of the keyword matcher."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from app import card, db, flags, orders, plan, stock
 
 # Core 25.04. The Moritoi upgrades each override the usual three-copy allowance.
