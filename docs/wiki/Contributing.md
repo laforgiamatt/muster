@@ -1,3 +1,7 @@
+[Handbook](Home.md) / **Reference and maintenance**
+
+For changes that affect players, include the matching instructions in your pull request. See [Maintaining the wiki](Maintaining-the-wiki.md).
+
 ## Proposing new units
 
 A PR adding a new datasheet ID to the collection in `src/app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
@@ -105,3 +109,7 @@ git push origin improve-guide
 - **Permission denied** — Check the repository owner at the top of the page. Save edits in your own fork. If you edited a downloaded ZIP, copy your changes into the matching files in step 3.
 - **No green button** — Use the comparison link in step 4. On a phone, try the browser’s **Request Desktop Site** option. If GitHub links to an existing PR for your branch, open that PR instead.
 - **Still stuck or just reporting a bug?** [Open an issue](https://github.com/laforgiamatt/muster/issues/new) with the step where you got stuck and the exact error message. Remove private information from screenshots before posting.
+
+---
+
+Related guide · [Maintaining the wiki](Maintaining-the-wiki.md) · [All topics](Home.md)

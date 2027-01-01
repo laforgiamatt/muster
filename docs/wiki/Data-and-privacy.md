@@ -1,0 +1,24 @@
+[Handbook](Home.md) / **Accounts and leagues**
+
+## What follows you to another device?
+
+| Item | Storage | How to move it |
+| --- | --- | --- |
+| Model counts | Browser | Export a CSV for each army in **My collection**. |
+| Saved army | Browser | Use **Rosters → Share file** and **Open file**. |
+| PDF worksheets | Downloaded file | Save a copy in a form-capable reader and transfer that file. |
+| Scorecard, checklists, local games | Browser | Keep the original browser. Save important details separately before clearing it. |
+| Shared results and group names | Playgroup service | Join with the same invite code. |
+| Profile name and linked players | Profile service | Sign in with the original passkey. |
+
+Browser data can differ between the hosted app, desktop app, another port or a private window. Check the address before assuming a list has disappeared.
+
+## Who can see what?
+
+Anyone holding a group code can read its shared battles and submit results. Use nicknames. Keep invite codes, passkey prompts and private notes out of bug reports. A profile links to a name as a convenience. A nickname is not verified ownership.
+
+**Leave group** disconnects the browser. **Unlink** changes your profile. **Delete profile** removes its registration and links. None of these erases a shared result. Use the original recording browser to delete a game. Removing a passkey from your password manager alone does not delete the profile.
+
+---
+
+Related guide · [Global profiles and passkeys](Global-profiles.md) · [All topics](Home.md)
