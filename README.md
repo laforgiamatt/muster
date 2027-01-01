@@ -42,3 +42,7 @@ The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia
 PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 56 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
 For developers, install engine/requirements.txt and run python verify.py to exercise the builder and check example PDFs.
+
+## Contributing
+
+Pull requests are welcome! Please describe what changed and how you tested it. For rules corrections, include a link to the official source and the relevant page or section.
