@@ -1,0 +1,25 @@
+name: Track new units
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+concurrency:
+  group: intake-${{ github.event.number }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only the trusted base may run. PR contents are parsed as data.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - run: python -I .github/scripts/new_units.py
+        env:
+          GH_TOKEN: ${{ github.token }}

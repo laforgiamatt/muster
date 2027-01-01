@@ -1,5 +1,5 @@
 """Import roster exports, reconcile with explicitly named 11e datasheets and plan illustrations."""
-from catalog import ROOT,load,key
+from catalog import ROOT,load,key,clean
 from pathlib import Path
 import json,re,html,copy
 from collections import Counter
@@ -110,6 +110,17 @@ def parse(text,db):
     return result
 def read(path,db):
     return json.loads(path.read_text(encoding='utf-8-sig')) if path.suffix.lower()=='.json' else parse(read_text(path),db)
+def warlord_rule(c):
+    """Core 25. A prohibition takes precedence over a compulsory assignment."""
+    result=''
+    for ability in c.get('rules',[]):
+        text=' '.join(clean(ability.get('description') or '').lower().replace('’',"'").split())
+        if re.search(r"\b(?:cannot|can not|can't|must not) be (?:selected as |chosen as |nominated as )?your warlord\b",text):
+            return 'barred'
+        if re.search(r'\bmust be (?:selected as |chosen as |nominated as )?your warlord\b',text):
+            result='required'
+    return result
+
 def resolve(r,db):
     r=copy.deepcopy(r)
     fid=r.get('faction_id') or names(db).get(key(r['faction']))
@@ -139,7 +150,9 @@ def resolve(r,db):
             elif all(re.fullmatch(r'\d+ models?',x['description'],re.I) for x in prices) and u['models'] not in [int(x['description'].split()[0]) for x in prices]:
                 warnings.append(u['name']+' • check model count versus indexed cost tier.')
         if u.get('price_source'):r.setdefault('sources',[]).append(dict(name=u['name']+' • cost',text=u['price_source']))
-        if any(key(a.get('name'))=='supremecommander' and 'must be your warlord' in a.get('description','').lower() for a in c.get('rules',[])) and not u.get('allied'):u['must_lead']=True
+        mandate=warlord_rule(c)
+        if mandate=='barred':u['barred']=True
+        if mandate=='required' and not u.get('allied'):u['must_lead']=True
         if 'enhancement' in u:
             e=u['enhancement']
             record=e.get('profile') or findenh(e['name'],ds)

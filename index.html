@@ -8,23 +8,90 @@ header,footer,.row,.item,.tags,button,.brand{display:flex;align-items:center;gap
 @media(max-width:800px){.grid{grid-template-columns:1fr}.hero{padding:28px 22px}.hero p{max-width:65%;font-size:15px}.seal{display:none}.brand{font-size:20px}.brand svg{width:39px}.art{width:76%}.stamp{font-size:12px;letter-spacing:1.5px}section{padding:20px}header{height:68px}header button{font-size:13px;padding:9px}.hero h1{max-width:70%;font-size:32px}footer{flex-wrap:wrap}.title{gap:8px}h2{font-size:19px}.item{gap:8px}.unit{font-size:15px}.thumb{width:39px;height:41px}.summary{flex-wrap:wrap}.sub{align-items:start}.sub span:last-child{text-align:right}}
 textarea{width:100%;height:120px;padding:10px;background:#18191a;border:1px solid #756247;color:white}#checks a{color:var(--gold)}#checks .row{padding:6px 0;margin:0}#checks span{text-align:right}.option{display:flex;align-items:center;gap:8px;font:15px S;letter-spacing:0;text-transform:none}.option input{width:17px;height:17px;accent-color:var(--gold)}.config{font:14px S;text-align:left;letter-spacing:0;text-transform:none;padding:0;color:var(--gold);background:none;border:0;display:inline}.config:hover{text-decoration:underline;background:none}.error{padding:7px 0}.sub{flex-wrap:wrap}#summary{margin-top:8px}#gear{font-size:15px}#edit select{max-width:100%}#selectDet{width:100%;text-align:left;justify-content:space-between;white-space:normal;line-height:1.4}.drow{display:flex;gap:12px;padding:13px 0;align-items:start;border-bottom:1px solid #86745666}.drow summary{cursor:pointer;color:#efcf93;font-weight:600}.drow p,#diff{white-space:pre-line;line-height:1.45}.drow button{padding:4px 8px}#marked[hidden]{display:none}#math{display:grid;grid-template-columns:1fr 1fr;gap:10px}#math label{display:block}#math input{margin-top:5px;width:100%}#plain{width:100%}#toolbox .drow>div{flex:1}#toolbox .drow input{margin:2px 0}#toolbox .drow input:disabled{opacity:.35}
 #datasheets{width:100%;margin-top:10px;min-height:44px;color:var(--gold);border-color:#92774d}
+[hidden]{display:none!important}
+.grid>*{min-width:0}
+.mode{display:grid;grid-template-columns:1fr 1.5fr;padding:4px;background:#131417;border:1px solid #484239;border-radius:6px;margin:16px 0}
+.mode button{padding:10px 4px;letter-spacing:.6px;border:0;background:none;min-height:44px}
+.mode button[aria-pressed=true],#addUnit{background:#dfbd82;color:#231b12}
+#picker{border-block:1px solid #494239;margin:18px 0;padding:10px 0}
+#picker label{margin:0}
+.addRow{margin:8px 0;gap:8px}
+#pickSize{min-width:0;flex:1}
+#addUnit{min-height:44px}
+#chosenUnits .row{border-bottom:1px solid #393839;font-size:15px;gap:6px;padding:6px 0}
+#chosenUnits .row span:first-child{flex:1}
+#chosenUnits button{padding:6px;min-width:38px;min-height:40px}
+#manualTotal{font:18px B;color:var(--gold);margin-top:12px}
+#manualError:empty{display:none}
+#lordPanel{border:1px solid #695437;border-left:3px solid var(--gold);background:#211f1d;border-radius:4px;padding:12px 14px;margin:16px 0}
+#lordPanel label{margin:0 0 6px}
+#lordPanel select:disabled{opacity:1;color:#f5e2bc;-webkit-text-fill-color:#f5e2bc}
+#lordHint{margin-top:6px}
+#gallery{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:4px}
+#gallery button{min-width:40px;height:40px;letter-spacing:.5px;padding:4px 8px;background:#131417db}
+#artName{color:#fff;text-shadow:0 1px 4px #000;font:15px B;letter-spacing:.8px;margin-right:8px;background:#121216b0;padding:5px 9px;border-radius:3px}
+#hero{background-color:#181719}
+.hero:after{background:linear-gradient(90deg,#171619 10%,#181719fa 32%,#181719c7 45%,transparent 78%),linear-gradient(0deg,#100f12aa,transparent 65%)}
+#seal{position:static;margin:0 0 6px;display:block;font:14px B;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold)}
+#results .config{min-height:32px}
+#jumpRoster{display:none}
+@media(max-width:800px){
+.hero{padding:20px 18px 68px}
+.hero h1{max-width:none;font-size:33px}
+.hero p{font-size:15px;max-width:68%}
+.hero:after{background:linear-gradient(90deg,#171619 3%,#181719e6 26%,#18171985 68%,transparent),linear-gradient(0deg,#110f12bc,transparent)}
+#gallery{left:14px;right:14px;bottom:11px}
+#artName{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gallery button{min-height:44px;min-width:44px}
+#jumpRoster{display:block;margin-top:6px}
+#rosterPanel,#setupPanel{scroll-margin-top:10px}
+#results .config{min-height:40px}
+#results .pin{min-width:36px;min-height:44px}
+#picker .plain,.title .plain{min-height:44px}
+.mode button{font-size:14px}
+.presets button{min-height:44px;padding:7px 4px}
+.sub,.desc,.item{overflow-wrap:anywhere}
+}
+@media(max-width:520px){
+nav.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+nav.tools button{min-height:44px;white-space:normal;line-height:1.1;letter-spacing:.4px;padding:6px 3px}
+.grid{gap:14px;margin-top:16px}
+section{padding:16px}
+#picker .row{gap:5px}
+#picker button{font-size:13px}
+#results .thumb{width:34px;height:36px}
+}
 </style>
 <header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></header>
-<main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div class=seal id=seal></div></div>
-<nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button onclick="rosters()">Rosters</button><button onclick="packing()">Packing</button><button onclick="score()">Score</button><button onclick="odds()">2D6 odds</button><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button><button hidden id=quit>Quit</button></nav>
+<main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
+<nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button onclick="rosters()">Rosters</button><button onclick="packing()">Packing</button><button onclick="score()">Score</button><button onclick="gameLog()">Game history</button><button onclick="odds()">2D6 odds</button><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button><button hidden id=quit>Quit</button></nav>
 <div class=grid>
-<section><div class=title><span class=num>I</span><h2>Army setup</h2></div>
+<section id=setupPanel><div class=title><span class=num>I</span><h2>Army setup</h2></div>
+<div class="mode" role="group" aria-label="List building mode">
+<button id=generateMode disabled aria-pressed=true>Auto build</button>
+<button id=manualMode disabled aria-pressed=false>Build Your Own List</button>
+</div>
 <label for=army>Army</label><select id=army></select>
 <label for=limit>Points limit</label><div class=presets id=presets></div><div class=field><input id=limit type=number value=1000 step=5 min=100 max=2000><span>PTS</span></div>
 <label for=selectDet>Detachments <em>Choose &amp; preview</em></label><button id=selectDet onclick="chooseDet()"><span id=detLabel>Select detachments</span> ›</button>
-<label for=include>Must-bring units <em>Optional</em></label><select id=include></select><div class=tags id=tags></div>
-<div class=muted>Choose one or more units to keep in every roll.</div>
+<div id=picker hidden>
+<div class="row"><label for=pickUnit>Add a unit</label><button id=emptyList class=plain>Start over</button></div>
+<select id=pickUnit></select>
+<div class="row addRow"><select id=pickSize aria-label="Squad size and points"></select><button id=addUnit>+ Add unit</button></div>
+<div class=muted id=available></div>
+<div id=chosenUnits></div>
+<div id=manualTotal aria-live=polite></div>
+<div id=manualError class=error role=status></div>
+<button id=jumpRoster class=plain>View roster &amp; configure ↓</button>
+</div>
+<div id=pinOptions><label for=include>Must-bring units <em>Optional</em></label><select id=include></select><div class=tags id=tags></div>
+<div class=muted>Choose one or more units to keep in every roll.</div></div>
 <div id=allies hidden><label for=ally>Dreadblade <em>Optional</em></label><select id=ally></select></div><label for=dispo>Force Disposition <em>From detachments</em></label><select id=dispo></select><div class=muted>Choose one per pickup game or lock one for the whole event.</div><label for=enemy>Opponent’s disposition <em>Optional</em></label><select id=enemy></select><div class=muted id=mission></div><label class=option><input type=checkbox id=auto checked>Spend spare points on eligible enhancements</label><button class=plain hidden id=clear>Clear roster & equipment locks</button><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><button id=datasheets disabled>Download datasheets</button>
 <p id=msg aria-live=polite></p>
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
-<section><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
-<div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.2.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a></footer>
+<section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
+<div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
+</main><footer><span>Muster 3.3.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -67,20 +134,156 @@ textarea{width:100%;height:120px;padding:10px;background:#18191a;border:1px soli
 <style>
 .tools{display:flex;gap:8px;margin:17px 0 -5px;flex-wrap:wrap}.tools button{flex:1;white-space:nowrap;font-size:14px;padding:9px 10px}.tools button:last-child{flex:1}
 #toolbox{width:min(620px,96vw)}#toolbox .item{margin-top:8px}#toolbox .item span{flex:1;overflow-wrap:anywhere;min-width:0}
+#gameForm fieldset{margin:14px 0;border:1px solid #796245;min-width:0}#gameForm input,#gameForm textarea,#gameForm select,#clubKey{display:block;width:100%;margin:6px 0 12px;padding:9px;font:16px sans-serif;color:#eee;background:#171719;border:1px solid #78664a;border-radius:4px}#matches details{padding:14px 0;border-bottom:1px solid #534934;overflow-wrap:anywhere}#toolbox summary{cursor:pointer;color:#edca87}
 #toolbox input[type=checkbox]{flex:none;width:19px;height:19px}.toolBtns{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.toolBtns button{flex:auto}.scoregrid{display:grid;grid-template-columns:25px repeat(3,1fr) 8px repeat(3,1fr);gap:4px;text-align:center;align-items:center}.scoregrid input[type=number]{width:100%;padding:3px;text-align:center}.scoregrid input::-webkit-inner-spin-button{appearance:none}.scoregrid input{appearance:textfield}.calc{font:28px C;color:var(--gold);margin:16px 0}#toolError{color:#ffc58f}#toolbox .item button{padding:6px}#quit[hidden]{display:none}#rosterName{margin-top:10px}@media(max-width:520px){#toolbox{padding:14px}.tools button{font-size:13px}.scoregrid{font-size:13px}}
 </style>
 <dialog id=toolbox><div class=row><h2 id=toolTitle></h2><button onclick="$('toolbox').close()" aria-label="Close tools">×</button></div><div id=body></div><div id=toolError role=status></div></dialog>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pin='<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 8 4 4H6l4-4zM12 15v7"/></svg>';
 let prev="",db,army,pins=[],seed=0,version=0,busy=false,valid=false,storage=JSON.parse(localStorage.musterV1||'{}')
-const cur=()=>db[army],physical=(u,f=army)=>storage[f]?.[u.id]??u.owned,owned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:storage.QT||{},auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
+const cur=()=>db[army],physical=(u,f=army)=>storage[f]?.[u.id]??u.owned,owned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:storage.QT||{},auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
 function thumb(u){let {asset,grid:[w,h],cell}=u.art;return '<div class="thumb" style="background-image:url(/'+asset+');background-size:'+w*100+'% '+h*100+'%;background-position:'+(cell%w)*100/(w-1)+'% '+Math.floor(cell/w)*100/Math.max(1,h-1)+'%"></div>'}
-function selectArmy(skip=false){fixedPool=null;chosenDisposition=opponent="";
+let manual=false,warlordSlot='',previousAuto=true
+let slides=[],slide=0,artToken=0
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function startGallery(){
+ const covers=Object.keys(db).map(f=>{
+  const v=db[f]
+  return {name:v.name,art:f==='QT'?v.units[0].art:{asset:v.cover,grid:[1,1],cell:0}}
+ })
+ const units=Object.values(db).map(d=>d.units)
+ slides=covers.slice()
+ for(let j=0;j<Math.max(...units.map(a=>a.length));j++){
+  for(const list of units)if(list[j]?.art)slides.push(list[j])
+ }
+ slides.push({name:'Necrons',art:{asset:'nec0.jpg',grid:[2,2],cell:0}})
+ $('artPause').textContent=paused?'Play':'Pause'
+ $('artPause').onclick=()=>{paused=!paused;$('artPause').textContent=paused?'Play':'Pause'}
+ $('artNext').onclick=()=>paintSlide(slide+1)
+ $('artBack').onclick=()=>paintSlide(slide-1)
+ new ResizeObserver(()=>paintSlide(slide)).observe($('hero'))
+ setInterval(()=>{if(!paused&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('gallery').matches(':focus-within,:hover'))paintSlide(slide+1)},9000)
+}
+function paintSlide(index){
+ if(!slides.length)return
+ slide=(index+slides.length)%slides.length
+ const {name,art:{asset,grid:[cols,rows],cell}}=slides[slide],token=++artToken
+ const img=new Image(),box=$('hero')
+ img.onload=()=>{
+  if(token!==artToken)return
+  const w=box.clientWidth,h=box.clientHeight
+  const scale=Math.max(w*cols/img.width,h*rows/img.height)*1.025
+  const width=img.width*scale,height=img.height*scale
+  const x=(w-width/cols)/2-cell%cols*width/cols
+  const y=(h-height/rows)*(rows===1&&cols===1?.35:.4)-Math.floor(cell/cols)*height/rows
+  box.style.background='url("'+img.src+'") '+x+'px '+y+'px / '+width+'px '+height+'px no-repeat'
+  $('artName').textContent=name
+ }
+ img.src='./'+asset
+}
+function showMode(){
+ $('manualMode').setAttribute('aria-pressed',manual)
+ $('generateMode').setAttribute('aria-pressed',!manual)
+ $('picker').hidden=!manual
+ $('pinOptions').hidden=$('roll').hidden=manual
+ $('clear').textContent=manual?'Reset equipment & attachments':'Clear roster & equipment locks'
+}
+function switchMode(on){
+ if(on===manual)return
+ if(manual && Object.keys(edits).length && !confirm('Switch to automatic building? Save your list in Rosters first if you want to keep it.'))return
+ if(on)previousAuto=$('auto').checked
+ manual=on;fixedPool=null;pins=[];edits={};warlordSlot='';$('ally').value='0'
+ $('auto').checked=on?false:previousAuto
+ showMode();update()
+}
+$('manualMode').onclick=()=>switchMode(true)
+$('generateMode').onclick=()=>switchMode(false)
+$('jumpRoster').onclick=()=>$('rosterPanel').scrollIntoView()
+$('emptyList').onclick=()=>{
+ if(Object.keys(edits).length&&!confirm('Remove all units from this list?'))return
+ edits={};warlordSlot='';$('ally').value='0';update()
+}
+function slotRows(id){
+ return Object.entries(edits).filter(([slot])=>slot.startsWith(id+'-'))
+}
+function sizesFor(u){
+ const existing=slotRows(u.id),left=owned(u)-existing.reduce((s,[,a])=>s+a.size,0)
+ const rates=u.tiers[existing.length]||{}
+ const sizes=Object.entries(rates).filter(([n])=>+n<=left && !(u.epic&&existing.length))
+ return {sizes,left,number:existing.length+1}
+}
+function drawSizes(){
+ const u=unit(+$('pickUnit').value)
+ const {sizes,left}=sizesFor(u)
+ formOptions($('pickSize'),sizes.length?sizes.map(([n,c])=>[n,n+(+n===1?' model':' models')+' · '+c+' pts']):[['','Unavailable']])
+ $('addUnit').disabled=$('pickSize').disabled=!sizes.length
+ $('available').textContent=left+' of '+owned(u)+' models left'+(u.mandate==='required'?' · Must be Warlord':u.character?' · Character':'')
+}
+$('pickUnit').onchange=drawSizes
+$('addUnit').onclick=()=>{
+ const u=unit(+$('pickUnit').value),{sizes,number}=sizesFor(u)
+ if(!sizes.some(([n])=>n===$('pickSize').value))return
+ edits[u.id+'-'+number]={size:+$('pickSize').value}
+ update()
+}
+function removeSlot(slot){
+ const [id,n]=slot.split('-').map(Number)
+ const shift=s=>{
+  if(s===slot)return ''
+  const [i,k]=(s||'').split('-').map(Number)
+  return i===id&&k>n?i+'-'+(k-1):s
+ }
+ const next={}
+ for(const [key,a] of Object.entries(edits)){
+  if(key===slot)continue
+  next[shift(key)]={...a,target:shift(a.target)}
+ }
+ edits=next;warlordSlot=shift(warlordSlot)
+ if(+$('ally').value===id)$('ally').value='0'
+ update()
+}
+function drawPicker(){
+ if(!manual)return
+ const prior=$('pickUnit').value
+ formOptions($('pickUnit'),cur().units.map(u=>[u.id,u.name+' · '+Math.min(...Object.values(u.rates))+' pts'+(sizesFor(u).sizes.length?'':' · unavailable')]),prior||cur().units[0].id)
+ drawSizes()
+ const box=$('chosenUnits')
+ box.replaceChildren()
+ let sum=0
+ const choices={...edits}
+ if(army==='CSM'&&+$('ally').value)choices[$('ally').value+'-1']??={size:1}
+ for(const [slot,a] of Object.entries(choices)){
+  const [id,n]=slot.split('-').map(Number),u=unit(id)
+  const e=a.enh&&cur().library.filter(d=>detachments.includes(d.name)).flatMap(d=>d.enhancements).find(q=>q.name===a.enh)
+  const cost=u.tiers[n-1][a.size]+(u.kitCosts[a.size]?.[a.kit]||0)+Number(e?.cost||0)
+  sum+=cost
+  const row=document.createElement('div'),name=document.createElement('span'),price=document.createElement('span'),del=document.createElement('button')
+  row.className='row';name.textContent=a.size+' × '+u.name;price.textContent=cost+' pts'
+  del.textContent='×';del.setAttribute('aria-label','Remove '+u.name+' '+n)
+  del.onclick=()=>removeSlot(slot);row.append(name,price,del);box.append(row)
+ }
+ showCost(sum)
+}
+function showCost(sum){
+ const diff=Number($('limit').value)-sum
+ $('manualTotal').textContent=fmt(sum)+' pts · '+(diff===0?'Exact fit':fmt(Math.abs(diff))+(diff>0?' remaining':' over budget'))
+}
+function showLord(r){
+ const lord=r.units.find(u=>u.id===r.warlord)
+ const options=r.units.filter(u=>r.warlordOptions.includes(u.slot))
+ warlordSlot=lord.slot
+ formOptions($('lordChoice'),options.map(u=>[u.slot,'#'+u.id+' '+u.name]),lord.slot)
+ $('lordChoice').disabled=options.length===1
+ $('lordHint').textContent=r.warlordRequired?(options.length>1?'Choose one of the compulsory Warlords.':'Required by this unit’s datasheet.'):(options.length>1?'Choose an eligible Character. This changes any Warlord bonuses.':'Only eligible Character in this roster.')
+ $('lordPanel').hidden=false
+}
+$('lordChoice').onchange=()=>{warlordSlot=$('lordChoice').value;update()}
+function selectArmy(skip=false){fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
  army=$('army').value;detachments=[...cur().defaults];pins=[];edits={};$('exportText').value='';seed=0;$('seal').textContent=cur().name
  $('dispo').replaceChildren();$('enemy').replaceChildren()
  $('allies').hidden=army!=='CSM'
  $('ally').innerHTML='<option value="0">No allied Knight</option>'+db.QT.units.filter(u=>[1660,2567].includes(u.id)&&(storage.QT?.[u.id]??u.owned)>0).map(u=>'<option value="'+u.id+'">'+u.name+' · '+u.rates[1]+' pts</option>').join('')
- $('hero').style.background=army==='QT'?'url(/bl1.jpg) 100% 90% / 300% auto':'url(/'+cur().cover+') center 35% / cover'
+ $('pickUnit').replaceChildren();paintSlide(Object.keys(db).indexOf(army));showMode()
  if(skip!==true)update()
 }
 function toggle(id){if(army==='CSM' && [1660,2567].includes(id)){$('ally').value=0;$('ally').onchange();return}pins=pins.includes(id)?pins.filter(i=>i!==id):[...pins,id];update()}
@@ -97,6 +300,7 @@ async function request(url,data){
 function button(){$('datasheets').disabled=$('download').disabled=busy||!valid}
 async function update(reroll=false){
  if(!db)return
+ $('lordPanel').hidden=true;$('manualError').textContent='';drawPicker()
  detStatus();$('clear').style.display=fixedPool||Object.keys(edits).length?'flex':'none'
  $('dispo').disabled=$('enemy').disabled=true; $('results').inert=true
  $('mission').textContent='';let v=++version;valid=false;button();if(!busy)$('msg').textContent=''
@@ -105,6 +309,7 @@ async function update(reroll=false){
  document.querySelectorAll('#presets button').forEach(el=>el.classList.toggle('active',el.value==$('limit').value))
  let x=snapshot(),r
  try{
+ if(manual&&!Object.keys(edits).length)throw Error('Choose a unit and tap + Add unit. Include an eligible Character to lead your army.')
  if(!Number.isInteger(x.limit))throw Error('Enter whole points.')
  let tries=0,sig
  do{
@@ -116,14 +321,14 @@ async function update(reroll=false){
  }while(reroll===true && sig===prev && tries<9)
  if(reroll===true && sig===prev)$('msg').textContent='No different lineup found at this points total. Try changing the limit or pins.'
  seed=x.seed;prev=sig
-}catch(e){if(v===version){$('results').inert=false;$('results').textContent=e.message;$('results').className='error'}return}
+}catch(e){if(v===version){if(manual)$('manualError').textContent=e.message;$('results').inert=false;$('results').textContent=e.message;$('results').className='error'}return}
  if(v!==version)return
- current=r;missions(r);$('dispo').disabled=$('enemy').disabled=false;$('results').inert=false;let spare=x.limit-r.points
+ current=r;showLord(r);if(manual)showCost(r.points);missions(r);$('dispo').disabled=$('enemy').disabled=false;$('results').inert=false;let spare=x.limit-r.points
  $('results').className=''
  $('results').innerHTML='<div class="row summary"><div class=points>'+fmt(r.points)+' <span>/ '+fmt(x.limit)+' PTS</span></div><div class=small>'+(spare?fmt(spare)+' pts unused':'Exact fit')+'</div></div><div class=bar><div style="width:'+r.points*100/x.limit+'%"></div></div><div class="row muted sub"><span>'+r.units.length+' units · '+r.models+' models · '+r.formations+' formations</span><span>'+r.detachments.map(d=>d.name).join(' + ')+'</span></div>'+r.units.map((u,j)=>{
  let i=+u.sheet_id,t=unit(i),p=pins.includes(i)||u.allied
- return '<div class=item>'+thumb(t)+'<div class=desc><div class=unit><span class=muted>#'+u.id+' </span>'+u.name+(u.id!==r.warlord?'':'<span class=badge>Warlord</span>')+'</div><div class=muted>'+u.models+(u.models==1?' model':' models')+' · '+t.role+(u.mark?' · '+u.mark:'')+(u.packLeader?' · Character':'')+(u.passengers?' · Carries #'+u.passengers.join(', #'):'')+(u.joins?' · Leads #'+u.joins:'')+'</div><button class=config onclick="configure('+j+')">'+(edits[u.slot]?'Locked · ':'')+(u.kit?u.kits[u.kit][0]:'Configure')+(u.enhancement?' · '+u.enhancement.name:'')+' ›</button></div><span class=price>'+u.total+' <small>pts</small></span><button title="'+(p?'Unpin':'Keep')+' '+u.name+'" class="pin '+(p?'on':'')+'" onclick="toggle('+i+')" aria-pressed="'+p+'">'+pin+'</button></div>'
- }).join('')+'<div class="muted bottom">Pin a unit to keep at least one squad when you reroll.</div>'
+ return '<div class=item>'+thumb(t)+'<div class=desc><div class=unit><span class=muted>#'+u.id+' </span>'+u.name+(u.id!==r.warlord?'':'<span class=badge>Warlord</span>')+'</div><div class=muted>'+u.models+(u.models==1?' model':' models')+' · '+t.role+(u.mark?' · '+u.mark:'')+(u.packLeader?' · Character':'')+(u.passengers?' · Carries #'+u.passengers.join(', #'):'')+(u.joins?' · Leads #'+u.joins:'')+'</div><button class=config onclick="configure('+j+')">'+(!manual&&edits[u.slot]?'Locked · ':'')+(u.kit?u.kits[u.kit][0]:'Configure')+(u.enhancement?' · '+u.enhancement.name:'')+' ›</button></div><span class=price>'+u.total+' <small>pts</small></span>'+(manual?'':'<button title="'+(p?'Unpin':'Keep')+' '+u.name+'" class="pin '+(p?'on':'')+'" onclick="toggle('+i+')" aria-pressed="'+p+'">'+pin+'</button>')+'</div>'
+ }).join('')+'<div class="muted bottom">'+(manual?'Edit equipment by selecting Configure. Manage squads in Army setup.':'Pin a unit to keep at least one squad when you reroll.')+'</div>'
  valid=true;button()
 }
 $('ally').onchange=()=>{delete edits['1660-1'];delete edits['2567-1'];update()}; $('include').onchange=e=>{if(e.target.value)toggle(+e.target.value)}
@@ -184,10 +389,10 @@ $('save').onclick=()=>{
  if(army==='AC')storage.shared=$('shared').checked
  fixedPool=null;localStorage.musterV1=JSON.stringify(storage);$('inventory').close();update()
 }
-fetch('/data').then(r=>r.json()).then(d=>{db=d;$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
+fetch('/data').then(r=>r.json()).then(d=>{db=d;startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
 let current,edits={},focusUnit
 function formOptions(el,opts,sel){
- el.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));el.value=sel
+ el.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));if(sel!==undefined)el.value=sel
 }
 function configure(j){
  if(!valid)return
@@ -204,7 +409,7 @@ function configure(j){
   let offers=options()
   $('enhance').hidden=!offers.length
   formOptions($('enh'),[['','None'],...offers.map(e=>[e.name,e.name+' +'+e.cost+' pts'])],offers.some(e=>e.name===selected)?selected:'')
-  $('hint').textContent='Applying locks this squad size and loadout. The builder may replace other unlocked units to fit your budget.'+
+  $('hint').textContent=(manual?'Your chosen squads stay in the list.':'Applying locks this squad size and loadout. The builder may replace other unlocked units to fit your budget.')+
    (u.canPromote?' Three War Dogs become Characters. A Character-only enhancement also reserves a promotion. If all three are reserved, release one before choosing another.':'')+
    (u.marks.length?' Leaders, bodyguards and Rhino passengers must have matching marks.':'')+
    (!offers.length?' No eligible enhancement with these choices.':'')
@@ -226,8 +431,8 @@ $('apply').onclick=async()=>{
   edits=next;$('edit').close();update()
  }catch(e){$('err').hidden=false;$('err').textContent=e.message}
 }
-$('restore').onclick=()=>{delete edits[focusUnit.slot];if(!Object.keys(edits).length)fixedPool=null;$('edit').close();update()}
-$('clear').onclick=()=>{fixedPool=null;edits={};update()}
+$('restore').onclick=()=>{if(manual)edits[focusUnit.slot]={size:focusUnit.models};else delete edits[focusUnit.slot];if(!Object.keys(edits).length)fixedPool=null;$('edit').close();update()}
+$('clear').onclick=()=>{fixedPool=null;edits=manual?Object.fromEntries(Object.entries(edits).map(([s,a])=>[s,{size:a.size}])):{};update()}
 $('auto').onchange=()=>update()
 $('compare').onclick=async()=>{
  try{$('match').textContent=(await request('/plan',snapshot())).comparison||'Paste an export first.'}
@@ -264,7 +469,7 @@ function saveFile(name,txt,type='application/json'){
 }
 function freeze(){
  if(!valid)throw Error('Build a valid roster first.')
- return {version:1,army,detachments:[...detachments],limit:+$('limit').value,ally:+$('ally').value,disposition:current.disposition,opponent:current.opponent,points:current.points,units:current.units.map(u=>({slot:u.slot,size:u.models,kit:u.kit,mark:u.mark,commander:!!u.packLeader,enh:u.enhancement?.name||'',target:u.joins?current.units.find(v=>v.id===u.joins).slot:''}))}
+ return {version:1,army,manual,warlordSlot,detachments:[...detachments],limit:+$('limit').value,ally:+$('ally').value,disposition:current.disposition,opponent:current.opponent,points:current.points,units:current.units.map(u=>({slot:u.slot,size:u.models,kit:u.kit,mark:u.mark,commander:!!u.packLeader,enh:u.enhancement?.name||'',target:u.joins?current.units.find(v=>v.id===u.joins).slot:''}))}
 }
 async function restore(r){
  if(!r||r.version!==1||typeof r.army!=='string'||!Object.prototype.hasOwnProperty.call(db,r.army)||!Array.isArray(r.units)||!r.units.length||r.units.length>60||!Number.isInteger(r.limit)||![0,1660,2567].includes(r.ally))throw Error('Unrecognized Muster file.')
@@ -280,17 +485,19 @@ async function restore(r){
   pool[v.id]??=0
   if(pool[v.id]>owned(v,r.army))throw Error('Check your collection. This list needs '+pool[v.id]+' '+v.name+'.')
  }
- let candidate=await request('/plan',{army:r.army,detachments:r.detachments??data.defaults,limit:r.limit,seed:0,edits:locked,owned:pool,auto:false,ally:r.ally,shared:storage.shared??true,knights:storage.QT||{},disposition:r.disposition,opponent:r.opponent})
+ let candidate=await request('/plan',{army:r.army,manual:r.manual===true,warlordSlot:r.warlordSlot,detachments:r.detachments??data.defaults,limit:r.limit,seed:0,edits:locked,owned:pool,auto:false,ally:r.ally,shared:storage.shared??true,knights:storage.QT||{},disposition:r.disposition,opponent:r.opponent})
  if(candidate.points!==r.points||candidate.units.length!==r.units.length||candidate.units.some(u=>{
   const saved=locked[u.slot]
   return !saved||u.models!==saved.size||u.kit!==saved.kit||u.mark!==saved.mark||!!u.packLeader!==saved.commander||(u.enhancement?.name||'')!==saved.enh||(u.joins?candidate.units.find(v=>v.id===u.joins)?.slot:'')!==saved.target
  }))throw Error('Saved roster differs from the current rules. Check prices, sizes, marks and Character selections.')
- $('army').value=r.army;selectArmy(true);detachments=candidate.detachments.map(d=>d.name);fixedPool=pool;edits=locked;$('limit').value=r.limit;$('ally').value=r.ally;chosenDisposition=candidate.disposition;opponent=r.opponent||""
+ if(r.warlordSlot&&candidate.units.find(u=>u.id===candidate.warlord).slot!==r.warlordSlot)throw Error('The saved Warlord is no longer eligible.')
+ manual=r.manual===true
+ $('army').value=r.army;selectArmy(true);warlordSlot=r.warlordSlot||'';$('auto').checked=false;detachments=candidate.detachments.map(d=>d.name);fixedPool=manual?null:pool;edits=locked;$('limit').value=r.limit;$('ally').value=r.ally;chosenDisposition=candidate.disposition;opponent=r.opponent||""
  $('toolbox').close();await update()
 }
 function rosters(){
  if(!db)return showTool('Rosters','Waiting for army data. Please try again.')
- showTool('Rosters','<p class=muted>Save a named list here or share its exact units, gear, attachments and disposition. No inventory or private notes are exported.</p><input id=rosterName maxlength=64 aria-label="Roster name"><div class=toolBtns><button id=storeRoster>Save copy</button><button id=share>Share file</button><button id=importList>Open file</button></div><input hidden id=openList type=file accept=".json"><div id=saved></div><p class=muted>Loaded lists are locked to the saved models. Clear locks to build from your whole collection.</p>')
+ showTool('Rosters','<p class=muted>Save a named list here or share its exact units, gear, attachments and disposition. No inventory or private notes are exported.</p><input id=rosterName maxlength=64 aria-label="Roster name"><div class=toolBtns><button id=storeRoster>Save copy</button><button id=share>Share file</button><button id=importList>Open file</button></div><input hidden id=openList type=file accept=".json"><div id=saved></div><p class=muted>Manual lists reopen with the chosen squads. For auto builds, clear locks to draw from the whole collection.</p>')
  $('rosterName').value=cur().name+' • '+(valid?current.points:$('limit').value)
  const all=cacheGet('rosters',[])
  function list(){
@@ -321,13 +528,116 @@ function packing(){
  lines.forEach((s,i)=>{let row=document.createElement('label');row.className='option item';let c=document.createElement('input');c.type='checkbox';c.checked=!!values[i];c.onchange=()=>{values[i]=c.checked;count()};row.append(c,s);$('checklist').append(row)})
  count();$('unpack').onclick=()=>{cachePut(key,[]);packing()}
 }
+const token32=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+async function clubRequest(code,action,fields={}){
+ const res=await fetch('https://muster-battle-log.aquatickite129.chatgpt.site/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,action,code}),signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error('Game service unavailable. Check your connection and retry.')
+ return res.json()
+}
+function recordGame(){
+ if(!db)return showTool('Game history','Waiting for army data. Please try again.')
+ let code=cacheGet('club',''),saved=cacheGet('rosters',[]),choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
+ const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend><label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
+ showTool('Record game','<form id=gameForm><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends the date, armies, units and scores to everyone with this group code.':'Create or join a group in Game history to share results.')+'</p></form>')
+ const now=new Date()
+ $('played').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ for(let i of [0,1]){
+  const select=$('roster'+i),a=$('force'+i),units=$('pieces'+i)
+  choices.forEach((v,j)=>select.add(new Option(v.title,j)))
+  select.onchange=()=>{
+   const r=choices[select.value]?.roster
+   a.value=r?db[r.army].name+' · '+r.points+' pts':''
+   units.value=r?r.units.map(u=>u.size+' × '+(db[r.army].units.concat(db.QT.units).find(v=>v.id===+u.slot.split('-')[0])?.name||u.slot)+(r.warlordSlot===u.slot?' (Warlord)':'')).join('\n'):''
+  }
+  if(!i&&valid){select.value='0';select.onchange()}
+  $('vp'+i).value=scoreTotal(cacheGet('score',{}),i)
+ }
+ const id=token32(),secret=token32(),form=$('gameForm')
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  let shared=e.submitter?.id==='sendGame',read=i=>({army:$('force'+i).value.trim(),units:$('pieces'+i).value.trim(),vp:+$('vp'+i).value})
+  const game={id,date:$('played').value,a:read(0),b:read(1)}
+  if([game.a,game.b].some(v=>!v.army||!v.units))return $('toolError').textContent='Enter both armies and their units.'
+  const buttons=form.querySelectorAll('button')
+  buttons.forEach(b=>b.disabled=true)
+  try{
+   if(shared){
+    cachePut('delete.'+id,secret)
+    if(!(await clubRequest(code,'add',{...game,secret})).saved)throw Error('Could not confirm save.')
+   }else cachePut('games',[game,...cacheGet('games',[])])
+   if(form.isConnected)gameLog()
+  }catch(e){if(form.isConnected)$('toolError').textContent='Save unconfirmed. Retry here. '+e.message}
+  finally{buttons.forEach(b=>b.disabled=false)}
+ }
+}
+async function gameLog(){
+ const code=cacheGet('club','')
+ showTool('Game history','<div class=toolBtns><button id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div>'+(code?'<details><summary>Group connected · Show code</summary><input readonly id=clubKey aria-label="Group code"><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div></details>':'<div class=toolBtns><button id=createGroup>Create group</button><button id=joinGroup>Join with code</button></div>')+'<p class=muted>Anyone with the code can read and add group games. Keep it private. Only the original browser can delete a shared entry. Device games stay in this browser.</p><div id=clubStatus role=status></div><div id=matches></div>')
+ const list=$('matches'),status=$('clubStatus')
+ const join=c=>{cachePut('club',c);gameLog()}
+ if(!code){
+  $('createGroup').onclick=()=>{join(token32());$('clubKey').parentElement.open=true}
+  $('joinGroup').onclick=()=>{
+   const key=prompt('Paste your group code')?.trim().toLowerCase()
+   if(key&&/^[a-f0-9]{32}$/.test(key))join(key)
+   else if(key)status.textContent='Enter the complete 32-character code.'
+  }
+ }else{
+  $('clubKey').value=code
+  $('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(code);status.textContent='Code copied'}catch{$('clubKey').select()}}
+  $('leave').onclick=()=>{if(confirm('Save your code before leaving. You need it to rejoin.'))join('')}
+ }
+ const local=cacheGet('games',[])
+ function render(remote){
+  list.replaceChildren()
+  let games=[...remote.map(g=>({...g,shared:true})),...local].sort((x,y)=>y.date.localeCompare(x.date))
+  if(!games.length)list.textContent='No games to display.'
+  for(const g of games){
+   const card=document.createElement('details'),heading=document.createElement('summary')
+   heading.textContent=g.date+' · '+(g.shared?'Group':'Device')+' · '+g.a.army+'  '+g.a.vp+' – '+g.b.vp+'  '+g.b.army+(g.a.vp===g.b.vp?' · Draw':'')
+   card.append(heading)
+   for(const side of [g.a,g.b]){
+    const p=document.createElement('p')
+    p.style.whiteSpace='pre-line';p.textContent=side.army+' · '+side.vp+' VP\n'+side.units;card.append(p)
+   }
+   const secret=cacheGet('delete.'+g.id,'')
+   if(!g.shared||secret){
+    const del=document.createElement('button');del.textContent=g.shared?'Delete for group':'Delete game'
+    del.onclick=async()=>{
+     if(!confirm('Delete this game permanently?'))return
+     try{
+      if(g.shared){
+       if(!(await clubRequest(code,'remove',{id:g.id,secret})).removed)throw Error('Deletion not confirmed. Refresh the log.')
+       localStorage.removeItem('muster.delete.'+g.id)
+      }else cachePut('games',cacheGet('games',[]).filter(x=>x.id!==g.id))
+      if(list.isConnected)gameLog()
+     }catch(e){status.textContent=e.message}
+    };card.append(del)
+   }
+   list.append(card)
+  }
+ }
+ render([])
+ if(code){
+  status.textContent='Loading shared games…'
+  try{
+   let all=[],page
+   do{page=await clubRequest(code,'list',{offset:all.length});all.push(...page.games)}while(page.more&&list.isConnected)
+   status.textContent=all.length+' shared · '+local.length+' on this device';render(all)
+  }catch{status.textContent='Shared history unavailable. Check your connection and refresh.'}
+ }
+}
+function scoreTotal(data,k){
+ let sum=data['ready'+k]?10:0
+ for(let c=0;c<2;c++)sum+=Math.min(45,Array.from({length:6},(_,j)=>Number(data[j+'_'+(k*3+c)]||0)).reduce((a,b)=>a+b,0))
+ return sum
+}
 function score(){
- showTool('Battle score','<p class=muted>Primary and secondary each cap at 15 VP per round and 45 per game. Use End only for battle-end awards. These count toward 45 but bypass the round cap. Limit each Fixed card to 20 VP before entry. CP is tracked separately.</p><div class=row><b>Your force</b><b>Opponent</b></div><div class=scoregrid id=scoregrid><span>R</span><span>Pri</span><span>Sec</span><span>CP</span><span style="grid-column:6">Pri</span><span>Sec</span><span>CP</span></div><div class=row><label class=option><input id=ready0 type=checkbox>Ready +10</label><label class=option><input id=ready1 type=checkbox>Ready +10</label></div><div class="row calc"><span id=your></span><span id=their></span></div><button id=resetGame>New game</button>')
+ showTool('Battle score','<p class=muted>Primary and secondary each cap at 15 VP per round and 45 per game. Use End only for battle-end awards. These count toward 45 but bypass the round cap. Limit each Fixed card to 20 VP before entry. CP is tracked separately.</p><div class=row><b>Your force</b><b>Opponent</b></div><div class=scoregrid id=scoregrid><span>R</span><span>Pri</span><span>Sec</span><span>CP</span><span style="grid-column:6">Pri</span><span>Sec</span><span>CP</span></div><div class=row><label class=option><input id=ready0 type=checkbox>Ready +10</label><label class=option><input id=ready1 type=checkbox>Ready +10</label></div><div class="row calc"><span id=your></span><span id=their></span></div><button onclick="recordGame()">Record game</button> <button id=resetGame>New game</button>')
  const data=cacheGet('score',{})
  function total(){
   for(let k=0;k<2;k++){
-   let sum=data['ready'+k]?10:0
-   for(let c=0;c<2;c++)sum+=Math.min(45,Array.from({length:6},(_,j)=>Number(data[j+'_'+(k*3+c)]||0)).reduce((a,b)=>a+b,0))
+   let sum=scoreTotal(data,k)
    $(k?'their':'your').textContent=sum+' VP'
   }cachePut('score',data)
  }

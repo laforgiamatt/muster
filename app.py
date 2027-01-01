@@ -5,8 +5,8 @@ ROOT=Path(__file__).resolve().parent
 E=ROOT/'engine'
 sys.path.insert(0,str(E/'scripts'))
 from manual import build,load
-from equipment import equip,attach,compare
-from roster import resolve
+from equipment import equip,attach,compare,gear
+from roster import resolve,warlord_rule
 import checks,collections,tabletop,orders
 db=load()
 arts=json.loads((E/'assets/portraits.json').read_text(encoding='utf8'))
@@ -32,8 +32,31 @@ def rates(i,n):
   m=re.fullmatch(r'(\d+) models?',s)
   if m and tier<=n:out[int(m[1])]=int(a['cost'])
  return out
+def unit_info(i,num):
+ c=card(i)
+ return dict(id=i,name=c['name'],owned=num,role=c['role'],rates=rates(i,1),
+             tiers=[rates(i,n) for n in range(1,7)],character=char(i),epic='epic hero' in flags(i),
+             mandate=warlord_rule(c),kitCosts={n:[o[2] for o in gear(i,n,c)] for n in rates(i,1)},art=arts.get(sid(i)))
+
+def name_warlord(r,requested):
+ eligible=[]
+ for u in r['units']:
+  i=int(u['sheet_id'])
+  rule=warlord_rule(card(i))
+  if not u.get('allied') and (char(i) or u.get('packLeader')) and rule!='barred':
+   eligible.append(u)
+   if rule=='required':u['must_lead']=True
+ mandatory=[u for u in eligible if u.get('must_lead')]
+ candidates=mandatory or eligible
+ require(candidates,'Add an eligible Character from your army to serve as Warlord.')
+ selected=next((u for u in candidates if u['slot']==requested),candidates[0])
+ r['warlord']=selected['id']
+ r['warlordOptions']=[u['slot'] for u in candidates]
+ r['warlordRequired']=bool(mandatory)
+ r['story'][0]['text']=r['story'][0]['text'].replace(r['units'][0]['name'],selected['name'])
+
 def public():
- return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[dict(id=i,name=card(i)['name'],owned=num,role=card(i)['role'],rates=rates(i,1),art=arts.get(sid(i))) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
+ return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[unit_info(i,num) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
 def require(test,msg):
  if not test:raise ValueError(msg)
 def plan(x):
@@ -52,7 +75,11 @@ def plan(x):
  require(not ally or (f=='CSM' and ally in (1660,2567)),'Invalid allied Knight')
  if ally:require(int(x.get('knights',{}).get(str(ally),stock['QT'][3][ally]))>=1,'The selected allied Knight is not in your collection.')
  surcharge=rates(ally,1)[1] if ally else 0
+ manual=x.get('manual') is True
  edits=x.get('edits',{})
+ if manual:
+  require(not pins,'Use only selected squads in manual mode.')
+  require(edits,'Choose a unit to begin your list.')
  required=collections.Counter()
  dets=orders.select(db,f,det,x,limit)
  names={q['name'] for q in dets}
@@ -76,8 +103,14 @@ def plan(x):
   if a.get('target','auto') not in ('auto',''):
    j,num=map(int,a['target'].split('-'));require(j in units,'Invalid attachment.')
    pins.add(j);required[j]=max(required[j],num)
+   if manual:require(a['target'] in edits,'Add the selected bodyguard or change the attachment.')
  require(len({v["name"] for v in chosen.values()})<=(2 if limit<=1000 else 4),'Enhancement limit reached.')
  require(not (f=='AC' and x.get('shared',True) and {884,1461}<=pins),'Only one shared vehicle can be configured.')
+ if manual:
+  for i,count in required.items():
+   require(all(f'{i}-{j}' in edits for j in range(1,count+1)),'Each selected unit needs a size.')
+  cost=fee+surcharge+sum(rates(i,j)[int(edits[f'{i}-{j}']['size'])] for i,k in required.items() for j in range(1,k+1))
+  require(cost<=limit,f'{cost-limit} points over budget. Change a unit, its equipment or the points limit.')
  # Count only formation roots that fit the Rhino. Attached Leaders do
  # not provide a second passenger unit, even before automatic attachment.
  attached=collections.Counter()
@@ -98,15 +131,19 @@ def plan(x):
   for i in group:
    if pins.intersection(group) and i not in pins:continue
    cap=1 if 'epic hero' in flags(i) else (2 if limit<=1000 else 3)*(2 if 'battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names) else 1)
+   if manual:
+    if i not in required:continue
+    require(required[i]<=cap,f"Limit of {cap} for {card(i)['name']} at this battle size.")
+    cap=required[i]
    bias=rng.uniform(3,22)+(12 if 'battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names) else 0)+(8 if char(i) else 0)
    for count in range(1,cap+1):
     if count<required[i]:continue
     costs=[rates(i,k+1) for k in range(count)]
     if sum(min(c) for c in costs)>own[i]:break
-    for sizes in itertools.product(*costs):
+    for sizes in ([tuple(int(edits[f'{i}-{j}']['size']) for j in range(1,count+1))] if manual else itertools.product(*costs)):
      if sum(sizes)>own[i] or any(int(edits.get(f'{i}-{j}',{}).get('size',n))!=n for j,n in enumerate(sizes,1)):continue
      rows=[(i,n,c[n]) for n,c in zip(sizes,costs)]
-     options.append((sum(z[2] for z in rows),char(i),bias+sum(sizes)*.45-3*(count-1),rows))
+     options.append((sum(z[2] for z in rows),char(i) and warlord_rule(card(i))!='barred',bias+sum(sizes)*.45-3*(count-1),rows))
   require(options,'Not enough models for a full unit of '+card(group[0])['name']+'.')
   nxt={}
   options=[(*o,seats(o[-1])) for o in options]
@@ -122,9 +159,10 @@ def plan(x):
  valid=[k for k in dp if k[1] and k[2]>=(3 if pack else 0)]
  if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every Rhino and a Warlord.')
  if pack:require(valid,'Houndpack Lance needs three War Dog units within budget.')
+ if manual:require(valid,'Add an eligible Character from your faction to lead this army.')
  require(valid,'No fit with a Warlord. Raise the limit, check your collection or remove a required unit.')
  total=max(valid,key=lambda k:(k[0],dp[k][0]));rows=dp[total][1]
- rows.sort(key=lambda z:(z[0] not in [924,1031,1446],not char(z[0])))
+ rows.sort(key=lambda z:(warlord_rule(card(z[0]))!='required',not char(z[0])))
  if ally:rows=rows+[(ally,1,surcharge)]
  d=dets[0]
  us=[]
@@ -138,7 +176,7 @@ def plan(x):
    compact=rfile['pages'][1]['items'][0]
    us[-1]['notes']=[compact]
  lord=us[0]['name']
- r=dict(edition=11,format='Incursion' if limit<=1000 else 'Strike Force',faction=name,faction_id=f,points=total[0],models=sum(z[1] for z in rows),warlord='1',units=us,disposition=d['force_disposition'].split(',')[0].strip(),detachments=[dict(name=det,dp=int(d['dp']))],title=titles[f],series='Muster   /   Collection field manual',source='Collection draft. Indexed base costs as of '+db['as_of']+'. Confirm current points, detachment restrictions, equipment and attachments before play. Extra wargear and enhancements are excluded.',briefing='Budget '+str(limit)+' points. '+str(limit-total[0])+' unspent. Confirm your weapons, mandatory assignments and Warlord eligibility before play. No paid upgrades included.',story=[dict(title=titles[f],text=lore[f]+'\n\nThe vox broke its silence. The first name on the order of battle was '+lord+'. The second transmission was a recitation of coordinates, repeated until the guns drowned it out.',after='Identify the route to your first objective. Check lines of sight from the actual models before deploying.')],trackers=[dict(title=det,instructions='Record your chosen effects, eligible units and remaining command points at the end of each round.',columns=['Active effect','Unit','Result','CP left'])])
+ r=dict(edition=11,format='Incursion' if limit<=1000 else 'Strike Force',faction=name,faction_id=f,points=total[0],models=sum(z[1] for z in rows),units=us,disposition=d['force_disposition'].split(',')[0].strip(),detachments=[dict(name=det,dp=int(d['dp']))],title=titles[f],series='Muster   /   Collection field manual',source='Collection draft. Indexed base costs as of '+db['as_of']+'. Confirm current points, detachment restrictions, equipment and attachments before play. Extra wargear and enhancements are excluded.',briefing='Budget '+str(limit)+' points. '+str(limit-total[0])+' unspent. Confirm your weapons, mandatory assignments and Warlord eligibility before play. No paid upgrades included.',story=[dict(title=titles[f],text=lore[f]+'\n\nThe vox broke its silence. The first name on the order of battle was '+lord+'. The second transmission was a recitation of coordinates, repeated until the guns drowned it out.',after='Identify the route to your first objective. Check lines of sight from the actual models before deploying.')],trackers=[dict(title=det,instructions='Record your chosen effects, eligible units and remaining command points at the end of each round.',columns=['Active effect','Unit','Result','CP left'])])
  if f=='QT':r['cover']=arts.get(sid(1660))
  else:r['cover']={'asset':pic}
  r['detachments']=[dict(name=t['name'],dp=int(t['dp'])) for t in dets]
@@ -153,9 +191,8 @@ def plan(x):
      text='Use Tactical Leader. The Chaos Space Marines pack v1.4 marks this replacement in red on p. 38, indicating a later change. Ignore the older Dark Destiny entry on that page that awards CP for a Dark Pact roll of 7+. Strategic Commander is separate.',
      source=pack_url+'#page=38')]
  orders.assign(us,edits,names,card,flags,dets)
- if pack and not char(int(us[0]['sheet_id'])):
-  r['warlord']=next(u['id'] for u in us if u.get('packLeader'))
-  r['story'][0]['text']=r['story'][0]['text'].replace(lord,next(u['name'] for u in us if u['id']==r['warlord']))
+ name_warlord(r,x.get('warlordSlot'))
+ if manual:require({u['slot'] for u in us if not u.get('allied')}=={s for s in edits if int(s.split('-')[0])!=ally},'Check selected units.')
  attach(us,card,edits)
  orders.embark(us,edits)
  spent=collections.Counter(e['name'] for e in chosen.values())
@@ -165,7 +202,7 @@ def plan(x):
  require(all(any(e['name']==chosen[u['slot']]['name'] for e in u['offers']) for u in us if u['slot'] in chosen),'Invalid enhancement bearer.')
  for u in us:
   slot=u['slot'];e=chosen.get(slot)
-  if not e and x.get('auto',True) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
+  if not e and x.get('auto',not manual) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
    e=max((e for e in u['offers'] if spent[e['name']]<orders.repeats(e) and (spent[e['name']] or len(spent)<(2 if limit<=1000 else 4)) and int(e['cost'])<=limit-r['points']),key=lambda a:int(a['cost']),default=None)
    if e:
     spent[e['name']]+=1;used.add(groups[slot]);r['points']+=int(e['cost']);u['automatic']=True
