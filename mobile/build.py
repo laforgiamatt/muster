@@ -6,8 +6,7 @@ out = root/'dist'
 out.mkdir(exist_ok=True)
 assets = root/'engine/assets'
 for path in [*assets.glob('guide*'), *assets.glob('*.jpg'), *assets.glob('*.png'), *assets.glob('fonts/*.ttf'),root/'learn.pdf',root/'mobile/worker.js']:
-    if path.name!='nec0.jpg':
-        shutil.copy(path,out/path.name)
+    shutil.copy(path,out/path.name)
 wheel = out/'reportlab.zip'
 if not wheel.exists():
     urllib.request.urlretrieve('https://files.pythonhosted.org/packages/c7/16/0c26a7bdfd20cba49a011b1095461be120c53df3926e9843fccfb9530e72/reportlab-4.4.5-py3-none-any.whl',wheel)

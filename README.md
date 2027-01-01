@@ -1,6 +1,6 @@
 # Muster • Field manual builder
 
-40K Army Builder · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
+40K Army Builder · [Player guide](docs/wiki/Home.md) · [Wiki](https://github.com/laforgiamatt/muster/wiki) · [Shared game history](#shared-game-history) · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
 
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
 
@@ -8,18 +8,52 @@ Open the link in Safari or Chrome. No installation is needed. Allow a moment for
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
+## Build Your Own List
+
+Choose **Build Your Own List**, an army and a points limit. Select each unit and squad size, then choose **Add unit**. The points display tracks what you picked. Add an eligible Character to unlock the full roster. Configure gear and attachments, choose your detachments, then save or export as usual. **Auto build** can still fill a budget for you.
+
+**Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
+
+## Shared game history
+
+Use **Game history** in the toolbar of [Muster on the web](https://laforgiamatt.github.io/muster/) or the 3.3.0 desktop app. One player records each game for the group. No GitHub account is needed.
+
+### Start or join a group
+
+1. One player selects **Game history → Create group**. Expand **Group connected · Show code** and select **Copy code**. Keep a backup and send it privately to the other players.
+2. Everyone else selects **Game history → Join with code** and pastes the same 32-character code. Repeat on each phone, browser or computer. Pasting a different valid code opens a separate history.
+3. Select **Refresh** to fetch recent results. The **Group** and **Device** labels show which entries everyone can see.
+
+### Record a battle
+
+1. Build your army. To reuse lists, save them under **Rosters**. Use **Score** during play to track VP.
+2. Choose **Record game** from **Score** or **Game history**. Check the date and both scores. Your current valid roster fills in automatically.
+3. Pick a saved opponent roster, or enter their army and units manually. Include counts such as “5 × Rubric Marines”. You can also edit either side to match what actually took the field.
+4. Select **Share with group** to store the result online, or **Save on device** to keep it in this browser. Only the shared option uploads a match. Check the history before retrying a failed connection to avoid duplicates.
+5. Expand a result to see each side’s VP and pieces. To start fresh, use **Score → New game**. Resetting the scorecard leaves recorded games intact.
+
+### Privacy and corrections
+
+The shared database stores a snapshot of the date, both army labels, unit text and final VP, plus record identifiers and access controls. Roster selections include points, models and the Warlord where available. Later edits to a roster do not change old games. Avoid personal details in the fields. Group sharing needs internet access. Device games and saved rosters stay in browser storage.
+
+Treat the group code like a password. Anyone who has it can read and add games. To correct a game, expand it in the original browser, choose **Delete for group** or **Delete game**, and record the corrected result. Clearing browser data loses local games, membership and the ability to delete your shared entries. **Leave group** disconnects this browser without erasing shared history. Keep the code to rejoin.
+
+## Proposing new units
+
+A PR adding a new datasheet ID to the collection in `app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
+
 ## Download just your datasheets
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.2.2
+## Download Muster 3.3.0
 
 Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
 
 - **Windows x64** — open the Muster folder and double-click Muster.exe.
 - **Mac** — choose Apple Silicon or Intel and open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.2.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.3.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in engine/references/official. The app does not require those files.
 

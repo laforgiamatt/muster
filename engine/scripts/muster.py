@@ -31,7 +31,7 @@ def check(data):
     require(data.get('warlord') in units,'No matching Warlord ID')
     lord=units[data['warlord']]
     require(lord.get('character') and not (lord.get('allied') or lord.get('barred')),'Invalid Warlord')
-    if any(u.get('must_lead') and not u.get('barred') for u in rows):
+    if any(u.get('must_lead') and not u.get('barred') and not u.get('allied') for u in rows):
         require(lord.get('must_lead'),'Compulsory Warlord missing')
     prices={};copies=Counter();limits={};groups=set();paid=Counter();emax={}
     leaders=Counter();reserves=set();groupid={};models=0

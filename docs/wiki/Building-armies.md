@@ -1,0 +1,21 @@
+## Build Your Own List
+
+Choose **Build Your Own List**, an army and a points limit. Select each unit and squad size, then choose **Add unit**. The points display tracks what you picked. Add an eligible Character to unlock the full roster. Configure gear and attachments, choose your detachments, then save or export as usual. **Auto build** can still fill a budget for you.
+
+**Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
+
+### Try a 1,000-point limit
+
+With the original Adeptus Custodes collection, add a Blade Champion, two separate squads of two Allarus Custodians and Trajann Valoris. At the bundled prices these four units cost 805 points before upgrades. The roster identifies Trajann as Warlord and leaves 195 points unspent. Change the budget or remove a squad to see the total update.
+
+## Build a manual
+
+1. Select one of the five armies. Open My collection and edit the individual model counts for that army. Export the CSV as a template for importing changes. Do this for each army you use. Each friend's copy starts with the same original model counts.
+2. Choose a budget from 100 to 2,000. Incursion is used up to 1,000 and Strike Force above. In Auto build, pin required units. The builder maximizes base points within the limit after reserving locked upgrades. Reroll varies equally priced alternatives. Available models, size tiers, rising costs for repeat units and ordinary copy limits apply.
+3. Configure a unit to select an equipment package, change a Leader's bodyguard or select a qualifying enhancement. A locked loadout reserves the squad and its size. Applying a change can replace other unlocked units. Clear locks to start over. Automatic enhancements spend spare points on eligible bearers. Turn that option off to leave points unused.
+4. Open Rules & points check and paste your current Warhammer 40,000 app export. Review the result before exporting. The comparison checks selected unit names and prices including upgrades. It cannot authenticate the export or prove that gear, attachments and edition match. Recheck it when you change your force.
+5. Download the PDF. Use a reader with AcroForm support. The interactive tracker and score fields use manual arithmetic. Save a copy for each battle.
+
+## Download just your datasheets
+
+Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
