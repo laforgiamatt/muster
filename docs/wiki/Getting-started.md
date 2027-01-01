@@ -1,4 +1,6 @@
-## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
+[Handbook](Home.md) / **Start here**
+
+## [Open the web app](https://laforgiamatt.github.io/muster/)
 
 Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. For a shortcut, use **Share → Add to Home Screen** on iPhone or **Menu → Add to Home screen** on Android.
 
@@ -20,3 +22,7 @@ This unofficial app opens in your browser and runs locally. Consult the [officia
 Open **My collection** and count models, including the characters and vehicles you own. Choose an army and points limit. Start with **Auto build** for a suggested list or **Build Your Own List** for exact choices. Read **How to play** in the toolbar for the turn sequence and printable worksheets.
 
 Before leaving home, check **Packing** against your actual models. During the game, use **Score** for VP and command points. At the end, record the result once for both players.
+
+---
+
+Related guide · [First battle](First-battle.md) · [All topics](Home.md)

@@ -1,13 +1,41 @@
-## Muster player guide
+[**Launch Muster**](https://laforgiamatt.github.io/muster/) · [Desktop downloads](https://github.com/laforgiamatt/muster/releases/latest) · [Player profile](https://muster-battle-log.aquatickite129.chatgpt.site/profile) · [Report a problem](https://github.com/laforgiamatt/muster/issues/new)
 
-[Launch Muster](https://laforgiamatt.github.io/muster/) · [Desktop downloads](https://github.com/laforgiamatt/muster/releases/latest) · [Report a problem](https://github.com/laforgiamatt/muster/issues/new)
+## Muster player handbook
 
-Choose a force, build a field manual and record a battle with your group. Muster is an unofficial Warhammer 40,000 player aid.
+**Version 3.4.0** · Warhammer 40,000 · 11th Edition
 
-- [Getting started](Getting-started.md)
-- [Building armies](Building-armies.md)
-- [Shared game history](Shared-game-history.md)
-- [Rules and collection](Rules-and-collection.md)
-- [Contributing](Contributing.md)
+New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
-**Playing tonight?** Set your model counts in **My collection**, check the **Current Warlord** and print the datasheets. One player should create a group in **Game history** and share the code privately. Never post it in a public issue.
+| I want to… | Start here |
+| --- | --- |
+| Bring exactly the models I own | [Set model counts](Collection.md) → [Build a list](Building-armies.md) → [Check the Warlord](Warlords-and-attachments.md) |
+| Prepare for an opponent | [Select a disposition](Force-dispositions.md) → [Export the manual](Field-manuals.md) → [Pack the army](Packing.md) |
+| Start a league | [Invite players](Shared-game-history.md) → [Record a result](Recording-games.md) → [Read the ladder](Standings.md) |
+
+## Browse by topic
+
+**Start here**
+
+[Installation and first launch](Getting-started.md) · [First battle](First-battle.md) · [Troubleshooting](Troubleshooting.md) · [Glossary](Glossary.md)
+
+**Build an army**
+
+[Collection and CSV import](Collection.md) · [Building armies](Building-armies.md) · [Detachments](Detachments.md) · [Warlords and attachments](Warlords-and-attachments.md) · [Force Dispositions](Force-dispositions.md) · [Saved rosters](Saved-rosters.md)
+
+**Army references**
+
+[Adeptus Custodes](Adeptus-Custodes.md) · [Grey Knights](Grey-Knights.md) · [Black Legion](Black-Legion.md) · [Thousand Sons](Thousand-Sons.md) · [Chaos Knights](Chaos-Knights.md)
+
+**Prepare and play**
+
+[Field manuals and datasheets](Field-manuals.md) · [Packing](Packing.md) · [Scoring](Scoring.md) · [Rules library](Rules-library.md) · [Dice and attack calculators](Dice-and-attack-calculators.md) · [Tabletop Simulator and LCT](Tabletop-Simulator.md)
+
+**Accounts and leagues**
+
+[Global profiles and passkeys](Global-profiles.md) · [Playgroups and invitations](Shared-game-history.md) · [Recording games](Recording-games.md) · [Standings and tiebreaks](Standings.md) · [Data and privacy](Data-and-privacy.md)
+
+**Reference and maintenance**
+
+[Rules sources and limitations](Rules-and-collection.md) · [Contributing](Contributing.md) · [Maintaining the wiki](Maintaining-the-wiki.md)
+
+> Muster is an unofficial player aid. The bundled rules snapshot is dated 30 December 2026. Check current official publications and event rulings before play.

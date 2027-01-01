@@ -1,0 +1,42 @@
+[Handbook](Home.md) / **Accounts and leagues**
+
+Every account has a private [global profile](https://muster-battle-log.aquatickite129.chatgpt.site/profile). It combines all recorded results for your linked players, with separate records for each group. Find your stable player ID under **Profile settings**.
+
+| Where you play | What gets saved | What you need |
+| --- | --- | --- |
+| On this device | Games saved in this browser, your collection and saved rosters | No account. Clearing browser data can erase these records. |
+| With a playgroup | Shared results, player names and standings for your group | A private invite code. Even a group playing around one table uses the online service for shared games. |
+| With a Muster account | A personal view of recent shared battles from linked groups | A passkey and the nickname you use in each group |
+
+A **passkey** is a sign-in credential saved by your device or password manager. Approve the prompt with your normal device unlock, such as a PIN, fingerprint or face scan. Muster receives proof of the sign-in. Your PIN and biometric data stay with your device. No ChatGPT login, AI tokens or subscription are required.
+
+## Set up an account
+
+1. Choose **Set up account** in the toolbar. On phones, open **More tools** first.
+2. Choose **Sign in or create profile** to open [Muster profiles](https://muster-battle-log.aquatickite129.chatgpt.site/profile). Under **New to Muster?**, enter your display name and select **Create profile**.
+3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
+4. Returning players choose **Sign in with a passkey**. If the prompt does not appear, open the profile link in a current Safari, Chrome or Edge browser with device unlock enabled.
+
+## Link an existing player
+
+1. Open **Game history → Link existing player**. If you have already joined the group, check the player list and choose **Copy code**. Otherwise ask a member for the invite code.
+2. Choose **Sign in or create profile**. Under **My groups**, paste the invite code and choose **Find group**. Check the group name, then select your existing player from **My name in this group**. Your profile name can be different.
+3. Choose **Link group**. Previous shared games under that nickname appear in **Recent battles**. Keep selecting that same player when recording new games. There is no need to add a second player or re-enter matches.
+
+Repeat for other groups. Each account links one nickname per group. Linking another name for the same group changes the filter. Lifetime totals include all matching shared games. **Recent battles** shows up to 100 games across linked groups. Linking does not verify identity, reserve a nickname, merge accounts or upload device-only games. **Unlink** removes the connection. **Delete profile** removes the profile, passkey registration and links. Both leave shared games and standings intact.
+
+## Reading your record
+
+**W / D / L** counts wins, draws and losses across linked players. Win rate divides wins by all games, including draws. VP difference adds your scores and subtracts your opponents’ scores. A 70–51 win followed by a 55–55 draw gives 1 W, 1 D, 0 L, a 50% win rate and +19 VP.
+
+Select a battle to see both armies and unit lists. To fix a mistaken link, find the same group and select the correct player. The group’s own standings stay unchanged.
+
+## Using another device
+
+Sign in with the original passkey. Open **Profile settings** and compare the player ID with the one on your first device. A display name alone cannot reconnect you. If you signed in with a different account, sign out and choose the original credential.
+
+To record a game from a new browser, join the group there with its private code. Signing in to your profile and joining the group in the builder are separate actions. See [Data and privacy](Data-and-privacy.md).
+
+---
+
+Related guide · [Playgroups and invitations](Shared-game-history.md) · [All topics](Home.md)

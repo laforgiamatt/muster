@@ -5,3 +5,8 @@
 <!-- For each proposed addition, include a separate line outside this comment.
 New unit: Example unit name
 The bot also detects new IDs in src/app.py stock. Omit for quantity changes. -->
+
+## Player documentation
+
+- [ ] I updated affected pages in `docs/wiki` and added new topics to Home and the sidebar, or explained why the player guide is unchanged.
+- [ ] I ran `python scripts/wiki.py` and checked the documented steps.

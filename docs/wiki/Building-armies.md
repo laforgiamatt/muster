@@ -1,3 +1,5 @@
+[Handbook](Home.md) / **Build an army**
+
 ## Build Your Own List
 
 Choose **Build Your Own List**, an army and a points limit. Choose a unit, squad size and **Weapons & equipment** package. Check the equipped price and select **Add unit**. The points display tracks what you picked. Add an eligible Character to unlock the full roster. Configure gear and attachments, choose your detachments, then save or export as usual. **Auto build** can still fill a budget for you.
@@ -21,3 +23,7 @@ With the original Adeptus Custodes collection, add a Blade Champion, two separat
 ## Download just your datasheets
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
+
+---
+
+Related guide · [Detachments](Detachments.md) · [All topics](Home.md)

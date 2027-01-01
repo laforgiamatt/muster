@@ -1,6 +1,6 @@
 # Muster • Field manual builder
 
-40K Army Builder · [Player guide](docs/wiki/Home.md) · [Wiki](https://github.com/laforgiamatt/muster/wiki) · [Shared game history](#shared-game-history) · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
+40K Army Builder · [Player guide](docs/wiki/Home.md) · [Wiki](https://github.com/laforgiamatt/muster/wiki) · [Global profiles](docs/wiki/Global-profiles.md) · [Shared game history](#shared-game-history) · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
 
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
 
@@ -38,6 +38,8 @@ The ladder awards 3 points for a win, 1 for a draw and 0 for a loss. Ties use to
 
 ### Accounts, passkeys and local play
 
+Every account has a private [global profile](https://muster-battle-log.aquatickite129.chatgpt.site/profile). It combines all recorded results for your linked players, with separate records for each group. Find your stable player ID under **Profile settings**.
+
 | Where you play | What gets saved | What you need |
 | --- | --- | --- |
 | On this device | Games saved in this browser, your collection and saved rosters | No account. Clearing browser data can erase these records. |
@@ -56,10 +58,10 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 #### Link an existing player
 
 1. Open **Game history → Link existing player**. If you have already joined the group, check the player list and choose **Copy code**. Otherwise ask a member for the invite code.
-2. Choose **Sign in or create profile**. Under **My groups**, paste the invite code and enter your existing nickname in **My name in this group**. Replace the suggested display name if necessary.
+2. Choose **Sign in or create profile**. Under **My groups**, paste the invite code and choose **Find group**. Check the group name, then select your existing player from **My name in this group**. Your profile name can be different.
 3. Choose **Link group**. Previous shared games under that nickname appear in **Recent battles**. Keep selecting that same player when recording new games. There is no need to add a second player or re-enter matches.
 
-Repeat for other groups. Each account links one nickname per group. Linking another name for the same group changes the filter. The profile shows up to 100 recent shared games across linked groups. Linking does not verify identity, reserve a nickname, merge accounts or upload device-only games. **Unlink** removes the connection. **Delete profile** removes the profile, passkey registration and links. Both leave shared games and standings intact.
+Repeat for other groups. Each account links one nickname per group. Linking another name for the same group changes the filter. Lifetime totals include all matching shared games. **Recent battles** shows up to 100 games across linked groups. Linking does not verify identity, reserve a nickname, merge accounts or upload device-only games. **Unlink** removes the connection. **Delete profile** removes the profile, passkey registration and links. Both leave shared games and standings intact.
 
 ## Proposing new units
 
@@ -227,3 +229,7 @@ Run `python Start.py` from an extracted checkout with Python 3.11 or newer.
 | [scripts](scripts/) | Reader and source archive builders |
 | [tests](tests/) | Roster, rules, UI and PDF checks |
 | [docs](docs/) | Player and contributor guides |
+
+## Keeping the handbook current
+
+Update the [player handbook](docs/wiki/Home.md) alongside changes to player-facing features. Give new tasks their own pages and link them from Home and the sidebar. Run `python scripts/wiki.py --refresh` after army data changes, then `python scripts/wiki.py` to check navigation and tables. The handbook workflow publishes reviewed pages from main. See [Maintaining the wiki](docs/wiki/Maintaining-the-wiki.md).
