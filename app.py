@@ -32,10 +32,16 @@ def rates(i,n):
   m=re.fullmatch(r'(\d+) models?',s)
   if m and tier<=n:out[int(m[1])]=int(a['cost'])
  return out
+def copy_cap(i,limit,names):
+ if 'epic hero' in flags(i):return 1
+ double='battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names)
+ return (2 if limit<=1000 else 3)*(2 if double else 1)
 def unit_info(i,num):
  c=card(i)
  return dict(id=i,name=c['name'],owned=num,role=c['role'],rates=rates(i,1),
              tiers=[rates(i,n) for n in range(1,7)],character=char(i),epic='epic hero' in flags(i),
+             caps=[copy_cap(i,n,set()) for n in (1000,2000)],
+             extraCopies=[d['name'] for d in orders.menu(db,c['faction_id']) if copy_cap(i,1000,{d['name']})>copy_cap(i,1000,set())],
              mandate=warlord_rule(c),kitCosts={n:[o[2] for o in gear(i,n,c)] for n in rates(i,1)},art=arts.get(sid(i)))
 
 def name_warlord(r,requested):
@@ -55,6 +61,8 @@ def name_warlord(r,requested):
  r['warlordRequired']=bool(mandatory)
  r['story'][0]['text']=r['story'][0]['text'].replace(r['units'][0]['name'],selected['name'])
 
+def gallery():
+ return [dict(name=db['cards'][i]['name'],art=art) for i,art in arts.items() if i in db['cards']]
 def public():
  return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[unit_info(i,num) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
 def require(test,msg):
@@ -130,7 +138,7 @@ def plan(x):
   options=[] if pins.intersection(group) else [(0,False,0,[])]
   for i in group:
    if pins.intersection(group) and i not in pins:continue
-   cap=1 if 'epic hero' in flags(i) else (2 if limit<=1000 else 3)*(2 if 'battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names) else 1)
+   cap=copy_cap(i,limit,names)
    if manual:
     if i not in required:continue
     require(required[i]<=cap,f"Limit of {cap} for {card(i)['name']} at this battle size.")
@@ -190,7 +198,7 @@ def plan(x):
    u['notes']=[dict(name='Dark Destiny • updated rule',meta='Rules update',
      text='Use Tactical Leader. The Chaos Space Marines pack v1.4 marks this replacement in red on p. 38, indicating a later change. Ignore the older Dark Destiny entry on that page that awards CP for a Dark Pact roll of 7+. Strategic Commander is separate.',
      source=pack_url+'#page=38')]
- orders.assign(us,edits,names,card,flags,dets)
+ orders.assign(us,edits,names,card,flags,dets,x.get('warlordSlot'))
  name_warlord(r,x.get('warlordSlot'))
  if manual:require({u['slot'] for u in us if not u.get('allied')}=={s for s in edits if int(s.split('-')[0])!=ally},'Check selected units.')
  attach(us,card,edits)
@@ -250,6 +258,7 @@ class Handler(BaseHTTPRequestHandler):
    self.send_header('Content-Disposition',f'{disposition}; filename="Muster-How-to-Play.pdf"')
    self.end_headers();return self.wfile.write(data)
   if url=='/desktop':return self.send(b'{}')
+  if url=='/gallery':return self.send(json.dumps(gallery()).encode())
   if url=='/data':return self.send(json.dumps(public()).encode())
   if re.fullmatch(r'/[a-zA-Z0-9]+\.(jpg|png|ttf)',url):
    p=E/'assets'/('fonts' if url.endswith('ttf') else '')/url[1:]

@@ -91,7 +91,7 @@ section{padding:16px}
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.3.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a></footer>
+</main><footer><span>Muster 3.3.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -156,13 +156,20 @@ function startGallery(){
  for(let j=0;j<Math.max(...units.map(a=>a.length));j++){
   for(const list of units)if(list[j]?.art)slides.push(list[j])
  }
- slides.push({name:'Necrons',art:{asset:'nec0.jpg',grid:[2,2],cell:0}})
+ const artKey=v=>v.art.asset+':'+v.art.cell
+ const seen=new Set()
+ function unique(v){
+  if(!v.art||seen.has(artKey(v)))return false
+  seen.add(artKey(v));return true
+ }
+ slides=slides.filter(unique)
+ fetch('/gallery').then(res=>res.json()).then(rest=>slides.push(...rest.filter(unique))).catch(()=>{})
  $('artPause').textContent=paused?'Play':'Pause'
  $('artPause').onclick=()=>{paused=!paused;$('artPause').textContent=paused?'Play':'Pause'}
  $('artNext').onclick=()=>paintSlide(slide+1)
  $('artBack').onclick=()=>paintSlide(slide-1)
  new ResizeObserver(()=>paintSlide(slide)).observe($('hero'))
- setInterval(()=>{if(!paused&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('gallery').matches(':focus-within,:hover'))paintSlide(slide+1)},9000)
+ setInterval(()=>{if(!paused&&!document.hidden&&!document.querySelector('dialog[open]'))paintSlide(slide+1)},9000)
 }
 function paintSlide(index){
  if(!slides.length)return
@@ -208,16 +215,18 @@ function slotRows(id){
 }
 function sizesFor(u){
  const existing=slotRows(u.id),left=owned(u)-existing.reduce((s,[,a])=>s+a.size,0)
- const rates=u.tiers[existing.length]||{}
+ const cap=u.caps[+$('limit').value>1000?1:0]*(u.extraCopies.some(d=>detachments.includes(d))?2:1)
+ const capped=existing.length>=cap
+ const rates=capped?{}:u.tiers[existing.length]||{}
  const sizes=Object.entries(rates).filter(([n])=>+n<=left && !(u.epic&&existing.length))
- return {sizes,left,number:existing.length+1}
+ return {sizes,left,capped,number:existing.length+1}
 }
 function drawSizes(){
  const u=unit(+$('pickUnit').value)
- const {sizes,left}=sizesFor(u)
+ const {sizes,left,capped}=sizesFor(u)
  formOptions($('pickSize'),sizes.length?sizes.map(([n,c])=>[n,n+(+n===1?' model':' models')+' · '+c+' pts']):[['','Unavailable']])
  $('addUnit').disabled=$('pickSize').disabled=!sizes.length
- $('available').textContent=left+' of '+owned(u)+' models left'+(u.mandate==='required'?' · Must be Warlord':u.character?' · Character':'')
+ $('available').textContent=left+' of '+owned(u)+' models left'+(capped?' · Unit limit reached':'')+(u.mandate==='required'?' · Must be Warlord':u.character?' · Character':'')
 }
 $('pickUnit').onchange=drawSizes
 $('addUnit').onclick=()=>{
@@ -245,7 +254,10 @@ function removeSlot(slot){
 function drawPicker(){
  if(!manual)return
  const prior=$('pickUnit').value
- formOptions($('pickUnit'),cur().units.map(u=>[u.id,u.name+' · '+Math.min(...Object.values(u.rates))+' pts'+(sizesFor(u).sizes.length?'':' · unavailable')]),prior||cur().units[0].id)
+ formOptions($('pickUnit'),cur().units.map(u=>{
+  const {sizes}=sizesFor(u)
+  return [u.id,u.name+' · '+(sizes.length?Math.min(...sizes.map(([,price])=>price))+' pts':'unavailable')]
+ }),prior||cur().units[0].id)
  drawSizes()
  const box=$('chosenUnits')
  box.replaceChildren()
@@ -258,7 +270,7 @@ function drawPicker(){
   const cost=u.tiers[n-1][a.size]+(u.kitCosts[a.size]?.[a.kit]||0)+Number(e?.cost||0)
   sum+=cost
   const row=document.createElement('div'),name=document.createElement('span'),price=document.createElement('span'),del=document.createElement('button')
-  row.className='row';name.textContent=a.size+' × '+u.name;price.textContent=cost+' pts'
+  price.dataset.slot=slot;row.className='row';name.textContent=a.size+' × '+u.name;price.textContent=cost+' pts'
   del.textContent='×';del.setAttribute('aria-label','Remove '+u.name+' '+n)
   del.onclick=()=>removeSlot(slot);row.append(name,price,del);box.append(row)
  }
@@ -323,7 +335,15 @@ async function update(reroll=false){
  seed=x.seed;prev=sig
 }catch(e){if(v===version){if(manual)$('manualError').textContent=e.message;$('results').inert=false;$('results').textContent=e.message;$('results').className='error'}return}
  if(v!==version)return
- current=r;showLord(r);if(manual)showCost(r.points);missions(r);$('dispo').disabled=$('enemy').disabled=false;$('results').inert=false;let spare=x.limit-r.points
+ current=r;showLord(r)
+ if(manual){
+  showCost(r.points)
+  for(const label of $('chosenUnits').querySelectorAll('[data-slot]')){
+   const u=r.units.find(v=>v.slot===label.dataset.slot)
+   if(u)label.textContent=u.total+' pts'
+  }
+ }
+ missions(r);$('dispo').disabled=$('enemy').disabled=false;$('results').inert=false;let spare=x.limit-r.points
  $('results').className=''
  $('results').innerHTML='<div class="row summary"><div class=points>'+fmt(r.points)+' <span>/ '+fmt(x.limit)+' PTS</span></div><div class=small>'+(spare?fmt(spare)+' pts unused':'Exact fit')+'</div></div><div class=bar><div style="width:'+r.points*100/x.limit+'%"></div></div><div class="row muted sub"><span>'+r.units.length+' units · '+r.models+' models · '+r.formations+' formations</span><span>'+r.detachments.map(d=>d.name).join(' + ')+'</span></div>'+r.units.map((u,j)=>{
  let i=+u.sheet_id,t=unit(i),p=pins.includes(i)||u.allied
@@ -547,7 +567,7 @@ function recordGame(){
   select.onchange=()=>{
    const r=choices[select.value]?.roster
    a.value=r?db[r.army].name+' · '+r.points+' pts':''
-   units.value=r?r.units.map(u=>u.size+' × '+(db[r.army].units.concat(db.QT.units).find(v=>v.id===+u.slot.split('-')[0])?.name||u.slot)+(r.warlordSlot===u.slot?' (Warlord)':'')).join('\n'):''
+   units.value=r?r.units.map((u,j)=>'#'+(j+1)+' · '+u.size+' × '+(db[r.army].units.concat(db.QT.units).find(v=>v.id===+u.slot.split('-')[0])?.name||u.slot)+(r.warlordSlot===u.slot?' (Warlord)':'')).join('\n'):''
   }
   if(!i&&valid){select.value='0';select.onchange()}
   $('vp'+i).value=scoreTotal(cacheGet('score',{}),i)
@@ -562,6 +582,7 @@ function recordGame(){
   buttons.forEach(b=>b.disabled=true)
   try{
    if(shared){
+    if(cacheGet('club','')!==code){$('toolError').textContent='Game not sent. Your group changed in another tab. Reopen Game history and check the group before sharing.';return}
     cachePut('delete.'+id,secret)
     if(!(await clubRequest(code,'add',{...game,secret})).saved)throw Error('Could not confirm save.')
    }else cachePut('games',[game,...cacheGet('games',[])])
@@ -775,6 +796,13 @@ function briefing(){
  $('other').onchange=()=>{
   if(!$('other').value)return
   let before=all[+$('other').value].roster,now=freeze(),out=[before.points+' → '+now.points+' pts', (before.detachments||cur().defaults).join(' + ')+' → '+detachments.join(' + '),before.disposition+' → '+now.disposition]
+  const commander=r=>{
+   const slot=r.warlordSlot
+   if(!slot)return 'Not recorded'
+   const [id,copy]=slot.split('-')
+   return unit(+id).name+' (copy '+copy+')'
+  }
+  if(before.warlordSlot!==now.warlordSlot)out.push('Warlord · '+commander(before)+' → '+commander(now))
   for(let s of new Set([...before.units,...now.units].map(x=>x.slot))){
    let [a,b]=[before,now].map(r=>r.units.find(u=>u.slot===s)),name=unit(+s.split('-')[0]).name
    if(!a||!b)out.push((a?'− ':'+ ')+(a||b).size+' × '+name)

@@ -139,6 +139,11 @@ def resolve(r,db):
         if any(u.get(k) for k in ('grants','renegade','dreadLord','flare','raider')):
             from orders import modify_card
             modify_card(u,c)
+        if u['id']==r.get('warlord'):
+            # The keyword follows the Character model, never its companions.
+            character=next((a for a in c['keywords'] if key(a.get('keyword',''))=='character'),None)
+            if character and not any(key(a.get('keyword',''))=='warlord' for a in c['keywords']):
+                c['keywords'].append(dict(character,keyword='Warlord'))
         u['datasheet']=c['name']
         kws={key(a.get('keyword','')) for a in c.get('keywords',[])}
         for flag,word in [('epic','epichero'),('character','character'),('battleline','battleline'),('dedicated','dedicatedtransport')]:

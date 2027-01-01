@@ -1,6 +1,6 @@
 ## Shared game history
 
-Use **Game history** in the toolbar of [Muster on the web](https://laforgiamatt.github.io/muster/) or the 3.3.0 desktop app. One player records each game for the group. No GitHub account is needed.
+Use **Game history** in the toolbar of [Muster on the web](https://laforgiamatt.github.io/muster/) or the 3.3.1 desktop app. One player records each game for the group. No GitHub account is needed.
 
 ### Start or join a group
 

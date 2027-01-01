@@ -27,7 +27,7 @@ def additions(old, new, cards, text):
     for i in sorted(new-old):
         name = cards.get(str(i).zfill(9), {}).get('name', f'Datasheet {i}')
         units[key(name)] = name
-    for name in re.findall(r'(?im)^\s*new unit:[ \t]*([^\r\n]{1,100})$', re.sub('<!--.*?-->', '', text, flags=re.S)):
+    for name in re.findall(r'(?im)^\s*new unit:[ \t]*([^\r\n]{1,100})$', re.sub('<!--.*?-->', '', text.replace('\r\n','\n'), flags=re.S)):
         name = re.sub(r"[^\w ’'()–-]", '', name).strip()
         if key(name) and key(name) not in known:
             units.setdefault(key(name), name)

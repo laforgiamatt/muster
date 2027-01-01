@@ -16,7 +16,7 @@ Choose **Build Your Own List**, an army and a points limit. Select each unit and
 
 ## Shared game history
 
-Use **Game history** in the toolbar of [Muster on the web](https://laforgiamatt.github.io/muster/) or the 3.3.0 desktop app. One player records each game for the group. No GitHub account is needed.
+Use **Game history** in the toolbar of [Muster on the web](https://laforgiamatt.github.io/muster/) or the 3.3.1 desktop app. One player records each game for the group. No GitHub account is needed.
 
 ### Start or join a group
 
@@ -46,14 +46,14 @@ A PR adding a new datasheet ID to the collection in `app.py` automatically opens
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.3.0
+## Download Muster 3.3.1
 
 Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
 
 - **Windows x64** — open the Muster folder and double-click Muster.exe.
 - **Mac** — choose Apple Silicon or Intel and open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.3.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.3.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in engine/references/official. The app does not require those files.
 
