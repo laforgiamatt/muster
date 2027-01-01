@@ -179,7 +179,7 @@ def army(b,r,db,ds,choices):
         if ch.get('table'):f.table(**ch['table'])
 def plus(s):
     return s+'+' if str(s).isdigit() else s or '–'
-def unitfile(b,r,u,n,calc,db):
+def unitfile(b,r,u,n,calc,db,sheets=False):
     c=u['card'];link=c.get('link')
     info=[str(calc['prices'][u['id']])+' points',str(u['models'])+(' model' if u['models']==1 else ' models'),c.get('role','')]
     if u['id']==r['warlord']:info.append('Warlord')
@@ -202,7 +202,9 @@ def unitfile(b,r,u,n,calc,db):
     if actual=='Fixed equipment' and c.get('loadout'):actual=c['loadout']
     if u.get('joins'):actual+='\nAttached to #'+u['joins']+' • '+next(v['name'] for v in r['units'] if v['id']==u['joins'])+'.'
     if u.get('enhancement'):actual+='\n'+u['enhancement']['name']+' • '+str(u['enhancement']['points'])+' points included.'
-    f.card('Roster equipment',actual,'Open unit register','watch'+(str((n-1)//9*9) if n>9 else ''),11.4)
+    if sheets:
+        f.card('Roster equipment',actual,'Unit '+str(n)+' of '+str(len(r['units'])),link,11.4)
+    else:f.card('Roster equipment',actual,'Open unit register','watch'+(str((n-1)//9*9) if n>9 else ''),11.4)
     rows=[];weapons=c.get('weapons',[])
     if 'weapons' in u:
         select=set(map(key,u['weapons']));have={key(a['name']) for a in weapons}
@@ -223,11 +225,11 @@ def unitfile(b,r,u,n,calc,db):
     if c.get('leader_footer'):f.card('Attachment restrictions',c['leader_footer'],'Leader',link)
     if c.get('leaders'):
         valid=[v['name'] for v in r['units'] if v['card']['id'] in c['leaders']]
-        if valid:f.card('Bodyguards in the roster',', '.join(unique(valid))+'. Check Wargear and Leader restrictions. Assignments are recorded on the muster roll.','Eligibility only',link)
+        if valid:f.card('Bodyguards in the roster',', '.join(unique(valid))+'. Check Wargear and Leader restrictions. Check the selected attachment under Roster equipment.','Eligibility only',link)
     groups=defaultdict(list)
     for kw in c.get('keywords',[]):
         if kw.get('keyword'):groups['Faction' if kw.get('is_faction_keyword')=='true' else kw.get('model','All models')].append(kw['keyword'])
-    if groups:f.card('Keywords','\n'.join(k+'   /   '+', '.join(v) for k,v in groups.items()),'Open glossary','glossary',11.25)
+    if groups:f.card('Keywords','\n'.join(k+'   /   '+', '.join(v) for k,v in groups.items()),'Unit profile' if sheets else 'Open glossary',link if sheets else 'glossary',11.25)
     abilities=[];core=[]
     for q in c.get('rules',[]):
         name=rulename(q);typ=q.get('type','Unit')
@@ -245,11 +247,11 @@ def unitfile(b,r,u,n,calc,db):
         if not typ.isascii():typ='Datasheet'
         if typ.startswith('Wargear'):typ='If equipped'
         if desc:f.card(name,desc,typ,link,11.45)
-    if abilities:f.card('Faction abilities',' • '.join(abilities),'Open army rules','army')
-    if u.get('allied'):f.card('Allied contingent',u.get('ally_rule','Apply the ally permission and the model’s own eligible rules. No host or native faction ability is assumed.'),'Check eligibility','army')
+    if abilities:f.card('Faction abilities',' • '.join(abilities),'Faction' if sheets else 'Open army rules',link if sheets else 'army')
+    if u.get('allied'):f.card('Allied contingent',u.get('ally_rule','Apply the ally permission and the model’s own eligible rules. No host or native faction ability is assumed.'),'Check eligibility',link if sheets else 'army')
     for q in core:f.card(rulename(q),ruletext(q),'Core ability',CORE,11.4)
     for q in u.get('notes',[]):item(f,q)
-    if f.p.y<502:
+    if not sheets and f.p.y<502:
         p=f.p;y=min(522,p.y+18)
         p.bar(y,'Orders for this unit','Record one priority per round')
         for j in range(5):
@@ -281,7 +283,7 @@ def aid(b,r,calc):
     f.card('Spend and record','Read the CP cost, phase, target and restrictions before rolling. Mark one-use abilities and changes in strength. Save a separate copy for each game.','Unit register','watch')
     f.card('Close the round','Cap primary and secondary at 15 VP each per round. Add end-of-battle points separately. Cap each category at 45 VP per battle and each Fixed card at 20.','Score sheet','score')
     if f.n!=1:raise ValueError('Shorten the quick reference')
-def build(raw,db,base,path,draft=False):
+def build(raw,db,base,path,draft=False,*,datasheets=False):
     r,ds,calc,choices,warnings=resolve(raw,db);plan_art(raw,r,base)
     b=Book(r,base,draft)
     missing=[]
@@ -298,6 +300,11 @@ def build(raw,db,base,path,draft=False):
             if not (u.get('lore') or u['card'].get('legend')):warnings.append('Write unit background for '+u['name'])
     if warnings and not draft:raise ValueError('Resolve the following items or use --draft. '+' | '.join(warnings))
     if warnings:print('Proof • '+' / '.join(warnings))
+    if datasheets:
+        for n,u in enumerate(r['units'],1):
+            unitfile(b,r,u,n,calc,db,sheets=True)
+        b.render(path,None)
+        return
     cover(b,r,calc);muster(b,r,calc)
     if r.get('briefing') and not any(x[0]=='para' for x in b.pages[1].items):
         Flow(b,'briefing','Orders of battle','Muster').text(r['briefing'],13)

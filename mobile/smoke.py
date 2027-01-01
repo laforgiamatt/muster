@@ -17,4 +17,9 @@ with sync_playwright() as pw:
     with page.expect_download(timeout=180000) as pdf:
         page.tap('#download')
     assert pdf.value.path().read_bytes().startswith(b'%PDF-')
+    with page.expect_download(timeout=180000) as sheets:
+        page.tap('#datasheets')
+    assert sheets.value.suggested_filename.endswith('Datasheets.pdf')
+    assert sheets.value.path().read_bytes().startswith(b'%PDF-')
+    assert sheets.value.path().stat().st_size < pdf.value.path().stat().st_size
     b.close()

@@ -18,12 +18,12 @@ def handle(route, payload):
         return json.dumps(roster)
     if route == "/tts":
         return json.dumps(app.tabletop.export(roster,app.db,app.resolve))
-    if route != "/pdf":
+    if route not in ("/pdf","/datasheets"):
         raise ValueError("Unknown request")
     app.add_checks(roster)
     path=Path("/tmp/manual.pdf")
     try:
-        app.build(roster,app.db,app.ROOT,path,draft=True)
+        app.build(roster,app.db,app.ROOT,path,draft=True,datasheets=route=="/datasheets")
         return path.read_bytes()
     finally:
         path.unlink(missing_ok=True)

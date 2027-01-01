@@ -199,23 +199,32 @@ class Book:
         self.nums={p.dest:i+1 for i,p in enumerate(self.pages)}
         assert len(self.nums)==len(self.pages)
         c=canvas.Canvas(str(path),pagesize=(612,792),pageCompression=1,pdfVersion=(1,5))
-        c.setTitle(self.r['faction']+' | '+self.r.get('title','Campaign')+' | 11th Edition field manual')
+        sheets=nav is None
+        suffix='11th Edition datasheets' if sheets else '11th Edition field manual'
+        c.setTitle(self.r['faction']+' | '+self.r.get('title','Campaign')+' | '+suffix)
         c.setAuthor('Unofficial field manual • Rules index powered by Wahapedia')
         c.setViewerPreference('PrintScaling','None')
         for i,p in enumerate(self.pages,1):
             c.bookmarkPage(p.dest);c.addOutlineEntry(str(i).zfill(2)+'   '+p.title,p.dest)
             frame=Page(self,'','','',kind='frame')
             frame.box(0,0,612,792,PAPER)
-            if i>1:
+            if sheets or i>1:
                 frame.box(0,0,612,5,self.ink);frame.box(38,0,44,5,self.accent)
                 frame.text(38,25,self.r['faction'].upper()+'    /    '+p.section.upper(),'Cap',11.8,self.ink,0,335)
                 frame.text(574,25,'DRAFT    /    CHECK OPEN ITEMS' if self.draft else 'FIELD MANUAL     /     11TH EDITION','Cond',11.2,self.accent,1,178)
                 frame.line(38,34,574,34,GOLD)
                 frame.line(38,747,574,747,GOLD)
+                if sheets:
+                    n=int(p.dest.split('-')[0][1:])
+                    total=len(self.r['units'])
+                    nav=[]
+                    if n>1:nav.append(('Previous unit','u'+str(n-1)))
+                    nav.append(('Unit '+str(n)+' of '+str(total),'u'+str(n)))
+                    if n<total:nav.append(('Next unit','u'+str(n+1)))
                 step=487/len(nav)
                 for j,(label,d) in enumerate(nav):
                     x=38+j*step
-                    active=p.section==self.pages[self.nums[d]-1].section
+                    active=(d==p.dest.split("-")[0]) if sheets else p.section==self.pages[self.nums[d]-1].section
                     frame.text(x+step/2,769,label.upper(),'Cap',11.1,self.accent if active else self.ink,.5,step-6)
                     if active:frame.box(x+5,746,step-10,2,self.accent)
                     frame.jump(x,750,step,31,d)

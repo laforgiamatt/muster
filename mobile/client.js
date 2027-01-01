@@ -16,7 +16,7 @@ const mobileRequest=(()=>{
    if(error)failure()
    else document.getElementById('boot').textContent='Mobile edition • Rosters stay in this browser. Check current rules and points before play.'
   }
-  resolve(error ? Response.json({error},{status:400}) : new Response(result,{headers:{'Content-Type':route==='/pdf'?'application/pdf':'application/json'}}))
+  resolve(error ? Response.json({error},{status:400}) : new Response(result,{headers:{'Content-Type':['/pdf','/datasheets'].includes(route)?'application/pdf':'application/json'}}))
  }
  return (route,payload='')=>new Promise((resolve,reject)=>{
   if(failed)return reject(Error('Engine unavailable'))

@@ -41,6 +41,11 @@ def check(browser, port, width):
         print(width, button.inner_text(), page.locator('dialog[open] h2').first.inner_text())
         page.keyboard.press('Escape')
         page.wait_for_selector('dialog[open]',state='detached')
+    with page.expect_download(timeout=120000) as sheets:
+        page.click('#datasheets')
+    assert sheets.value.suggested_filename.endswith('Datasheets.pdf')
+    assert sheets.value.path().read_bytes().startswith(b'%PDF-')
+    assert page.is_enabled('#download')
     assert not errors, errors
     page.close()
 
