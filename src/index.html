@@ -164,7 +164,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.8.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.8.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -444,7 +444,7 @@ function drawSizes(){
  formOptions($('pickSize'),sizes.length?sizes.map(([n,c])=>[n,n+(+n===1?' model':' models')+' · '+c+' pts']):[['','Unavailable']])
  $('addUnit').disabled=$('pickSize').disabled=!sizes.length
  drawKits()
- $('available').textContent=left+' of '+owned(u)+' models left'+(capped?' · Unit limit reached':'')+(u.mandate==='required'?' · Must be Warlord':u.character?' · Character':'')
+ $('available').textContent=left+' of '+owned(u)+' models left'+(capped?' · Unit limit reached':'')+(!sizes.length?'':u.mandate==='required'?' · Must be Warlord':u.character?' · Character':'')
 }
 function drawKits(){
  const u=unit(+$('pickUnit').value),kits=u.kits[$('pickSize').value]||[]
@@ -488,12 +488,18 @@ function removeSlot(slot){
 function drawPicker(){
  if(!manual)return
  const prior=$('pickUnit').value
- const options=cur().units.filter(matchUnit)
+ const matches=cur().units.filter(matchUnit)
+ const available=matches.filter(u=>sizesFor(u).sizes.length)
+ const options=available.concat(matches.filter(u=>!available.includes(u)))
  formOptions($('pickUnit'),options.map(u=>{
   const {sizes}=sizesFor(u)
   return [u.id,u.name+(u.category?' · '+u.category:'')+' · '+(sizes.length?Math.min(...sizes.map(([,price])=>price))+' pts':'unavailable')]
- }),options.some(u=>String(u.id)===prior)?prior:options[0]?.id)
- if(options.length)drawSizes()
+ }),available.some(u=>String(u.id)===prior)?prior:options[0]?.id)
+ for(const [i,o] of Array.from($('pickUnit').options).entries())o.disabled=i>=available.length
+ if(options.length){
+  drawSizes()
+  if(!available.length)$('available').textContent='No complete units left for this selection. Check model counts, unit limits or filters.'
+ }
  else{
   for(const id of ['pickUnit','pickSize','pickKit'])$(id).replaceChildren(new Option('No matching units',''))
   $('pickSize').disabled=$('pickKit').disabled=$('addUnit').disabled=true
@@ -604,7 +610,7 @@ async function update(reroll=false){
  }
  missions(r);$('dispo').disabled=$('enemy').disabled=false;$('results').inert=false;let spare=x.limit-r.points
  $('results').className=''
- $('results').innerHTML='<div class="row summary"><div class=points>'+fmt(r.points)+' <span>/ '+fmt(x.limit)+' PTS</span></div><div class=small>'+(spare?fmt(spare)+' pts unused':'Exact fit')+'</div></div><div class=bar><div style="width:'+r.points*100/x.limit+'%"></div></div><div class="row muted sub"><span>'+r.units.length+' units · '+r.models+' models · '+r.formations+' formations</span><span>'+r.detachments.map(d=>d.name).join(' + ')+'</span></div>'+r.units.map((u,j)=>{
+ $('results').innerHTML='<button id=battleDeskBtn onclick="battleDesk()" class=plain>Battle reference · Track models</button><div class="row summary"><div class=points>'+fmt(r.points)+' <span>/ '+fmt(x.limit)+' PTS</span></div><div class=small>'+(spare?fmt(spare)+' pts unused':'Exact fit')+'</div></div><div class=bar><div style="width:'+r.points*100/x.limit+'%"></div></div><div class="row muted sub"><span>'+r.units.length+(r.units.length===1?' unit · ':' units · ')+r.models+(r.models===1?' model · ':' models · ')+r.formations+(r.formations===1?' formation':' formations')+'</span><span>'+r.detachments.map(d=>d.name).join(' + ')+'</span></div>'+r.units.map((u,j)=>{
  let i=+u.sheet_id,t=unit(i),p=pins.includes(i)||!!(u.allied&&army==='CSM')
  return '<div class=item>'+thumb(t)+'<div class=desc><div class=unit><span class=muted>#'+u.id+' </span>'+u.name+(u.id!==r.warlord?'':'<span class=badge>Warlord</span>')+'</div><div class=muted>'+u.models+(u.models==1?' model':' models')+' · '+t.role+(t.category?' · '+t.category:'')+(u.mark?' · '+u.mark:'')+(u.packLeader?' · Character':'')+(u.passengers?' · Carries #'+u.passengers.join(', #'):'')+(u.joins?' · Leads #'+u.joins:'')+'</div><button class=config onclick="configure('+j+')">'+(!manual&&edits[u.slot]?'Locked · ':'')+(u.kit?u.kits[u.kit][0]:'Configure')+(u.enhancement?' · '+u.enhancement.name:'')+' ›</button><button class=plain onclick="unitRules('+j+')">Stratagems · '+u.tactics.length+'</button></div><span class=price>'+u.total+' <small>pts</small></span>'+(manual?'':'<button title="'+(p?'Unpin':'Keep')+' '+u.name+'" class="pin '+(p?'on':'')+'" onclick="toggle('+i+')" aria-pressed="'+p+'">'+pin+'</button>')+'</div>'
  }).join('')+'<div class="muted bottom">'+(manual?'Edit equipment by selecting Configure. Manage squads in Army setup.':'Pin a unit to keep at least one squad when you reroll.')+'</div>'
@@ -792,6 +798,7 @@ $('raidExit').onclick=()=>$('raid').close()
 $('raidJump').onclick=()=>openRaid('army',$('catalogFilter').value||army||'DRU')
 
 const normalizeName=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()
+const searchArmy=f=>f==='CSM'?'Black Legion Chaos Space Marines CSM':shelfDb[f].name
 const quantity=id=>+$('q'+id).value
 function renderCatalog(){
  const filter=$('catalogFilter').value,query=normalizeName($('catalogQuery').value)
@@ -808,11 +815,11 @@ function renderCatalog(){
   raidUnitName(row,u)
   const btn=document.createElement('button')
   const n=quantity(u.id)
-  btn.textContent=n?'Added · '+n:'+ Add'
+  btn.textContent=n?'Added · '+n:'+ Add '+min(u)
   btn.disabled=n>0
   btn.setAttribute('aria-label',(n?'Added ':'Add ')+u.name)
   btn.onclick=()=>{
-   setCount(u.id,1)
+   setCount(u.id,min(u))
    const input=$('q'+u.id)
    input.focus();input.select()
    input.scrollIntoView({block:'nearest'})
@@ -860,7 +867,7 @@ function edit(reset){
  for(const [f,a] of Object.entries(shelfDb))for(const u of a.units){
   if(u.id===1022)continue
   const label=u.category||(u.id===956?'Black Legion & Thousand Sons':a.name)
-  catalog.push({f,u,label,text:normalizeName([a.name,label,u.name,u.role,...u.keywords].join(' '))})
+  catalog.push({f,u,label,text:normalizeName([searchArmy(f),label,u.name,u.role,...u.keywords].join(' '))})
  }
  const box=$('items')
  box.replaceChildren()
@@ -897,7 +904,12 @@ $('catalogFilter').onchange=()=>{
 }
 $('transferArmy').onchange=transferDetails
 $('collection').onclick=()=>{edit(false);$('inventory').showModal();$('inventory').scrollTop=0}
-$('addFirst').onclick=()=>$('collection').click()
+$('addFirst').onclick=()=>{
+ $('collection').click()
+ $('catalogFilter').value=army
+ $('catalogFilter').onchange()
+ $('catalogQuery').focus()
+}
 $('reset').onclick=()=>{if(confirm('Clear all armies in this draft? Save collection to apply your changes.'))edit(true)}
 $('close').onclick=()=>$('inventory').close()
 $('save').onclick=()=>{
@@ -935,7 +947,13 @@ addEventListener('storage',event=>{
  if((event.key==='musterV1'||event.key===null)&&!$('inventory').open)syncDeviceModels()
 })
 $('inventory').addEventListener('close',syncDeviceModels)
-fetch('/data').then(r=>r.json()).then(d=>{shelfDb=d;db=Object.fromEntries(Object.entries(d).filter(([,a])=>!a.referenceOnly));startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('sourceButton').disabled=$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
+fetch('/data').then(r=>r.json()).then(d=>{shelfDb=d;db=Object.fromEntries(Object.entries(d).filter(([,a])=>!a.referenceOnly));startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('sourceButton').disabled=$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=()=>{
+ if(manual&&Object.keys(edits).length&&$('army').value!==army&&!confirm('Switch armies and clear this list? Cancel to keep it or save it in Rosters.')){
+  $('army').value=army
+  return
+ }
+ selectArmy()
+};selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
 let current,edits={},focusUnit
 function formOptions(el,opts,sel){
  el.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));if(sel!==undefined)el.value=sel
@@ -1287,6 +1305,66 @@ function rosters(){
  $('share').onclick=()=>{try{saveFile(army+'-roster.json',JSON.stringify(freeze(),null,2))}catch(e){$('toolError').textContent=e.message}}
  $('importList').onclick=()=>$('openList').click()
  $('openList').onchange=async e=>{try{let file=e.target.files[0];e.target.value='';if(!file)return;if(file.size>32000)throw Error('File too large.');await restore(JSON.parse(await file.text()))}catch(e){$('toolError').textContent=e.message}}
+}
+function battleDesk(){
+ if(!valid)return showTool('Battle reference','Build a roster first.')
+ const side=army,roster=current
+ const key='battle.'+JSON.stringify([side,roster.units.map(u=>[u.slot,u.models,u.kit,u.joins,u.enhancement?.name])])
+ let state=cacheGet(key,{})
+ showTool('Battle reference','<p class=muted>Track models remaining on this device for this list. These counts stay separate from your collection and scorecard.</p><button class=plain id=armyBook>Army rules</button> <button class=plain id=newBattle>Reset casualties</button><p id=standing role=status></p><input style="width:100%" type=search id=battleFind aria-label="Search deployed units" placeholder="Find unit or equipment"><div id=battleRows></div>')
+ $('armyBook').onclick=()=>openRaid('army',side)
+ const rows=[]
+ function updateCounts(){
+  let total=0
+  for(const {u,label,less,more,j} of rows){
+   const n=state[j]??u.models
+   total+=n
+   label.textContent=n?n+' / '+u.models:'Destroyed'
+   less.disabled=!n;more.disabled=n>=u.models
+  }
+  $('standing').textContent=total+' of '+roster.models+' models remaining'
+ }
+ function save(){
+  updateCounts()
+  try{cachePut(key,state)}catch{$('toolError').textContent='Storage unavailable. Counts will reset when closed.'}
+ }
+ roster.units.forEach((u,j)=>{
+  const row=refNode($('battleRows'),'section','')
+  row.style.cssText='border-top:1px solid #706144;margin-top:12px;padding:12px 0'
+  const name='#'+u.id+' '+u.name
+  refNode(row,'strong',name+(u.id===roster.warlord?' · Warlord':''))
+  const kit=u.kits[u.kit][0]
+  refNode(row,'p',kit+(u.joins?' · Leads #'+u.joins:'')+(u.enhancement?' · '+u.enhancement.name:''),'muted')
+  const line=refNode(row,'div','','row')
+  const btn=(parent,title,action)=>{
+   const b=refNode(parent,'button',title,'plain')
+   b.setAttribute('aria-label',title+' · '+name);b.onclick=action;return b
+  }
+  function adjust(delta){state[j]=Math.min(u.models,Math.max(0,(state[j]??u.models)+delta));save()}
+  const less=btn(line,'Lost',()=>adjust(-1)),label=refNode(line,'span',''),more=btn(line,'Restore',()=>adjust(1))
+  btn(row,'Datasheet',()=>openRaid(+u.sheet_id,side==='CSM'&&u.allied?'QT':side))
+  const tactics=refNode(row,'details','')
+  refNode(tactics,'summary','Stratagems · '+u.tactics.length).style.cssText='cursor:pointer;padding:12px 0'
+  refNode(tactics,'p','Keyword matches only. Check timing, targets, costs and restrictions.','muted')
+  const search=refNode(tactics,'input','')
+  search.type='search';search.placeholder='Phase or name';search.setAttribute('aria-label','Find Stratagem for '+name)
+  const entries=u.tactics.map(id=>{
+   const q=roster.tactics[id],entry=refNode(tactics,'details','')
+   refNode(entry,'summary',q.title+' · '+q.meta).style.cssText='cursor:pointer;padding:10px 0'
+   refNode(entry,'p',q.source+'\n'+q.text).style.whiteSpace='pre-line'
+   return entry
+  })
+  search.oninput=()=>entries.forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(search.value.toLowerCase().trim()))
+  rows.push({row,u,j,label,less,more,term:(name+' '+kit).toLowerCase()})
+ })
+ const empty=refNode($('battleRows'),'p','No matching units.')
+ empty.hidden=true
+ $('battleFind').oninput=e=>{
+  for(const x of rows)x.row.hidden=!x.term.includes(e.target.value.toLowerCase().trim())
+  empty.hidden=rows.some(x=>!x.row.hidden)
+ }
+ $('newBattle').onclick=()=>{if(confirm('Restore every model in this list?')){state={};save()}}
+ updateCounts()
 }
 function packing(){
  if(!valid)return showTool('Packing','Build a roster first.')
@@ -2596,10 +2674,11 @@ function parseModels(id,f=army){
  try{
   const x=JSON.parse($(id).value)
   const qty=n=>Number.isInteger(n)&&n>=0&&n<=200
-  if(x.muster===1&&x.army===f&&x.counts&&typeof x.counts==="object"&&!Array.isArray(x.counts)){
+  if(x.muster!==1||x.army!==f||!x.counts||typeof x.counts!=='object'||Array.isArray(x.counts))return
+  {
    const ids=new Set(shelfDb[f].units.map(u=>String(u.id)))
    if(!Object.keys(x.counts).length||Object.keys(x.counts).some(k=>!ids.has(k)))return
-   for(const k of ids)if(!(k in x.counts))x.counts[k]=0
+   for(const k of ids)if(!(k in x.counts))x.counts[k]=id==='backupText'?Number($('q'+shelfId(+k)).value):0
   }
   if(x.muster===1&&x.army===f&&shelfDb[f].units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
  }catch{}
@@ -2672,16 +2751,18 @@ function fillCounts(saved){
  $('notice').textContent='Restored for review. Choose Save collection to keep these counts on this device.'
 }
 function matchUnit(u){
- const q=$('findUnit').value.toLowerCase().trim()
+ const q=normalizeName($('findUnit').value)
  const words=u.keywords.concat(u.extraCopies.some(d=>detachments.includes(d))?['Battleline']:[])
- return (!$('keyword').value||words.includes($('keyword').value))&&[u.name,u.role,...words].join(' ').toLowerCase().includes(q)
+ const text=normalizeName([searchArmy(army),u.name,u.category,u.role,...words].join(' '))
+ return (!$('keyword').value||words.includes($('keyword').value))&&q.split(' ').every(word=>text.includes(word))
 }
 function filterUnits(){
  drawPicker()
  const options=cur().units.filter(u=>!pins.includes(u.id)&&matchUnit(u))
  $('include').replaceChildren(new Option(options.length?'Select a unit…':'No matching units',''))
  for(const u of options){const o=new Option(u.name+(u.category?' · '+u.category:'')+' · '+owned(u)+' available',u.id);o.disabled=owned(u)<min(u);$('include').add(o)}
- $('filterResult').textContent=(manual?cur().units.filter(matchUnit):options).length+' matches'
+ const count=(manual?cur().units.filter(matchUnit):options).length
+ $('filterResult').textContent=count+(count===1?' match':' matches')
 }
 function resetSearch(){
  $('findUnit').value=''
@@ -2736,7 +2817,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.1'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.2'})
  }).catch(()=>{})
 }
 function usageOptions(){

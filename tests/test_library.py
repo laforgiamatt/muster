@@ -23,6 +23,7 @@ def audit():
         for filename in ('model-library-11.json','catalog.json'):
             name='engine/references/'+filename
             assert mobile.read(name)==(app.ROOT/name).read_bytes()
+    variants=json.loads((app.E/'assets/variants.json').read_text())
     for f,(name,_,_,units) in app.stock.items():
         assert re.fullmatch(r'[A-Z][A-Za-z0-9]{0,11}', f) and 0<len(units)<=1000
         for label in [name,*models[f]['units'].values()]:
@@ -39,6 +40,14 @@ def audit():
                     assert app.equip(dict(models=size,base=0),c,k)==price>=0,(name,i,k)
             if 'dedicated transport' in app.flags(i):
                 assert i in app.orders.RHINOS or i in app.RAID_BOATS, (name,i,'add passenger validation')
+            if f in ('AC','GK','QT','CSM','TS'):
+                key=app.sid(i)
+                choices=[app.arts[key],*variants[key]]
+                assert len(choices)==len({(c['asset'],c['cell']) for c in choices})==5
+                for c in choices:
+                    assert 0<=c['cell']<c['grid'][0]*c['grid'][1]
+                    for suffix in ('','.webp'):
+                        assert (ROOT/'dist'/(c['asset']+suffix)).is_file()
             if app.sid(i) in app.arts:
                 art=app.arts[app.sid(i)]['asset']
                 assert (ROOT/'dist'/art).is_file() and (ROOT/'dist'/(art+'.webp')).is_file(),art

@@ -6,6 +6,12 @@
 
 Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. In Android Chrome choose **Install Muster** or **Menu → Add to Home screen → Install**. In iPhone Safari choose **Share → Add to Home Screen**, then **Open as Web App** if offered. [Installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
 
+### Battle reference
+
+Build a list and select **Battle reference · Track models** above the points total. Search by unit or equipment, open **Datasheet** for profiles, or expand **Stratagems** and search for a phase. Check timing, cost and targets before spending CP. Use **Lost** and **Restore** for whole models. The counts stay on this device for the same unit lineup, separate from your collection, opponents and live scores. Choose **Reset casualties** before replaying that lineup.
+
+When starting an army, **Add my models** opens its collection filter. A new squad starts at its minimum size. Older backups leave unlisted model counts alone. Save a manual draft in **Rosters** before switching armies.
+
 Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or opt into usage reporting. Reporting starts off.
 
 ### First visit
@@ -48,7 +54,11 @@ In **Army setup**, select an army and tap **Build from → Change**. Save unfini
 | Choose | Where the counts come from |
 | --- | --- |
 | **This device** | Quantities in **My collection** on this browser |
-| **Personal account** | Your last **My collection → Account and CSV transfers → Save to account** for this army |
+| **Personal account** | Your last ### Battle Honours
+
+After a campaign game, export **Rosters → Share file**, then open **Profile → Rosters & Battle Honours** and import the JSON. Select the right copy of the unit, enter its earned award and an optional battle note, then press **Add honour**. Your campaign determines the effect. The private record stays separate from future roster edits, matched play points and ladder scores. [Example and instructions](https://github.com/laforgiamatt/muster/wiki/Battle-Honours)
+
+**My collection → Account and CSV transfers → Save to account** for this army |
 | **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
 | **Active group** | The playgroup selected in Game history or Group models. |
 
@@ -79,7 +89,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.8.1
+## Live play in 3.8.2
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -162,14 +172,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.8.1
+## Download Muster 3.8.2
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.1 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.1)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.2 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.2)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.1/Muster-3.8.1-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.1/Muster-3.8.1-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.1/Muster-3.8.1-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-3.8.2-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-3.8.2-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-3.8.2-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

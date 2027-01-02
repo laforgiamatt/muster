@@ -73,13 +73,11 @@ from voices import write_voices
 from pathlib import Path
 from copy import deepcopy
 variants=__import__('json').loads((app.ROOT/'engine/assets/variants.json').read_text())
-original=__import__("json").loads(Path(__file__).with_name("original-models.json").read_text())
 for faction,(_,_,_,units) in app.stock.items():
     if faction=="DRU":
         assert not app.extra_covers(faction)
         continue
     for i in units:
-        if str(i) not in original.get(faction,{}) and not app.arts.get(app.sid(i)):continue
         assets=[app.arts[app.sid(i)],*variants[app.sid(i)]]
         assert len({(q['asset'],q['cell']) for q in assets})==5
         assert all(((app.ROOT/'engine/assets')/q['asset']).is_file() for q in assets)

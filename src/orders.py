@@ -192,23 +192,38 @@ def assign(us,edits,names,card,flags,ds,warlord=None):
    u['promotionOffers']=offers(i,card,flags,ds,u['mark'],True)
 def embark(us,edits):
  rides=[u for u in us if int(u['sheet_id']) in RHINOS]
- used=set()
- for ride in sorted(rides,key=lambda v:int(v['sheet_id']) not in RAZORS):
-  capacity=6 if int(ride['sheet_id']) in RAZORS else 12
-  def eligible():
+ # Plan the complete manifest before writing it. A Leader can be riding in
+ # the first vehicle when a later one needs a separate passenger.
+ rides.sort(key=lambda v:int(v['sheet_id']) not in RAZORS)
+ def load():
+  used=set()
+  manifest=[]
+  for ride in rides:
+   capacity=6 if int(ride['sheet_id']) in RAZORS else 12
+   choices=[]
    for v in us:
-    if v['id'] in used or v.get('joins') or int(v['sheet_id']) not in RIDERS or v['mark']!=ride['mark']:continue
+    if v['id'] in used or v.get('joins') or v['mark']!=ride['mark']:continue
     group=[v]+[l for l in us if l.get('joins')==v['id']]
-    if sum(a['models'] for a in group)<=capacity and all(int(a['sheet_id']) in RIDERS for a in group):yield group
-  choices=list(eligible())
-  if not choices:
-   for v in us:
-    if v.get('joins') and not v.get('support') and int(v['sheet_id']) in RIDERS and v['mark']==ride['mark'] and edits.get(v['slot'],{}).get('target','auto')=='auto' and v['joins'] not in used:
-     del v['joins'];break
-   choices=list(eligible())
-  need(choices,'Each dedicated transport needs a separate eligible passenger. Check Marks, attachments, squad sizes and the budget.')
-  group=max(choices,key=lambda g:sum(a['models'] for a in g))
-  used.add(group[0]['id'])
+    if sum(a['models'] for a in group)<=capacity and all(int(a['sheet_id']) in RIDERS for a in group):choices.append(group)
+   if not choices:return None
+   group=max(choices,key=lambda g:sum(a['models'] for a in g))
+   used.add(group[0]['id'])
+   manifest.append((ride,group))
+  return manifest
+ manifest=load()
+ if manifest is None:
+  detached=[]
+  for v in us:
+   if v.get('joins') and not v.get('support') and edits.get(v['slot'],{}).get('target','auto')=='auto':
+    detached.append((v,v.pop('joins')))
+  manifest=load()
+  need(manifest is not None,'Each dedicated transport needs a separate eligible passenger. Check marks, attachments, squad sizes and the budget.')
+  for v,target in detached:
+   v['joins']=target
+   trial=load()
+   if trial is None:del v['joins']
+   else:manifest=trial
+ for ride,group in manifest:
   ride['passengers']=[u['id'] for u in group]
   ride['gear'].append('Start embarked • '+', '.join('#'+v['id']+' '+v['name'] for v in group))
   for v in group:v['gear'].append('Embarked in '+ride['name']+' #'+ride['id'])

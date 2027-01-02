@@ -256,21 +256,66 @@ def plan(x):
    require(all(f'{i}-{j}' in edits for j in range(1,count+1)),'Each selected unit needs a size.')
   cost=fee+surcharge+sum(rates(i,j)[int(edits[f'{i}-{j}']['size'])] for i,k in required.items() for j in range(1,k+1))
   require(cost<=limit,f'{cost-limit} points over budget. Change a unit, its equipment or the points limit.')
+ # Plan compulsory attachments before counting passengers. Reserve explicit
+ # targets first, then match the most constrained Support slots first.
+ legends=set(library['armies'][f].get('legends',[]))
+ supports=[(i,f'{i}-{seq}') for i in sorted(pins) if support(i)
+           for seq in range(1,max(required[i],1)+1)]
+ locks=dict(edits)
+ if supports:
+  def candidates(i,slot):
+   lock=edits.get(slot,{})
+   target=lock.get('target','auto')
+   result=[]
+   for key in card(i)['leaders']:
+    body=int(key)
+    if body not in units or body in legends-pins:continue
+    for j in range(1,copy_cap(body,limit,names)+1):
+     dest=f'{body}-{j}'
+     if manual and dest not in edits:continue
+     if target not in ('auto',dest):continue
+     if sum(int(edits.get(f'{body}-{n}',{}).get('size',min(rates(body,n)))) for n in range(1,j+1))>own[body]:break
+     if target=='auto' and lock.get('enh') and (edits.get(dest,{}).get('enh') or any(a.get('target')==dest and a.get('enh') for a in edits.values())):continue
+     if 'Pactbound Zealots' in names:
+      marks=set(orders.marks(i,flags(i),names))&set(orders.marks(body,flags(body),names))
+      for option in (lock,edits.get(dest,{})):
+       if option.get('mark'):marks.intersection_update([option['mark']])
+      if not marks:continue
+     result.append((body not in pins or j>max(1,required[body]),j,min(rates(body,j).values()),body,dest))
+   return sorted(result)
+  choices=sorted(((slot,candidates(i,slot)) for i,slot in supports),key=lambda pair:len(pair[1]))
+  assigned={}
+  def match(slot,seen):
+   for _,j,_,body,dest in targets[slot]:
+    if dest in seen:continue
+    seen.add(dest)
+    if dest not in assigned or match(assigned[dest],seen):
+     assigned[dest]=slot
+     return True
+   return False
+  targets=dict(choices)
+  for slot,_ in choices:
+   require(match(slot,set()),card(int(slot.split('-')[0]))['name']+' needs a separate eligible bodyguard. Check marks and enhancements.')
+  for dest,slot in assigned.items():
+   body,j=map(int,dest.split('-'))
+   pins.add(body);required[body]=max(j,required[body])
+   locks[slot]=dict(edits.get(slot,{}),target=dest)
+ if not manual:
+  groups=[g for g in groups if not support(g[0]) or g[0] in pins]
  # Count only formation roots that fit the Rhino. Attached Leaders do
  # not provide a second passenger unit, even before automatic attachment.
  attached=collections.Counter()
- for slot,lock in edits.items():
+ for slot,lock in locks.items():
   target=lock.get('target')
-  if target and target!='auto':attached[target]+=int(lock['size'])
+  if target and target!='auto':attached[target]+=int(lock.get('size',min(rates(int(slot.split('-')[0]),1))))
  def seats(rows):
   result=0
   for j,(i,n,_) in enumerate(rows,1):
    if i in orders.RHINOS:result-=1
    if i in orders.RIDERS:
     slot=f'{i}-{j}'
-    if edits.get(slot,{}).get('target','auto') in ('auto','') and n+attached[slot]<=12:result+=1
+    if locks.get(slot,{}).get('target','auto') in ('auto','') and n+attached[slot]<=12:result+=1
   return result
- legends=set(library['armies'][f].get('legends',[]))
  if not raid:
   # Pinning or choosing a Legends unit explicitly opts in to that sheet only.
   groups=[[i for i in g if i not in legends or i in pins] for g in groups]
@@ -282,23 +327,6 @@ def plan(x):
   groups.sort(key=lambda g:not summoned(g[0]))
   daemon_cap=500 if limit<=1000 else 1000
   daemon_fees=sum(gear(int(k.split('-')[0]),int(a['size']),card(int(k.split('-')[0])))[int(a.get('kit',0))][2]+int(chosen.get(k,{}).get('cost',0)) for k,a in edits.items() if summoned(int(k.split('-')[0])))
- if not manual:
-  # Reserve one distinct legal bodyguard per required Support before spending spare points.
-  reserved=collections.Counter()
-  for i in sorted((v for v in pins if support(v)),key=lambda v:len(card(v)['leaders'])):
-   for seq in range(1,max(required[i],1)+1):
-    target=edits.get(f'{i}-{seq}',{}).get('target','auto')
-    candidates=[]
-    for key in card(i)['leaders']:
-     body=int(key)
-     if body not in units or body in legends-pins:continue
-     j=reserved[body]+1
-     if j>copy_cap(body,limit,names) or own[body]<min(rates(body,1))*j:continue
-     if target!='auto' and (not target or int(target.split('-')[0])!=body):continue
-     candidates.append((body not in pins,min(rates(body,j).values()),body))
-    require(candidates,card(i)['name']+' needs an eligible bodyguard in this collection.')
-    body=min(candidates)[2];reserved[body]+=1;pins.add(body);required[body]=max(reserved[body],required[body])
-  groups=[g for g in groups if not support(g[0]) or g[0] in pins]
  if raid:
   require(not wager or not any(i>=4168 for i in pins),'Reaper’s Wager allows Harlequins only as allies.')
   groups=[g for g in groups if g[0] in pins or ('Legends' not in category(card(g[0])) and (not wager or g[0]<4168))]
@@ -395,6 +423,12 @@ def plan(x):
    if group[0] in RAID_BOATS:raise ValueError('Allow points for eligible passengers in each dedicated transport.')
   dp=nxt
  valid=[k for k in dp if k[1] and (raid or (min(k[2])>=0 if f=='GK' else k[2]>=(3 if pack else 0)))]
+ if not valid and not manual and not supports:
+  # A Support character with a bodyguard can be the only affordable Warlord.
+  for i in units:
+   if own[i] and support(i) and i not in legends:
+    try:return plan(dict(x,pins=sorted(pins|{i})))
+    except ValueError:continue
  if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every dedicated transport and a Warlord.')
  if pack:require(valid,'Houndpack Lance needs three War Dog units within budget.')
  if manual:require(valid,'Add an eligible Character from your faction to lead this army.')
@@ -444,10 +478,12 @@ def plan(x):
    u['notes']=[dict(name='Dark Destiny • updated rule',meta='Rules update',
      text='Use Tactical Leader. The Chaos Space Marines pack v1.4 marks this replacement in red on p. 38, indicating a later change. Ignore the older Dark Destiny entry on that page that awards CP for a Dark Pact roll of 7+. Strategic Commander is separate.',
      source=pack_url+'#page=38')]
- orders.assign(us,edits,names,card,flags,dets,x.get('warlordSlot'))
+ orders.assign(us,locks,names,card,flags,dets,x.get('warlordSlot'))
  name_warlord(r,x.get('warlordSlot'))
  if manual:require({u['slot'] for u in us if raid or not u.get('allied')}=={s for s in edits if int(s.split('-')[0])!=ally},'Check selected units.')
- attach(us,card,edits)
+ attach(us,card,locks)
+ for u in us:
+  if u.get("support"):u["target"]=edits.get(u["slot"],{}).get("target","auto")
  if raid:raid_manifest(us)
  orders.embark(us,edits)
  spent=collections.Counter(enhancement_key(e) for e in chosen.values())
