@@ -17,6 +17,17 @@ def reject(reason,*args,**kw):
     raise AssertionError(args)
 
 def test_expansion():
+    # Filtering a Legends alternative must leave its standard sibling available.
+    pool=dict(army='AC',owned={'2518':1,'884':1,'1461':1},limit=1000,auto=False)
+    def picked(**options):
+        return {int(u['sheet_id']) for u in app.plan(dict(pool,**options))['units']}
+    for shared in (True,False):
+        assert picked(shared=shared)=={2518,1461}
+    assert picked(shared=True,pins=[884])=={2518,884}
+    assert picked(shared=False,pins=[884,1461])=={2518,884,1461}
+    try:picked(shared=True,pins=[884,1461])
+    except ValueError as exc:assert 'share a hull' in str(exc)
+    else:raise AssertionError('Two vehicles were built from one hull')
     for f,n in dict(AC=36,GK=31,CSM=85,TS=34,QT=20,DRU=46).items():
         ids=app.stock[f][3]
         assert len(ids)>=n and not any(ids.values())

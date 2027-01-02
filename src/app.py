@@ -273,7 +273,8 @@ def plan(x):
  legends=set(library['armies'][f].get('legends',[]))
  if not raid:
   # Pinning or choosing a Legends unit explicitly opts in to that sheet only.
-  groups=[g for g in groups if not legends.intersection(g) or pins.intersection(g)]
+  groups=[[i for i in g if i not in legends or i in pins] for g in groups]
+  groups=[g for g in groups if g]
  if f=='TS':
   allowed='Changehost of Deceit' in names
   require(allowed or not any(summoned(i) for i in pins),'Scintillating Legions require Changehost of Deceit.')
@@ -464,7 +465,7 @@ def plan(x):
   if e and int(u['sheet_id'])==936:u['gear'].append('The Dark Apostle bears '+e['name']+'.')
   u['total']=u['base']+u.get('enhancement',{}).get('points',0)
   u['note']='Follow the selected equipment above. Check individual bearers and declare attack modes before rolling.'
- r['briefing']=f"Budget {limit} points. {limit-r['points']} unspent. {sum('joins' in u for u in us)} attached Leaders. Selected equipment and enhancements are included in the totals."
+ r['briefing']=f"Budget {limit} points. {limit-r['points']} unspent. {sum('joins' in u for u in us)} attached Leaders or Support units. Selected equipment and enhancements are included in the totals."
  r['source']='Indexed costs from 30 December 2026. Confirm current points and any changes to the active Codex or faction pack before play.'
  r['comparison']=compare(x.get('export',''),r)
  rr,selected,calc,choices,warnings=resolve(r,db)
