@@ -113,3 +113,18 @@ git push origin improve-guide
 ---
 
 Related guide · [Maintaining the wiki](Maintaining-the-wiki.md) · [All topics](Home.md)
+
+## Mobile playgroup tests
+
+Run these commands from the repository root in a Python virtual environment.
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install --with-deps chromium webkit
+python mobile/build.py
+python tests/test_mobile_groups.py
+```
+
+The [GitHub workflow](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) runs both browser engines independently. The tests use Pixel 5 and iPhone SE touch layouts, a simulated signed-in profile and two groups with distinct model counts. They check the save destination, standings, player selection, roster preservation, session restoration, sign-out, guest choices and cross-tab draft protection. A simulated roster engine failure also checks the response to late messages.
+
+Building the mobile client and installing browsers requires network access. The test intercepts app requests and uses fictional data. It does not exercise physical devices, native passkey prompts or the production database.
