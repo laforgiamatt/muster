@@ -16,9 +16,26 @@ Choose **My collection → Drukhari** in the army filter. Tap a unit name to rea
 
 ## Army rules
 
-Start with two Pain tokens. Gain one at the start of each of your Command phases, whenever an enemy unit is destroyed and whenever an enemy unit fails a Battle-shock test. Read the Pain ability on the relevant unit for the timing and effect. Check your detachment for exceptions.
+Start with two Pain tokens under the [December rules update, page 7](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_drukhari-mku1rj8bdw-vipevrhlyd.pdf#page=7). With **Realspace Raiders**, add two for each qualifying pair of keywords in your roster. Count each pairing once even if you have multiple squads. The models do not have to be attached.
+
+| Pair | Bonus |
+| --- | ---: |
+| Archon and Kabalite Warriors | +2 |
+| Succubus and Wyches | +2 |
+| Haemonculus and Wracks | +2 |
+
+Muster treats the six tokens described in the older Alliance of Agony example as the maximum bonus. With all three pairs the tracker opens at eight, including the two from the updated army rule.
+
+Gain one at the start of each of your Command phases, whenever an enemy unit is destroyed and whenever an enemy unit fails a Battle-shock test. Read the Pain ability on the relevant unit for the timing and effect. Check your detachment for exceptions.
 
 Under Corsairs and Travelling Players, the combined limit for Harlequins and Anhrathe is 250 points in Incursion, 500 in Strike Force and 750 in Onslaught. These allies cannot be Warlord or take enhancements under this rule. **Reaper’s Wager** replaces this allowance with its own Harlequins rules. Check permission for Legends separately.
+
+### Decisions to check at the table
+
+- **Travelling Players** limits Death Jester, Shadowseer and Troupe Master to one of each.
+- **Towering Arrogance** costs 15 points in Kabalite Agonysts and 20 in Kabalite Cartel. If taking both detachments, choose the version you want. You can take it only once.
+- **Legends** allows the Archon to lead Court of the Archon, and Prince Yriel or Kharseth to lead a Corsair Reaver Band. Record the Court’s alternative formation with an Archon-led squad separately.
+- **Corsair Voidscarred** automatically generate at 5 or 10 models. Manual sizes 6–9 use the indexed 125-point tier. Confirm them before play because the official points table only names 5 and 10. The default preset uses a Felarch and ordinary Corsairs. Check specialist swaps separately.
 
 <!-- collection -->
 ## Detachment reference

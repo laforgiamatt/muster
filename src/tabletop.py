@@ -51,7 +51,7 @@ def export(r,db,resolve):
  def rule(q):return q['name']+'\n'+html.unescape(re.sub('<[^>]*>','',q['text']))
  title=r['faction']+' • '+str(r['points'])+' pts • '+r['disposition']
  lines=[title,r['format'],'Collection draft • Confirm points and loadouts before play.',*r['unlock'],'Warlord • '+next(caption(u) for u in us if u['id']==r['warlord']),*[d['name']+' • '+str(d['dp'])+' DP' for d in ds]]
- units=[];army={};tokens=[]
+ units=[];army={q['name']:q['text'] for q in r.get('army_rules',[])};tokens=[]
  for u in us:
   c=u['card'];name=caption(u);label=name+' • '+str(u['models'])+(' model • ' if u['models']==1 else ' models • ')+str(u['total'])+' pts'
   if u['id']==r['warlord']:
@@ -79,7 +79,7 @@ def export(r,db,resolve):
   if u.get('enh_rule'):rules.append(u['enh_rule']['name']+' • '+ruletext(u['enh_rule']))
   if u.get('ally_rule'):
    rules.append(u['ally_rule'])
-   if not u.get('notes'):rules.append(rule(json.loads((REF/'bl-11.json').read_text(encoding='utf8'))['pages'][1]['items'][0]))
+   if r['faction_id']=='CSM' and not u.get('notes'):rules.append(rule(json.loads((REF/'bl-11.json').read_text(encoding='utf8'))['pages'][1]['items'][0]))
   for q in u.get('notes',[]):rules.append(rule(q))
   keywords=', '.join(q.get('keyword','')+(' ('+q['model']+')' if q.get('model') else '') for q in c['keywords'] if q.get('keyword'))
   units.append(note(name,'\n'.join([lines[-1],*stats,*weapons,keywords,*rules])))

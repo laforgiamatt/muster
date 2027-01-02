@@ -12,6 +12,9 @@ def reject(*args,**kwargs):
  raise AssertionError(args)
 def edit(i,n=1,**kw):return {str(i)+'-1':dict(size=n,**kw)}
 def verify_orders():
+ r=roster('DRU',['Realspace Raiders'],pins=[4158])
+ tts=str(tabletop.export(r,db,resolve))
+ assert 'Dreadblade' not in tts and 'Aerialist Reactions' in tts and 'Corsairs and Travelling Players' in tts
  for f in stock:
   count=0
   ds=orders.menu(db,f)

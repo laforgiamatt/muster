@@ -59,6 +59,32 @@ def test_raids():
  assert len([u for u in r['units'] if u.get('passengers')])==2
  assert all(int(u['sheet_id'])!=666 for u in r['units'])
  assert len(app.plan(dict(army='DRU',limit=500,owned={'634':1,'666':1},pins=[666]))['units'])==2
+ # Named exceptions to the normal copy cap apply to both builders.
+ for i in (4158,4159,4161):
+  reject({634:1,i:2},edits={'634-1':dict(size=1),f'{i}-1':dict(size=1),f'{i}-2':dict(size=1)})
+  r=app.plan(dict(army='DRU',limit=1000,owned={'634':1,str(i):2}))
+  assert sum(int(u['sheet_id'])==i for u in r['units'])==1
+ for leader,target,n in ((634,2471,4),(4197,4171,5),(4198,4171,5)):
+  sizes={634:1,leader:1,target:n}
+  edits={f'{i}-1':dict(size=v) for i,v in sizes.items()}
+  edits[f'{leader}-1']['target']=f'{target}-1'
+  r=exact(sizes,edits=edits)
+  assert next(u for u in r['units'] if u['slot']==f'{leader}-1').get('joins')
+ names=['Kabalite Cartel','Kabalite Agonysts']
+ for d,points in zip(names,[100,95]):
+  r=exact({634:1},limit=2000,detachments=names,edits={'634-1':dict(size=1,enh='Towering Arrogance • '+d)})
+  assert r['points']==points
+ reject({634:2},limit=2000,detachments=names,edits={f'634-{j}':dict(size=1,enh='Towering Arrogance • '+d) for j,d in enumerate(names,1)})
+ for sizes,expected in [({634:1},2),({634:1,644:20},4),({4155:1,644:10,640:1,646:10,641:1,650:5},8)]:
+  r=app.plan(dict(army='DRU',limit=1000,owned={str(i):n for i,n in sizes.items()},pins=list(sizes)))
+  assert r['trackers'][1]['instructions'].startswith(f'Start with {expected} Pain tokens')
+ for i,n,kit,yes,no in [(662,5,8,'Haywire blaster','Blaster'),(650,5,0,'Twin torturer’s tools','Torturer’s tool'),
+                        (651,3,0,'Paired monstrous weapons','Monstrous weapons'),(4169,5,0,'Power sword','Witch staff')]:
+  u=dict(models=n,base=0)
+  app.equip(u,app.card(i),kit)
+  assert yes in u['weapons'] and no not in u['weapons']
+ r=app.plan(dict(army='DRU',limit=500,owned={'634':1,'4169':9},pins=[4169]))
+ assert next(u for u in r['units'] if int(u['sheet_id'])==4169)['models']==5
 
 if __name__=='__main__':
  test_drukhari()

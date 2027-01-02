@@ -33,6 +33,12 @@ These examples show the first-copy base cost in the official v1.7 tables on 1 Ja
 
 **Example with repeat costs.** Two Allarus Custodians cost 180 points in the first and second units. The third unit of two costs 210. Three such units total 570 points before upgrades.
 
+## Drukhari review on 2 January 2027
+
+Muster 3.7.1 was checked against the official v1.7 [Drukhari and Aeldari tables](https://github.com/laforgiamatt/muster/actions/runs/53258770293), including [allied Legends](https://github.com/laforgiamatt/muster/actions/runs/53258860405). The listed prices for 46 entries, four paid weapon options and 30 enhancements matched. All nine detachment costs and Force Dispositions matched. The official Voidscarred table lists only 5 and 10 models. See the [Drukhari guide](Drukhari.md) for intermediate sizes and the starting Pain token calculation.
+
+[Drukhari Leader permissions](https://github.com/laforgiamatt/muster/actions/runs/53259129396) and [allied Leader permissions](https://github.com/laforgiamatt/muster/actions/runs/53259025781) include additional bodyguards with Legends enabled. This was a one-time comparison. Check later revisions before play.
+
 ## What the runner verified
 
 On 1 January 2027, [a temporary GitHub Actions run](https://github.com/laforgiamatt/muster/actions/runs/53219320540) received HTTP 200 using both Muster’s request and Chrome. Chrome loaded the v1.7 prices for all five factions. Another network returned HTTP 403 on the same index. Your local connection can give a different result.
