@@ -99,6 +99,8 @@ with sync_playwright() as pw:
     sent = []
     def mock_group(route):
         data = route.request.post_data_json
+        if data['action']=='presence':
+            return route.fulfill(json={'online':[]})
         sent.append(data['action'])
         body = {'name':'Phone league','members':['One','Two'],'code':'EXAMPLE'}
         if data['action']=='list':

@@ -67,7 +67,8 @@ s=s.replace("fetch('/gallery')","mobileRequest('/gallery')").replace("fetch('/da
 s=s.replace("fetch('/desktop')","Promise.resolve(Response.json({}))").replace("fetch(manual?'/refresh':'/status',{cache:'no-store'})","fetch('./status.json')")
 s=s.replace('Check again','Reload source links').replace('Refresh unavailable','Manual source check')
 s=s.replace('Checks published file contents against the 30 December 2026 snapshot on opening and before PDF export. Results are cached for one hour.', 'On mobile, open the official sources below to check for updates. The app uses a bundled snapshot.')
-s=s.replace('<nav class=tools>', '<p id="boot" role="status"></p><nav class=tools>')
+s=s.replace('<nav class=tools', '<p id="boot" role="status"></p><nav class=tools',1)
+assert s.count('id="boot"')==1, 'Mobile loading status missing'
 s=s.replace('<script>', '<script>\nconst starter='+starter+';const presetsByArmy='+json.dumps(data_files)+';\n'+(repo/'mobile/client.js').read_text()+'\n',1)
 
 # Scope installation to this repository on a shared github.io origin.

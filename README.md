@@ -32,9 +32,15 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
+## Live play in 3.6.0
+
+Open **Game history → Live scorecard** to score five rounds together. **Record result** prepares the final result for review. Shared games can queue offline and retry on reconnect. Open **My online status** to show your name, or stay hidden. **Group activity** shows recent changes. In **Group models → Revision history**, preview any of the last ten saves and load it for review.
+
+[Live play and offline guide](docs/wiki/Live-play.md) · [Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup)
+
 ## Shared game history
 
-Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.5 desktop app. Guests can play without signing in.
+Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.6 desktop app. Guests can play without signing in.
 
 ### Join or start a playgroup
 
@@ -57,7 +63,7 @@ Keep Game history open to see new results and ladder changes automatically. Grou
 1. Use **Score** during play. Select **Record game** from the scorecard or Game history. Have one player record the match.
 2. Check the date, select two different players and confirm the final victory points. Your current army fills in automatically. Pick a saved opposing roster or enter the army and pieces by hand.
 3. **Share with group** stores both nicknames, armies, unit lists, date and VP online. **Save on device** keeps the result in this browser only. Resetting the scorecard leaves saved games intact.
-4. Choose **Refresh** for the latest standings. Expand a game to see the army lists. To correct a result, use the original browser to delete that game and record it again. Clearing browser data removes your device history and the ability to delete your shared entries.
+4. Standings update automatically while open. Choose **Refresh** to check again. Expand a game to see the army lists. To correct a result, use the original browser to delete that game and record it again. Clearing browser data removes your device history and the ability to delete your shared entries.
 
 The ladder awards 3 points for a win, 1 for a draw and 0 for a loss. Ties use total VP scored minus total VP conceded. Equal records on both metrics share a rank. Games without two named players and device-only results do not count.
 
@@ -96,14 +102,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.5.0
+## Download Muster 3.6.0
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.5.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.5.0)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.0)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-3.5.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-3.5.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-3.5.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.0/Muster-3.6.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.0/Muster-3.6.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.0/Muster-3.6.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

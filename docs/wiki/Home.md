@@ -2,7 +2,7 @@
 
 ## Muster player handbook
 
-**Version 3.5.0** · Warhammer 40,000 · 11th Edition
+**Version 3.6.0** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
@@ -32,7 +32,7 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 
 **Accounts and leagues**
 
-[Group models](Group-models.md) · [Global profiles and passkeys](Global-profiles.md) · [Playgroups and invitations](Shared-game-history.md) · [Recording games](Recording-games.md) · [Standings and tiebreaks](Standings.md) · [Data and privacy](Data-and-privacy.md)
+[Live play](Live-play.md) · [Group models](Group-models.md) · [Global profiles and passkeys](Global-profiles.md) · [Playgroups and invitations](Shared-game-history.md) · [Recording games](Recording-games.md) · [Standings and tiebreaks](Standings.md) · [Data and privacy](Data-and-privacy.md)
 
 **Reference and maintenance**
 

@@ -63,7 +63,20 @@ section{padding:16px}
 }
 footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:#efca87;border:1px solid #896d43;border-radius:6px;font-weight:700}footer .feedback:hover{background:#362f24}
 </style>
-<header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
+<style>
+.toolHelp{margin:6px 0 14px;border-left:2px solid #d5ad68;padding:3px 12px;color:#e1d8c9;line-height:1.45}
+#toolbox .fold{padding:0;margin:8px 0;border:1px solid #5a503f;border-radius:6px;background:#19191c}
+#toolbox .fold summary{cursor:pointer;color:#f3cf91;min-height:44px;padding:12px;font-weight:600}
+#toolbox .fold[open]{padding:0 12px 12px}
+#toolbox .fold[open]>summary{padding-left:0}
+#feedList{padding:0;list-style:none;margin:0;max-height:265px;overflow:auto}
+#feedList li{padding:8px 0;border-top:1px solid #494135}
+#feedList small{display:block;color:#c3b8a6}
+.online{color:#c7dfc1;margin:8px 0}
+#toolbox .fold button{margin-top:10px;white-space:normal}
+#toolbox .toolBtns button{white-space:normal}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2cd89;outline-offset:3px}
+</style><header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
 <div class=row hidden id=poolBar style="width:min(1130px,92%);margin:0 auto 1rem"><b id=poolName></b><button onclick="usePersonal()">Use my models</button></div>
 <style>
 #access{display:flex;align-items:center;gap:8px}#personalLogin{color:#f1ce8c;padding:11px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
@@ -71,8 +84,8 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 @media(max-width:620px){header{height:auto;flex-wrap:wrap;gap:4px;padding:10px 0}#access{width:100%;gap:5px;justify-content:space-between}#access button,#personalLogin{padding:6px 5px;min-height:44px;font-size:14px;letter-spacing:0}#collection svg{display:none}}
 </style>
 <main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
-<nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
-<nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account</button><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="odds()">2D6 odds</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button></nav>
+<nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
+<nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account<small aria-hidden="true">Passkeys & player names</small></button><button onclick="library()">Rules &amp; favorites<small aria-hidden="true">Look up a rule</small></button><button onclick="briefing()">List tools<small aria-hidden="true">Copy an army list</small></button><button onclick="odds()">2D6 odds<small aria-hidden="true">Chance on two dice</small></button><button onclick="mathhammer()">Attack math<small aria-hidden="true">Estimate damage</small></button><button id=tts>Event rules &amp; LCT export<small aria-hidden="true">Tabletop Simulator</small></button></nav>
 <div class=grid>
 <section id=setupPanel><div class=title><span class=num>I</span><h2>Army setup</h2></div>
 <div class="mode" role="group" aria-label="List building mode">
@@ -100,13 +113,13 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 <button id=jumpRoster class=plain>View roster &amp; configure ↓</button>
 </div>
 <div id=pinOptions><label for=include>Must-bring units <em>Optional</em></label><select id=include></select><div class=tags id=tags></div>
-<div class=muted>Choose one or more units to keep in every roll.</div></div>
+<div class=muted>Pick any units you want included every time you build.</div></div>
 <div id=allies hidden><label for=ally>Dreadblade <em>Optional</em></label><select id=ally></select></div><label for=dispo>Force Disposition <em>From detachments</em></label><select id=dispo></select><div class=muted>Choose one per pickup game or lock one for the whole event.</div><label for=enemy>Opponent’s disposition <em>Optional</em></label><select id=enemy></select><div class=muted id=mission></div><label class=option><input type=checkbox id=auto checked>Spend spare points on eligible enhancements</label><button class=plain hidden id=clear>Clear roster & equipment locks</button><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button id=datasheets disabled>Download datasheets</button>
 <p id=msg aria-live=polite></p>
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.5.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -132,7 +145,7 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 <div id="guideScroll"><div id="guideSheet"></div><div id="guideText" hidden></div></div>
 <div class="muted">Use the downloaded PDF to fill in worksheets or print the pieces on page 40.</div>
 </dialog>
-<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter individual model counts. Your changes stay in this browser.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><details style="margin:12px 0"><summary style="color:#f0ca85;cursor:pointer">Browser tab icon</summary><div id=iconOptions class=toolBtns></div></details><div class=toolBtns><button id=cloudSave onclick="cloudCounts('upload')">Save to account</button><button id=cloudLoad onclick="cloudCounts('restore')">Restore from account</button></div><div id=notice class=muted role=status></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
+<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter the number of models you own. Save collection keeps changes here. Use Save to account to access them on other devices.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><details style="margin:12px 0"><summary style="color:#f0ca85;cursor:pointer">Browser tab icon</summary><div id=iconOptions class=toolBtns></div></details><div class=toolBtns><button id=cloudSave onclick="cloudCounts('upload')">Save to account</button><button id=cloudLoad onclick="cloudCounts('restore')">Restore from account</button></div><div id=notice class=muted role=status></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
 <dialog id=edit><div class=row><h2 id=ename></h2><button onclick="$('edit').close()" aria-label="Close">×</button></div>
 <p class=muted id=base></p>
 <label for=kit>Equipment package</label><select id=kit></select><p id=gear></p>
@@ -162,6 +175,10 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 #toolbox input[type=checkbox]{flex:none;width:19px;height:19px}.toolBtns{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.toolBtns button{flex:auto}.scoregrid{display:grid;grid-template-columns:25px repeat(3,1fr) 8px repeat(3,1fr);gap:4px;text-align:center;align-items:center}.scoregrid input[type=number]{width:100%;padding:3px;text-align:center}.scoregrid input::-webkit-inner-spin-button{appearance:none}.scoregrid input{appearance:textfield}.calc{font:28px C;color:var(--gold);margin:16px 0}#toolError{color:#ffc58f}#toolbox .item button{padding:6px}#quit[hidden]{display:none}#rosterName{margin-top:10px}@media(max-width:520px){#toolbox{padding:14px}.tools button{font-size:13px}.scoregrid{font-size:13px}}
 #moreTools{display:none}
 #extraTools{margin-top:12px}
+#extraTools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;white-space:normal;line-height:1.15}
+#extraTools small{font:normal 13px/1.25 system-ui;letter-spacing:0;text-transform:none;color:#ccc2ae}
+#extraTools button:hover small{color:inherit}
+@media(max-width:560px){nav#extraTools.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}#extraTools button{min-height:64px}}
 #toolbox>.row:first-child{position:sticky;top:-1px;background:#222224;z-index:4;padding:7px 0;gap:10px}
 #toolbox>.row:first-child button{min-width:44px;min-height:44px}
 #toolbox .toolBtns button,#matches button{min-height:44px}
@@ -657,6 +674,21 @@ $('toolbox').addEventListener('close',()=>{if(!$('toolbox').open){stopWatch();sy
 function showTool(title,markup){
  stopWatch();syncView=null
  $('toolTitle').textContent=title;$('body').innerHTML=markup;$('toolError').textContent=''
+ const help={
+ 'Rosters':'Save a list on this device, open an army file or share a copy with a friend.',
+ 'Packing':'Check off each unit as you pack it for the game.',
+ 'Battle score':'Track your own game here. Open Live scorecard to score with your group.',
+ 'Game history':cacheGet('club','')?'Record a finished game or score together. Only submitted results count toward standings.':'Save a result on this device, or join a group to share results and score together.',
+ 'Record game':'Enter both forces and their final victory points. Only one player needs to share the result.',
+ 'Group models':'These counts belong to the whole group. Your personal collection stays separate.',
+ 'Rules library':'Look up a rule and save favorites for quick access during a game.',
+ 'List tools':'Copy a text version of this army or check your list before playing.',
+ 'Roll odds':'Check your chance of rolling the number you need on two six-sided dice.',
+ 'Attack calculator':'Enter weapon and target values to estimate the outcome of an attack.',
+ 'Event rules & TTS':'Check event settings or export a list for Tabletop Simulator.',
+ 'Detachments':'Choose the special rules your army will use. Check the point cost before applying them.'
+ }[title]
+ if(help)$('body').prepend(Object.assign(document.createElement('p'),{className:'toolHelp',textContent:help}))
  if(!$('toolbox').open)$('toolbox').showModal()
  $('toolbox').scrollTop=0
 }
@@ -743,12 +775,118 @@ async function clubRequest(code,action,fields={},signal){
  if(!res.ok)throw Object.assign(Error((await res.json().catch(()=>({}))).error||'Game service unavailable. Check your connection and retry.'),{status:res.status})
  return res.json()
 }
-function recordGame(){
+// One storage key per result prevents two tabs appending over each other.
+// The deletion secret stays in its existing local key. Never retain an invite
+// code in a pending share after the player leaves the group.
+const queuePrefix='pendingGame.'
+let queueTimer,queueGeneration=0
+const queueKey=id=>queuePrefix+id
+const queueIds=()=>Object.keys(localStorage).filter(k=>k.startsWith('muster.'+queuePrefix)).map(k=>k.slice(7+queuePrefix.length))
+async function queueGroup(code){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('muster-result:'+code))
+ return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')
+}
+function queueLock(id,work){
+ return navigator.locks?navigator.locks.request('muster-share-'+id,work):work()
+}
+async function sendPending(code,id,manual=false){
+ const target=await queueGroup(code)
+ return queueLock(id,async()=>{
+  const item=cacheGet(queueKey(id),null)
+  if(!item)return true
+  const secret=item.secret||cacheGet('delete.'+id,'')
+  if(item.target!==target||cacheGet('club','')!==code||!navigator.onLine||!secret)return false
+  if(!manual&&(item.blocked||item.retryAt>Date.now()))return false
+  try{
+   const result=await clubRequest(code,'add',{...item.game,secret})
+   if(!result.saved)throw Object.assign(Error('Check this result before retrying.'),{status:409})
+   cachePut('delete.'+id,secret)
+   localStorage.removeItem('muster.'+queueKey(id))
+   countUse('game_shared')
+   return true
+  }catch(e){
+   if(!cacheGet(queueKey(id),null))return false
+   item.blocked=e.status>=400&&e.status<500&&![408,425,429].includes(e.status)
+   item.error=item.blocked?e.message:''
+   item.delay=Math.min(120000,(item.delay||2500)*2)
+   item.retryAt=Date.now()+item.delay
+   cachePut(queueKey(id),item)
+   if(item.delay===5000)countUse('share_error')
+   return false
+  }
+ })
+}
+function renderQueue(code){
+ const old=$('pendingShares')
+ if(old)old.remove()
+ if(!code)return
+ const box=document.createElement('section')
+ box.groupCode=code;box.id='pendingShares';box.className='league';box.hidden=true
+ $('record').parentElement.after(box)
+ refreshQueue()
+}
+async function refreshQueue(reconnected=false){
+ const generation=++queueGeneration
+ clearTimeout(queueTimer)
+ const code=cacheGet('club',''),box=$('pendingShares')?.groupCode===code?$('pendingShares'):null
+ if(!code||!queueIds().length){if(box)box.hidden=true;return}
+ const target=await queueGroup(code)
+ const active=()=>generation===queueGeneration&&cacheGet('club','')===code
+ if(!active())return
+ const items=queueIds().map(id=>cacheGet(queueKey(id),null)).filter(x=>x?.target===target).sort((a,b)=>a.created-b.created)
+ if(box){
+  box.hidden=!items.length
+  box.replaceChildren(Object.assign(document.createElement('h3'),{textContent:'Pending shares · '+items.length}))
+ }
+ const online=navigator.onLine&&!document.hidden
+ let due=null,next=Infinity
+ for(const item of items){
+  const {game:{id,date,a,b}}=item,secret=item.secret||cacheGet('delete.'+id,'')
+  const ready=online&&secret&&!item.blocked
+  if(ready){
+   if(reconnected||!(item.retryAt>Date.now()))due??=id
+   next=Math.min(next,item.retryAt||0)
+  }
+  if(!box)continue
+  const title=document.createElement('strong'),note=document.createElement('p'),tools=document.createElement('div')
+  title.textContent=date+' · '+a.player+' '+a.vp+' – '+b.vp+' '+b.player
+  note.className='muted'
+  note.textContent=!secret?'Missing local share key. Check the group before recording again.':item.error||(!navigator.onLine?'Saved here. Will send when back online.':due===id?'Sending…':'Waiting to retry automatically.')
+  tools.className='toolBtns'
+  const retry=document.createElement('button'),cancel=document.createElement('button')
+  retry.textContent='Retry now';cancel.textContent='Cancel retry'
+  retry.disabled=!navigator.onLine||!secret||id===due
+  cancel.disabled=id===due
+  retry.onclick=async()=>{
+   retry.disabled=cancel.disabled=true
+   await sendPending(code,id,true)
+   refreshQueue()
+  }
+  cancel.onclick=async()=>{
+   if(!confirm('Discard the pending result on this device? This stops future retries. Check Game history for any copy already received by the group.'))return
+   await queueLock(id,()=>localStorage.removeItem('muster.'+queueKey(id)))
+   refreshQueue()
+  }
+  tools.append(retry,cancel);box.append(title,note,tools)
+ }
+ if(due){
+  await sendPending(code,due,reconnected)
+  if(active())refreshQueue(reconnected&&!cacheGet(queueKey(due),null))
+ }else if(Number.isFinite(next))queueTimer=setTimeout(()=>refreshQueue(),Math.max(100,next-Date.now()))
+}
+addEventListener('online',()=>refreshQueue(true))
+addEventListener('offline',()=>refreshQueue())
+addEventListener('pageshow',()=>refreshQueue(true))
+document.addEventListener('visibilitychange',()=>refreshQueue(true))
+addEventListener('storage',e=>{
+ if(e.key==='muster.club'||e.key?.startsWith('muster.'+queuePrefix))refreshQueue()
+})
+function recordGame(cardId){
  // Manual game entry works before the roster engine starts.
  let code=cacheGet('club',''),saved=db?cacheGet('rosters',[]):[],choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
  const group=groupState(code)
  const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
- showTool('Record game','<form id=gameForm><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, the date, armies, units and scores to everyone with this group code.':'Create or join a group in Game history to share results.')+'</p></form>')
+ showTool('Record game','<form id=gameForm><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
  $('gameDestination').textContent=code?group.name+' · '+(group.members.length<2?'Add players in Game history first':'Choose both players to update the ladder'):'On this device'
  const now=new Date()
  $('played').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
@@ -764,7 +902,7 @@ function recordGame(){
   if(!i&&valid){select.value='0';select.onchange()}
   $('vp'+i).value=scoreTotal(cacheGet('score',{}),i)
  }
- const id=token32(),secret=token32(),form=$('gameForm')
+ const id=cardId||token32(),secret=cacheGet('delete.'+id,null)||token32(),form=$('gameForm')
  form.onsubmit=async e=>{
   e.preventDefault()
   let shared=e.submitter?.id==='sendGame',read=i=>({player:$('player'+i)?.value||'',army:$('force'+i).value.trim(),units:$('pieces'+i).value.trim(),vp:+$('vp'+i).value})
@@ -772,19 +910,22 @@ function recordGame(){
   if([game.a,game.b].some(v=>!v.army||!v.units))return $('toolError').textContent='Enter both armies and their units.'
   const buttons=form.querySelectorAll('button')
   buttons.forEach(b=>b.disabled=true)
+  let pending=false
   try{
    if(shared){
     if(cacheGet('club','')!==code){$('toolError').textContent='Game not sent. Your group changed in another tab. Reopen Game history and check the group before sharing.';return}
     if(!game.a.player||!game.b.player||game.a.player===game.b.player){$('toolError').textContent='Select two different players before sharing.';return}
-    cachePut('delete.'+id,secret)
-    if(!(await clubRequest(code,'add',{...game,secret})).saved)throw Error('Could not confirm save.')
-   }else cachePut('games',[game,...cacheGet('games',[])])
-   if(shared)countUse('game_shared')
+    const target=await queueGroup(code)
+    if(cacheGet('club','')!==code||!form.isConnected)return
+    if(cacheGet(queueKey(id),null))return $('toolError').textContent='This scorecard is already waiting in Pending shares.'
+    cachePut(queueKey(id),{target,game,secret,created:Date.now()})
+    pending=!await sendPending(code,id)
+   }else cachePut('games',[{...game,id:token32()},...cacheGet('games',[])])
    if(form.isConnected){
     gameLog()
-    $('matches').before(Object.assign(document.createElement('p'),{textContent:shared?'Game shared with '+group.name+'.':'Game saved on this device.',role:'status'}))
+    $('matches').before(Object.assign(document.createElement('p'),{textContent:pending?'Saved here for '+group.name+'. Check Pending shares in Game history.':shared?'Game shared with '+group.name+'.':'Game saved on this device.',role:'status'}))
    }
-  }catch(e){if(shared)countUse('share_error');if(form.isConnected)$('toolError').textContent='Save unconfirmed. Retry here. '+e.message}
+  }catch(e){if(form.isConnected)$('toolError').textContent='Could not confirm this save. Check browser storage and retry here. '+e.message}
   finally{buttons.forEach(b=>b.disabled=false)}
  }
 }
@@ -854,6 +995,7 @@ function groupModels(){
   })
   status.textContent=data.revision?'Shared collection · revision '+data.revision:'No shared counts yet. Enter models below or copy your own counts for review.'
   $('modelEditor').hidden=false
+  modelHistory(code,f,rows,data,active)
   let stale=false
   const reload=document.createElement('button')
   reload.id='reloadCounts';reload.textContent='Review latest counts';reload.hidden=true
@@ -878,6 +1020,7 @@ function groupModels(){
     const editing=rows.some(({u,q})=>q===document.activeElement||q.value!==String(data.counts?.[u.id]??0))
     if(editing){warnChanged();return}
     for(const {q,u} of rows)q.value=newest.counts[u.id]
+    $('versions').open=false
     Object.assign(data,newest)
     status.textContent='Group counts updated · revision '+data.revision
    }catch{if(active()&&!stale)status.textContent='Could not check for newer counts. Your entries are still here.'}
@@ -906,6 +1049,7 @@ function groupModels(){
     const result=await clubRequest(code,'shareModels',{army:f,counts,revision:data.revision})
     data.revision=result.revision;data.counts=counts
     if(!active())return
+    $('versions').open=false
     status.textContent='Saved to group · revision '+data.revision+'. Choose Use group models to build.'
    }catch(err){
     if(active()&&err.status===409)warnChanged()
@@ -976,12 +1120,106 @@ function accountToolsDialog(link=false){
  }else area.textContent='Ask a player for the private code. You can also join in Game history to see the existing names.'
  if(link)toggle()
 }
+// Presence is a voluntary nickname, scoped to this tab and this group.
+let visibleMember=null,presenceBusy=false
+async function updatePlayers(){
+ const code=cacheGet('club',''),box=$('toolbox').open&&$('onlinePlayers')?.groupCode===code?$('onlinePlayers'):null
+ if(visibleMember?.code!==code)visibleMember=null
+ if(presenceBusy||!code||document.hidden||(!box&&!visibleMember))return
+ if(!navigator.onLine){if(box)box.textContent='Offline · availability paused';return}
+ presenceBusy=true
+ const state=visibleMember
+ try{
+  const {online}=await clubRequest(code,'presence',state?{device:state.device,player:state.player}:{})
+  if(state!==visibleMember||cacheGet('club','')!==code)return
+  if(box?.isConnected)box.textContent=online?.length?'● Online · '+online.join(', '):'No one is showing as online'
+  if(state&&!state.player)visibleMember=null
+ }catch{if(box)box.textContent='Availability unavailable. Retrying…'}
+ finally{presenceBusy=false;if(state!==visibleMember&&visibleMember)updatePlayers()}
+}
+setInterval(updatePlayers,15000)
+document.addEventListener('visibilitychange',updatePlayers)
+addEventListener('online',updatePlayers)
+addEventListener('offline',updatePlayers)
+addEventListener('storage',e=>{if(e.key==='muster.club'){visibleMember=null;if($('toolbox').open&&$('leagueTitle'))gameLog()}})
+function groupPanel(code){
+ const panel=document.createElement('div')
+ panel.innerHTML='<p id=onlinePlayers class=online>Checking who is online…</p><details class=fold><summary>My online status</summary><label>Show me as<select id=onlineName></select></label><p class=muted>Optional for this tab. Choose your own nickname. Names are self-reported. You disappear within 45 seconds of closing or hiding Muster.</p></details><details class=fold id=groupFeed><summary>Group activity</summary><ol id=feedList></ol></details>'
+ $('leagueTitle').after(panel)
+ $('onlinePlayers').groupCode=code
+ const select=$('onlineName')
+ select.onchange=()=>{
+  if(cacheGet('club','')!==code)return gameLog()
+  visibleMember={code,device:visibleMember?.code===code?visibleMember.device:token32(),player:select.value}
+  updatePlayers()
+ }
+ playerChoices(groupState(code).members)
+ updatePlayers()
+}
+function playerChoices(members){
+ const select=$('onlineName')
+ if(!select)return
+ select.replaceChildren(new Option('Stay hidden',''),...members.map(m=>new Option(m,m)))
+ select.value=visibleMember?.code===cacheGet('club','')?visibleMember.player:''
+}
+function showFeed(feed){
+ const list=$('feedList')
+ if(!list)return
+ list.replaceChildren()
+ for(const item of feed||[]){
+  const row=document.createElement('li'),time=document.createElement('small')
+  time.textContent=new Date(item.stamp).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'})
+  row.append(item.note,time);list.append(row)
+ }
+ if(!list.children.length)list.append('New game, score and collection updates will appear here.')
+}
+function modelHistory(code,armyId,rows,data,active){
+ const panel=document.createElement('details')
+ panel.className='fold';panel.id='versions'
+ panel.innerHTML='<summary>Revision history</summary><p class=muted>Last 10 saves for this army. Preview a revision, then choose Save to group to publish it as a new revision.</p><div id=changes></div>'
+ $('modelState').before(panel)
+ const content=panel.querySelector('#changes')
+ panel.ontoggle=async()=>{
+  if(!panel.open||!active())return
+  content.textContent='Loading revisions…'
+  try{
+   const {versions}=await clubRequest(code,'versions',{army:armyId})
+   if(!active())return
+   const history=versions.slice()
+   if(data.counts&&!history.some(h=>h.revision===data.revision))history.push(data)
+   content.textContent=history.length?'':'No shared saves yet.'
+   for(const item of history){
+    const block=document.createElement('details'),heading=document.createElement('summary')
+    heading.textContent='Revision '+item.revision+(item.revision===data.revision?' · Current':'')+(item.stamp?' · '+new Date(item.stamp).toLocaleString():'')
+    block.append(heading)
+    for(const {u} of rows){
+     const line=document.createElement('div')
+     line.textContent=u.name+' × '+(item.counts[u.id]??0)
+     block.append(line)
+    }
+    const btn=document.createElement('button')
+    btn.textContent='Load revision '+item.revision+' for review'
+    btn.onclick=()=>{
+     if(!active()||$('saveGroup').disabled)return
+     if(!confirm('Replace your edits with this revision? The shared collection stays unchanged until you save.'))return
+     for(const {u,q} of rows)q.value=item.counts[u.id]??0
+     panel.open=false
+     $('modelState').textContent='Reviewing revision '+item.revision+'. Choose Save to group to share these counts.'
+    }
+    block.append(btn);content.append(block)
+   }
+  }catch{content.textContent='Could not load history. Reopen to retry.'}
+ }
+}
+
 async function gameLog(reveal=false){
  const code=cacheGet('club','')
  showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create ↗</span></a><div class=toolBtns><button onclick="accountToolsDialog(true)">Link existing player</button></div>'+
- (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep invitations private. Anyone with access can read games, add players and results, and change shared model counts.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
+ (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep invitations private. Anyone with access can read games, add players and results, and edit the live scorecard and change shared model counts.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
  '<div class=league><h3>Play with friends</h3><p>Join your group to compare standings and share battles.</p><div class=toolBtns><button id=joinGroup>Join with code</button><button id=createGroup>Create group</button></div></div>')+
  '<h3>Recent games</h3><div id=clubStatus role=status></div><div id=matches></div>')
+ renderQueue(code);liveButton(code)
+ if(code)groupPanel(code)
  const list=$('matches'),status=$('clubStatus')
  if(!code){
   $('createGroup').onclick=()=>groupForm('create')
@@ -1041,7 +1279,7 @@ async function gameLog(reveal=false){
     do{
      page=await clubRequest(code,'list',{offset:all.length,known:revision})
      if(!active())return
-     if(!all.length)nextCursor=page.cursor
+     if(!all.length){nextCursor=page.cursor;showFeed(page.feed)}
      if(page.unchanged){cursor=nextCursor;status.textContent=summary;return}
      all.push(...page.games)
     }while(page.more)
@@ -1049,6 +1287,7 @@ async function gameLog(reveal=false){
     revision=page.revision||null
     cachePut('groupInfo',{code,name:page.name,members:page.members})
     $('leagueTitle').textContent=page.name
+    playerChoices(page.members)
     renderLadder($('standings'),page.members,all)
     summary=all.length+' shared · '+local.length+' on this device'
     status.textContent=summary
@@ -1061,6 +1300,176 @@ async function gameLog(reveal=false){
   if(active())watchShared(active,refresh,()=>cursor,status)
  }
 }
+function liveButton(code){
+ if(!code||!$('record'))return
+ const button=document.createElement('button')
+ button.id='liveButton'
+ button.textContent='Live scorecard'
+ button.onclick=()=>liveScore(code)
+ $('record').after(button)
+}
+async function liveScore(code){
+ if(!code||cacheGet('club','')!==code)return gameLog()
+ showTool('Live scorecard','<div class=toolBtns><button id=liveBack>Game history</button><button id=liveReload>Refresh</button></div><div class=league><h3 id=liveGroup></h3><div id=liveEditor></div><p id=liveStatus role=status>Loading scorecard…</p><div class=toolBtns id=liveActions></div></div><p class=muted>One scorecard per group. Anyone with the code can edit it. Your personal Battle score stays separate.</p>')
+ const editor=$('liveEditor'),status=$('liveStatus'),actions=$('liveActions')
+ const visible=()=>editor.isConnected&&$('toolbox').open
+ const active=()=>visible()&&cacheGet('club','')===code
+ let current=null,dirty=false,stale=false,saving=false
+ const group=groupState(code)
+ $('liveGroup').textContent=group.name
+ const total=row=>row.reduce((a,b)=>a+b,0)
+ const review=()=>!dirty||confirm('Discard your unpublished edits?')
+ $('liveBack').onclick=()=>{if(!saving&&review())gameLog()}
+ $('liveReload').onclick=()=>{if(!saving&&review())liveScore(code)}
+ function button(id,text,fn,gold=false){
+  const b=document.createElement('button')
+  b.id=id;b.textContent=text;b.onclick=fn
+  if(gold)b.className='goldAction'
+  actions.append(b)
+  return b
+ }
+ function conflict(){
+  if(stale)return
+  stale=true
+  if(syncView?.army==='@score'){
+   stopWatch()
+   syncView.label.remove()
+   syncView=null
+  }
+  status.textContent='Someone changed the scorecard. Your edits are still visible. Note them before loading the latest scores.'
+  actions.replaceChildren()
+  button('liveReview','Review latest scores',$('liveReload').onclick,true)
+ }
+ async function save(card){
+  if(saving||stale)return
+  if(!active()){if(visible())status.textContent='Group changed. Reopen Game history.';return}
+  saving=true
+  status.textContent='Sharing with the group…'
+  const controls=[...editor.querySelectorAll('input,select'),...actions.querySelectorAll('button'),$('liveReload'),$('liveBack')]
+  const enabled=controls.filter(c=>!c.disabled)
+  enabled.forEach(c=>c.disabled=true)
+  try{
+   const data=await clubRequest(code,'saveScore',{revision:current.revision,card})
+   if(active())render(data)
+  }catch(err){
+   if(active()){
+    if(err.status===409)conflict()
+    else status.textContent='Save unconfirmed. '+err.message
+   }
+  }finally{
+   enabled.forEach(c=>c.disabled=false)
+   saving=false
+   if(active()&&!stale)updateSharedView()
+  }
+ }
+ function render(data){
+  dirty=false
+  current=data
+  editor.replaceChildren();actions.replaceChildren()
+  const {card,revision}=data
+  if(!card){
+   if(group.members.length<2){
+    status.textContent='Add at least two players in Game history to start a scorecard.'
+    button('liveAdd','Add player',()=>active()?groupForm('add'):gameLog())
+    return
+   }
+   status.textContent='Choose two players to start a shared game.'
+   const picks=[0,1].map(i=>{
+    const label=document.createElement('label'),select=document.createElement('select')
+    label.textContent='Player '+(i+1)
+    select.id='livePlayer'+i
+    select.style.cssText='display:block;width:100%;margin:6px 0 12px;min-height:44px'
+    select.add(new Option('Choose a player',''))
+    for(const m of group.members)select.add(new Option(m,m))
+    select.onchange=()=>{dirty=true}
+    label.append(select);editor.append(label)
+    return select
+   })
+   button('liveStart','Start scorecard',()=>{
+    const players=picks.map(s=>s.value)
+    if(players.includes('')||players[0]===players[1]){status.textContent='Select two different players.';return}
+    save({players,vp:[Array(5).fill(0),Array(5).fill(0)]})
+   },true)
+   return
+  }
+  status.textContent='Shared with group · revision '+revision
+  const grid=document.createElement('div')
+  grid.style.cssText='display:grid;grid-template-columns:3em repeat(2,minmax(0,1fr));gap:8px;align-items:center;text-align:center'
+  const cell=text=>grid.append(Object.assign(document.createElement('b'),{textContent:text}))
+  cell('Round')
+  for(const name of card.players)cell(name)
+  const inputs=[[],[]]
+  for(let j=0;j<5;j++){
+   cell(j+1)
+   for(let i=0;i<2;i++){
+    const q=document.createElement('input')
+    Object.assign(q,{id:'liveVP'+i+'_'+j,type:'number',inputMode:'numeric',min:'0',max:'100',step:'1',required:true,value:card.vp[i][j]})
+    q.style.cssText='width:100%;min-height:44px;text-align:center;font-size:18px'
+    q.setAttribute('aria-label',card.players[i]+' round '+(j+1)+' victory points')
+    q.oninput=update
+    grid.append(q);inputs[i].push(q)
+   }
+  }
+  cell('Total')
+  const totals=card.vp.map(row=>{
+   const n=document.createElement('strong')
+   n.style.cssText='color:var(--gold);font-size:20px'
+   grid.append(n)
+   return n
+  })
+  editor.append(grid,Object.assign(document.createElement('p'),{className:'muted',textContent:'Enter VP earned each round, up to 100 VP per player in total. Apply mission caps yourself and include final bonuses in round 5. Only one player should record the result for the ladder.'}))
+  const values=()=>inputs.map(row=>row.map(q=>q.valueAsNumber))
+  const publish=button('liveSave','Save scores',()=>save({players:card.players,vp:values()}),true)
+  const finish=button('liveFinish','Record result',async()=>{
+   if(!active()||dirty||stale||saving)return
+   finish.disabled=true
+   try{
+    const latest=await clubRequest(code,'score')
+    if(!active()||dirty||stale||saving||current!==data)return
+    if(latest.revision!==revision){render(latest);status.textContent='The score changed. Review the latest scorecard first.';return}
+    recordGame(latest.card.id)
+    // A spectator's selected roster need not belong to either player.
+    $('roster0').value=''
+    $('roster0').onchange()
+    for(let i=0;i<2;i++){
+     $('player'+i).value=card.players[i]
+     $('vp'+i).value=total(card.vp[i])
+    }
+    $('gameDestination').textContent=group.name+' · Check both armies and submit this result only once. Clear the shared card separately after recording.'
+   }catch{if(active())status.textContent='Reconnect to check the final scores before recording.'}
+   finally{finish.disabled=dirty||stale}
+  })
+  const clear=button('liveClear','Clear scorecard',()=>{
+   if(confirm('Clear the scorecard for everyone? This will not record a game or erase saved results.'))save(null)
+  })
+  function update(){
+   const rows=values()
+   const valid=inputs.flat().every(q=>q.validity.valid)&&rows.every(row=>total(row)<=100)
+   totals.forEach((n,i)=>n.textContent=Number.isFinite(total(rows[i]))?total(rows[i])+' VP':'—')
+   dirty=JSON.stringify(rows)!==JSON.stringify(card.vp)
+   publish.disabled=!dirty||!valid
+   finish.disabled=clear.disabled=dirty
+   if(!stale)status.textContent=!valid?'Use whole points from 0 to 100. Each total must be at most 100 VP.':dirty?'Unpublished edits. Save scores to update the group.':'Shared with group · revision '+revision
+  }
+  update()
+ }
+ async function refresh(){
+  if(saving||stale||!active())return
+  const data=await clubRequest(code,'score')
+  if(!active()||saving||stale||data.revision<=current.revision)return
+  if(dirty)conflict()
+  else render(data)
+ }
+ try{
+  const [info,data]=await Promise.all([clubRequest(code,'join'),clubRequest(code,'score')])
+  if(!active())return
+  Object.assign(group,info)
+  cachePut('groupInfo',group)
+  $('liveGroup').textContent=group.name
+  render(data)
+  watchShared(()=>active()&&!stale,refresh,()=>current.revision,status,'@score')
+ }catch{if(active())status.textContent='Could not load the group scorecard. Connect and choose Refresh.'}
+}
 function scoreTotal(data,k){
  let sum=data['ready'+k]?10:0
  for(let c=0;c<2;c++)sum+=Math.min(45,Array.from({length:6},(_,j)=>Number(data[j+'_'+(k*3+c)]||0)).reduce((a,b)=>a+b,0))
@@ -1068,6 +1477,11 @@ function scoreTotal(data,k){
 }
 function score(){
  showTool('Battle score','<p class=muted>Primary and secondary each cap at 15 VP per round and 45 per game. Use End only for battle-end awards. These count toward 45 but bypass the round cap. Limit each Fixed card to 20 VP before entry. CP is tracked separately.</p><div class=row><b>Your force</b><b>Opponent</b></div><div class=scoregrid id=scoregrid><span>R</span><span>Pri</span><span>Sec</span><span>CP</span><span style="grid-column:6">Pri</span><span>Sec</span><span>CP</span></div><div class=row><label class=option><input id=ready0 type=checkbox>Ready +10</label><label class=option><input id=ready1 type=checkbox>Ready +10</label></div><div class="row calc"><span id=your></span><span id=their></span></div><button onclick="recordGame()">Record game</button> <button id=resetGame>New game</button>')
+ const live=document.createElement('button')
+ live.id='scoreLive'
+ live.textContent=cacheGet('club','')?'Live scorecard':'Join a group for live scoring'
+ live.onclick=()=>liveScore(cacheGet('club',''))
+ $('body').prepend(live)
  const data=cacheGet('score',{})
  function total(){
   for(let k=0;k<2;k++){
@@ -1407,7 +1821,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.5.0'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.0'})
  }).catch(()=>{})
 }
 function usageOptions(){
