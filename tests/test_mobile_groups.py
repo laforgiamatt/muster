@@ -1,0 +1,178 @@
+"""Touch regressions against the built client, without a live profile or playgroup."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+HOME = 'https://laforgiamatt.github.io/muster/'
+SERVICE = 'https://muster-battle-log.aquatickite129.chatgpt.site'
+INDEX = Path(__file__).resolve().parents[1] / 'dist/index.html'
+
+
+def exercise(browser, device):
+    ctx = browser.new_context(**device, service_workers='block')
+    ctx.set_default_timeout(10000)
+    errors, writes, counts = [], [], {}
+    groups = {
+        k: dict(id=k * 64, name='Alliance ' + k, player='Player ' + k,
+                members=['Player ' + k, 'Opponent ' + k], token='fixture-' + k)
+        for k in 'ab'
+    }
+    profile = dict(type='muster-player', name='North', tag='TEST', linked=list(groups.values()))
+
+    def route(r):
+        url = r.request.url
+        if url == HOME:
+            return r.fulfill(content_type='text/html', path=INDEX)
+        if url.startswith(SERVICE + '/profile') or url == SERVICE + '/signup':
+            return r.fulfill(content_type='text/html', body=f"""
+              <button onclick="parent.postMessage({{type:'muster-player',name:''}},'*')">Logout</button>
+              <script>parent.postMessage({json.dumps(profile)},'https://laforgiamatt.github.io')</script>""")
+        if url.startswith(HOME + 'worker.js'):
+            # Simulate a library load failure followed by a late plan reply.
+            return r.fulfill(content_type='application/javascript', body="""
+              onmessage=e=>{postMessage({id:'failed'});postMessage({id:e.data.id})}""")
+        if url != SERVICE + '/games':
+            return r.abort()
+        req = r.request.post_data_json
+        action = req['action']
+        if action == 'watch':
+            return r.abort()
+        assert ('access' in req) != ('code' in req)
+        key = req.get('access', req.get('code'))[-1].lower()
+        group = groups[key]
+        if 'access' in req:
+            assert req['access'] == group['token']
+        if action == 'shareModels':
+            writes.append(key)
+            counts[key] = req['counts']
+        sides = [dict(player=name, army=key, units=key, vp=i + 4)
+                 for i, name in enumerate(group['members'])]
+        game = dict(id=key, date='2026-12-31', a=sides[0], b=sides[1])
+        return r.fulfill(json=dict(name=group['name'], members=group['members'],
+                                   cursor=1, revision=1, counts=counts[key],
+                                   games=[game], online=[], versions=[]))
+
+    ctx.route('**/*', route)
+    page = ctx.new_page()
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.goto(HOME, wait_until='domcontentloaded')
+    page.wait_for_function('db && db.AC')
+    for k, n in [('a', 2), ('b', 5)]:
+        counts[k] = page.evaluate('snapshot().owned')
+        counts[k]['1453'] = n
+
+    def switch(k):
+        page.select_option('#switchGroup', '@' + groups[k]['id'])
+
+    def close():
+        page.tap('[aria-label="Close tools"]')
+
+    def fits():
+        assert page.evaluate("""() => document.documentElement.scrollWidth<=innerWidth &&
+            [...document.querySelectorAll('dialog[open]')].every(d=>d.scrollWidth<=d.clientWidth+1)""")
+
+    fits()
+    page.tap('#guestContinue')
+    page.reload(wait_until='domcontentloaded')
+    expect(page.locator('#welcome')).to_be_hidden()
+    page.tap('#personalLogin')
+    expect(page.locator('#personalLogin')).to_contain_text('North')
+    page.tap('#closeAccount')
+    page.tap('#activeShortcut')
+    switch('a')
+    expect(page.locator('#previewName')).to_contain_text('Alliance a')
+    page.tap('#applySource')
+    assert page.evaluate('snapshot().owned[1453]') == 2
+    expect(page.locator('#boot')).to_contain_text('unavailable')
+    page.tap('#groupModelsBtn')
+    model = page.locator('#groupQ1453')
+    expect(model).to_have_value('2')
+    fits()
+    model.fill('9')
+    page.once('dialog', lambda d: d.dismiss())
+    switch('b')
+    expect(model).to_have_value('9')
+    expect(page.locator('#switchGroup')).to_have_value('@' + groups['a']['id'])
+    page.once('dialog', lambda d: d.accept())
+    switch('b')
+    expect(model).to_have_value('5')
+    model.fill('4')
+    page.once('dialog', lambda d: d.accept())
+    page.tap('#saveGroup')
+    expect(page.locator('#modelState')).to_contain_text('Saved to group')
+    assert writes == ['b'] and counts['b']['1453'] == 4 and counts['a']['1453'] == 2
+    page.tap('#groupGames')
+    expect(page.locator('#matches')).to_contain_text('Player b')
+    for k in 'aba':
+        switch(k)
+        expect(page.locator('#matches')).to_contain_text('Player ' + k)
+        expect(page.locator('#standings')).to_contain_text('Player ' + k)
+        expect(page.locator('#leagueTitle')).to_have_text('Alliance ' + k)
+        other = 'b' if k == 'a' else 'a'
+        expect(page.locator('#matches')).not_to_contain_text('Player ' + other)
+        fits()
+    page.tap('#record')
+    expect(page.locator('#player0')).to_have_value('Player a')
+    close()
+    page.tap('#groupModelsBtn')
+    switch('b')
+    expect(model).to_have_value('4')
+    close()
+    assert page.text_content('#sourceName') == 'Alliance a'
+    assert page.evaluate('snapshot().owned[1453]') == 2
+    page.tap('#activeShortcut')
+    expect(page.locator('#previewName')).to_contain_text('Alliance b')
+    page.tap('#applySource')
+    assert page.evaluate('snapshot().owned[1453]') == 4
+    page.reload(wait_until='domcontentloaded')
+    expect(page.locator('#activeShortcut')).to_contain_text('Alliance b')
+    assert 'fixture-' not in page.evaluate('JSON.stringify(localStorage)')
+    page.tap('#personalLogin')
+    page.frame_locator('#accountFrame').get_by_text('Logout').tap()
+    expect(page.locator('#activeShortcut')).to_be_hidden()
+    page.tap('#closeAccount')
+
+    second = ctx.new_page()
+    second.goto(HOME, wait_until='domcontentloaded')
+    def guest(tab, k):
+        tab.evaluate("""k=>{
+            const code=k.toUpperCase().repeat(7)
+            cachePut('groupInfo',{name:'Guest '+k,code,members:[]})
+            cachePut('club',code)
+        }""", k)
+
+    guest(page, 'a')
+    page.tap('#groupModelsBtn')
+    expect(model).to_have_value('2')
+    guest(second, 'b')
+    expect(page.locator('#groupHeading')).to_contain_text('Guest b')
+    expect(model).to_have_value('4')
+    model.fill('8')
+    guest(second, 'a')
+    expect(page.locator('#saveGroup')).to_be_disabled()
+    expect(page.locator('#useGroup')).to_be_disabled()
+    page.once('dialog', lambda d: d.dismiss())
+    page.tap('#reloadCounts')
+    expect(model).to_have_value('8')
+    page.once('dialog', lambda d: d.accept())
+    page.tap('#reloadCounts')
+    expect(page.locator('#groupHeading')).to_contain_text('Guest a')
+    expect(model).to_have_value('2')
+    assert writes == ['b']
+    assert not errors, errors
+    ctx.close()
+
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        for engine, name in [(p.chromium, 'Pixel 5'), (p.webkit, 'iPhone SE')]:
+            if os.getenv('BROWSER') not in (None, engine.name):
+                continue
+            options = {}
+            if engine == p.chromium and os.getenv('CHROMIUM_PATH'):
+                options['executable_path'] = os.environ['CHROMIUM_PATH']
+            with engine.launch(**options) as browser:
+                print(name, flush=True)
+                exercise(browser, p.devices[name])
+                print('Group switching, drafts, history, roster, session and offline checks passed')
