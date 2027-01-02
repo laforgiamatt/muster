@@ -124,5 +124,5 @@ with sync_playwright() as pw:
     guest.tap('#inviteBtn')
     assert guest.is_visible('#copyInviteLink')
     guest.keyboard.press('Escape')
-    assert guest.evaluate('syncView===null')
+    guest.wait_for_function('!document.querySelector("#toolbox").open && syncView===null',timeout=3000)
     b.close()
