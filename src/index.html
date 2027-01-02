@@ -82,11 +82,12 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 #toolbox .fold button{margin-top:10px;white-space:normal}
 #toolbox .toolBtns button{white-space:normal}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2cd89;outline-offset:3px}
-</style><header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
+#personalLogin{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:620px){#personalLogin{max-width:29vw}}</style><header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
 <div class=row hidden id=poolBar style="width:min(1130px,92%);margin:0 auto 1rem"><b id=poolName></b><button onclick="chooseSource()">Change collection</button></div>
 <style>
 #access{display:flex;align-items:center;gap:8px}#personalLogin{color:#f1ce8c;padding:11px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
-#sourceButton,#sourceChoices button{display:flex;width:100%;white-space:normal;justify-content:space-between;min-height:46px;overflow-wrap:anywhere;text-align:left}
+#manualBuild,#manualBackup{margin:12px 0}#manualBuild summary,#manualBackup summary{cursor:pointer;padding:12px 0;color:#efc885}#manualBuild textarea,#manualBackup textarea{display:block;width:100%;font-size:16px;margin:8px 0}#sourceButton,#sourceChoices button{display:flex;width:100%;white-space:normal;justify-content:space-between;min-height:46px;overflow-wrap:anywhere;text-align:left}
 #sourceName{color:#edc785}
 #sourceChoices button{flex-direction:column;align-items:start;gap:5px;margin:8px 0;padding:12px 14px}
 #sourceChoices small{font:15px/1.35 system-ui;letter-spacing:0;text-transform:none;color:#d8ccbb}
@@ -137,7 +138,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.3 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -163,7 +164,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div id="guideScroll"><div id="guideSheet"></div><div id="guideText" hidden></div></div>
 <div class="muted">Use the downloaded PDF to fill in worksheets or print the pieces on page 40.</div>
 </dialog>
-<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter the number of models you own. Save collection keeps changes here. Use Save to account to access them on other devices.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><details style="margin:12px 0"><summary style="color:#f0ca85;cursor:pointer">Browser tab icon</summary><div id=iconOptions class=toolBtns></div></details><div class=toolBtns><button id=cloudSave onclick="cloudCounts('upload')">Save to account</button><button id=cloudLoad onclick="cloudCounts('restore')">Restore from account</button></div><div id=notice class=muted role=status></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
+<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter the number of models you own. Save collection keeps changes here. Use Save to account to access them on other devices.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><details style="margin:12px 0"><summary style="color:#f0ca85;cursor:pointer">Browser tab icon</summary><div id=iconOptions class=toolBtns></div></details><div class=toolBtns><button id=cloudSave onclick="cloudCounts('upload')">Save to account</button><button id=cloudLoad onclick="cloudCounts('restore')">Restore from account</button></div><details id=manualBackup><summary>Transfer manually</summary><p>When the profile opens in a separate browser, copy your counts here before choosing Save to account. Paste them in the profile and confirm. To restore, copy the profile counts and paste below.</p><button id=copyModels>Copy device counts</button><label>Model counts<textarea id=backupText rows=3 maxlength=1800 spellcheck=false></textarea></label><button id=pasteModels>Review pasted counts</button></details><div id=notice class=muted role=status></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
 <dialog id=edit><div class=row><h2 id=ename></h2><button onclick="$('edit').close()" aria-label="Close">×</button></div>
 <p class=muted id=base></p>
 <label for=kit>Equipment package</label><select id=kit></select><p id=gear></p>
@@ -1084,7 +1085,7 @@ addEventListener('storage',e=>{if(groupPool?.viaCode&&(!e.key||e.key==='muster.c
 function groupForm(mode,models=false){
  const create=mode==='create',add=mode==='add',currentCode=cacheGet('club','')
  showTool(create?'Create a group':add?'Add player':'Join a group',
- '<form id=groupForm>'+(create?'<label>Group name<input id=groupName maxlength=32 required placeholder="Thursday league"></label><label>Players, separated by commas<textarea id=members rows=3 placeholder="Add players now or later"></textarea></label>':'')+
+ '<form id=groupForm>'+(create?'<label>Group name<input id=groupName maxlength=32 required placeholder="Thursday league"></label><label>Players, separated by commas<small style="display:block">Include your own nickname to link your profile. You can also use Add player later.</small><textarea id=members rows=3 placeholder="Add players now or later"></textarea></label>':'')+
  (add?'<label>Player name<input id=newPlayer required maxlength=32></label>':'<label>Invite code'+(create?' · optional':'')+'<input id=invite autocomplete=off autocapitalize=characters maxlength='+(create?7:32)+(create?' placeholder="Generate automatically"':' required placeholder="Enter your group code"')+'></label>')+
  '<p class=muted>'+(add?'Use a distinct nickname. Players are visible to the group.':'Use seven letters or digits. Anyone with the code can see results, edit group models, add players and record games. Keep it private.'+(create?'':' Older 32-character codes still work.'))+'</p><div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=confirmGroup class=goldAction>'+(create?'Create group':add?'Add player':'Join group')+'</button></div></form>')
  const form=$('groupForm')
@@ -1098,7 +1099,7 @@ function groupForm(mode,models=false){
    const g=await clubRequest(code,create?'create':'join',fields)
    if(!form.isConnected||!$('toolbox').open)return
    cachePut('groupInfo',g);cachePut('club',g.code);if(groupPool?.viaCode&&currentCode!==g.code)usePersonal();if(models&&!create)groupModels();else{gameLog(create);}
-  }catch(e){if(form.isConnected)$('toolError').textContent=e.message}
+  }catch(e){if(form.isConnected){$('toolError').textContent=e.message;$('toolError').scrollIntoView({block:'center'})}}
   finally{submit.disabled=false}
  }
 }
@@ -1107,7 +1108,7 @@ function accountToolsDialog(link=false){
  const group=groupState(code)
  showTool('Muster account',`
   <p>Play as a guest, or use a passkey to see your shared results across devices. Your device handles the unlock. No password or ChatGPT account required.</p>
-  <a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/signup" target="_blank" rel="noopener noreferrer"><b>Sign in or create profile ↗</b></a>
+  <a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/signup" target="_blank" rel="noopener noreferrer"><b>Sign in or create profile</b></a>
   <p class=muted>New player? Enter a display name on the profile page, choose Create profile and save your passkey. Keep it synced or backed up for future access.</p>
   <button id=showLink aria-controls=linkHelp aria-expanded=false>Link existing player</button>
   <div id=linkHelp hidden>
@@ -1234,7 +1235,7 @@ function modelHistory(code,armyId,rows,data,active){
 
 async function gameLog(reveal=false){
  const code=cacheGet('club','')
- showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create ↗</span></a><div class=toolBtns><button onclick="accountToolsDialog(true)">Link existing player</button></div>'+
+ showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create</span></a><div class=toolBtns><button onclick="accountToolsDialog(true)">Link existing player</button></div>'+
  (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep invitations private. Anyone with access can read games, add players and results, and edit the live scorecard and change shared model counts.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
  '<div class=league><h3>Play with friends</h3><p>Join your group to compare standings and share battles.</p><div class=toolBtns><button id=joinGroup>Join with code</button><button id=createGroup>Create group</button></div></div>')+
  '<h3>Recent games</h3><div id=clubStatus role=status></div><div id=matches></div>')
@@ -1254,6 +1255,17 @@ async function gameLog(reveal=false){
   $('inviteBtn').onclick=()=>$('invitation').hidden=!$('invitation').hidden
   $('clubKey').value=code
   enableInviteLink(code)
+  if(reveal){
+   const league=$('leagueTitle').closest('.league')
+   $('body').prepend(league)
+   $('invitation').after($('onlinePlayers').parentNode)
+   $('leagueTitle').textContent='Group created · '+groupState(code).name
+   $('leagueTitle').setAttribute('role','status')
+   const tip=document.createElement('p')
+   tip.textContent=groupState(code).members?.length?'Share the code privately. Open Group models to save your first collection.':'Choose Add player to add your nickname before linking a profile.'
+   $('invitation').after(tip)
+   $('leagueTitle').scrollIntoView({block:'start'})
+  }
   $('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(code);status.textContent='Code copied'}catch{$('clubKey').select()}}
   $('leave').onclick=()=>{if(confirm('Keep your code to rejoin. Leave this group on this device?')){cachePut('club','');localStorage.removeItem('muster.groupInfo');if(groupPool?.viaCode)usePersonal();gameLog()}}
  }
@@ -1306,7 +1318,7 @@ async function gameLog(reveal=false){
     cursor=nextCursor
     revision=page.revision||null
     cachePut('groupInfo',{code,name:page.name,members:page.members})
-    $('leagueTitle').textContent=page.name
+    $('leagueTitle').textContent=(reveal?'Group created · ':'')+page.name
     playerChoices(page.members)
     renderLadder($('standings'),page.members,all)
     summary=all.length+' shared · '+local.length+' on this device'
@@ -1793,6 +1805,31 @@ function setupReader(){
 }
 setupReader()
 const accountOrigin='https://muster-battle-log.aquatickite129.chatgpt.site'
+// Passkeys and session cookies remain on the account origin. Only accept
+// profile changes from account windows this builder opened.
+const accountWindows=new WeakSet()
+let loginTimeout
+function accountView(path='/profile'){
+ const tab=window.open(accountOrigin+path,'_blank')
+ if(tab)accountWindows.add(tab)
+ return tab
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(!link||link.origin!==accountOrigin||!['/signup','/profile'].includes(link.pathname)||e.ctrlKey||e.metaKey)return
+ if(accountView(link.pathname))e.preventDefault()
+})
+function playerName(name){
+ const link=$('personalLogin')
+ link.textContent=name?'● '+name:'Sign in'
+ link.title=name?'Signed in as '+name+' · Open profile':'Sign in or create a profile'
+ link.setAttribute('aria-label',link.title)
+ clearTimeout(loginTimeout)
+ if(name)loginTimeout=setTimeout(()=>playerName(''),3600000)
+}
+addEventListener('message',e=>{
+ if(e.origin===accountOrigin&&accountWindows.has(e.source)&&e.data?.type==='muster-player'&&typeof e.data.name==='string'&&e.data.name.length<=32)playerName(e.data.name)
+})
 let transfer=null
 function knightCounts(f=army){
  if(f==='CSM'&&groupPool?.army===f)return groupPool.knights
@@ -1815,9 +1852,10 @@ function chooseSource(){
  const f=army,code=cacheGet('club','')
  showTool('Build from','<p id=sourceArmy></p><div id=sourceChoices>'+
   '<button id=useDevice>This device<small>Use counts from My collection.</small></button>'+
-  '<button id=useAccount>Personal account ↗<small>Sign in with your passkey to use your saved models.</small></button>'+
-  '<button id=useLinked>Linked groups ↗<small>Choose a group from your profile without switching game history.</small></button>'+
+  '<button id=useAccount>Personal account<small>Sign in with your passkey to use your saved models.</small></button>'+
+  '<button id=useLinked>Linked groups<small>Choose a group from your profile without switching game history.</small></button>'+
   '<button id=useActive><span id=activeName></span><small id=activeHelp></small></button></div>'+
+  '<details id=manualBuild><summary>Transfer manually</summary><p>If the profile opens separately, choose Personal account or Linked groups above. Copy the counts in your profile, then switch back here.</p><label>Paste model counts<textarea id=buildText rows=3 maxlength=1800 spellcheck=false></textarea></label><button id=pasteBuild>Preview pasted models</button></details>'+
   '<p id=sourceInfo class=muted role=status>Choose a collection to preview. Your current list stays open until you start a new one.</p>'+
   '<div id=sourceReview hidden><h3 id=previewName></h3><div id=previewUnits></div><div class=toolBtns><button id=applySource class=goldAction>Start new list</button></div><p class=muted>Save any unfinished list in Rosters first. Changing your army or reloading returns to this device’s collection.</p></div>')
  const info=$('sourceInfo'),review=$('sourceReview')
@@ -1849,6 +1887,12 @@ function chooseSource(){
   review.scrollIntoView({block:'nearest'})
  }
  const reset=()=>{review.hidden=true;transfer=null;return ++sequence}
+ $('pasteBuild').onclick=()=>{
+  reset()
+  const x=parseModels('buildText')
+  if(!x){info.textContent='Paste the complete model counts for '+cur().name+'.';return}
+  preview((x.label==='Linked group'?'Linked group':x.label==='Personal account'?'Personal account':'Copied models')+' · pasted',x.counts,x.knights,'manual')
+ }
  $('useDevice').onclick=()=>{
   reset()
   const counts=Object.fromEntries(cur().units.map(u=>[u.id,deviceOwned(u)]))
@@ -1868,9 +1912,9 @@ function chooseSource(){
  }
  function profile(mode){
   reset()
-  const popup=window.open(accountOrigin+'/profile','_blank')
+  const popup=accountView('/profile#models='+army+'-'+mode)
   if(!popup){info.textContent='Allow the profile tab to open and try again.';return}
-  info.textContent='Choose your collection in the profile tab, then return here to review it.'
+  info.textContent='Choose a collection in your profile. If your browser opens separately, use Transfer manually when you return.'
   transfer={popup,army:f,mode,active,preview}
  }
  $('useAccount').onclick=()=>profile('personal')
@@ -1878,6 +1922,31 @@ function chooseSource(){
 }
 $('toolbox').addEventListener('close',()=>{if(transfer?.preview&&!transfer.active())transfer=null})
 
+function parseModels(id){
+ try{
+  const x=JSON.parse($(id).value)
+  const qty=n=>Number.isInteger(n)&&n>=0&&n<=200
+  if(x.muster===1&&x.army===army&&cur().units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
+ }catch{}
+}
+$('copyModels').onclick=async()=>{
+ const counts={}
+ for(const u of cur().units){
+  const input=$('q'+u.id)
+  if(!input.reportValidity())return
+  counts[u.id]=+input.value
+ }
+ const box=$('backupText')
+ box.value=JSON.stringify({muster:1,army,counts})
+ try{await navigator.clipboard.writeText(box.value);$('notice').textContent='Copied. Choose Save to account and paste if prompted.'}
+ catch{box.focus();box.select();$('notice').textContent='Copy the selected text, then choose Save to account.'}
+}
+$('pasteModels').onclick=()=>{
+ const x=parseModels('backupText')
+ if(!x){$('notice').textContent='Paste complete counts for '+cur().name+'.';return}
+ transfer=null
+ fillCounts(x.counts)
+}
 function cloudCounts(mode){
  const counts={}
  if(mode==='upload')for(const u of cur().units){
@@ -1885,11 +1954,11 @@ function cloudCounts(mode){
   if(!input.reportValidity())return
   counts[u.id]=+input.value
  }
- const popup=window.open(accountOrigin+'/profile','_blank')
+ const popup=accountView('/profile#models='+army+'-'+mode)
  transfer={popup,mode,army,counts}
- $('notice').textContent=popup?'Sign in and confirm in the profile tab, then return here.':'Allow the profile tab to open and try again.'
+ $('notice').textContent=popup?'Confirm in the profile tab. If asked to paste counts, open Transfer manually here.':'Allow the profile tab to open and try again.'
 }
-$('inventory').addEventListener('close',()=>{transfer=null})
+$('inventory').addEventListener('close',()=>{transfer=null;$('backupText').value='';$('manualBackup').open=false})
 addEventListener('message',e=>{
  if(!transfer||e.origin!==accountOrigin||e.source!==transfer.popup||army!==transfer.army||!(transfer.preview?transfer.active():$('inventory').open))return
  const {popup,mode,counts}=transfer
@@ -1905,11 +1974,13 @@ addEventListener('message',e=>{
   return
  }
  if(mode==='upload'){$('notice').textContent='Saved to your account. Choose Save collection to keep local edits.';return}
- const saved=e.data.counts
+ fillCounts(e.data.counts)
+})
+function fillCounts(saved){
  if(!cur().units.every(u=>Number.isInteger(saved?.[u.id])&&saved[u.id]>=0&&saved[u.id]<=200))return
  for(const u of cur().units){let q=$('q'+u.id);q.value=saved[u.id];q.oninput?.()}
  $('notice').textContent='Restored for review. Choose Save collection to keep these counts on this device.'
-})
+}
 function matchUnit(u){
  const q=$('findUnit').value.toLowerCase().trim()
  const words=u.keywords.concat(u.extraCopies.some(d=>detachments.includes(d))?['Battleline']:[])
@@ -1975,7 +2046,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.2'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.3'})
  }).catch(()=>{})
 }
 function usageOptions(){

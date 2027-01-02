@@ -23,7 +23,7 @@ In **Army setup**, select an army and tap **Build from → Change**. Save unfini
 | **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
 | **Current group** | The group joined in Game history on this device. If you haven't joined yet, enter a private invite code. |
 
-For an account or linked group, allow the profile tab, sign in if prompted, pick the collection and choose **Use this collection → Return to builder**. Check the quantities and choose **Start new list**. Both **Auto build** and **Build Your Own List** use this copy. Choosing a linked group leaves your Game history group and personal counts unchanged.
+For an account or linked group, sign in if prompted, pick the collection and choose **Use this collection → Return to builder**. Check the quantities and choose **Start new list**. Both **Auto build** and **Build Your Own List** use this copy. Choosing a linked group leaves your Game history group and personal counts unchanged.
 
 Select the source again to pick up later edits. Changing armies or reloading returns to **This device**. For Black Legion, eligible allied Knights come from the same source’s Chaos Knights collection.
 
@@ -47,7 +47,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.6.2
+## Live play in 3.6.3
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -100,10 +100,12 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 
 #### Set up an account
 
-1. Choose **Set up account** in the toolbar. On phones, open **More tools** first.
-2. Open [Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup). Enter your display name and select **Create profile**.
+1. Select **Sign in** at the top of Muster. If you already see your name, tap it to open your profile.
+2. Under **New player?**, enter a display name and choose **Create profile**.
 3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
-4. Returning players choose **Sign in with a passkey**. If the prompt does not appear, open the profile link in a current Safari, Chrome or Edge browser with device unlock enabled.
+4. Returning players choose **Sign in with a passkey**. Use Safari or Chrome with device unlock enabled. Passkey prompts run on the Muster account site.
+
+Return to the builder after signing in. When the browser keeps both windows connected, the header shows your verified display name for up to an hour. Select it to open your profile, link groups or sign out. After reloading or switching browsers, choose **Sign in** to check your session again. On a shared device, sign out in each browser you used and leave your group separately.
 
 #### Link an existing player
 
@@ -121,14 +123,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.6.2
+## Download Muster 3.6.3
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.2 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.2)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.3 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.3)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-3.6.2-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-3.6.2-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-3.6.2-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.3/Muster-3.6.3-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.3/Muster-3.6.3-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.3/Muster-3.6.3-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.3/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
