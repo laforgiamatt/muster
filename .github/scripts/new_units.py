@@ -101,7 +101,7 @@ def compare(number):
             break
         page += 1
     api('issues', {'title':f'Unit data and images for PR #{number}',
-                   'body':extend(f'{tag}\nIntake checklist for #{number}. Mark withdrawn proposals in the notes.',units)})
+                   'body':extend(f'{tag}\nIntake checklist for #{number}. See the [faction roadmap](https://github.com/laforgiamatt/muster/issues/38) for related work. Mark withdrawn proposals in the notes.',units)})
 
 
 if __name__ == '__main__':

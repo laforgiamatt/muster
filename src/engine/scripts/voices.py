@@ -34,7 +34,8 @@ def write_voices(r):
     used=set()
     def say(speaker,target):
         fid=speaker.get('faction_id',r['faction_id'])
-        lines=LINES.get(int(speaker['sheet_id']),LINES.get(fid,LINES['QT'])) if target else SOLO[fid]
+        fallback=SOLO.get(fid,("I will hold this ground until the last of us has crossed.",))
+        lines=LINES.get(int(speaker["sheet_id"]),LINES.get(fid,fallback)) if target else fallback
         # Prefer unused lines for each speaker, then vary the addressed formation.
         options=[s for s in lines if (speaker['id'],s) not in used] or lines
         line=rng.choice(options)

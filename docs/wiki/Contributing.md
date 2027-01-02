@@ -130,3 +130,14 @@ The [GitHub workflow](https://github.com/laforgiamatt/muster/actions/workflows/m
 The security checks verify that an unrelated frame cannot change the active player, even when served from the profile site. They also test the account frame after its origin changes. Signing out must clear linked group access in a second tab. Fixture tokens must stay out of request URLs, visible text, local storage and session storage.
 
 Building the mobile client and installing browsers requires network access. The test intercepts app requests and uses fictional data. It does not exercise physical devices, native passkey prompts or the production database.
+
+
+## Activate a model
+
+1. Find your [faction issue](https://github.com/laforgiamatt/muster/issues/38). Confirm the current 11th Edition rules and stable datasheet ID. Check for shared kits and aliases first.
+2. Add or verify the record in `src/engine/references/catalog.json`. Add its integer ID once to the faction’s `datasheets` array in `model-library-11.json`. Keep incomplete work under `pending`. Never recycle an ID or turn a test fixture into a player's inventory.
+3. Check faction-specific rules, equipment presets and art mappings. For a new army supply its own defaults, lore, rule sources and tests. Set `officialName` for a different publisher name and `alliedSources` for external source IDs.
+4. Run `python scripts/wiki.py --refresh`, `python mobile/build.py` and `python tests/test_library.py` with the packages in `src/engine/requirements.txt`. Link the faction issue in your PR. [Model library checks](https://github.com/laforgiamatt/muster/actions/workflows/library.yml) exercise every active entry in both planners and PDF formats, plus Tabletop Simulator and desktop packaging.
+5. After merge, the Pages build publishes [public model metadata](https://laforgiamatt.github.io/muster/models.json). The [account service copy](https://muster-battle-log.aquatickite129.chatgpt.site/models.json) refreshes on use, normally within five minutes. Missing counts start at zero. If a client is stale, update it and reopen the collection before saving. Existing offline desktop installations need a new download for new rules and units.
+
+See [official comparisons](Checking-points.md) and [friends lists](https://github.com/laforgiamatt/muster/issues/37).

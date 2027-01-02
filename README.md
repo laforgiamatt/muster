@@ -64,6 +64,9 @@ Choose **Sign in** on the main page to open your passkey profile. **Group models
 
 ## Check official points
 
+[Daily official checks](https://github.com/laforgiamatt/muster/actions/workflows/official.yml) run at 09:17 UTC, on relevant updates to main and on demand. [Read the results](https://github.com/laforgiamatt/muster/wiki/Checking-points). Differences or incomplete checks open a single review issue. Corrected prices and rules go through review before publication.
+
+
 Open [Faction Points](https://40k-rules.warhammer-community.com/en) and check model counts, repeat costs and upgrades. In Muster, open **Rules & points check**, paste a fresh Warhammer 40,000 app export and select **Compare roster**. The export stays on your device.
 
 **1 January 2027 · Muster 3.4.1** — A [GitHub runner](https://github.com/laforgiamatt/muster/actions/runs/53219320540) loaded all five official v1.7 faction tables after another network returned HTTP 403. All 47 collection entries matched the published base prices, including size and repeat tiers. The [Custodes follow-up](https://github.com/laforgiamatt/muster/actions/runs/53219674654) found the 230-point **Venerable Land Raider** under **Legends**. Check your event rules before fielding it. This was a one-time check. Mobile and desktop continue to use bundled prices. [Faction links, checks and limitations](docs/wiki/Checking-points.md)
@@ -76,7 +79,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.7.1
+## Live play in 3.7.2
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -148,20 +151,25 @@ Repeat for other groups. Each account links one nickname per group. Linking anot
 
 ## Proposing new units
 
+[All faction issues](https://github.com/laforgiamatt/muster/issues/38) · [Friends lists](https://github.com/laforgiamatt/muster/issues/37) · [Model library checks](https://github.com/laforgiamatt/muster/actions/workflows/library.yml)
+
+Each active ID in the [model library](src/engine/references/model-library-11.json) feeds both builders, official checks, the account and playgroup model list, wiki tables, desktop packaging and PDF export tests. The larger rules catalogue contains unreviewed entries too. [Follow the contribution guide](docs/wiki/Contributing.md) to activate a model.
+
+
 A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
 
 ## Download just your datasheets
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.7.1
+## Download Muster 3.7.2
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.7.1 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.7.1)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.7.2 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.7.2)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-3.7.1-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-3.7.1-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-3.7.1-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-3.7.2-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-3.7.2-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-3.7.2-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
