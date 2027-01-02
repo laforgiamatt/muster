@@ -14,7 +14,7 @@ The mobile edition runs locally in your browser. Saved rosters stay in that brow
 
 Choose **Sign in** on the main page to open your passkey profile. **Group models** uses your Game history code. Select an army, enter counts or copy your own, then confirm **Save to group**. Anyone with the code can edit them. **Use group models** starts a fresh list without replacing private counts. [Group guide](docs/wiki/Group-models.md) · [Optional MongoDB and Socket.IO hosting](services/users/README.md)
 
-**Optional local edition** · [Muster Local](docs/wiki/Muster-Local.md) runs Socket.IO on your computer with MongoDB Atlas Free or a local database. It has separate accounts and data. The public builder and shared groups remain available independently.
+**Optional local edition** · [Muster Local](docs/wiki/Muster-Local.md) includes a double-click Atlas edition for Windows and Mac. It runs Socket.IO on your computer without installing Docker, Node.js or Python. It has separate accounts and data. The public builder and shared groups remain available independently.
 
 ## Check official points
 
