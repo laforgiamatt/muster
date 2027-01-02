@@ -39,6 +39,7 @@
     },
     "CSM": {
       "name": "Black Legion",
+      "officialName": "Chaos Space Marines",
       "detachment": "Veterans of the Long War",
       "cover": "bl0.jpg",
       "datasheets": [
@@ -87,6 +88,7 @@
     },
     "DRU": {
       "name": "Drukhari",
+      "alliedSources": {"000000186": "Aeldari", "000000366": "Aeldari"},
       "detachment": "Realspace Raiders",
       "cover": null,
       "datasheets": [

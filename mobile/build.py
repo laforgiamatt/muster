@@ -33,6 +33,8 @@ sys.path.insert(0,str(root))
 import app
 (out/'drukhari.json').write_text(json.dumps(app.drukhari_rules(),ensure_ascii=False,separators=(',',':')),encoding='utf8')
 data=dict(armies=app.collection_data(),gallery=app.gallery())
+models={f:dict(name=a["name"],units={str(u["id"]):u["name"] for u in a["units"]}) for f,a in data["armies"].items()}
+(out/"models.json").write_text(json.dumps(models,ensure_ascii=False,sort_keys=True),encoding="utf8")
 starter=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 s=(root/'index.html').read_text().replace('.ttf)', '.woff2)')
 # Small UI renditions are independent of the full-resolution print assets.

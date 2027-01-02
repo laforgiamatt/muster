@@ -12,6 +12,10 @@ concurrency:
   group: muster-mobile
   cancel-in-progress: false
 jobs:
+  library:
+    uses: ./.github/workflows/library.yml
+    permissions:
+      contents: read
   build:
     runs-on: ubuntu-latest
     steps:
@@ -32,7 +36,7 @@ jobs:
         with:
           path: dist
   deploy:
-    needs: build
+    needs: [build, library]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

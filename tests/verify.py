@@ -9,7 +9,7 @@ def edit(i,n,k=0,e='',target='auto'):
  return {f'{i}-1':dict(size=n,kit=k,enh=e,target=target)}
 for f,(_,_,_,us) in stock.items():
  for i in us:
-  v=COUNTS[f][str(i)]
+  v=COUNTS[f].get(str(i),0)
   for n in rates(i,1):
    if n>v:continue
    for k in range(len(gear(i,n,card(i)))):

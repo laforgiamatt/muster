@@ -64,6 +64,9 @@ Choose **Sign in** on the main page to open your passkey profile. **Group models
 
 ## Check official points
 
+[Daily official checks](https://github.com/laforgiamatt/muster/actions/workflows/official.yml) run at 09:17 UTC, on relevant updates to main and on demand. [Read the results](https://github.com/laforgiamatt/muster/wiki/Checking-points). Differences or incomplete checks open a single review issue. Corrected prices and rules go through review before publication.
+
+
 Open [Faction Points](https://40k-rules.warhammer-community.com/en) and check model counts, repeat costs and upgrades. In Muster, open **Rules & points check**, paste a fresh Warhammer 40,000 app export and select **Compare roster**. The export stays on your device.
 
 **1 January 2027 · Muster 3.4.1** — A [GitHub runner](https://github.com/laforgiamatt/muster/actions/runs/53219320540) loaded all five official v1.7 faction tables after another network returned HTTP 403. All 47 collection entries matched the published base prices, including size and repeat tiers. The [Custodes follow-up](https://github.com/laforgiamatt/muster/actions/runs/53219674654) found the 230-point **Venerable Land Raider** under **Legends**. Check your event rules before fielding it. This was a one-time check. Mobile and desktop continue to use bundled prices. [Faction links, checks and limitations](docs/wiki/Checking-points.md)
@@ -147,6 +150,11 @@ On GitHub Pages and the default desktop address (port 8765), sign-in opens insid
 Repeat for other groups. Each account links one nickname per group. Linking another name for the same group changes the filter. Lifetime totals include all matching shared games. **Recent battles** shows up to 100 games across linked groups. Linking does not verify identity, reserve a nickname, merge accounts or upload device-only games. **Unlink** removes the connection. **Delete profile** removes the profile, passkey registration and links. Both leave shared games and standings intact.
 
 ## Proposing new units
+
+[All faction issues](https://github.com/laforgiamatt/muster/issues/38) · [Friends lists](https://github.com/laforgiamatt/muster/issues/37) · [Model library checks](https://github.com/laforgiamatt/muster/actions/workflows/library.yml)
+
+Each active ID in the [model library](src/engine/references/model-library-11.json) feeds both builders, official checks, the account and playgroup model list, wiki tables, desktop packaging and PDF export tests. The larger rules catalogue contains unreviewed entries too. [Follow the contribution guide](docs/wiki/Contributing.md) to activate a model.
+
 
 A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
 
