@@ -2,7 +2,7 @@
 
 ## Muster player handbook
 
-**Version 3.6.8** · Warhammer 40,000 · 11th Edition
+**Version 3.6.9** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 

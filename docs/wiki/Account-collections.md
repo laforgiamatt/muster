@@ -9,7 +9,7 @@ In **Army setup**, select an army and tap **Build from → Change**. Save unfini
 | Choose | Where the counts come from |
 | --- | --- |
 | **This device** | Quantities in **My collection** on this browser |
-| **Personal account** | Your last **My collection → Save to account** for this army |
+| **Personal account** | Your last **My collection → Account and CSV transfers → Save to account** for this army |
 | **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
 | **Active group** | The playgroup selected in Game history or Group models. |
 
@@ -23,7 +23,7 @@ See [Group models](Group-models.md) to set up shared counts or [Accounts and lea
 
 If you see **Copy model counts** in your profile, tap it and switch back to the original Muster window. Open **Build from → Transfer manually**, paste the full text and choose **Preview pasted models**. Check the army and quantities before starting. A pasted copy has no live connection to its source.
 
-For a backup, open **My collection → Transfer manually → Copy device counts**, then **Save to account**. If prompted, paste in your profile and review before saving. To restore, copy the text from the profile and use **My collection → Transfer manually → Review pasted counts**. Check each quantity before **Save collection**. The transfer text contains army and model data. Keep it private and avoid pasting it into group chats.
+For a backup, open **My collection → Account and CSV transfers → Transfer manually → Copy device counts**, then **Save to account**. If prompted, paste in your profile and review before saving. To restore, copy the text from the profile and use **My collection → Account and CSV transfers → Transfer manually → Review pasted counts**. Check each quantity before **Save collection**. The transfer text contains army and model data. Keep it private and avoid pasting it into group chats.
 
 ## Back up or restore counts
 

@@ -1,5 +1,4 @@
 """Compare collection literals without importing or checking out untrusted code."""
-import ast
 import base64
 import json
 import os
@@ -8,13 +7,15 @@ import re
 import subprocess
 
 
+LIBRARY='src/engine/references/model-library-11.json'
+
+
 def stock(source):
-    if len(source) > 500000:
-        raise ValueError("Unexpected app size")
-    for node in ast.parse(source).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'stock':
-            return {int(i) for faction in ast.literal_eval(node.value).values() for i in faction[3]}
-    raise ValueError('Missing collection literal')
+    if len(source)>500000:
+        raise ValueError('Unexpected library size')
+    data=json.loads(source)
+    return {int(i) for a in data['armies'].values() for i in a['datasheets']} | {
+        int(i) for ids in data.get('pending',{}).values() for i in ids}
 
 
 def key(name):
@@ -22,7 +23,7 @@ def key(name):
 
 
 def additions(old, new, cards, text):
-    known = {key(cards[str(i).zfill(9)]['name']) for i in old}
+    known = {key(cards[str(i).zfill(9)]['name']) for i in old if str(i).zfill(9) in cards}
     units = {}
     for i in sorted(new-old):
         name = cards.get(str(i).zfill(9), {}).get('name', f'Datasheet {i}')
@@ -78,14 +79,10 @@ def compare(number):
     sha = pr['head']['sha']
     if not re.fullmatch('[0-9a-f]{40}',sha):
         raise ValueError('Invalid SHA')
-    try:
-        entry = api('contents/src/app.py?ref='+sha)
-    except subprocess.CalledProcessError:
-        # Older forks still have the collection at the repository root.
-        entry = api('contents/app.py?ref='+sha)
+    entry = api('contents/'+LIBRARY+'?ref='+sha)
     source = base64.b64decode(entry['content'])
     cards = json.loads(Path('src/engine/references/catalog.json').read_text())['cards']
-    units = additions(stock(Path('src/app.py').read_bytes()), stock(source), cards,
+    units = additions(stock(Path(LIBRARY).read_bytes()), stock(source), cards,
                       pr['title']+'\n'+(pr['body'] or ''))
     if not units:
         return

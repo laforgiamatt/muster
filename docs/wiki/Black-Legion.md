@@ -31,26 +31,26 @@ For a large allied Knight, first check your Chaos Knights collection. Use **Drea
 
 Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.
 
-## Starting collection
+## Searchable units
 
-| Unit | Models in the default pool |
+| Unit | Models per unit |
 | --- | ---: |
 | Abaddon The Despoiler | 1 |
-| Chaos Lord | 2 |
+| Chaos Lord | 1 |
 | Dark Apostle | 3 |
 | Sorcerer In Terminator Armour | 1 |
 | Fabius Bile | 2 |
 | Havocs | 5 |
 | Obliterators | 2 |
-| Legionaries | 10 |
+| Legionaries | 5 / 10 |
 | Helbrute | 1 |
 | Chaos Predator Annihilator | 1 |
-| Chaos Terminator Squad | 10 |
+| Chaos Terminator Squad | 5 / 10 |
 | Venomcrawler | 1 |
-| Warp Talons | 5 |
-| Chaos Rhino | 2 |
+| Warp Talons | 5 / 10 |
+| Chaos Rhino | 1 |
 
-These are starting inventory counts. Legal unit sizes and equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
+New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->
 
 ---

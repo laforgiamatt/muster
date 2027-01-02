@@ -1,5 +1,18 @@
 """Test the Pages artifact in a phone viewport before publishing."""
+import json
+from pathlib import Path
 from playwright.sync_api import sync_playwright
+def use_saved_collection(page):
+    # Exercise the historical preset pools with an explicit existing collection.
+    page.wait_for_function('db && army')
+    counts = json.loads((Path(__file__).resolve().parents[1]/'tests/original-models.json').read_text())
+    page.evaluate("""counts => {
+    storage=counts
+    localStorage.musterV1=JSON.stringify(storage)
+    selectArmy()
+}""",counts)
+
+
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     page = b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
@@ -12,6 +25,28 @@ with sync_playwright() as pw:
     assert 'developer' in page.inner_text('#welcome')
     page.tap('#guestContinue')
     assert page.is_hidden('#welcome')
+    page.wait_for_selector('#addFirst')
+    assert page.evaluate("Object.values(snapshot().owned).every(n=>n===0)")
+    assert page.is_disabled('#download')
+    page.tap('#addFirst')
+    assert page.is_visible('#shelfEmpty')
+    page.fill('#catalogQuery','Trajann')
+    page.get_by_role('button',name='Add Trajann Valoris').tap()
+    assert page.input_value('#q1446')=='1'
+    page.tap('#close')
+    assert page.evaluate("Object.values(snapshot().owned).every(n=>n===0)")
+    assert not workers, 'Empty collections should not load the planner'
+    use_saved_collection(page)
+    page.wait_for_function("valid", timeout=120000)
+    before=page.evaluate("localStorage.musterV1")
+    workers.clear()
+    page.reload()
+    page.wait_for_function('db && army')
+    assert page.evaluate("localStorage.musterV1") == before
+    page.tap('#collection')
+    assert page.input_value('#q1453') == '6'
+    page.tap('#close')
+    assert page.evaluate("localStorage.musterV1") == before
     page.tap('#moreTools')
     page.tap('#accountTools')
     page.tap('#showLink')
@@ -30,7 +65,7 @@ with sync_playwright() as pw:
         for budget in [500,1500,2000,1000]:
             page.tap(f'#presets button[value="{budget}"]')
             page.wait_for_function(f'valid && current.briefing.startsWith("Budget {budget} ")')
-    assert not workers, 'Preset lists should not require the Python worker'
+    assert len(workers)==1, 'Personal builds share one planner worker'
     with page.expect_download(timeout=180000) as pdf:
         page.tap('#download')
     assert pdf.value.path().read_bytes().startswith(b'%PDF-')
@@ -83,10 +118,14 @@ with sync_playwright() as pw:
     page.wait_for_selector('#invite')
     assert 'developer' in page.inner_text('.codeHelp')
     page.get_by_role('button',name='Cancel').tap()
-    page.route('**/games', lambda route: route.fulfill(json={'games':[], 'name':'League', 'members':['One','Two']}))
+    page.route('**/games', lambda route: route.fulfill(json={'games':[], 'name':'League', 'members':['One','Two'], 'pictures':[['One',['ac1.jpg',2,3,0,1]]]}))
     page.evaluate("localStorage.setItem('muster.club',JSON.stringify('EXAMPLE'))")
     page.evaluate("gameLog()")
     page.wait_for_selector('#standings table')
+    page.wait_for_selector('#standings .playerBadge img')
+    assert page.locator('#standings .playerBadge').count()==2
+    assert page.locator('#standings .playerBadge').last.inner_text()=='T'
+    assert page.evaluate("playerBadge('Two',['../untrusted',1,1,0,1]).innerText")=='T'
     page.get_by_role('button',name='Link existing player').tap()
     assert 'One' in page.inner_text('#memberList')
     assert page.get_attribute('#profileInvite','type')=='password'
@@ -141,7 +180,7 @@ with sync_playwright() as pw:
     # Keep one public shell, reader and visited presets across offline launches.
     offline=b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
     offline.goto('http://127.0.0.1:8090/?launch=home')
-    offline.wait_for_function('valid && !!navigator.serviceWorker.controller')
+    offline.wait_for_function('db && army && !!navigator.serviceWorker.controller')
     # Distinguish the cached document from the network without timing assertions.
     offline.evaluate("""async()=>{
         const id=document.querySelector('meta[name=muster-build]').content
@@ -158,7 +197,7 @@ with sync_playwright() as pw:
     fresh=offline.goto('http://127.0.0.1:8090/?build=1234567890abcdef')
     assert fresh.ok and 'x-muster-test' not in fresh.headers
     offline.goto('http://127.0.0.1:8090/?launch=home')
-    offline.wait_for_function('valid')
+    use_saved_collection(offline)
     offline.select_option('#army','GK')
     offline.wait_for_function('valid && current.faction_id==="GK"')
     offline.wait_for_function("""async()=>{
@@ -166,7 +205,7 @@ with sync_playwright() as pw:
         const cache=await caches.open('muster-shell-'+id)
         const files=(await cache.keys()).map(r=>new URL(r.url))
         return files.every(u=>!u.search&&u.origin===location.origin&&u.pathname!='/version.json')
-          && files.some(u=>u.pathname.startsWith('/GK-1000-'))
+          && !!localStorage.getItem('muster.localPlan.GK.1000')
     }""")
     offline.context.set_offline(True)
     offline.reload(wait_until='domcontentloaded')
@@ -177,6 +216,7 @@ with sync_playwright() as pw:
     offline.tap('#guideOpen')
     offline.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
     offline.context.close()
+    use_saved_collection(guest)
     guest.wait_for_function('valid',timeout=120000)
     guest_counts.update(guest.evaluate('snapshot().owned'))
     guest.tap('#sourceButton')
@@ -214,7 +254,6 @@ with sync_playwright() as pw:
     # Exercise the actual Pages origin without sending requests to the network.
     # The frame reports a fictional name. A forged message from the builder
     # itself must never be treated as an authenticated profile.
-    from pathlib import Path
     panel = b.new_page(viewport={'width':320,'height':568},is_mobile=True,has_touch=True,service_workers='block')
     home='https://laforgiamatt.github.io/muster/'
     account='https://muster-battle-log.aquatickite129.chatgpt.site/profile'

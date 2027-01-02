@@ -1,9 +1,11 @@
-MUSTER 3.6.8   •   Personal edition
+MUSTER 3.6.9   •   Personal edition
 If updating, use Quit in the older version before launching this build. Use a current browser (Safari 15.4+, Chrome, Edge or Firefox).
 
 No Python installation, admin account or API key is required. The launcher starts a private service on this computer and opens the default browser. Use Quit in the app to stop it. Double-click the launcher again to reopen it. Browser storage is per profile and local port. Keep a copy of important lists with Share file.
 
 Independent fan application. The packages have no trusted publisher certificate or Apple notarization. Security software may warn or block launch. Verify the source and follow your device policies. Never disable security protections.
+
+New collections start empty. Use My collection to search for models, add quantities and save. Account and CSV transfers handles one army at a time.
 
 Learning the game
 Open How to play.pdf or choose How to play in Muster. Use the practice round starting on page 2, then follow the phase and attack references. The worksheets are fillable. Save a copy for each game.
@@ -11,7 +13,7 @@ Open How to play.pdf or choose How to play in Muster. Use the practice round sta
 Choosing detachments
 Open Detachments, clear unwanted defaults, then tick a legal combination. Expand a name to preview its rules. Choose your Force Disposition after applying. Configure each unit to set Marks of Chaos or prioritize a Houndpack Character. Changes to detachments clear marks, promotions and enhancements. Use Rules & favorites for quick lookup.
 
-Two Chaos Rhinos are shared between Black Legion and Thousand Sons. Under My collection, choose a split for simultaneous games or allow either army the full pool for separate games. This setting stays on this device. Check passengers on the deployment manifest.
+Chaos Rhino counts are shared between Black Legion and Thousand Sons. Under My collection, choose a split for simultaneous games or allow either army the full pool for separate games. This setting stays on this device. Check passengers on the deployment manifest.
 
 List tools lets you copy or download plain text and compare with a saved roster. Attack math calculates expected raw damage for a simple profile. The PDF includes formation costs, deployment manifest, enhancement options, stratagem timing and five matchups.
 

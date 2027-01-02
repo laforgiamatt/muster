@@ -5,6 +5,7 @@ import fitz
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import app
+from fixture_models import plan
 
 def test_datasheets():
     with tempfile.TemporaryDirectory() as folder:
@@ -12,7 +13,7 @@ def test_datasheets():
             opts = dict(army=army,limit=2000)
             if army == 'CSM':
                 opts.update(ally=1660)
-            roster=app.plan(opts)
+            roster=plan(opts)
             pdf=Path(folder)/f'{army}.pdf'
             app.build(roster,app.db,app.ROOT,pdf,draft=True,datasheets=True)
             with fitz.open(pdf) as doc:

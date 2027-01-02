@@ -29,24 +29,24 @@ For a Dreadnought upgrade, select its granting detachment first. Check the actua
 
 Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.
 
-## Starting collection
+## Searchable units
 
-| Unit | Models in the default pool |
+| Unit | Models per unit |
 | --- | ---: |
 | Trajann Valoris | 1 |
 | Blade Champion | 1 |
-| Allarus Custodians | 6 |
+| Allarus Custodians | 2 / 3 |
 | Contemptor-Galatus Dreadnought | 1 |
-| Custodian Guard Sodality | 2 |
-| Custodian Wardens | 5 |
-| Prosecutor Squad | 5 |
-| Sentinel Guard Sodality | 4 |
+| Custodian Guard Sodality | 3 |
+| Custodian Wardens | 2 / 3 |
+| Prosecutor Squad | 4 / 5 / 9 / 10 |
+| Sentinel Guard Sodality | 3 |
 | Telemon Heavy Dreadnought | 1 |
-| Vertus Praetors | 3 |
+| Vertus Praetors | 2 / 3 |
 | Venerable Land Raider | 1 |
 | Coronus Grav-Carrier | 1 |
 
-These are starting inventory counts. Legal unit sizes and equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
+New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->
 
 ---

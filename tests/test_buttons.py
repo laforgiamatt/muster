@@ -1,4 +1,5 @@
 """Run with python tests/test_buttons.py [port] against a local Muster build."""
+import json
 from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
@@ -10,6 +11,13 @@ def check(browser, port, width):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script("window.open=()=>{throw Error('Popup blocked')}")
     page.goto(f'http://127.0.0.1:{port}/')
+    page.wait_for_function("db && army")
+    counts = json.loads((Path(__file__).resolve().parents[1]/'tests/original-models.json').read_text())
+    page.evaluate("""counts => {
+    storage=counts
+    localStorage.musterV1=JSON.stringify(storage)
+    selectArmy()
+}""",counts)
     page.wait_for_function("valid")
     page.click('#guideOpen')
     page.wait_for_selector('#guideSheet img')

@@ -2,12 +2,14 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from app import *
+from fixture_models import plan, COUNTS
 from equipment import gear
 import fitz
 def edit(i,n,k=0,e='',target='auto'):
  return {f'{i}-1':dict(size=n,kit=k,enh=e,target=target)}
 for f,(_,_,_,us) in stock.items():
- for i,v in us.items():
+ for i in us:
+  v=COUNTS[f][str(i)]
   for n in rates(i,1):
    if n>v:continue
    for k in range(len(gear(i,n,card(i)))):

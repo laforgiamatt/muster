@@ -31,28 +31,8 @@ sources=json.loads((root/'sources.json').read_text())
 import sys
 sys.path.insert(0,str(root))
 import app
-data=dict(armies=app.public(),gallery=app.gallery(),first=app.plan(dict(army='AC',limit=1000)))
+data=dict(armies=app.public(),gallery=app.gallery())
 starter=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-# Generate each common selection with the same planner that handles custom lists.
-data_files={}
-for army, info in data['armies'].items():
-    limits=(500,1000,1500,2000)
-    def preset(limit, slot=''):
-        return app.plan(dict(army=army,limit=limit,detachments=info['defaults'],warlordSlot=slot))
-    defaults={limit:preset(limit) for limit in limits}
-    # Changing points retains the previous Warlord. Only reuse an identical result.
-    slots=sorted({slot for r in defaults.values() for slot in r['warlordOptions']})
-    for limit, default in defaults.items():
-        for slot in ['', *slots]:
-            result=preset(limit,slot) if slot else default
-            key=f'{army}-{limit}-{slot}'
-            if army=='AC' and limit==1000 and result==data['first']:
-                data_files[key]='inline'
-                continue
-            raw=json.dumps(result,ensure_ascii=False,separators=(',',':')).encode()
-            name=f'{army}-{limit}-{hashlib.sha256(raw).hexdigest()[:12]}.json'
-            (out/name).write_bytes(raw)
-            data_files[key]=name
 s=(root/'index.html').read_text().replace('.ttf)', '.woff2)')
 # Small UI renditions are independent of the full-resolution print assets.
 s=s.replace('<title>', '<link rel="preload" href="./ac0.jpg.webp" as="image" fetchpriority="high"><title>')
@@ -69,7 +49,7 @@ s=s.replace('Check again','Reload source links').replace('Refresh unavailable','
 s=s.replace('Checks published file contents against the 30 December 2026 snapshot on opening and before PDF export. Results are cached for one hour.', 'On mobile, open the official sources below to check for updates. The app uses a bundled snapshot.')
 s=s.replace('<nav class=tools', '<p id="boot" role="status"></p><nav class=tools',1)
 assert s.count('id="boot"')==1, 'Mobile loading status missing'
-s=s.replace('<script>', '<script>\nconst starter='+starter+';const presetsByArmy='+json.dumps(data_files)+';\n'+(repo/'mobile/client.js').read_text()+'\n',1)
+s=s.replace('<script>', '<script>\nconst starter='+starter+';\n'+(repo/'mobile/client.js').read_text()+'\n',1)
 
 # Scope installation to this repository on a shared github.io origin.
 for path in (repo/'mobile').glob('muster*'):
@@ -101,7 +81,7 @@ for name in ('engine.zip','print-fonts.zip'):
             digest.update(entry.encode())
             digest.update(archive.read(entry))
 # Cache only generated presets and reader/UI assets, never arbitrary files from dist.
-cacheable={'guide.json','status.json','learn.pdf',*data_files.values()}-{'inline'}
+cacheable={'guide.json','status.json','learn.pdf'}
 for folder,pattern in [(repo/'mobile','*.woff2'),(repo/'mobile/previews','*.webp'),(assets,'guide*.webp')]:
     cacheable.update(p.name for p in folder.glob(pattern))
 sw=sw.replace('ASSET_LIST',json.dumps(sorted(cacheable)))

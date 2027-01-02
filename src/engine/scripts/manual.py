@@ -12,6 +12,9 @@ def plan_art(raw,r,base):
     variants=json.loads((ROOT/'assets/variants.json').read_text())
     remaining={}
     rng=random.SystemRandom()
+    # Consume once so the browser's asset preparation and PDF pass agree.
+    covers=r.pop('coverOptions',None)
+    if covers:r['cover']=rng.choice(covers)
     r.setdefault('title','The muster')
     for u in r['units']:
         sheet=u.get('sheet_id') or u['card']['id']

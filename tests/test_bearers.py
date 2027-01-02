@@ -2,7 +2,8 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from app import card, db, flags, orders, plan, stock
+from app import card, db, flags, orders, stock
+from fixture_models import plan
 
 # Core 25.04. The Moritoi upgrades each override the usual three-copy allowance.
 UPGRADES={
