@@ -2,7 +2,7 @@
 
 ## Before you roll
 
-1. Open **How to play** and use the page selector to start on page 2. The arrows move one page at a time. The [printable guide](https://github.com/laforgiamatt/muster/releases/download/v3.4.1/Muster-How-to-Play.pdf) includes worksheets. Print its page 40 template at actual size.
+1. Open **How to play** and use the page selector to start on page 2. The arrows move one page at a time. The [printable guide](https://github.com/laforgiamatt/muster/releases/download/v3.4.2/Muster-How-to-Play.pdf) includes worksheets. Print its page 40 template at actual size.
 2. Agree on the game size and mission pack. Build a list each, then exchange readable copies through **List tools**. Confirm Warlords, attachments, upgrades and any proxies.
 3. Choose the [Force Dispositions](Force-dispositions.md) allowed by your detachments. Enter your opponent’s choice to identify the primary objectives. Read each scoring trigger before deployment.
 4. Set out the battlefield using the mission’s map and terrain rules. Mark reserves and transported units on your sheets so everyone can tell where each unit starts.

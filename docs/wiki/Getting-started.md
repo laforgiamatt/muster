@@ -6,14 +6,14 @@ Open the link in Safari or Chrome. No installation is needed. Allow a moment for
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
-## Download Muster 3.4.1
+## Download Muster 3.4.2
 
 Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
 
 - **Windows x64** — open the Muster folder and double-click Muster.exe.
 - **Mac** — choose Apple Silicon or Intel and open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

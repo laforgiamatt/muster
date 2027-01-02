@@ -1,0 +1,1 @@
+{"name":"muster-users","private":true,"type":"module","scripts":{"test":"node --test test.js","start":"node server.js"},"dependencies":{"mongodb":"^7.10.1","socket.io":"^4.8.4"},"devDependencies":{"socket.io-client":"^4.8.4"}}

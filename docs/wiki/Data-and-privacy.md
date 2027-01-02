@@ -15,6 +15,8 @@ Browser data can differ between the hosted app, desktop app, another port or a p
 
 ## Who can see what?
 
+[Group models](Group-models.md) are shared per faction. Anyone with the invite code can read and change these counts. Copying personal counts into the editor only publishes them after you confirm Save to group.
+
 Anyone holding a group code can read its shared battles and submit results. Use nicknames. Keep invite codes, passkey prompts and private notes out of bug reports. A profile links to a name as a convenience. A nickname is not verified ownership.
 
 **Leave group** disconnects the browser. **Unlink** changes your profile. **Delete profile** removes its registration and links. None of these erases a shared result. Use the original recording browser to delete a game. Removing a passkey from your password manager alone does not delete the profile.
