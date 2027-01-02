@@ -8,7 +8,7 @@
 | Saved army | Browser | Use **Rosters → Share file** and **Open file**. |
 | PDF worksheets | Downloaded file | Save a copy in a form-capable reader and transfer that file. |
 | Scorecard, checklists, local games | Browser | Keep the original browser. Save important details separately before clearing it. |
-| Shared results and group names | Playgroup service | Join with the same invite code. |
+| Shared results and group names | Playgroup service | Sign in and select a linked group or enter the invite code. |
 | Profile name and linked players | Profile service | Sign in with the original passkey. |
 
 Browser data can differ between the hosted app, desktop app, another port or a private window. Check the address before assuming a list has disappeared.
@@ -46,3 +46,5 @@ Related guide · [Global profiles and passkeys](Global-profiles.md) · [All topi
 Muster allows its account screen to open inside the GitHub Pages site and the desktop app at `http://127.0.0.1:8765`. The browser enforces this at the origin level, so other pages under `laforgiamatt.github.io` share that permission. Only use the official app and trusted local software.
 
 The profile service handles passkeys and uses Secure, HttpOnly, partitioned cookies for embedded sign-in. A standalone browser tab has its own sign-in session. Signing out of one may leave the other active. The builder receives your display name to show a profile link and remembers whether to check for a session on reload. It does not store your passkey. If a mobile browser blocks the prompt, use **Open in browser**.
+
+When you sign in, the app receives temporary access to your linked playgroups. These permissions stay in memory. The service checks your session and membership on each request. The browser stores a preference for the last selected group. It cannot grant access on its own. A code entered directly on this device remains available until you leave that group.

@@ -6,6 +6,16 @@ One player records each match. Both players see the result when they refresh the
 
 Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.6 desktop app. Guests can play without signing in.
 
+## Switch playgroups without retyping codes
+
+Sign in with your Muster passkey. **Game history** and **Group models** share one **Active playgroup** menu. It lists the groups linked to your profile, with your player name beside each one. Choose a group in either screen to change the results, standings, live tables and shared models you see. Muster remembers your last selection in this browser. On a new device, sign in and select a linked group.
+
+**First visit to a group?** Join with its private invite once, then choose **Link this group**. Muster fills in the code. Check the group name, select your player and choose **Link group**. If your name is missing, use **Game history → Add player** first. Repeat for other groups. A guest group marked **On this device** stays local until linked.
+
+In **Army setup**, choose an army and tap **My account** or **Group · [name]**. If no group is active, use **Choose group**. Review the counts and tap **Start new list**. Switching the active group leaves your existing roster intact. **Build from → Linked groups** lets you borrow a collection for one list while keeping your current game group.
+
+Use **My groups → Unlink** to remove a profile link. Signing out ends profile access. If you also joined by code, use **Leave group** on shared devices. A linked session cannot display the original invitation. Share it from the device that joined by code.
+
 ## Join or start a playgroup
 
 **Play from a phone, even when the host’s laptop is off**

@@ -1,5 +1,7 @@
 [Handbook](Home.md) / **Accounts and leagues**
 
+[Switch playgroups](Shared-game-history.md#switch-playgroups-without-retyping-codes) · Sign in once, then choose **Active playgroup** in Game history or Group models.
+
 ## Choose your collection
 
 | Main page | Access | What it does |
@@ -14,7 +16,7 @@
 2. One player chooses **Group models → Create a group**, enters a group name and distinct nicknames separated by commas, and chooses **Create group**. Look for **Group created** and share the displayed invite code privately. If you skipped names, choose **Add player** to add your nickname before linking your account. Select **Group models** in Game history to open the editor.
 3. The organizer saves counts using the steps below. Everyone else chooses **Group models → Join a group**, enters the code and checks the same army and quantities. If the list is empty, confirm the organizer saved that faction.
 4. To use the group across devices, open **Sign in → My groups**, look up the invite code, select your nickname and choose **Link group**. Repeat with other groups as needed.
-5. Back in Army setup, choose [Build from → Linked groups](Account-collections.md). Check the group name and counts before starting your list. For code-only access use **Current group**.
+5. Back in Army setup, choose [Build from → Linked groups](Account-collections.md). Check the group name and counts before starting your list. For code-only access use **Active group**.
 
 ## Start a shared collection
 

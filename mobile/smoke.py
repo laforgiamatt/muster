@@ -200,7 +200,8 @@ with sync_playwright() as pw:
             return route.fulfill(path=Path(__file__).resolve().parents[1]/'dist/index.html',content_type='text/html')
         if route.request.url==account:
             return route.fulfill(content_type='text/html',body="""<button onclick="parent.postMessage({type:'muster-player',name:''},'https://laforgiamatt.github.io')">Sign out</button>
-              <script>parent.postMessage({type:'muster-player',name:'North'},'https://laforgiamatt.github.io')</script>""")
+              <script>parent.postMessage({type:'muster-player',name:'North',tag:'TEST',
+               linked:['a','b'].map(x=>({id:x.repeat(64),name:'League '+x,player:'North',members:['North','South'],token:'test-only-'+x}))},'https://laforgiamatt.github.io')</script>""")
         return route.abort()
     panel.context.route('**/*',fixture)
     panel.goto(home,wait_until='domcontentloaded')
@@ -210,10 +211,17 @@ with sync_playwright() as pw:
     panel.evaluate("window.postMessage({type:'muster-player',name:'Wrong'},location.origin)")
     panel.evaluate('new Promise(resolve=>requestAnimationFrame(resolve))')
     assert 'North' in panel.text_content('#personalLogin')
+    panel.evaluate("gameLog()")
+    panel.select_option('#switchGroup','@'+'b'*64)
+    assert panel.text_content('#leagueTitle')=='League b'
+    assert panel.is_hidden('#inviteBtn')
+    assert 'test-only-' not in panel.evaluate("JSON.stringify(localStorage)")
     panel.reload(wait_until='domcontentloaded')
     panel.wait_for_function("document.querySelector('#personalLogin').textContent.includes('North')")
+    assert 'League b' in panel.text_content('#activeShortcut')
     panel.tap('#personalLogin')
     panel.frame_locator('#accountFrame').get_by_text('Sign out').tap()
     panel.wait_for_function("document.querySelector('#personalLogin').textContent==='Sign in'")
+    assert panel.is_hidden('#activeShortcut')
     panel.context.close()
     b.close()
