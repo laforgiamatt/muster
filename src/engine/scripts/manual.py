@@ -73,7 +73,7 @@ def cover(b,r,calc):
     if r.get('cover'):p.img(r['cover'],0,0,612,596)
     else:
         lord=next(u for u in r['units'] if u['id']==r['warlord'])
-        p.text(306,143,'COMMORRAGH    /    RAID ORDERS','Cap',16,HONEY,.5,500)
+        p.text(306,143,'COMMORRAGH    /    RAID ORDERS' if r['faction_id']=='DRU' else 'FIELD ORDERS','Cap',16,HONEY,.5,500)
         p.line(90,167,522,167,GOLD,.8)
         for j,(label,value) in enumerate([('Warlord',lord['name']),('Detachments','   /   '.join(d['name'] for d in r['detachments'])),('Force disposition',r['disposition'])]):
             p.text(306,225+126*j,label.upper(),'Cond',15,HONEY,.5,500)
@@ -209,9 +209,9 @@ def unitfile(b,r,u,n,calc,db,sheets=False):
     p=f.p;p.box(38,110,169,169,b.ink,GOLD)
     if u.get('art'):p.img(u['art'],39,111,167,167)
     else:
-        p.text(122,149,'RAID   /   '+str(n).zfill(2),'Cond',16,HONEY,.5,147)
+        p.text(122,149,('RAID' if r['faction_id']=='DRU' else 'FILE')+'   /   '+str(n).zfill(2),'Cond',16,HONEY,.5,147)
         p.text(122,209,str(calc['prices'][u['id']])+' pts','Title',32,WHITE,.5,147)
-        p.text(122,250,'ALLIED' if u.get('allied') else 'DRUKHARI','Cap',14,HONEY,.5,147)
+        p.text(122,250,'ALLIED' if u.get('allied') else r['faction'].upper(),'Cap',14,HONEY,.5,147)
     p.jump(38,110,169,169,link)
     p.small(222,123,'File '+str(n).zfill(2)+'   /   '+('Field fiction' if u.get('voice') else c['name']),352)
     lore=u.get('lore') or c.get('legend') or u.get('note') or r['faction']
@@ -364,7 +364,7 @@ def build(raw,db,base,path,draft=False,*,datasheets=False):
     b=Book(r,base,draft)
     missing=[]
     for obj,k,unit in [(r,'cover','cover')]+[(u,'art',u['name']) for u in r['units']]+[(c,'art',c['title']) for c in r.get('story',[])+r.get('chapters',[]) if 'art' in c]:
-        if r['faction_id']=='DRU' and not obj.get(k):continue
+        if (r['faction_id']=='DRU' or r.get('series')=='Muster   /   Collection field manual') and not obj.get(k):continue
         if not obj.get(k) or not b.artpath(obj[k])[0].is_file():
             missing.append(unit);obj[k]=None
     if missing:warnings.append('Images needed for '+', '.join(missing))

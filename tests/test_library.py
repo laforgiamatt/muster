@@ -68,5 +68,26 @@ def audit():
         print(name,len(units),'entries covered')
 
 
+def scenario():
+    """A newly registered commander should work before artwork arrives."""
+    i=999999
+    key=app.sid(i)
+    assert key not in app.db['cards'] and i not in app.stock['AC'][3]
+    app.db['cards'][key]=dict(app.card(2518),id=key,name='Library test commander')
+    app.stock['AC'][3][i]=0
+    try:
+        roster=app.plan(dict(army='AC',limit=500,owned={str(i):1,'1450':2},pins=[i,1450]))
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'new.pdf'
+            app.build(roster,app.db,app.ROOT,path,True,datasheets=True)
+            with fitz.open(path) as doc:
+                text=' '.join(p.get_text() for p in doc).upper()
+                assert 'LIBRARY TEST COMMANDER' in text and 'ADEPTUS CUSTODES' in text
+                assert 'DRUKHARI' not in text
+    finally:
+        del app.db['cards'][key],app.stock['AC'][3][i]
+
+
 if __name__=='__main__':
+    scenario()
     audit()
