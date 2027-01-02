@@ -64,6 +64,12 @@ section{padding:16px}
 footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:#efca87;border:1px solid #896d43;border-radius:6px;font-weight:700}footer .feedback:hover{background:#362f24}
 </style>
 <style>
+#toolbox .matchTable{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;text-align:left;background:#19191d;border:1px solid #796241;padding:14px 16px;margin:10px 0;white-space:normal;letter-spacing:0;text-transform:none;font:16px/1.35 system-ui;color:#eee7d8}
+.matchTable strong{grid-column:1/-1;color:#efc585;font:700 20px Georgia}
+.matchTable b{color:#f2d7a8;font-variant-numeric:tabular-nums}
+.matchTable span{overflow-wrap:anywhere}
+#toolbox .matchTable:hover{border-color:#ebc37b;background:#30291f}
+#toolbox #tableNumber{display:block;width:100%;min-height:44px;margin-top:6px}
 .toolHelp{margin:6px 0 14px;border-left:2px solid #d5ad68;padding:3px 12px;color:#e1d8c9;line-height:1.45}
 #toolbox .fold{padding:0;margin:8px 0;border:1px solid #5a503f;border-radius:6px;background:#19191c}
 #toolbox .fold summary{cursor:pointer;color:#f3cf91;min-height:44px;padding:12px;font-weight:600}
@@ -119,7 +125,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -677,7 +683,7 @@ function showTool(title,markup){
  const help={
  'Rosters':'Save a list on this device, open an army file or share a copy with a friend.',
  'Packing':'Check off each unit as you pack it for the game.',
- 'Battle score':'Track your own game here. Open Live scorecard to score with your group.',
+ 'Battle score':'Track your own game here. Open Live scorecards to score with your group.',
  'Game history':cacheGet('club','')?'Record a finished game or score together. Only submitted results count toward standings.':'Save a result on this device, or join a group to share results and score together.',
  'Record game':'Enter both forces and their final victory points. Only one player needs to share the result.',
  'Group models':'These counts belong to the whole group. Your personal collection stays separate.',
@@ -1304,23 +1310,68 @@ function liveButton(code){
  if(!code||!$('record'))return
  const button=document.createElement('button')
  button.id='liveButton'
- button.textContent='Live scorecard'
+ button.textContent='Live scorecards'
  button.onclick=()=>liveScore(code)
  $('record').after(button)
 }
 async function liveScore(code){
  if(!code||cacheGet('club','')!==code)return gameLog()
- showTool('Live scorecard','<div class=toolBtns><button id=liveBack>Game history</button><button id=liveReload>Refresh</button></div><div class=league><h3 id=liveGroup></h3><div id=liveEditor></div><p id=liveStatus role=status>Loading scorecard…</p><div class=toolBtns id=liveActions></div></div><p class=muted>One scorecard per group. Anyone with the code can edit it. Your personal Battle score stays separate.</p>')
+ showTool('Live scorecards','<div class=toolBtns><button id=tablesBack>Game history</button><button id=tablesRefresh>Refresh</button></div><h3 id=tablesGroup></h3><p class=muted>Open your matchup to follow or edit it. Each table keeps a separate score.</p><div id=activeTables></div><div class=league id=newTable hidden><h3>Start another game</h3><label>Available table<select id=tableNumber></select></label><div class=toolBtns><button class=goldAction id=choosePlayers>Choose players</button></div></div><p id=tablesStatus role=status>Loading tables…</p>')
+ const list=$('activeTables'),status=$('tablesStatus'),select=$('tableNumber')
+ const active=()=>list.isConnected&&$('toolbox').open&&cacheGet('club','')===code
+ $('tablesBack').onclick=()=>gameLog()
+ $('tablesRefresh').onclick=()=>liveScore(code)
+ $('tablesGroup').textContent=groupState(code).name
+ let cursor=null
+ async function refresh(){
+  const result=await clubRequest(code,'tables')
+  if(!active())return
+  const {tables,limit}=result
+  const playing=tables.filter(t=>t.card).sort((a,b)=>a.table-b.table)
+  const occupied=new Set(playing.map(t=>t.table))
+  const previous=Number(select.value)
+  list.replaceChildren()
+  for(const {table,card} of playing){
+   const open=document.createElement('button')
+   open.className='matchTable';open.dataset.table=table
+   const label=document.createElement('strong')
+   label.textContent='Table '+table+'  ›'
+   open.append(label)
+   card.players.forEach((player,i)=>{
+    const name=document.createElement('span'),points=document.createElement('b')
+    name.textContent=player;points.textContent=card.vp[i].reduce((sum,x)=>sum+x,0)+' VP'
+    open.append(name,points)
+   })
+   open.onclick=()=>{if(active())openTable(code,table)}
+   list.append(open)
+  }
+  select.replaceChildren()
+  for(let table=1;table<=limit;table++)if(!occupied.has(table))select.add(new Option('Table '+table,String(table)))
+  if(previous&&!occupied.has(previous))select.value=String(previous)
+  $('newTable').hidden=!select.options.length
+  $('newTable').querySelector('h3').textContent=playing.length?'Start another game':'Start a game'
+  $('choosePlayers').onclick=()=>{if(active()&&select.value)openTable(code,Number(select.value))}
+  status.textContent=select.options.length?(playing.length?'Choose a free table for each new game.':'No games in progress.'):'All tables are in use. Clear a finished scorecard first.'
+  cursor=result.cursor
+ }
+ try{await refresh()}catch{if(active())status.textContent='Unable to load tables. Reconnect and choose Refresh.';return}
+ if(active())watchShared(active,refresh,()=>cursor,status)
+}
+async function openTable(code,table){
+ const channel="@score:"+table
+ if(!code||cacheGet('club','')!==code)return gameLog()
+ showTool('Live scorecards','<div class=toolBtns><button id=allTables>All tables</button><button id=liveBack>Game history</button><button id=liveReload>Refresh</button></div><div class=league><h3 id=liveGroup></h3><div id=liveEditor></div><p id=liveStatus role=status>Loading scorecard…</p><div class=toolBtns id=liveActions></div></div><p class=muted>Anyone in the group can edit this table. Use All tables to switch games. Your personal Battle score stays separate.</p>')
  const editor=$('liveEditor'),status=$('liveStatus'),actions=$('liveActions')
  const visible=()=>editor.isConnected&&$('toolbox').open
  const active=()=>visible()&&cacheGet('club','')===code
  let current=null,dirty=false,stale=false,saving=false
  const group=groupState(code)
- $('liveGroup').textContent=group.name
+ $('liveGroup').textContent='Table '+table+' · '+group.name
  const total=row=>row.reduce((a,b)=>a+b,0)
  const review=()=>!dirty||confirm('Discard your unpublished edits?')
+ $('allTables').onclick=()=>{if(!saving&&review())liveScore(code)}
  $('liveBack').onclick=()=>{if(!saving&&review())gameLog()}
- $('liveReload').onclick=()=>{if(!saving&&review())liveScore(code)}
+ $('liveReload').onclick=()=>{if(!saving&&review())openTable(code,table)}
  function button(id,text,fn,gold=false){
   const b=document.createElement('button')
   b.id=id;b.textContent=text;b.onclick=fn
@@ -1331,7 +1382,7 @@ async function liveScore(code){
  function conflict(){
   if(stale)return
   stale=true
-  if(syncView?.army==='@score'){
+  if(syncView?.army===channel){
    stopWatch()
    syncView.label.remove()
    syncView=null
@@ -1345,11 +1396,11 @@ async function liveScore(code){
   if(!active()){if(visible())status.textContent='Group changed. Reopen Game history.';return}
   saving=true
   status.textContent='Sharing with the group…'
-  const controls=[...editor.querySelectorAll('input,select'),...actions.querySelectorAll('button'),$('liveReload'),$('liveBack')]
+  const controls=[...editor.querySelectorAll('input,select'),...actions.querySelectorAll('button'),$('allTables'),$('liveReload'),$('liveBack')]
   const enabled=controls.filter(c=>!c.disabled)
   enabled.forEach(c=>c.disabled=true)
   try{
-   const data=await clubRequest(code,'saveScore',{revision:current.revision,card})
+   const data=await clubRequest(code,'saveScore',{table,revision:current.revision,card})
    if(active())render(data)
   }catch(err){
    if(active()){
@@ -1424,7 +1475,7 @@ async function liveScore(code){
    if(!active()||dirty||stale||saving)return
    finish.disabled=true
    try{
-    const latest=await clubRequest(code,'score')
+    const latest=await clubRequest(code,'score',{table})
     if(!active()||dirty||stale||saving||current!==data)return
     if(latest.revision!==revision){render(latest);status.textContent='The score changed. Review the latest scorecard first.';return}
     recordGame(latest.card.id)
@@ -1435,12 +1486,12 @@ async function liveScore(code){
      $('player'+i).value=card.players[i]
      $('vp'+i).value=total(card.vp[i])
     }
-    $('gameDestination').textContent=group.name+' · Check both armies and submit this result only once. Clear the shared card separately after recording.'
+    $('gameDestination').textContent=group.name+' · Table '+table+' · Check both armies and submit this result only once. Clear the shared card separately after recording.'
    }catch{if(active())status.textContent='Reconnect to check the final scores before recording.'}
    finally{finish.disabled=dirty||stale}
   })
   const clear=button('liveClear','Clear scorecard',()=>{
-   if(confirm('Clear the scorecard for everyone? This will not record a game or erase saved results.'))save(null)
+   if(confirm('Clear Table '+table+' for everyone? This will not record a game or erase saved results.'))save(null)
   })
   function update(){
    const rows=values()
@@ -1455,19 +1506,19 @@ async function liveScore(code){
  }
  async function refresh(){
   if(saving||stale||!active())return
-  const data=await clubRequest(code,'score')
+  const data=await clubRequest(code,'score',{table})
   if(!active()||saving||stale||data.revision<=current.revision)return
   if(dirty)conflict()
   else render(data)
  }
  try{
-  const [info,data]=await Promise.all([clubRequest(code,'join'),clubRequest(code,'score')])
+  const [info,data]=await Promise.all([clubRequest(code,'join'),clubRequest(code,'score',{table})])
   if(!active())return
   Object.assign(group,info)
   cachePut('groupInfo',group)
-  $('liveGroup').textContent=group.name
+  $('liveGroup').textContent='Table '+table+' · '+group.name
   render(data)
-  watchShared(()=>active()&&!stale,refresh,()=>current.revision,status,'@score')
+  watchShared(()=>active()&&!stale,refresh,()=>current.revision,status,channel)
  }catch{if(active())status.textContent='Could not load the group scorecard. Connect and choose Refresh.'}
 }
 function scoreTotal(data,k){
@@ -1479,7 +1530,7 @@ function score(){
  showTool('Battle score','<p class=muted>Primary and secondary each cap at 15 VP per round and 45 per game. Use End only for battle-end awards. These count toward 45 but bypass the round cap. Limit each Fixed card to 20 VP before entry. CP is tracked separately.</p><div class=row><b>Your force</b><b>Opponent</b></div><div class=scoregrid id=scoregrid><span>R</span><span>Pri</span><span>Sec</span><span>CP</span><span style="grid-column:6">Pri</span><span>Sec</span><span>CP</span></div><div class=row><label class=option><input id=ready0 type=checkbox>Ready +10</label><label class=option><input id=ready1 type=checkbox>Ready +10</label></div><div class="row calc"><span id=your></span><span id=their></span></div><button onclick="recordGame()">Record game</button> <button id=resetGame>New game</button>')
  const live=document.createElement('button')
  live.id='scoreLive'
- live.textContent=cacheGet('club','')?'Live scorecard':'Join a group for live scoring'
+ live.textContent=cacheGet('club','')?'Live scorecards':'Join a group for live scoring'
  live.onclick=()=>liveScore(cacheGet('club',''))
  $('body').prepend(live)
  const data=cacheGet('score',{})
@@ -1821,7 +1872,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.0'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.1'})
  }).catch(()=>{})
 }
 function usageOptions(){

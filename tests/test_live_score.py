@@ -15,13 +15,16 @@ with sync_playwright() as pw:
  page.evaluate("""()=>{
  cachePut('club','EXAMPLE')
  window.scores={revision:0,card:null}
+ window.second={revision:1,card:{players:['Jo','Lee'],vp:[[5,0,0,0,0],[9,0,0,0,0]]}}
  window.watchers=[]
  window.saves=0
  clubRequest=async(code,action,x)=>{
+ if(action==='tables')return {limit:50,cursor:0,tables:[{...structuredClone(scores),table:1},{...structuredClone(second),table:2}]}
  if(action==='join')return {members:['Player One','Player Two','Third'],name:'Alpha',code}
- if(action==='score')return structuredClone(scores)
+ if(action==='score')return structuredClone(x.table===2?second:scores)
  if(action==='watch')return new Promise(resolve=>watchers.push(resolve))
  if(action==='saveScore'){
+   if(x.table!==1)throw Error('Wrong table')
    if(x.revision!==scores.revision)throw Object.assign(new Error('out of date'),{status:409})
    saves++
    scores={card:x.card,revision:x.revision+1}
@@ -31,7 +34,7 @@ with sync_playwright() as pw:
  }
  score()
  }""")
- page.tap('#scoreLive')
+ page.tap('#scoreLive');page.tap('#choosePlayers')
  page.select_option('#livePlayer0','Player One');page.select_option('#livePlayer1','Player One')
  page.tap('#liveStart');assert 'different' in page.inner_text('#liveStatus')
  page.select_option('#livePlayer1','Player Two');page.tap('#liveStart')
@@ -62,8 +65,17 @@ with sync_playwright() as pw:
  assert page.input_value('#vp0')=='31'
  assert page.input_value('#vp1')=='24'
  assert page.evaluate('saves===2')
- page.evaluate('liveScore("EXAMPLE")');page.tap('#liveClear')
+ page.evaluate('liveScore("EXAMPLE")')
+ page.wait_for_selector('.matchTable[data-table="1"]')
+ assert page.input_value('#tableNumber')=='3'
+ assert '31 VP' in page.inner_text('.matchTable[data-table="1"]')
+ page.tap('.matchTable[data-table="1"]');page.tap('#liveClear')
  page.wait_for_selector('#liveStart')
  assert page.evaluate('saves===3&&!scores.card')
+ page.tap('#allTables')
+ page.tap('.matchTable[data-table="2"]')
+ assert page.input_value('#liveVP0_0')=='5'
+ assert page.input_value('#liveVP1_0')=='9'
+ assert 'Table 2' in page.inner_text('#liveGroup')
  assert not errors,errors
  print("Scorecard start, validation, saved and remote updates, conflict retention/reload, prefill, reset passed")
