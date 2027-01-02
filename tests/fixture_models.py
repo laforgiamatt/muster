@@ -10,3 +10,8 @@ COUNTS['DRU']=dict.fromkeys(map(str,app.stock['DRU'][3]),0)|{str(i):n for i,n in
 def plan(x):
     return app.plan(dict(x, owned={**COUNTS[x['army']], **x.get('owned', {})},
                          knights={**COUNTS['QT'], **x.get('knights', {})}))
+
+# Small, independent test collections for the three later factions.
+COUNTS['AE']={'582':1,'589':20,'2542':1,'593':10}
+COUNTS['SM']={'73':1,'1157':20,'1183':10}
+COUNTS['QI']={'855':1,'1482':3}

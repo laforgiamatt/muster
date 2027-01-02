@@ -2,6 +2,8 @@
 
 40K Army Builder · [Player guide](docs/wiki/Home.md) · [Wiki](https://github.com/laforgiamatt/muster/wiki) · [Global profiles](docs/wiki/Global-profiles.md) · [Shared game history](#shared-game-history) · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
 
+[**Doing · Active work**](https://github.com/laforgiamatt/muster/issues?q=is%3Aopen%20label%3ADoing) · [All open issues](https://github.com/laforgiamatt/muster/issues) · [Pull requests](https://github.com/laforgiamatt/muster/pulls)
+
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/?launch=home)
 
 You can use Muster in your browser or put it on your home screen. **Open the [Muster link](https://laforgiamatt.github.io/muster/?launch=home) on your phone.** If it opens inside a chat app, use the menu to open it in Chrome or Safari.
@@ -45,7 +47,7 @@ Build a list and select **Battle reference · Track models** above the points to
 
 When starting an army, **Add my models** opens its collection filter. A new squad starts at its minimum size. Older backups leave unlisted model counts alone. Save a manual draft in **Rosters** before switching armies.
 
-Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or control **Usage reporting**. Anonymous counts and broad victory margins start on. Existing opt-outs and Global Privacy Control are respected. [What gets reported](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
+Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or control **Usage reporting**. Feature counts, faction matchups and exact VP differences start on. Existing opt-outs and Global Privacy Control are respected. [What gets reported](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
 
 ### First visit
 
@@ -122,7 +124,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.8.4
+## Live play in 3.9.0
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -205,14 +207,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.8.4
+## Download Muster 3.9.0
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.4 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.4)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.9.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.9.0)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-3.9.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-3.9.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-3.9.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
@@ -240,7 +242,23 @@ The launcher listens only on this computer, normally at http://127.0.0.1:8765. I
 
 Each field manual opens with an original narrated scene and a character perspective. Datasheets mix field observations with short lines about other units in the list. Generated locally, with no account required.
 
-Muster supports 252 entries across six armies. The [five-faction update](https://github.com/laforgiamatt/muster/issues/38) covers 36 Adeptus Custodes, 31 Grey Knights, 85 Chaos Space Marines under Black Legion, 34 Thousand Sons and 20 Chaos Knights. The Drukhari library includes 30 native entries and 16 allied sheets.
+### Custom points and No limit
+
+Enter any positive whole points budget or select **No limit**. Both builders show the actual cost. No limit builds from available models and retains normal unit eligibility, Warlord and copy checks. Save and reload the setting with your roster. Choose a preset to return to a fixed budget.
+
+Above 2,000 points or without a limit, Muster marks the game **Custom**. It keeps Strike Force copies, allies, 3 detachment points and 4 enhancements as house rules. Fixed custom budgets reserve up to half the budget. For unlimited games agree a reserve allowance with your opponent.
+
+### Three new armies
+
+Aeldari (99), Imperial Knights (22) and Space Marines (116) are available in personal and group collections. Start with **My collection**, search for a unit and enter the number of models you own. Select **Army setup**, choose your collection and build automatically or by hand.
+
+- **Aeldari** · Use Devoted of Ynnead for Ynnari and bring Yvraine or The Yncarne to lead them. For the 2,100-point Phantom Titan, allow room for an eligible Warlord or select **No limit**. The Drukhari allies retain their own roster IDs. Avoid counting the same miniatures twice.
+- **Imperial Knights** · Choose a Character and record your oath. Check Bondsman abilities and timing on each sheet.
+- **Space Marines** · Keep a single Chapter. This collection covers the main Space Marines list. Separate supplement armies are outside this release.
+
+Pin a dedicated transport or select one manually and include a compatible passenger. Muster assigns whole units. Confirm split squads, individual equipment, Chapter-specific combinations and enhancements with your current rules. The rosters are drafts. New illustrations are generated interpretations and can differ from the miniature.
+
+Muster supports 489 entries across nine armies. The [five-faction update](https://github.com/laforgiamatt/muster/issues/38) covers 36 Adeptus Custodes, 31 Grey Knights, 85 Chaos Space Marines under Black Legion, 34 Thousand Sons and 20 Chaos Knights. The Drukhari library includes 30 native entries and 16 allied sheets.
 
 Choose an army in **My collection** and tap a unit name for its rules. Under the main roster, open **Army rules and datasheets** for detachments, enhancements and Stratagems. New entries start at zero and use text layouts until illustrated. Pin or manually select Legends only by agreement. For automatic builds, pin Support units to reserve a bodyguard. A formation can have one Leader and one Support. Support must attach.
 
@@ -254,7 +272,7 @@ The [official comparison](https://github.com/laforgiamatt/muster/actions/runs/53
 
 The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. On desktop, at startup and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 
-PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 65 indexed detachments, one Leader and one Support per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
+PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 109 indexed detachments, one Leader and one Support per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
 The [Mobile playgroups checks](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) run on pull requests and pushes to main. They check group switching, profile message handling, cross-tab sign-out and group token privacy in Chromium and WebKit with fictional accounts. See [how to run the tests](docs/wiki/Contributing.md#mobile-playgroup-tests).
 

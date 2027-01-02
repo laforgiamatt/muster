@@ -8,6 +8,37 @@ def gear(i,n,c):
  options=[('Standard issue',base,0)]
  def add(label,text,points=0):options.append((label,text,points))
  def swap(a,b):add(b,base.replace(a,b))
+ if i==614:
+  for what in ['suncannon','scattershield']:
+   add('Heavy wraithcannon for '+what,base.replace(what,'heavy wraithcannon'),10)
+  add('Two heavy wraithcannons','2 heavy wraithcannons and titanic feet.',20)
+ if i==859:add('Rapid-fire battle cannon',base.replace('thermal cannon','rapid-fire battle cannon; Questoris heavy stubber'),15)
+ if i==2270:add('Sergeant with Vengor Launcher',base+' Replace the Sergeant’s Superfrag Rocket Launcher with 1 Vengor Launcher.',5)
+ if i==1668:
+  for count in sorted({1,n-1,n}):
+   add(str(count)+' Las Fusil',str(n)+' Bolt Pistols and Ceramite Fists. '+str(count)+' Las Fusil'+(' and '+str(n-count)+' Bolt Sniper Rifle' if count<n else '')+'.'+(' Sergeant carries a Las Fusil.' if count in (1,n) else ''),count*5)
+ if i==2568:
+  for w,cost in [('Bellicatus Missile Array',5),('Ironhail Skytalon Array',5),('Orbital Comms Array',10),('Shield Dome',0)]:add(w,base+' Also equipped with '+w+'.',cost)
+ if i==4247:add('Multi-meltas',base.replace('Onslaught Gatling Cannon','Multi-melta'),5*n)
+ if i==2717:add('Macro Plasma Incinerator',base.replace('Heavy Onslaught Gatling Cannon','Macro Plasma Incinerator'),10)
+ if i==2722:
+  options=[]
+  add('Macro Plasma Incinerator',base.replace('Heavy Laser Destroyer','Macro Plasma Incinerator'))
+  add('Heavy Laser Destroyer',base,10)
+ if i==118:
+  for count in range(1,n+1):
+   add(str(count)+' Storm Shield',str(count)+' models each carry 1 Storm Shield and 1 Thunder Hammer.'+(' Remaining models each carry Twin Lightning Claws.' if count<n else ''),count*10)
+ if i==1183:
+  options=[]
+  for missiles in range(n//5+1):
+   for fists in range(n+1):
+    add(str(fists)+' Chainfists · '+str(missiles)+' Cyclones',str(n)+' Storm Bolters'+('; '+str(n-fists)+' Power Fist' if fists<n else '')+('; '+str(fists)+' Chainfist' if fists else '')+('; '+str(missiles)+' Cyclone Missile Launcher on separate non-Sergeants' if missiles else '')+'.',fists*5+missiles*10)
+ if i==4185:
+  options=[]
+  add('Victrix Honour Guard',base.splitlines()[-1])
+  add('Include Chapter Ancient',base.splitlines()[0]+' '+base.splitlines()[-1],15)
+  add('Include Chapter Champion',' '.join(base.splitlines()[1:]))
+  add('Ancient and Champion',base,15)
  if i==634:
   swap('splinter pistol','blast pistol')
   swap('huskblade','agoniser')

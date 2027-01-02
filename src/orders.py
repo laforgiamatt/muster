@@ -57,8 +57,9 @@ def setup(db,factions):
     e.pop('support_leader',None)
    if e['name']=="Emperor's Light":e['description']+=' Melee • 3 attacks • WS 2+ • S5 • AP -2 • D2 • Extra Attacks.'
    if e['name']=='Auriferous Orb':e['description']+=' 12" • 3 attacks • BS 2+ • S1 • AP 0 • D1 • Anti-non-Monster/Vehicle 2+, Devastating Wounds, Blinding Light. After shooting in your Shooting phase, select one enemy unit hit by the Orb. Its attacks suffer -1 to hit until your next turn starts.'
+SUPPLEMENTS=['Angelic Inheritors', 'Black Spear Task Force', 'Champions of Fenris', 'Darkflight Pursuit', 'Deathwatch Support', 'Encarmine Speartip', 'Fist of the God-Emperor', 'Inner Circle Task Force', 'Marshal’s Household', 'Saga of the Beastslayer', 'Saga of the Great Wolf', 'Vow-sworn Crusaders', 'Wrath of the Doomed', 'Wrath of the Rock']
 def menu(db,f):
- return [d for d in db['detachments'].values() if d['faction_id']==f]
+ return [d for d in db['detachments'].values() if d['faction_id']==f and (f!='SM' or d['name'] not in SUPPLEMENTS)]
 def defaults(f,det):return [det]+(['Might of the Moritoi'] if f=='AC' else [])
 def select(db,f,det,x,limit):
  names=x.get('detachments',defaults(f,det))
@@ -83,6 +84,24 @@ def permits(e,c,kw,mark,dog):
  if any(r['name']=='A Class of Their Own' for r in c['rules']):return False
  # The first sentence names the bearer. Exclusions apply to both printed and selected keywords.
  s,_,excluded=e['description'].lower().split('.')[0].partition('(excluding ')
+ if c['faction_id'] in ('AE','QI','SM'):
+  # Match complete bearer phrases before the rule text.
+  words=s.split(' only')[0].split(' with ')[0].replace(' model','').replace(' unit','').strip()
+  kw=kw|{c['name'].lower()}
+  if c['name'].startswith('Ynnari '):kw.add(c['name'][7:].lower())
+  if not words or 'epic hero' in kw:return False
+  for alt in words.split(' or '):
+   parts=alt.split('/')
+   prefix=parts[0].rsplit(' ',1)[0] if ' ' in parts[0] else ''
+   for j,part in enumerate(parts):
+    phrase=(prefix+' '+part if j and prefix=='adeptus astartes' else part).strip()
+    tokens=phrase.split()
+    while tokens:
+     n=next((n for n in range(len(tokens),0,-1) if ' '.join(tokens[:n]) in kw),0)
+     if not n:break
+     tokens=tokens[n:]
+    if not tokens:return True
+  return False
  if c['faction_id']=='DRU':
   if s.startswith('cronos/talos'):return int(c['id']) in (663,664)
   bearer=s.split(' model only')[0].split(' or ')

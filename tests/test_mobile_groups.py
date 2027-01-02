@@ -131,7 +131,9 @@ def exercise(browser, device):
     page.get_by_role('button',name='Add Allarus Custodians',exact=True).tap()
     page.fill('#q1453','3')
     page.fill('#catalogQuery','Rhino')
-    expect(page.locator('#catalogMatches .unitLink')).to_have_count(3)
+    rhinos=page.evaluate("catalog.filter(x=>x.text.includes('rhino')).length")
+    assert rhinos>=5  # Includes the Space Marines and the shared Chaos profile.
+    expect(page.locator('#catalogMatches .unitLink')).to_have_count(rhinos)
     page.get_by_role('button',name='Add Chaos Rhino',exact=True).tap()
     page.fill('#q956','2')
     page.fill('#catalogQuery','nonsense')

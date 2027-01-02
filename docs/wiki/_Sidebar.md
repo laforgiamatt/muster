@@ -62,3 +62,7 @@
 - [Share images and keep private notes](Roster-images-and-notes.md)
 - [Look up a keyword](Keyword-glossary.md)
 - [Choose a PDF layout](PDF-layouts.md)
+
+- [Aeldari](Aeldari.md)
+- [Imperial Knights](Imperial-Knights.md)
+- [Space Marines](Space-Marines.md)

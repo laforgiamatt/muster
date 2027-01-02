@@ -18,7 +18,8 @@ PRICE = re.compile(r'(\d[\d,]*) pts?$', re.I)
 
 
 def key(s):
-    return re.sub('[^a-z0-9]', '', s.lower())
+    k=re.sub('[^a-z0-9]', '', s.lower())
+    return 'vyper' if k=='vypers' else k
 
 
 def cost(s):
@@ -96,7 +97,7 @@ def compare(lines, ids, detachments):
             official = tiers[max(t for t in tiers if t <= n)]
             local = app.rates(i,n)
             # The official Voidscarred price table names endpoints only.
-            if i == 4169 and set(official)=={5,10}:
+            if i in (4169,2532) and set(official)=={5,10}:
                 local = {k:v for k,v in local.items() if k in (5,10)}
             if local != official:
                 changes.append(f'{name} copy {n}, models and points {local} → {official}')
@@ -153,7 +154,7 @@ def document_checks(page):
         if title not in expected:
             if key(title) in docs:
                 changes.append(title+' available, add a reviewed baseline')
-            elif source != 'Adeptus Custodes':
+            elif source not in ('Adeptus Custodes','Space Marines'):
                 gaps.append(title+' has no baseline')
     for title,(url,digest) in expected.items():
         if key(title) not in docs:

@@ -2,9 +2,11 @@
 
 ## Muster player handbook
 
+[Doing · Active work](https://github.com/laforgiamatt/muster/issues?q=is%3Aopen%20label%3ADoing)
+
 [All faction issues](https://github.com/laforgiamatt/muster/issues/38) · [Friends lists](https://github.com/laforgiamatt/muster/issues/37) · [Automated checks](Checking-points.md) · [Add a model](Contributing.md)
 
-**Version 3.8.4** · Warhammer 40,000 · 11th Edition
+**Version 3.9.0** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
@@ -53,3 +55,7 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 - [Share images and keep private notes](Roster-images-and-notes.md)
 - [Look up a keyword](Keyword-glossary.md)
 - [Choose a PDF layout](PDF-layouts.md)
+
+- [Aeldari](Aeldari.md)
+- [Imperial Knights](Imperial-Knights.md)
+- [Space Marines](Space-Marines.md)

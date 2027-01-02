@@ -87,6 +87,11 @@ for sheet,line in PERSONAL.items():
     LINES[sheet]=LINES.get(sheet,())+(line,)
 
 
+LINES.update(AE=('I have seen the dawn without {unit}. It is a cruel light.',),SM=('Leave the breach to {unit}. I will hold the stair.',),QI=('My ancestors call for glory. I would sooner bring {unit} home.',))
+SOLO.update(AE=('One path remains. I would have chosen any other.',),SM=('My brothers counted the cost. I shall pay it.',),QI=('The throne remembers this ground. So do I.',))
+EXTRA.update(AE=('Tell {unit} to wait for the second shadow.',),SM=('I have sworn the names of {unit} will be remembered.',),QI=('Sound the horn twice. Let {unit} know I still live.',))
+SCENES.update(AE=('In the reflection of the blade, {unit} had already crossed the bridge.', 'The last rune fell. Only {unit} remained in the prophecy.'),SM=('The sentry died at his post. At dawn {unit} relieved him.', 'The guns fell silent as {unit} advanced through the ash.'),QI=('When {unit} passed the chapel the bells rang of their own accord.', 'The herald read the names of the dead until the arrival of {unit} drowned his voice.'))
+
 def write_voices(r):
     rng=SystemRandom()
     units=r['units']

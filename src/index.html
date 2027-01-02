@@ -121,7 +121,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <main><aside id=welcome hidden aria-labelledby=welcomeTitle>
 <div><h2 id=welcomeTitle>Welcome to Muster</h2>
 <p>Sign in to use your collections and playgroups. Muster keeps you signed in. Sign out when using a shared device.</p>
-<p><button class=plain onclick="usageOptions()">Usage and anonymous game margins · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
+<p><button class=plain onclick="usageOptions()">Usage and game results · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
 <div id=welcomeActions><button id=welcomeLogin>Sign in</button><button id=welcomeSignup>Sign up</button><button id=guestContinue>Continue as guest</button></div>
 </aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
@@ -137,7 +137,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <label for=sourceButton>Build from</label>
 <button type=button id=sourceButton disabled aria-haspopup=dialog onclick="chooseSource()"><span id=sourceName>This device</span><span>Change ›</span></button>
 <div id=fastSources><button type=button disabled id=personalShortcut onclick="quickSource('useAccount')">Personal account</button><button type=button disabled id=activeShortcut hidden onclick="quickSource('useActive')"></button></div>
-<div id=firstModels hidden class=toolBtns><button id=addFirst>+ Add my models</button></div><label for=limit>Points limit</label><div class=presets id=presets></div><div class=field><input id=limit type=number value=1000 step=5 min=100 max=2000><span>PTS</span></div>
+<div id=firstModels hidden class=toolBtns><button id=addFirst>+ Add my models</button></div><label for=limit>Points limit</label><div class=presets id=presets></div><div class=field><input id=limit type=number value=1000 step=1 min=1 inputmode=numeric><span>PTS</span></div>
+<label class=option><input type=checkbox id=unlimited> No limit</label>
+<p id=customSize hidden class=muted>Custom game · Strike Force limits for copies, allies, detachments and enhancements. Agree reserves and mission rules before play.</p>
 <details id=filters><summary style="cursor:pointer;color:#eac583;padding:12px 0">Search units &amp; filter keywords</summary>
 <label for=findUnit>Search by name, role or keyword</label><input type=search id=findUnit style="width:100%" placeholder="Find a unit">
 <label for=keyword>Unit keyword</label><select id=keyword></select>
@@ -171,7 +173,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><button id=datasheets disabled>Download datasheets</button>
 <p id=msg aria-live=polite></p>
 </section></div>
-</main><footer><span>Muster 3.8.4 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.9.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -385,7 +387,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pin='<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 8 4 4H6l4-4zM12 15v7"/></svg>';
 let prev="",db,army,pins=[],seed=0,version=0,busy=false,valid=false,storage=JSON.parse(localStorage.musterV1||'{}')
-const cur=()=>db[army],physical=(u,f=army)=>[956,1022].includes(u.id)?Math.max(storage.CSM?.[956]??0,storage.TS?.[1022]??0):storage[f]?.[u.id]??0,owned=(u,f=army)=>{if(groupPool?.army===f)return groupPool.counts[u.id]??0;return deviceOwned(u,f)},deviceOwned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:knightCounts(),auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
+const cur=()=>db[army],physical=(u,f=army)=>[956,1022].includes(u.id)?Math.max(storage.CSM?.[956]??0,storage.TS?.[1022]??0):storage[f]?.[u.id]??0,owned=(u,f=army)=>{if(groupPool?.army===f)return groupPool.counts[u.id]??0;return deviceOwned(u,f)},deviceOwned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:knightCounts(),auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,unlimited:$('unlimited').checked,limit:budget(),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
 function thumb(u){if(!u.art)return "";let {asset,grid:[w,h],cell}=u.art;return '<div class="thumb" style="background-image:url(/'+asset+');background-size:'+w*100+'% '+h*100+'%;background-position:'+(cell%w)*100/(w-1)+'% '+Math.floor(cell/w)*100/Math.max(1,h-1)+'%"></div>'}
 $('moreTools').onclick=()=>{
  const on=$('extraTools').classList.toggle('expanded')
@@ -472,7 +474,7 @@ function slotRows(id){
 }
 function sizesFor(u){
  const existing=slotRows(u.id),left=owned(u)-existing.reduce((s,[,a])=>s+a.size,0)
- const cap=u.caps[+$('limit').value>1000?1:0]*(u.extraCopies.some(d=>detachments.includes(d))?2:1)
+ const cap=u.caps[$('unlimited').checked||budget()>1000?1:0]*(u.extraCopies.some(d=>detachments.includes(d))?2:1)
  const capped=existing.length>=cap
  const rates=capped?{}:u.tiers[existing.length]||{}
  const sizes=Object.entries(rates).filter(([n])=>+n<=left && !(u.epic&&existing.length))
@@ -562,7 +564,9 @@ function drawPicker(){
  }
  showCost(sum)
 }
+function budget(){return $('unlimited').checked?0:Number($('limit').value)}
 function showCost(sum){
+ if($('unlimited').checked){$('manualTotal').textContent=fmt(sum)+' pts · No limit';return}
  const diff=Number($('limit').value)-sum
  $('manualTotal').textContent=fmt(sum)+' pts · '+(diff===0?'Exact fit':fmt(Math.abs(diff))+(diff>0?' remaining':' over budget'))
 }
@@ -613,7 +617,9 @@ async function update(reroll=false){
  $('mission').textContent='';let v=++version;valid=false;button();if(!busy)$('msg').textContent=''
  filterUnits()
  $('tags').innerHTML=pins.map(i=>'<button onclick="toggle('+i+')">'+unit(i).name+' ×</button>').join('')
- document.querySelectorAll('#presets button').forEach(el=>el.classList.toggle('active',el.value==$('limit').value))
+ $('limit').disabled=$('unlimited').checked
+ $('customSize').hidden=!$('unlimited').checked&&budget()<=2000
+ document.querySelectorAll('#presets button').forEach(el=>el.classList.toggle('active',el.value==budget()))
  let x=snapshot(),r
  const empty=!Object.values(x.owned).some(n=>n>0)
  $('firstModels').hidden=!empty||!!groupPool
@@ -627,7 +633,7 @@ async function update(reroll=false){
  }
  try{
  if(manual&&!Object.keys(edits).length)throw Error('Choose a unit and tap + Add unit. Include an eligible Character to lead your army.')
- if(!Number.isInteger(x.limit))throw Error('Enter whole points.')
+ if(!x.unlimited&&(!Number.isSafeInteger(x.limit)||x.limit<1))throw Error('Enter a positive whole number or select No limit.')
  let tries=0,sig
  do{
   if(tries)x.seed++
@@ -650,15 +656,16 @@ async function update(reroll=false){
  }
  missions(r);$('dispo').disabled=$('enemy').disabled=false;$('results').inert=false;let spare=x.limit-r.points
  $('results').className=''
- $('results').innerHTML='<button id=battleDeskBtn onclick="battleDesk()" class=plain>Battle reference · Track models</button><div class="row summary"><div class=points>'+fmt(r.points)+' <span>/ '+fmt(x.limit)+' PTS</span></div><div class=small>'+(spare?fmt(spare)+' pts unused':'Exact fit')+'</div></div><div class=bar><div style="width:'+r.points*100/x.limit+'%"></div></div><div class="row muted sub"><span>'+r.units.length+(r.units.length===1?' unit · ':' units · ')+r.models+(r.models===1?' model · ':' models · ')+r.formations+(r.formations===1?' formation':' formations')+'</span><span>'+r.detachments.map(d=>d.name).join(' + ')+'</span></div>'+r.units.map((u,j)=>{
+ $('results').innerHTML='<button id=battleDeskBtn onclick="battleDesk()" class=plain>Battle reference · Track models</button><div class="row summary"><div class=points>'+fmt(r.points)+' <span>'+(x.unlimited?'':'/ '+fmt(x.limit)+' ')+'PTS</span></div><div class=small>'+(x.unlimited?'No limit':spare?fmt(spare)+' pts unused':'Exact fit')+'</div></div><div class=bar><div style="width:'+(x.unlimited?100:r.points*100/x.limit)+'%"></div></div><div class="row muted sub"><span>'+r.units.length+(r.units.length===1?' unit · ':' units · ')+r.models+(r.models===1?' model · ':' models · ')+r.formations+(r.formations===1?' formation':' formations')+'</span><span>'+r.detachments.map(d=>d.name).join(' + ')+'</span></div>'+r.units.map((u,j)=>{
  let i=+u.sheet_id,t=unit(i),p=pins.includes(i)||!!(u.allied&&army==='CSM')
  return '<div class=item>'+thumb(t)+'<div class=desc><div class=unit><span class=muted>#'+u.id+' </span>'+u.name+(u.id!==r.warlord?'':'<span class=badge>Warlord</span>')+'</div><div class=muted>'+u.models+(u.models==1?' model':' models')+' · '+t.role+(t.category?' · '+t.category:'')+(u.mark?' · '+u.mark:'')+(u.packLeader?' · Character':'')+(u.passengers?' · Carries #'+u.passengers.join(', #'):'')+(u.joins?' · Leads #'+u.joins:'')+'</div><button class=config onclick="configure('+j+')">'+(!manual&&edits[u.slot]?'Locked · ':'')+(u.kit?u.kits[u.kit][0]:'Configure')+(u.enhancement?' · '+u.enhancement.name:'')+' ›</button><button class=plain onclick="unitRules('+j+')">Stratagems · '+u.tactics.length+'</button></div><span class=price>'+u.total+' <small>pts</small></span>'+(manual?'':'<button title="'+(p?'Unpin':'Keep')+' '+u.name+'" class="pin '+(p?'on':'')+'" onclick="toggle('+i+')" aria-pressed="'+p+'">'+pin+'</button>')+'</div>'
  }).join('')+'<div class="muted bottom">'+(manual?'Edit equipment by selecting Configure. Manage squads in Army setup.':'Pin a unit to keep at least one squad when you reroll.')+'</div>'
  valid=true;button()
 }
 $('ally').onchange=()=>{delete edits['1660-1'];delete edits['2567-1'];update()}; $('include').onchange=e=>{if(e.target.value)toggle(+e.target.value)}
+$('unlimited').onchange=()=>update()
 $('limit').oninput=update
-$('presets').innerHTML=[500,1000,1500,2000].map(n=>'<button value="'+n+'" onclick="$(\'limit\').value=this.value;update()">'+fmt(n)+'</button>').join('')
+$('presets').innerHTML=[500,1000,1500,2000].map(n=>'<button value="'+n+'" onclick="$(\'unlimited\').checked=false;$(\'limit\').value=this.value;update()">'+fmt(n)+'</button>').join('')
 $('roll').onclick=()=>{seed++;update(true)}
 $('download').onclick=()=>downloadRoster(false)
 $('datasheets').onclick=()=>downloadRoster(true)
@@ -666,7 +673,7 @@ async function downloadRoster(sheets){
  if(busy||!valid)return
  const title=sheets?'Datasheets':'Field Manual'
  let x={...snapshot(),layout:$('pdfLayout').value,compact:sheets&&$('compact').checked};busy=true;button();$('msg').textContent='Illustrating your unit files and assembling the PDF…'
- try{let blob=await request(sheets?'/datasheets':'/pdf',x),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=db[x.army].name+' '+x.limit+' '+title+'.pdf';link.click();countUse(sheets?'sheets_ready':'manual_ready');setTimeout(()=>URL.revokeObjectURL(link.href),60000);$('msg').textContent=db[x.army].name+' '+title+' ready.'}
+ try{let blob=await request(sheets?'/datasheets':'/pdf',x),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=db[x.army].name+' '+(x.unlimited?current.points:x.limit)+' '+title+'.pdf';link.click();countUse(sheets?'sheets_ready':'manual_ready');setTimeout(()=>URL.revokeObjectURL(link.href),60000);$('msg').textContent=db[x.army].name+' '+title+' ready.'}
  catch(e){countUse('pdf_error');$('msg').textContent=e.message}finally{busy=false;button()}
 }
 $('export').onclick=()=>{
@@ -847,7 +854,7 @@ function renderCatalog(){
  const browsing=filter||query
  const hits=browsing?catalog.filter(({f,u,text})=>
   (!filter||filter===f||u.id===956&&filter==='TS')&&query.split(' ').every(word=>text.includes(word))):[]
- $('catalogInfo').textContent=!browsing?'Search all six collections or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
+ $('catalogInfo').textContent=!browsing?'Search across all armies or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
  for(const {u,label} of hits){
   const row=document.createElement('div')
   row.className='shelfRow'
@@ -1280,10 +1287,10 @@ function saveFile(name,txt,type='application/json'){
 }
 function freeze(){
  if(!valid)throw Error('Build a valid roster first.')
- return {version:1,army,manual,warlordSlot,detachments:[...detachments],limit:+$('limit').value,ally:+$('ally').value,disposition:current.disposition,opponent:current.opponent,points:current.points,units:current.units.map(u=>({slot:u.slot,size:u.models,kit:u.kit,mark:u.mark,commander:!!u.packLeader,enh:u.enhancement?.name||'',target:u.joins?current.units.find(v=>v.id===u.joins).slot:''}))}
+ return {version:1,army,manual,warlordSlot,detachments:[...detachments],unlimited:$('unlimited').checked,limit:budget(),ally:+$('ally').value,disposition:current.disposition,opponent:current.opponent,points:current.points,units:current.units.map(u=>({slot:u.slot,size:u.models,kit:u.kit,mark:u.mark,commander:!!u.packLeader,enh:u.enhancement?.name||'',target:u.joins?current.units.find(v=>v.id===u.joins).slot:''}))}
 }
 async function restore(r){
- if(!r||r.version!==1||typeof r.army!=='string'||!Object.prototype.hasOwnProperty.call(db,r.army)||!Array.isArray(r.units)||!r.units.length||r.units.length>60||!Number.isInteger(r.limit)||![0,1660,2567].includes(r.ally))throw Error('Unrecognized Muster file.')
+ if(!r||r.version!==1||typeof r.army!=='string'||!Object.prototype.hasOwnProperty.call(db,r.army)||!Array.isArray(r.units)||!r.units.length||r.units.length>db[r.army].units.length*6+1||!Number.isInteger(r.limit)||![0,1660,2567].includes(r.ally))throw Error('Unrecognized Muster file.')
  let data=db[r.army],pool={},locked={}
  for(let u of r.units){
   if(!u||(u.mark!==undefined&&typeof u.mark!=='string')||(u.commander!==undefined&&typeof u.commander!=='boolean')||typeof u.slot!=='string'||!/^\d+-[1-6]$/.test(u.slot)||!Number.isInteger(u.size)||u.size<1||!Number.isInteger(u.kit)||typeof u.enh!=='string'||typeof u.target!=='string'||(u.target&&!/^\d+-[1-6]$/.test(u.target))||locked[u.slot]) throw Error('Invalid unit.')
@@ -1300,14 +1307,14 @@ async function restore(r){
   pool[v.id]??=0
   if(pool[v.id]>owned(v,r.army))throw Error('Check your collection. This list needs '+pool[v.id]+' '+v.name+'.')
  }
- let candidate=await request('/plan',{army:r.army,manual:r.manual===true,warlordSlot:r.warlordSlot,detachments:r.detachments??data.defaults,limit:r.limit,seed:0,edits:locked,owned:pool,auto:false,ally:r.ally,shared:storage.shared??true,knights:knightCounts(r.army),disposition:r.disposition,opponent:r.opponent})
+ let candidate=await request('/plan',{army:r.army,manual:r.manual===true,warlordSlot:r.warlordSlot,detachments:r.detachments??data.defaults,unlimited:r.unlimited===true,limit:r.limit,seed:0,edits:locked,owned:pool,auto:false,ally:r.ally,shared:storage.shared??true,knights:knightCounts(r.army),disposition:r.disposition,opponent:r.opponent})
  if(candidate.points!==r.points||candidate.units.length!==r.units.length||candidate.units.some(u=>{
   const saved=locked[u.slot]
   return !saved||u.models!==saved.size||u.kit!==saved.kit||u.mark!==saved.mark||!!u.packLeader!==saved.commander||(u.enhancement?.name||'')!==saved.enh||(u.joins?candidate.units.find(v=>v.id===u.joins)?.slot:'')!==saved.target
  }))throw Error('Saved roster differs from the current rules. Check prices, sizes, marks and Character selections.')
  if(r.warlordSlot&&candidate.units.find(u=>u.id===candidate.warlord).slot!==r.warlordSlot)throw Error('The saved Warlord is no longer eligible.')
  manual=r.manual===true
- $('army').value=r.army;selectArmy(true);warlordSlot=r.warlordSlot||'';$('auto').checked=false;detachments=candidate.detachments.map(d=>d.name);fixedPool=manual?null:pool;edits=locked;$('limit').value=r.limit;$('ally').value=r.ally;chosenDisposition=candidate.disposition;opponent=r.opponent||""
+ $('army').value=r.army;selectArmy(true);warlordSlot=r.warlordSlot||'';$('auto').checked=false;detachments=candidate.detachments.map(d=>d.name);fixedPool=manual?null:pool;edits=locked;$('unlimited').checked=r.unlimited===true;$('limit').value=r.unlimited?1000:r.limit;$('ally').value=r.ally;chosenDisposition=candidate.disposition;opponent=r.opponent||""
  $('toolbox').close();await update()
 }
 function rosters(){
@@ -1344,7 +1351,7 @@ function rosters(){
  $('shareImage').onclick=()=>rosterImage().catch(e=>$('toolError').textContent=e.message)
  $('share').onclick=()=>{try{saveFile(army+'-roster.json',JSON.stringify(freeze(),null,2))}catch(e){$('toolError').textContent=e.message}}
  $('importList').onclick=()=>$('openList').click()
- $('openList').onchange=async e=>{try{let file=e.target.files[0];e.target.value='';if(!file)return;if(file.size>32000)throw Error('File too large.');await restore(JSON.parse(await file.text()))}catch(e){$('toolError').textContent=e.message}}
+ $('openList').onchange=async e=>{try{let file=e.target.files[0];e.target.value='';if(!file)return;if(file.size>524288)throw Error('File too large.');await restore(JSON.parse(await file.text()))}catch(e){$('toolError').textContent=e.message}}
 }
 function battleDesk(){
  if(!valid)return showTool('Battle reference','Build a roster first.')
@@ -1535,12 +1542,27 @@ document.addEventListener('visibilitychange',()=>refreshQueue(true))
 addEventListener('storage',e=>{
  if(e.key==='muster.club'||e.key?.startsWith('muster.'+queuePrefix))refreshQueue()
 })
+// Only indexed identifiers may leave the device. Manual text stays private.
+const reportArmies={"adepta-sororitas": "Adepta Sororitas", "adeptus-custodes": "Adeptus Custodes", "adeptus-mechanicus": "Adeptus Mechanicus", "aeldari": "Aeldari", "astra-militarum": "Astra Militarum", "black-templars": "Black Templars", "blood-angels": "Blood Angels", "chaos-daemons": "Chaos Daemons", "chaos-knights": "Chaos Knights", "chaos-space-marines": "Chaos Space Marines", "chaos-titan-legions": "Chaos Titan Legions", "dark-angels": "Dark Angels", "death-guard": "Death Guard", "deathwatch": "Deathwatch", "drukhari": "Drukhari", "emperors-children": "Emperor’s Children", "genestealer-cults": "Genestealer Cults", "grey-knights": "Grey Knights", "imperial-agents": "Imperial Agents", "imperial-knights": "Imperial Knights", "leagues-of-votann": "Leagues of Votann", "necrons": "Necrons", "orks": "Orks", "space-marines": "Space Marines", "space-wolves": "Space Wolves", "tau-empire": "T’au Empire", "thousand-sons": "Thousand Sons", "titan-legions": "Titan Legions", "tyranids": "Tyranids", "world-eaters": "World Eaters", "black-legion": "Black Legion", "other": "Other"}
+function reportArmy(input){
+ const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ const name=normalize(input.split(' · ')[0].replace(/\s*[(-]?\d+\s*(?:pts?|points?)\)?\s*$/i,''))
+ const alias=new Map([['custodes','adeptus-custodes'],['gk','grey-knights'],['ts','thousand-sons'],['csm','chaos-space-marines'],['tau','tau-empire'],['eldar','aeldari'],['darkeldar','drukhari'],['adeptusastartes','space-marines']])
+ return alias.get(name)||Object.keys(reportArmies).find(k=>normalize(reportArmies[k])===name)||'other'
+}
+function resultEvent(a,b){
+ const margin=Math.abs(a.vp-b.vp)
+ const pair=[reportArmy(a.army),reportArmy(b.army)]
+ if(!margin)pair.sort()
+ else if(b.vp>a.vp)pair.reverse()
+ return ['match',...pair,margin].join(':')
+}
 function recordGame(cardId){
  // Manual game entry works before the roster engine starts.
  let code=currentClub(),saved=db?cacheGet('rosters',[]):[],choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
  const group=groupState(code)
- const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
- showTool('Record game','<form id=gameForm><p class=muted>'+(resultReporting()?'Anonymous margin reporting is on. Change it under Usage reporting in the footer.':'Anonymous margin reporting is off.')+'</p><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
+ const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 list=knownArmies id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
+ showTool('Record game','<form id=gameForm><datalist id=knownArmies>'+Object.values(reportArmies).map(name=>'<option value="'+name+'"></option>').join('')+'</datalist><p class=muted>'+(resultReporting()?'The private dashboard receives both faction names and the exact VP difference. Custom names appear as Other. Change it under Usage reporting in the footer.':'Faction and margin reporting is off.')+'</p><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
  $('gameDestination').textContent=code?group.name+' · '+(group.members.length<2?'Add players in Game history first':'Choose both players to update the ladder'):'On this device'
  const now=new Date()
  $('played').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
@@ -1577,8 +1599,7 @@ function recordGame(cardId){
     pending=!await sendPending(code,id)
    }else cachePut('games',[{...game,id:token32()},...cacheGet('games',[])])
    if(resultReporting()){
-    const margin=Math.abs(game.a.vp-game.b.vp)
-    countUse(!margin?'result_draw':margin<=5?'result_close':margin<=15?'result_clear':'result_wide')
+    countUse(resultEvent(game.a,game.b))
    }
    if(form.isConnected){
     gameLog()
@@ -1758,7 +1779,7 @@ function groupForm(mode,models=false){
  if(!create&&!add){
   const note=document.createElement('p')
   note.className='codeHelp'
-  note.innerHTML='<button class=plain onclick="usageOptions()">Usage and anonymous game margins · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
+  note.innerHTML='<button class=plain onclick="usageOptions()">Usage and game results · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
   $('invite').closest('label').after(note)
  }
  form.onsubmit=async e=>{
@@ -2310,7 +2331,7 @@ function detStatus(){
 }
 function chooseDet(){
  if(!db)return
- let selected=[...detachments],budget=+$('limit').value<=1000?2:3
+ let selected=[...detachments],budget=!$('unlimited').checked&&+$('limit').value<=1000?2:3
  showTool('Detachments','<div class="row bottom" style="position:sticky;top:0;background:#201f1d;z-index:2;padding:8px"><b id=spent></b><button id=resetD>Defaults</button><button id=useD>Apply</button></div><p class=muted>Pick one or more. Incursion allows a single 3 DP detachment. Expand any name to preview rules. Removing a detachment clears its marks, promotions and enhancements. Unit and equipment locks stay in place.</p><div id=choicesD></div>')
  function draw(){
   let rows=cur().library.filter(q=>selected.includes(q.name)),cost=rows.reduce((v,d)=>v+Number(d.dp),0)
@@ -2921,11 +2942,11 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.4'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.9.0'})
  }).catch(()=>{})
 }
 function usageOptions(){
- showTool('Usage reporting','<p>On by default unless disabled here or blocked by your browser privacy signal. Help improve Muster by sharing feature counts and broad error categories, along with the app version and platform. Reports go to the private Muster dashboard.</p><p>Game totals report only draws or a winning margin of 1–5, 6–15 or 16+ VP. No names, exact scores, armies, group codes or error text are sent. Recurring error categories may trigger public bug reports. Reports are counted by day. The dashboard covers the last 30 days.</p><label class=option><input type=checkbox id=allowUsage>Share usage on this device</label><label class=option><input id=allowResults type=checkbox>Include anonymous game margins</label><p role=status id=usageState></p>')
+ showTool('Usage reporting','<p>On by default unless disabled here or blocked by your browser privacy signal. Help improve Muster by sharing feature counts and broad error categories, along with the app version and platform. Reports go to the private Muster dashboard.</p><p>The private dashboard groups results by winning and opposing faction and exact VP difference. Draws show 0 VP. Only recognised faction labels are sent. Player names, individual scores, units, custom text, group codes and error text are excluded. Recurring error categories may trigger public bug reports. Reports are counted by day. The dashboard covers the last 30 days.</p><label class=option><input type=checkbox id=allowUsage>Share usage on this device</label><label class=option><input id=allowResults type=checkbox>Include factions and exact winning margins</label><p role=status id=usageState></p>')
  const box=$('allowUsage'), state=$('usageState')
  box.checked=usageAllowed()
  box.disabled=navigator.globalPrivacyControl===true
