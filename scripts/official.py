@@ -194,7 +194,7 @@ def sync_check():
     for label, url in [('Pages','https://laforgiamatt.github.io/muster/models.json'),
                        ('Accounts','https://muster-battle-log.aquatickite129.chatgpt.site/models.json')]:
         try:
-            with urllib.request.urlopen(url,timeout=15) as response:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'Cache-Control':'no-cache'}),timeout=15) as response:
                 live = json.loads(response.read(500001))
             if live != expected:
                 changes.append(label+' library differs from the active IDs or names')
@@ -203,25 +203,32 @@ def sync_check():
     return changes, gaps
 
 
+def check_source(browser, name, ids, ds):
+    """Use a clean browser context after a timeout. Never retry away a price difference."""
+    for attempt, delay in enumerate((0, 5, 30), start=1):
+        if delay:
+            time.sleep(delay)
+        page = browser.new_page()
+        try:
+            page.set_default_timeout(35000 if attempt == 3 else 22000)
+            if name == 'Public rules PDFs':
+                return document_checks(page)
+            return compare(read(page, name), ids, ds)
+        except Exception as exc:
+            print(name, 'attempt', attempt, type(exc).__name__, str(exc)[:170], flush=True)
+            failure = type(exc).__name__
+        finally:
+            page.close()
+    return [], [f'Source or parser unavailable after 3 attempts ({failure})']
+
+
 def audit():
     from playwright.sync_api import sync_playwright
     results = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='chrome')
         for name, (ids, ds) in {**sources(),'Public rules PDFs':([],[])}.items():
-            for attempt in range(2):
-                page = browser.new_page()
-                page.set_default_timeout(22000)
-                try:
-                    diff, gaps = document_checks(page) if not ids and name=='Public rules PDFs' else compare(read(page,name),ids,ds)
-                    break
-                except Exception as exc:
-                    print(name,type(exc).__name__,str(exc)[:170],flush=True)
-                    diff, gaps = [], ['Source or parser unavailable']
-                    if not attempt:
-                        time.sleep(2)
-                finally:
-                    page.close()
+            diff, gaps = check_source(browser, name, ids, ds)
             results[name] = dict(units=len(ids), detachments=len(ds), changes=diff, unavailable=gaps)
             print(name,results[name],flush=True)
         browser.close()

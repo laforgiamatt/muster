@@ -6,9 +6,9 @@ Open [Official points and rules](https://github.com/laforgiamatt/muster/actions/
 
 - The workflow checks active units against the English faction tables, including Legends, up to six copy tiers, paid equipment, supported Leader pairings, detachment points, Force Dispositions and enhancement costs. Black Legion uses Chaos Space Marines. Drukhari allies use Aeldari.
 - It checks the official downloads directory for replacement links and compares PDF hashes for the core rules, universal updates, event companion and available faction packs. An unchanged hash cannot validate the interpretation of a rule. The Custodes Codex still requires manual review.
-- Scheduled and manual runs also compare the published model names and IDs in the app and account service. No player information is requested.
+- Scheduled and manual runs also compare the published model names and IDs in the app and account service. On main, these checks wait up to 20 minutes for the same revision of Pages to publish. No player information is requested.
 
-A difference or incomplete check fails the run and opens or updates one review issue. The next complete clean main run closes it. Download **official-comparison** within 30 days for the detailed JSON. Review published changes against the official app and update the data, checks and source baselines together in a PR. A site outage or changed layout requires a retry or parser fix. The workflow never replaces prices automatically.
+Slow or unreadable tables get up to three attempts in fresh browser contexts. A difference or incomplete check fails the run and opens or updates one review issue. The next complete clean main run closes it. Download **official-comparison** within 30 days for the detailed JSON. Review published changes against the official app and update the data, checks and source baselines together in a PR. A site outage or changed layout requires a retry or parser fix. The workflow never replaces prices automatically.
 
 ## Check a roster before play
 
