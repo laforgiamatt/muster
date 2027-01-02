@@ -25,6 +25,8 @@ jobs:
           /tmp/qa/bin/playwright install chromium
           python3 -m http.server 8090 --bind 127.0.0.1 --directory dist &
           /tmp/qa/bin/python mobile/smoke.py
+          /tmp/qa/bin/python tests/test_offline_queue.py
+          /tmp/qa/bin/python tests/test_live_score.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

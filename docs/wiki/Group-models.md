@@ -25,6 +25,10 @@ Save any unfinished roster first. Choose **Group models → Use group models** t
 
 The builder takes a snapshot. Reopen the editor and choose **Use group models** to pick up later changes. If someone saved first, reopen the editor and review their counts before retrying your changes. Keep track of shared Rhinos across factions yourself. Allied Knight availability and chassis settings come from your local settings.
 
+## Restore earlier counts
+
+Open **Revision history** to see up to ten saved versions for the current group and army. Expand a revision to compare counts. Choose **Load revision for review** to replace your draft. Only **Save to group** publishes those counts as a new revision. Existing rosters stay unchanged. A collection created before 3.6 starts with its latest saved counts.
+
 ## Leave safely
 
 **Leave group** disconnects Game history and Group models on this device. It keeps the shared records and your personal profile. Signing out of the profile does not remove the group code from the builder. On shared devices, leave the group as well.

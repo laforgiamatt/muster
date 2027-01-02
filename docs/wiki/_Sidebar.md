@@ -35,6 +35,7 @@
 
 **Accounts and leagues**
 
+- [Live play](Live-play.md)
 - [Group models](Group-models.md)
 - [Global profiles and passkeys](Global-profiles.md)
 - [Playgroups and invitations](Shared-game-history.md)

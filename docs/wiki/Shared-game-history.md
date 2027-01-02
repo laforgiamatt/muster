@@ -2,7 +2,7 @@
 
 One player records each match. Both players see the result when they refresh the group, even if neither has created a profile.
 
-Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.5 desktop app. Guests can play without signing in.
+Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.6 desktop app. Guests can play without signing in.
 
 ## Join or start a playgroup
 

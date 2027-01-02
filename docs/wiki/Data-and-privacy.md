@@ -13,11 +13,15 @@
 
 Browser data can differ between the hosted app, desktop app, another port or a private window. Check the address before assuming a list has disappeared.
 
+## Playing together
+
+Anyone with the private group code can view the recent activity feed, scorecard, model history and voluntary online names. Use nicknames. A queued result stays in browser storage until delivery or cancellation. Never clear browser data while waiting for a submission. See [Live play](Live-play.md).
+
 ## Recovery and deletion
 
 The hosted service attempts one private backup on the first successful request each UTC day. It keeps up to seven days of snapshots and cleans up on the next active day. A day without traffic has no snapshot. The owner dashboard shows the latest recovery date.
 
-Snapshots cover shared games, playgroups, model counts, profiles, group links, honours and public passkey records. They exclude sessions, temporary login challenges, analytics and device-only files. Deleting your profile removes its live records. Earlier copies may remain until cleanup. The recovery tool skips deleted profiles. Games shared with other players remain in the group.
+Snapshots cover scorecards, recent activity, collection revisions, shared games, playgroups, model counts, profiles, group links, honours and public passkey records. They exclude presence, sessions, temporary login challenges, analytics and device-only files. Deleting your profile removes its live records. Earlier copies may remain until cleanup. The recovery tool skips deleted profiles. Games shared with other players remain in the group.
 
 An operator can restore a recovery point into an empty staging database after an outage. Changes since the snapshot may need to be entered again. A backup cannot reset a lost passkey or recover a roster that only existed on your phone. Export important rosters and model counts yourself.
 
