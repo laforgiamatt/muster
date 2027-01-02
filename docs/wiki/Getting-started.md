@@ -2,7 +2,24 @@
 
 ## [Open the web app](https://laforgiamatt.github.io/muster/)
 
-Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. In Android Chrome choose **Install Muster** or **Menu → Add to Home screen → Install**. In iPhone Safari choose **Share → Add to Home Screen**, then **Open as Web App** if offered. [Installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
+You can use Muster in your browser or put it on your home screen. **Open the [Muster link](https://laforgiamatt.github.io/muster/?launch=home) on your phone.** If it opens inside a chat app, use the menu to open it in Chrome or Safari.
+
+### Android · Chrome
+
+1. Tap **Install Muster** at the top of the page.
+2. Tap **Install** in the Android prompt. If it doesn’t appear, tap **⋮** in Chrome, then **Add to Home screen → Install**.
+3. Open the new **Muster** icon and sign in there.
+
+Only see **Create shortcut**? Look for Muster in your app drawer first. If it’s missing, update Chrome and reopen the link online in a regular tab.
+
+### iPhone or iPad · Safari
+
+1. In Safari, tap **Share** (the square with an up arrow).
+2. Scroll down and tap **Add to Home Screen**. If it’s missing, check **Edit Actions**.
+3. Turn on **Open as Web App** if shown, then tap **Add**.
+4. Open **Muster** from the new icon and sign in there.
+
+The install button disappears when Muster can confirm installation. Some browsers can only tell when you launch from the icon. [Help with installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
 
 ### First visit
 
@@ -17,14 +34,14 @@ Need a group code? Contact [the developer](https://github.com/laforgiamatt) priv
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
-## Download Muster 3.8.3
+## Download Muster 3.8.4
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.3 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.3)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.4 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.4)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

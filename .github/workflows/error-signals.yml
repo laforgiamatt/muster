@@ -1,0 +1,32 @@
+name: Review reported errors
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: muster-error-review
+jobs:
+  incidents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const types = {app_error:'App errors', share_error:'Game sharing failures', pdf_error:'PDF generation failures'}
+            const res = await fetch('https://muster-battle-log.aquatickite129.chatgpt.site/error-signals',{redirect:'error'})
+            if (!res.ok) throw Error('Error signal service unavailable')
+            const signals = await res.json()
+            if (!Array.isArray(signals)) throw Error('Invalid response')
+            if (!signals.length) return
+            const repo = context.repo
+            const today = new Date().toISOString().slice(0,10)
+            const issues = await github.paginate(github.rest.issues.listForRepo,{...repo,state:'all',creator:'github-actions[bot]',per_page:100})
+            for(const [code,description] of Object.entries(types)){
+              if(!signals.includes(code))continue
+              const marker = '<!-- muster-report-'+code+' -->'
+              if(issues.some(i=>!i.pull_request && i.body?.includes(marker) && (i.state==='open'||i.created_at.startsWith(today)))) continue
+              await github.rest.issues.create({...repo,title:'Investigate recurring '+description.toLowerCase(),labels:['bug'],body:marker+'\nMultiple anonymous reports crossed the daily threshold. A repeated client signal can come from one device. Confirm the cause before making changes.\n\n- [ ] Reproduce on the current release\n- [ ] Check offline and network failures\n- [ ] Add a regression test for confirmed defects'})
+            }
