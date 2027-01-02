@@ -49,7 +49,7 @@ def check(data):
         if u.get('reserve'):reserves.add(root)
         prices[i]=quantity(u['base'])
         if u.get('enhancement'):
-            e=u['enhancement'];name=e['name'].casefold()
+            e=u['enhancement'];name=e['name'].split(' • ')[0].casefold()
             require(root not in groups,'Two enhancements in one formation')
             groups.add(root)
             require(not u.get('epic') and (e.get('upgrade') or u.get('character')),'Check bearer '+i)

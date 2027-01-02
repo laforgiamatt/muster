@@ -36,7 +36,13 @@ def setup(db,factions):
    'Servants of Change':'Tzaangors gain Battleline.',
    'Cult of the Arkifane':'Heretic Astartes vehicles gain Daemon and Soul Forge. Apply the detachment save.'
   }.get(name,'')
+  if name=='Realspace Raiders':
+   for rule in d['rules']:
+    if rule['name']=='Alliance of Agony':
+     rule['description']=rule['description'].split('Designer’s Note:')[0].rstrip()+'\nThe three combinations grant up to six bonus tokens in addition to the two starting tokens in the December 2026 faction pack (page 7).'
   for e in d['enhancements']:
+   if e['name']=='Towering Arrogance':
+    e['name']+=' • '+name
    if name=='Nightmare Hunt' and e['name']=='Sorrowscent Vulture':
     e['description']=e['description'].split(' In the Declare Battle Formations step')[0]
     e.pop('support_leader',None)

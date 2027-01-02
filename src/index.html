@@ -163,7 +163,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.7.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.7.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -454,7 +454,7 @@ function drawKits(){
 function previewKit(){
  const u=unit(+$('pickUnit').value),size=$('pickSize').value
  const kit=u.kits[size]?.[+$('pickKit').value]
- $('kitDetail').textContent=kit?kit[1]:''
+ $('kitDetail').textContent=kit?kit[1]+(u.id===4169&&size>5&&size<10?' Confirm this size before play. The official table lists 5 and 10 models. The index uses the 10-model price.':''):''
  $('addUnit').textContent=kit?'+ Add unit · '+(u.tiers[slotRows(u.id).length][size]+kit[2])+' pts':'+ Add unit'
 }
 $('pickSize').onchange=drawKits
@@ -1221,6 +1221,10 @@ async function restore(r){
   let i=+u.slot.split('-')[0],entry=data.units.find(v=>v.id===i)
   if(!entry&&!(r.army==='CSM'&&r.ally===i))throw Error('Wrong army.')
   if(entry)pool[i]=(pool[i]||0)+u.size
+  if(r.army==='DRU'&&u.enh==='Towering Arrogance'){
+   const source=r.detachments?.filter(n=>['Kabalite Cartel','Kabalite Agonysts'].includes(n))
+   if(source?.length===1)u={...u,enh:u.enh+' • '+source[0]}
+  }
   locked[u.slot]={size:u.size,kit:u.kit,mark:u.mark||'',commander:!!u.commander,enh:u.enh,target:u.target}
  }
  for(let v of data.units){
@@ -2716,7 +2720,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.7.0'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.7.1'})
  }).catch(()=>{})
 }
 function usageOptions(){

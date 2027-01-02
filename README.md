@@ -35,6 +35,8 @@ Use **My groups → Unlink** to remove a profile link. Signing out ends profile 
 
 ## Personal and group collections
 
+**Drukhari review in 3.7.1** · [Official v1.7 checks](https://github.com/laforgiamatt/muster/wiki/Checking-points) cover listed prices, enhancements and detachment choices. The builders enforce Travelling Players limits and include additional Legends attachments. Manuals calculate starting Pain tokens. Confirm intermediate Voidscarred sizes and specialist equipment before play.
+
 **Drukhari** is available in **My collection**. Choose Drukhari from the army filter, then tap a unit name for its rules or **+ Add** to track models. Open **Drukhari · Army rules and datasheets** to browse the nine detachments. Personal, account and group counts are supported. In Army setup, select Drukhari and your points limit. Generate a list or choose **Build Your Own List**. Export a field manual or datasheets in a text layout while artwork is pending. Legends require explicit selection. Confirm current points, weapon choices and event permissions. [Drukhari reference](https://github.com/laforgiamatt/muster/wiki/Drukhari)
 
 New collections start empty. Under **My collection**, search the database by name or keyword, or choose an army to browse. Select **+ Add**, enter how many models you own, then **Save collection**. Your saved counts stay on this device. **Account and CSV transfers** handles one army at a time. A playgroup’s shared models remain separate.
@@ -74,7 +76,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.7.0
+## Live play in 3.7.1
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -152,14 +154,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.7.0
+## Download Muster 3.7.1
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.7.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.7.0)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.7.1 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.7.1)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.7.0/Muster-3.7.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.7.0/Muster-3.7.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.7.0/Muster-3.7.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-3.7.1-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-3.7.1-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-3.7.1-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.7.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.7.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

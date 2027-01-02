@@ -29,6 +29,10 @@ for f,army in library['armies'].items():
  stock[f]=(army['name'],army['detachment'],army['cover'],dict.fromkeys(ids,0))
 
 orders.setup(db,stock)
+# Official v1.7 Leader lists with Legends enabled.
+for leader,bodyguard in ((634,2471),(4197,4171),(4198,4171)):
+ targets=db['cards'][sid(leader)]['leaders']
+ if sid(bodyguard) not in targets:targets.append(sid(bodyguard))
 titles={'AC':'The Auric Watch','GK':'The Silver Vigil','CSM':'The Iron Debt','TS':'The Ninth Seal','QT':'The Dread March'}
 lore={'AC':'The order came on a strip of vellum bearing the oldest seal on Terra. One gate was to remain open until the last pilgrim had crossed. The rest of the wall could fall.','GK':'A dead astropath spoke through the teeth of every man in the choir. By the third word the silver warriors had sealed the doors. By the fourth they had drawn their blades.','CSM':'The governor offered his crown in exchange for the lives of his sons. The warriors in black and gold had come for the names engraved inside it.','TS':'Dust rose from the books before the shelves caught fire. Each grain carried a syllable of the spell that had bound a legion to its armour.','QT':'Each stride drove another foundation stone into the mud. Inside the first engine, a choir of long-dead pilots argued over who would take the honour of breaking the keep.'}
 titles['DRU']='The Price of Dawn'
@@ -49,7 +53,7 @@ def rates(i,n):
   if m and tier<=n:out[int(m[1])]=int(a['cost'])
  return out
 def copy_cap(i,limit,names):
- if 'epic hero' in flags(i):return 1
+ if 'epic hero' in flags(i) or any(q['name'].upper()=='TRAVELLING PLAYERS' for q in card(i)['rules']):return 1
  double='battleline' in flags(i) or i in orders.RHINOS or i in RAID_BOATS or orders.battleline(i,names)
  return (2 if limit<=1000 else 3)*(2 if double else 1)
 def unit_info(i,num):
@@ -154,6 +158,17 @@ def raid_manifest(us):
   b['gear'].append(label+' • '+', '.join('#'+u['id']+' '+u['name'] for u in g))
   g[0]['gear'].append(label+' in '+b['name']+' #'+b['id'])
   if split:g[0]['gear'].append('Split before attaching Leaders. Record the five models in each half. Deploy the other half separately unless assigned a transport.')
+def pain_tracker(us,names):
+ pairs=[('Archon','Kabalite Warriors'),('Succubus','Wyches'),('Haemonculus','Wracks')]
+ keywords=set().union(*(flags(int(u['sheet_id'])) for u in us if not u.get('allied')))
+ active=[a+' + '+b for a,b in pairs if {a.lower(),b.lower()}<=keywords] if 'Realspace Raiders' in names else []
+ note='Start with '+str(2+2*len(active))+' Pain tokens. Base 2.'
+ if active:note+=' Alliance of Agony adds 2 per pair: '+', '.join(active)+'.'
+ return dict(title='Power from Pain',instructions=note+' Track gains and spending as they happen.',columns=['Gained','Spent','Empowered unit','Balance'])
+
+def enhancement_key(e):
+ return e['name'].split(' • ')[0]
+
 def plan(x):
  f=x['army'];name,det,pic,units=stock[f];limit=int(x['limit'])
  require(100<=limit<=2000,'Choose a budget between 100 and 2,000 points.')
@@ -197,7 +212,7 @@ def plan(x):
    choices=orders.marks(i,flags(i),names)
    mark=a.get('mark') or (choices[0] if choices else '')
    e=next((q for q in orders.offers(i,card,flags,dets,mark,pack and i in orders.DOGS) if q['name']==a['enh']),None)
-   require(e and sum(v['name']==e['name'] for v in chosen.values())<orders.repeats(e),'Invalid or duplicate enhancement.')
+   require(e and sum(enhancement_key(v)==enhancement_key(e) for v in chosen.values())<orders.repeats(e),'Invalid or duplicate enhancement.')
    chosen[slot]=e;fee+=int(e['cost'])
   if raid and i>=4158:ally_fee+=fee-prior
   if a.get('target','auto') not in ('auto',''):
@@ -269,6 +284,10 @@ def plan(x):
    for count in range(1,cap+1):
     if count<required[i]:continue
     costs=[rates(i,k+1) for k in range(count)]
+    if i==4169:
+     # Prefer the two published sizes. Preserve explicitly configured intermediate squads.
+     for j,cost in enumerate(costs,1):
+      if f'{i}-{j}' not in edits:costs[j-1]={n:p for n,p in cost.items() if n in (5,10)}
     if sum(min(c) for c in costs)>own[i]:break
     for sizes in ([tuple(int(edits[f'{i}-{j}']['size']) for j in range(1,count+1))] if manual else itertools.product(*costs)):
      if sum(sizes)>own[i] or any(int(edits.get(f'{i}-{j}',{}).get('size',n))!=n for j,n in enumerate(sizes,1)):continue
@@ -329,7 +348,7 @@ def plan(x):
  if raid:
   r['credits']='Unofficial field fiction. Text edition for the Drukhari.'
   r['army_rules']=[dict(name=q['name'],text=q['description']) for q in drukhari_rules()['army'] if not wager or q['name']!='Corsairs and Travelling Players']
-  r['trackers'].append(dict(title='Power from Pain',instructions='Begin with two Pain tokens. Track gains and spending as they happen.',columns=['Gained','Spent','Empowered unit','Balance']))
+  r['trackers'].append(pain_tracker(us,names))
  else:r['coverOptions']=[r['cover'],*extra_covers(f)]
  r['detachments']=[dict(name=t['name'],dp=int(t['dp'])) for t in dets]
  counter=collections.Counter()
@@ -338,6 +357,7 @@ def plan(x):
   slot=u['slot']=f'{i}-{counter[i]}'
   equip(u,card(i),int(edits.get(slot,{}).get('kit',0)))
   if raid and 'Legends' in category(card(i)):u['gear'].append('Legends • confirm permission before play.')
+  if i==4169 and 5<u['models']<10:u['gear'].append('Confirm intermediate size before play. The official table lists 5 and 10 models. The index charges the 10-model price for 6–9.')
   if i==924:
    pack_url=json.loads((ROOT/'sources.json').read_text(encoding='utf8'))['Official Faction Pack: Chaos Space Marines'][0]
    u['notes']=[dict(name='Dark Destiny • updated rule',meta='Rules update',
@@ -349,7 +369,7 @@ def plan(x):
  attach(us,card,edits)
  if raid:raid_manifest(us)
  orders.embark(us,edits)
- spent=collections.Counter(e['name'] for e in chosen.values())
+ spent=collections.Counter(enhancement_key(e) for e in chosen.values())
  groups={u['slot']:u.get('joins',u['id']) for u in us}
  used={groups[slot] for slot in chosen}
  require(len(used)==len(chosen),'Only one enhancement or upgrade per attached formation.')
@@ -357,9 +377,9 @@ def plan(x):
  for u in us:
   slot=u['slot'];e=chosen.get(slot)
   if not e and not u.get('allied') and x.get('auto',not manual) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
-   e=max((e for e in u['offers'] if spent[e['name']]<orders.repeats(e) and (spent[e['name']] or len(spent)<(2 if limit<=1000 else 4)) and int(e['cost'])<=limit-r['points']),key=lambda a:int(a['cost']),default=None)
+   e=max((e for e in u['offers'] if spent[enhancement_key(e)]<orders.repeats(e) and (spent[enhancement_key(e)] or len(spent)<(2 if limit<=1000 else 4)) and int(e['cost'])<=limit-r['points']),key=lambda a:int(a['cost']),default=None)
    if e:
-    spent[e['name']]+=1;used.add(groups[slot]);r['points']+=int(e['cost']);u['automatic']=True
+    spent[enhancement_key(e)]+=1;used.add(groups[slot]);r['points']+=int(e['cost']);u['automatic']=True
   if e:u['enhancement']=dict(name=e['name'],points=int(e['cost']),upgrade=e.get('upgrade')=='true',unique=orders.repeats(e)==1)
   if e and int(u['sheet_id'])==936:u['gear'].append('The Dark Apostle bears '+e['name']+'.')
   u['total']=u['base']+u.get('enhancement',{}).get('points',0)

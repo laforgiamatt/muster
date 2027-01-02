@@ -3,6 +3,7 @@ def need(ok,m):
  if not ok:raise ValueError(m)
 def gear(i,n,c):
  base=c['loadout']
+ if i==4169:base=base.splitlines()[0]
  options=[('Standard issue',base,0)]
  def add(label,text,points=0):options.append((label,text,points))
  def swap(a,b):add(b,base.replace(a,b))
@@ -100,6 +101,9 @@ def equip(u,c,k):
   u['price_source']='Indexed squad cost plus '+str(price)+' points for '+label+'.'
  names=list(dict.fromkeys(w['name'] for w in c.get('weapons',[])))
  selected=[w for w in names if norm(re.split(r' [–-] ',w)[0]) in norm(text)]
+ # A shorter name embedded in an equipped weapon does not equip the alternative.
+ for long,short in (('Haywire blaster','Blaster'),('Twin torturer’s tools','Torturer’s tool'),('Paired monstrous weapons','Monstrous weapons')):
+  if i in (662,650,651) and long in selected and short in selected:selected.remove(short)
  if i==1479 and 'Dual Caestus Fists' in selected:selected.remove('Caestus Fist')
  if i==2572 and '2 lascannons' not in text:selected.remove('Lascannon')
  if selected:u['weapons']=selected
