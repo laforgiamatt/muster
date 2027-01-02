@@ -40,3 +40,9 @@ Related guide · [Global profiles and passkeys](Global-profiles.md) · [All topi
 ## Account extras
 
 **My collection → Save to account** stores a snapshot per army. **Restore from account** lets you review counts before saving locally. On your profile, import a roster JSON from **Rosters → Share file** to record private Battle Honours by unit. Deleting your profile also removes these backups and awards. [Collection transfers](https://github.com/laforgiamatt/muster/wiki/Account-collections) · [Battle Honours](https://github.com/laforgiamatt/muster/wiki/Battle-Honours) · [Optional reporting](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
+
+## In-app profile sessions
+
+Muster allows its account screen to open inside the GitHub Pages site and the desktop app at `http://127.0.0.1:8765`. The browser enforces this at the origin level, so other pages under `laforgiamatt.github.io` share that permission. Only use the official app and trusted local software.
+
+The profile service handles passkeys and uses Secure, HttpOnly, partitioned cookies for embedded sign-in. A standalone browser tab has its own sign-in session. Signing out of one may leave the other active. The builder receives your display name to show a profile link and remembers whether to check for a session on reload. It does not store your passkey. If a mobile browser blocks the prompt, use **Open in browser**.

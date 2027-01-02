@@ -188,4 +188,32 @@ with sync_playwright() as pw:
     for selector in ['#clubKey','#browseModels']:
         box=guest.locator(selector).bounding_box()
         assert 0 <= box['y'] and box['y']+box['height'] <= 844
+    # Exercise the actual Pages origin without sending requests to the network.
+    # The frame reports a fictional name. A forged message from the builder
+    # itself must never be treated as an authenticated profile.
+    from pathlib import Path
+    panel = b.new_page(viewport={'width':320,'height':568},is_mobile=True,has_touch=True,service_workers='block')
+    home='https://laforgiamatt.github.io/muster/'
+    account='https://muster-battle-log.aquatickite129.chatgpt.site/profile'
+    def fixture(route):
+        if route.request.url==home:
+            return route.fulfill(path=Path(__file__).resolve().parents[1]/'dist/index.html',content_type='text/html')
+        if route.request.url==account:
+            return route.fulfill(content_type='text/html',body="""<button onclick="parent.postMessage({type:'muster-player',name:''},'https://laforgiamatt.github.io')">Sign out</button>
+              <script>parent.postMessage({type:'muster-player',name:'North'},'https://laforgiamatt.github.io')</script>""")
+        return route.abort()
+    panel.context.route('**/*',fixture)
+    panel.goto(home,wait_until='domcontentloaded')
+    panel.tap('#personalLogin')
+    panel.wait_for_function("document.querySelector('#personalLogin').textContent.includes('North')")
+    panel.tap('#closeAccount')
+    panel.evaluate("window.postMessage({type:'muster-player',name:'Wrong'},location.origin)")
+    panel.evaluate('new Promise(resolve=>requestAnimationFrame(resolve))')
+    assert 'North' in panel.text_content('#personalLogin')
+    panel.reload(wait_until='domcontentloaded')
+    panel.wait_for_function("document.querySelector('#personalLogin').textContent.includes('North')")
+    panel.tap('#personalLogin')
+    panel.frame_locator('#accountFrame').get_by_text('Sign out').tap()
+    panel.wait_for_function("document.querySelector('#personalLogin').textContent==='Sign in'")
+    panel.context.close()
     b.close()
