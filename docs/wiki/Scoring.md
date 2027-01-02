@@ -1,5 +1,7 @@
 [Handbook](Home.md) / **Prepare and play**
 
+Playing multiple games at once? [Set up a live scorecard for each table](Live-play.md).
+
 Open **Score**. Your force is on the left, the opponent on the right. Confirm that the previous match was saved before choosing **New game**.
 
 | Field | Enter | How Muster uses it |

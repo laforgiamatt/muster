@@ -1,5 +1,7 @@
 [Handbook](Home.md) / **Accounts and leagues**
 
+Playing multiple games at once? [Set up a live scorecard for each table](Live-play.md).
+
 One player records each match. Both players see the result when they refresh the group, even if neither has created a profile.
 
 Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.6 desktop app. Guests can play without signing in.

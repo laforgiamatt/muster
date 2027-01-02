@@ -1,5 +1,7 @@
 [Handbook](Home.md) / **Accounts and leagues**
 
+Playing multiple games at once? [Set up a live scorecard for each table](Live-play.md).
+
 1. Use **Score** during play. Select **Record game** from the scorecard or Game history. Have one player record the match.
 2. Check the date, select two different players and confirm the final victory points. Your current army fills in automatically. Pick a saved opposing roster or enter the army and pieces by hand.
 3. **Share with group** stores both nicknames, armies, unit lists, date and VP online. **Save on device** keeps the result in this browser only. Resetting the scorecard leaves saved games intact.
