@@ -15,9 +15,9 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 1. Select **Sign in** at the top of Muster. If you already see your name, tap it to open your profile.
 2. Under **New player?**, enter a display name and choose **Create profile**.
 3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
-4. Returning players choose **Sign in with a passkey**. Use Safari or Chrome with device unlock enabled. Passkey prompts run on the Muster account site.
+4. Returning players choose **Sign in with a passkey**. If your phone blocks embedded sign-in, choose **Open in browser** and use your usual passkey in Safari or Chrome. The browser and the app may keep separate sessions.
 
-Return to the builder after signing in. When the browser keeps both windows connected, the header shows your verified display name for up to an hour. Select it to open your profile, link groups or sign out. After reloading or switching browsers, choose **Sign in** to check your session again. On a shared device, sign out in each browser you used and leave your group separately.
+On GitHub Pages and the default desktop address (port 8765), sign-in opens inside Muster. After sign-in, **Done** returns to the builder. Other desktop ports open a separate profile tab. The header shows your display name when Muster verifies your session. Select it to edit your profile, link groups or sign out. On a shared device, sign out in each browser you used and leave your group separately.
 
 ## Link an existing player
 

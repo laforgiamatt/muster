@@ -82,8 +82,15 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 #toolbox .fold button{margin-top:10px;white-space:normal}
 #toolbox .toolBtns button{white-space:normal}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2cd89;outline-offset:3px}
+#profilePanel{width:min(640px,96vw);max-width:none;height:min(880px,96dvh);max-height:96dvh;padding:0;overflow:hidden;background:#181719;border:1px solid #bb9660;color:#f2e7d3}
+#profilePanel[open]{display:flex;flex-direction:column}
+#profilePanel .profileTop{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #735c3b}
+#profilePanel .profileTop b{font:700 18px Georgia;letter-spacing:1px}
+#profilePanel iframe{width:100%;min-height:0;flex:1;border:0}
+#profilePanel #externalAccount{margin:5px;min-height:44px}
 #personalLogin{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:620px){#personalLogin{max-width:29vw}}</style><header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
+@media(max-width:620px){#personalLogin{max-width:29vw}#profilePanel{height:100dvh;max-height:100dvh;width:100vw;border:0;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+</style><dialog id=profilePanel aria-label="Muster account"><div class=profileTop><b>Muster · Account</b><button id=closeAccount>Done</button></div><div id=accountLoading role=status>Opening profile…</div><iframe id=accountFrame title="Muster profile and sign-in" allow="publickey-credentials-get; publickey-credentials-create"></iframe><button id=externalAccount>Open in browser</button></dialog><header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
 <div class=row hidden id=poolBar style="width:min(1130px,92%);margin:0 auto 1rem"><b id=poolName></b><button onclick="chooseSource()">Change collection</button></div>
 <style>
 #access{display:flex;align-items:center;gap:8px}#personalLogin{color:#f1ce8c;padding:11px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
@@ -138,7 +145,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.3 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.4 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -1805,31 +1812,65 @@ function setupReader(){
 }
 setupReader()
 const accountOrigin='https://muster-battle-log.aquatickite129.chatgpt.site'
-// Passkeys and session cookies remain on the account origin. Only accept
-// profile changes from account windows this builder opened.
-const accountWindows=new WeakSet()
-let loginTimeout
+// Keep the account origin isolated so existing passkeys and HttpOnly sessions
+// stay there. Only trusted frames may report a display name or return counts.
+const canEmbed=['https://laforgiamatt.github.io','http://127.0.0.1:8765'].includes(location.origin)
+const panel=$('profilePanel'),frame=$('accountFrame')
+let accountTab,profilePath='/profile',verifiedAt=0,externalSession=false
 function accountView(path='/profile'){
- const tab=window.open(accountOrigin+path,'_blank')
- if(tab)accountWindows.add(tab)
- return tab
+ profilePath=path
+ if(!canEmbed||externalSession){
+  accountTab=window.open(accountOrigin+path,'_blank')
+  return accountTab
+ }
+ $('accountLoading').hidden=false
+ frame.src=accountOrigin+path
+ if(!panel.open)panel.showModal()
+ return frame.contentWindow
 }
-document.addEventListener('click',e=>{
- const link=e.target.closest('a')
- if(!link||link.origin!==accountOrigin||!['/signup','/profile'].includes(link.pathname)||e.ctrlKey||e.metaKey)return
- if(accountView(link.pathname))e.preventDefault()
-})
 function playerName(name){
  const link=$('personalLogin')
  link.textContent=name?'● '+name:'Sign in'
  link.title=name?'Signed in as '+name+' · Open profile':'Sign in or create a profile'
  link.setAttribute('aria-label',link.title)
- clearTimeout(loginTimeout)
- if(name)loginTimeout=setTimeout(()=>playerName(''),3600000)
+ verifiedAt=Date.now()
+ try{if(name)localStorage.setItem('muster.checkProfile','1');else localStorage.removeItem('muster.checkProfile')}catch{}
 }
-addEventListener('message',e=>{
- if(e.origin===accountOrigin&&accountWindows.has(e.source)&&e.data?.type==='muster-player'&&typeof e.data.name==='string'&&e.data.name.length<=32)playerName(e.data.name)
+$('closeAccount').onclick=()=>panel.close()
+panel.onclose=()=>{
+ if(transfer?.popup===frame.contentWindow)transfer=null
+ frame.src='about:blank'
+}
+$('externalAccount').onclick=()=>{
+ accountTab=window.open(accountOrigin+profilePath,'_blank')
+ if(!accountTab){$('accountLoading').hidden=false;$('accountLoading').textContent='Allow pop-ups to open your profile.';return}
+ if(transfer?.popup===frame.contentWindow)transfer.popup=accountTab
+ panel.close()
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(!link||link.origin!==accountOrigin||!['/signup','/profile'].includes(link.pathname)||e.ctrlKey||e.metaKey)return
+ e.preventDefault()
+ accountView(link.pathname)
 })
+addEventListener('message',e=>{
+ if(e.origin!==accountOrigin||!e.source)return
+ const inside=e.source===frame.contentWindow
+ if(!inside&&e.source!==accountTab)return
+ if(e.data?.type==='muster-back'&&inside&&panel.open)panel.close()
+ if(e.data?.type!=='muster-player'||typeof e.data.name!=='string'||e.data.name.length>32)return
+ if(inside&&externalSession)return
+ $('accountLoading').hidden=true
+ externalSession=!inside&&!!e.data.name
+ playerName(e.data.name)
+})
+function refreshPlayer(){
+ if(!canEmbed||panel.open||externalSession||Date.now()-verifiedAt<60000)return
+ try{if(localStorage.getItem('muster.checkProfile')==='1')frame.src=accountOrigin+'/profile'}catch{}
+}
+addEventListener('pageshow',refreshPlayer)
+addEventListener('focus',refreshPlayer)
+
 let transfer=null
 function knightCounts(f=army){
  if(f==='CSM'&&groupPool?.army===f)return groupPool.knights
@@ -1956,7 +1997,7 @@ function cloudCounts(mode){
  }
  const popup=accountView('/profile#models='+army+'-'+mode)
  transfer={popup,mode,army,counts}
- $('notice').textContent=popup?'Confirm in the profile tab. If asked to paste counts, open Transfer manually here.':'Allow the profile tab to open and try again.'
+ $('notice').textContent=popup?'Confirm in your profile. If asked to paste counts, open Transfer manually here.':'Allow the profile tab to open and try again.'
 }
 $('inventory').addEventListener('close',()=>{transfer=null;$('backupText').value='';$('manualBackup').open=false})
 addEventListener('message',e=>{
@@ -2046,7 +2087,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.3'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.4'})
  }).catch(()=>{})
 }
 function usageOptions(){
