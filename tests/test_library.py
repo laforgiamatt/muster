@@ -87,7 +87,7 @@ def audit():
                 edits={u['slot']:dict(size=u['models'],kit=u['kit']) for u in auto['units']}
                 exact=app.plan(dict(args,manual=True,edits=edits))
                 assert {u['slot'] for u in exact['units']}==set(edits)
-                assert exact['points']==auto['points']<=2000
+                assert exact['points']==auto['points']<=args['limit']
                 assert app.tabletop.export(exact,app.db,app.resolve)['ObjectStates']
                 used={int(u['sheet_id']) for u in exact['units']}
                 assert pin in used and used<=units.keys()
