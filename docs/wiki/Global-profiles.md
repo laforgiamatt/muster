@@ -14,6 +14,8 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 
 ## Set up an account
 
+On the welcome screen choose **Sign up** to create your first profile. Existing players can choose **Sign in**. Your verified session lasts up to seven days on the same browser or installed app. If you selected **Continue as guest**, use the header at any time.
+
 1. Select **Sign in** at the top of Muster. If you already see your name, tap it to open your profile.
 2. Under **New player?**, enter a display name and choose **Create profile**.
 3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
