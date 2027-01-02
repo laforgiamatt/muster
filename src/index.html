@@ -63,7 +63,13 @@ section{padding:16px}
 }
 footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:#efca87;border:1px solid #896d43;border-radius:6px;font-weight:700}footer .feedback:hover{background:#362f24}
 </style>
-<header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></header>
+<header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
+<div class=row hidden id=poolBar style="width:min(1130px,92%);margin:0 auto 1rem"><b id=poolName></b><button onclick="usePersonal()">Use my models</button></div>
+<style>
+#access{display:flex;align-items:center;gap:8px}#personalLogin{color:#f1ce8c;padding:11px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+#groupRows input{max-width:82px;margin-left:auto}#poolBar[hidden]{display:none}
+@media(max-width:620px){header{height:auto;flex-wrap:wrap;gap:4px;padding:10px 0}#access{width:100%;gap:5px;justify-content:space-between}#access button,#personalLogin{padding:6px 5px;min-height:44px;font-size:14px;letter-spacing:0}#collection svg{display:none}}
+</style>
 <main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
 <nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account</button><button onclick="library()">Rules &amp; favorites</button><button onclick="briefing()">List tools</button><button onclick="odds()">2D6 odds</button><button onclick="mathhammer()">Attack math</button><button id=tts>Event rules &amp; LCT export</button></nav>
@@ -100,7 +106,7 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.4.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.4.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -189,7 +195,7 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pin='<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 8 4 4H6l4-4zM12 15v7"/></svg>';
 let prev="",db,army,pins=[],seed=0,version=0,busy=false,valid=false,storage=JSON.parse(localStorage.musterV1||'{}')
-const cur=()=>db[army],physical=(u,f=army)=>storage[f]?.[u.id]??u.owned,owned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:storage.QT||{},auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
+const cur=()=>db[army],physical=(u,f=army)=>storage[f]?.[u.id]??u.owned,owned=(u,f=army)=>{if(groupPool?.army===f)return groupPool.counts[u.id]??0;let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:storage.QT||{},auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
 function thumb(u){let {asset,grid:[w,h],cell}=u.art;return '<div class="thumb" style="background-image:url(/'+asset+');background-size:'+w*100+'% '+h*100+'%;background-position:'+(cell%w)*100/(w-1)+'% '+Math.floor(cell/w)*100/Math.max(1,h-1)+'%"></div>'}
 $('moreTools').onclick=()=>{
  const on=$('extraTools').classList.toggle('expanded')
@@ -383,7 +389,7 @@ function showLord(r){
  $('lordPanel').hidden=false
 }
 $('lordChoice').onchange=()=>{warlordSlot=$('lordChoice').value;update()}
-function selectArmy(skip=false){$('added').textContent='';fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
+function selectArmy(skip=false){if(groupPool&&(groupPool.army!==$('army').value||skip===true))clearPool();$('added').textContent='';fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
  army=$('army').value;detachments=[...cur().defaults];pins=[];edits={};$('exportText').value='';seed=0;$('seal').textContent=cur().name
  $('dispo').replaceChildren();$('enemy').replaceChildren()
  $('allies').hidden=army!=='CSM'
@@ -500,9 +506,9 @@ $('save').onclick=()=>{
   let other=army==='CSM'?'TS':'CSM';storage[other]??={};storage[other][other==='TS'?1022:956]=storage[army][army==='TS'?1022:956]
  }
  if(army==='AC')storage.shared=$('shared').checked
- fixedPool=null;localStorage.musterV1=JSON.stringify(storage);$('inventory').close();update()
+ clearPool();fixedPool=null;localStorage.musterV1=JSON.stringify(storage);$('inventory').close();update()
 }
-fetch('/data').then(r=>r.json()).then(d=>{db=d;startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
+fetch('/data').then(r=>r.json()).then(d=>{db=d;startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
 let current,edits={},focusUnit
 function formOptions(el,opts,sel){
  el.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));if(sel!==undefined)el.value=sel
@@ -753,12 +759,80 @@ function renderLadder(el,members,games){
  el.append(table)
 }
 const groupState=code=>{const g=cacheGet('groupInfo',{});return g.code===code?g:{members:[],name:'Playgroup'}}
-function groupForm(mode){
+let groupPool=null
+function clearPool(){
+ groupPool=null
+ $('poolBar').hidden=true
+}
+function usePersonal(){
+ clearPool()
+ selectArmy()
+}
+function groupModels(){
+ const code=cacheGet('club','')
+ if(!code){
+  showTool('Group models','<p>Join with your group code to use shared models. Your personal collection stays separate.</p><div class=toolBtns><button id=joinModels>Join a group</button><button id=createModels>Create a group</button></div>')
+  $('joinModels').onclick=()=>groupForm('join',true)
+  $('createModels').onclick=()=>groupForm('create',true)
+  return
+ }
+ const f=army,group=groupState(code)
+ showTool('Group models','<h3 id=groupHeading></h3><p id=modelState role=status>Loading shared counts…</p><div id=modelEditor hidden><div class=toolBtns><button id=useGroup>Use group models</button><button id=saveGroup>Save to group</button><button id=copyCounts>Copy my counts</button></div><p>Anyone with the group code can read or edit these counts. Only Save to group publishes changes. Using a collection starts a new list for this army.</p><div id=groupRows></div></div><div class=toolBtns><button id=groupGames>Game history</button><button id=exitGroup>Leave group</button></div>')
+ $('groupHeading').textContent=group.name+' · '+cur().name
+ $('groupGames').onclick=()=>gameLog()
+ $('exitGroup').onclick=()=>{if(confirm('Leave this group on this device? Keep your code to rejoin.')){
+  cachePut('club','');localStorage.removeItem('muster.groupInfo');if(groupPool)usePersonal();groupModels()
+ }}
+ const status=$('modelState')
+ const active=()=>status.isConnected&&$('toolbox').open&&army===f&&code===cacheGet('club','')
+ clubRequest(code,'models',{army:f}).then(data=>{
+  if(!active())return
+  const rows=cur().units.map(u=>{
+   const label=document.createElement('label'),q=document.createElement('input')
+   label.className='item';label.textContent=u.name
+   Object.assign(q,{type:'number',min:'0',max:'200',required:true,id:'groupQ'+u.id,value:data.counts?.[u.id]??0})
+   label.append(q);$('groupRows').append(label)
+   return {u,q}
+  })
+  status.textContent=data.revision?'Shared collection · revision '+data.revision:'No shared counts yet. Enter models below or copy your own counts for review.'
+  $('modelEditor').hidden=false
+  $('copyCounts').onclick=()=>{for(const {q,u} of rows)q.value=physical(u);status.textContent='Copied for review. Nothing sent.'}
+  function read(){
+   if(!active()){status.textContent='Group changed. Reopen Group models.';return}
+   if(rows.every(({q})=>q.reportValidity()))return Object.fromEntries(rows.map(({q,u})=>[u.id,+q.value]))
+  }
+  $('useGroup').onclick=()=>{
+   const counts=read()
+   if(!counts)return
+   if(!Object.values(counts).some(Boolean)){status.textContent='Add models before building.';return}
+   if(!confirm('Start a new list with these counts? Save unfinished lists in Rosters first.'))return
+   $('toolbox').close()
+   groupPool={army:f,counts}
+   $('poolName').textContent=group.name+' · '+cur().name+' · Group models'
+   $('poolBar').hidden=false
+   selectArmy()
+  }
+  $('saveGroup').onclick=async e=>{
+   const counts=read(),button=e.currentTarget
+   if(!counts||!confirm('Share these '+cur().name+' counts with '+group.name+'? Everyone with the code can use or change them.'))return
+   button.disabled=true
+   try{
+    const result=await clubRequest(code,'shareModels',{army:f,counts,revision:data.revision})
+    data.revision=result.revision
+    status.textContent='Saved to group · revision '+data.revision+'. Choose Use group models to build.'
+   }catch(err){status.textContent=err.message}
+   finally{button.disabled=false}
+  }
+ }).catch(err=>status.textContent=err.message)
+}
+addEventListener('storage',e=>{if(groupPool&&(!e.key||e.key==='muster.club'))usePersonal()})
+
+function groupForm(mode,models=false){
  const create=mode==='create',add=mode==='add',currentCode=cacheGet('club','')
  showTool(create?'Create a group':add?'Add player':'Join a group',
  '<form id=groupForm>'+(create?'<label>Group name<input id=groupName maxlength=32 required placeholder="Thursday league"></label><label>Players, separated by commas<textarea id=members rows=3 placeholder="Add players now or later"></textarea></label>':'')+
  (add?'<label>Player name<input id=newPlayer required maxlength=32></label>':'<label>Invite code'+(create?' · optional':'')+'<input id=invite autocomplete=off autocapitalize=characters maxlength='+(create?7:32)+(create?' placeholder="Generate automatically"':' required placeholder="Enter your group code"')+'></label>')+
- '<p class=muted>'+(add?'Use a distinct nickname. Players are visible to the group.':'Use seven letters or digits. Anyone with the code can see results, add players and record games. Keep it private.'+(create?'':' Older 32-character codes still work.'))+'</p><div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=confirmGroup class=goldAction>'+(create?'Create group':add?'Add player':'Join group')+'</button></div></form>')
+ '<p class=muted>'+(add?'Use a distinct nickname. Players are visible to the group.':'Use seven letters or digits. Anyone with the code can see results, edit group models, add players and record games. Keep it private.'+(create?'':' Older 32-character codes still work.'))+'</p><div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=confirmGroup class=goldAction>'+(create?'Create group':add?'Add player':'Join group')+'</button></div></form>')
  const form=$('groupForm')
  form.onsubmit=async e=>{
   e.preventDefault()
@@ -769,7 +843,7 @@ function groupForm(mode){
   try{
    const g=await clubRequest(code,create?'create':'join',fields)
    if(!form.isConnected||!$('toolbox').open)return
-   cachePut('groupInfo',g);cachePut('club',g.code);gameLog(create)
+   cachePut('groupInfo',g);cachePut('club',g.code);if(groupPool&&currentCode!==g.code)usePersonal();if(models&&!create)groupModels();else{gameLog(create);if(models){let btn=document.createElement('button');btn.textContent='Open group models';btn.onclick=groupModels;$('leagueTitle').after(btn)}}
   }catch(e){if(form.isConnected)$('toolError').textContent=e.message}
   finally{submit.disabled=false}
  }
@@ -828,7 +902,7 @@ async function gameLog(reveal=false){
   $('inviteBtn').onclick=()=>$('invitation').hidden=!$('invitation').hidden
   $('clubKey').value=code
   $('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(code);status.textContent='Code copied'}catch{$('clubKey').select()}}
-  $('leave').onclick=()=>{if(confirm('Keep your code to rejoin. Leave this group on this device?')){cachePut('club','');localStorage.removeItem('muster.groupInfo');gameLog()}}
+  $('leave').onclick=()=>{if(confirm('Keep your code to rejoin. Leave this group on this device?')){cachePut('club','');localStorage.removeItem('muster.groupInfo');if(groupPool)usePersonal();gameLog()}}
  }
  const local=cacheGet('games',[])
  function render(remote){
@@ -1220,7 +1294,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.4.1'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.4.2'})
  }).catch(()=>{})
 }
 function usageOptions(){

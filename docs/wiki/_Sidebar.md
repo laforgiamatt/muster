@@ -35,6 +35,7 @@
 
 **Accounts and leagues**
 
+- [Group models](Group-models.md)
 - [Global profiles and passkeys](Global-profiles.md)
 - [Playgroups and invitations](Shared-game-history.md)
 - [Recording games](Recording-games.md)
