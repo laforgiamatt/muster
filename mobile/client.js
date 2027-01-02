@@ -2,6 +2,17 @@
 const mobileRequest=(()=>{
  let worker,next=0,failed=false,ready=false
  const waiting=new Map()
+ // Coalesce identical public presets. Each caller gets a fresh response body.
+ const presets=new Map()
+ function planPreset(file){
+  if(!presets.has(file)){
+   presets.set(file,fetch('./'+file).then(async response=>{
+    if(!response.ok)throw Error('Preset unavailable')
+    return response.json()
+   }).catch(error=>{presets.delete(file);throw error}))
+  }
+  return presets.get(file)
+ }
  const boot=()=>document.getElementById('boot')
  const message=''
  function failure(){
@@ -45,8 +56,7 @@ const mobileRequest=(()=>{
     if(file==='inline')return Response.json(starter.first)
     if(file){
      try{
-      const response=await fetch('./'+file)
-      if(response.ok)return Response.json(await response.json())
+      return Response.json(await planPreset(file))
      }catch{} // An old tab may refer to a previous build. Use the live planner.
     }
    }

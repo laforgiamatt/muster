@@ -18,12 +18,19 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim()
 })()))
 async function navigate(req){
- // Always try a fresh copy first. Explicit updates wait for the requested version.
+ // Only the exact manifest launch can reuse this verified public shell
+ // immediately. The page still checks version.json and registers the new worker.
+ const url=new URL(req.url)
  const saved=caches.match(root,{cacheName})
+ if(url.pathname===root.pathname&&url.search==='?launch=home'){
+  const shell=await saved
+  if(shell)return shell
+ }
+ // Ordinary visits and explicit updates always try a fresh copy first.
  const online=fetch(req,{cache:'no-cache'}).catch(()=>null)
  const fallback=await saved
  if(!fallback)return await online||Response.error()
- const updating=new URL(req.url).searchParams.has('build')
+ const updating=url.searchParams.has('build')
  let timer
  const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),updating?12000:1800)})
  const res=await Promise.race([online,timeout])

@@ -2,7 +2,7 @@
 
 40K Army Builder · [Player guide](docs/wiki/Home.md) · [Wiki](https://github.com/laforgiamatt/muster/wiki) · [Global profiles](docs/wiki/Global-profiles.md) · [Shared game history](#shared-game-history) · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
 
-## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/)
+## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/?launch=home)
 
 Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. In Android Chrome choose **Install Muster** or **Menu → Add to Home screen → Install**. In iPhone Safari choose **Share → Add to Home Screen**, then **Open as Web App** if offered. [Installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
 
@@ -12,7 +12,7 @@ Search units by keyword, open **Stratagems** on a unit and choose phone, printer
 
 Choose **Sign in** to use your passkey, **Sign up** to create a profile, or **Continue as guest** to dismiss the prompt on this browser. The header still lets guests sign in later. Opening a private invitation takes you straight to the invitation.
 
-Muster checks for a saved session when you reopen the app. Each successful profile check renews your login for another year on that browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
+Launch from the installed icon before signing in. On repeat launches the public interface can open from the device cache while Muster checks for updates and verifies your profile online. Each successful profile check renews your login for another year on that browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
 
 If your phone blocks the embedded sign-in, choose **Open in browser**. On your next visit, tap **Reconnect in browser** to check that browser’s saved session. Return to Muster after the profile opens. Use the same browser each time. Sign out in the profile you used, since the separate browser and embedded profile can have independent sessions.
 

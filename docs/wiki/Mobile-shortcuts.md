@@ -10,6 +10,15 @@ In Chrome, tap **Install Muster** or use **⋮ → Add to Home screen → Instal
 
 In Safari choose **Share → Add to Home Screen**. Turn on **Open as Web App** if offered, then tap **Add**. If the action is missing, scroll down to **Edit Actions**.
 
+## Check that sign-in survives a restart
+
+1. Open Muster **from its new icon** while online. Sign in and confirm your name appears at the top. Sign-in in a regular tab may use different storage.
+2. Close Muster from the app switcher. Open the same icon again and wait for your name and linked groups to return.
+3. If you used **Open in browser**, choose **Reconnect in browser**. The browser checks its own session. Return to Muster after the profile opens.
+4. On shared devices, sign out from the same profile. Close and reopen the app to check that your name and linked groups are gone. Groups joined with a code on the device remain available separately.
+
+The icon can now open a cached copy of the public interface immediately. Muster checks for updates in the background and verifies your profile online. A cached home screen alone does not confirm a login. Use **Check for updates** if you see an old version.
+
 ## Already have an old shortcut?
 
 Export important lists via **Rosters → Share file** and counts via **My collection → Export CSV** first. Open the link above and launch the new icon before removing an old shortcut. Browser and installed storage can differ. Keep the old copy until your data is safe.

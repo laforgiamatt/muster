@@ -15,18 +15,30 @@ async function boot(){
 }
 const ready=boot()
 ready.catch(()=>postMessage({id:'failed'}))
-let renderer
+let renderer,printFiles
+// On the first export, fetch both archives while the worker initializes.
+// Do not consume bandwidth for a player who only builds lists.
+function loadPrintFiles(){
+ if(!printFiles){
+  printFiles=Promise.all([bytes('print-fonts.zip'),bytes('reportlab.zip')])
+  printFiles.catch(()=>{printFiles=null})
+ }
+ return printFiles
+}
 async function renderTools(py){
- await Promise.all([py.loadPackage(['pillow','charset-normalizer']),bytes('print-fonts.zip').then(data=>py.unpackArchive(data,'zip')),bytes('reportlab.zip').then(data=>py.unpackArchive(data,'zip'))])
+ await Promise.all([py.loadPackage(['pillow','charset-normalizer']),loadPrintFiles().then(files=>{for(const data of files)py.unpackArchive(data,'zip')})])
 }
 let queue=Promise.resolve()
 self.onmessage=({data:{id,route,payload}})=>{
+ const print=['/pdf','/datasheets','/tts'].includes(route)
+ if(print&&!renderer)loadPrintFiles()
  queue=queue.then(async()=>{
   try{
    const {py,handle}=await ready
-   if(['/pdf','/datasheets','/tts'].includes(route)){
+   if(print){
     if(!renderer)renderer=renderTools(py).catch(e=>{renderer=null;throw e})
     await renderer
+    printFiles=null
    }
    if(route==='/pdf'||route==='/datasheets'){
     const names=JSON.parse(handle('/prepare',payload))
