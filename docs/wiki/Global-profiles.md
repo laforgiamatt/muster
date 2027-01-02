@@ -13,7 +13,7 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 ## Set up an account
 
 1. Choose **Set up account** in the toolbar. On phones, open **More tools** first.
-2. Choose **Sign in or create profile** to open [Muster profiles](https://muster-battle-log.aquatickite129.chatgpt.site/profile). Under **New to Muster?**, enter your display name and select **Create profile**.
+2. Open [Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup). Enter your display name and select **Create profile**.
 3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
 4. Returning players choose **Sign in with a passkey**. If the prompt does not appear, open the profile link in a current Safari, Chrome or Edge browser with device unlock enabled.
 

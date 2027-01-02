@@ -10,11 +10,13 @@ Search units by keyword, open **Stratagems** on a unit and choose phone, printer
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
+After an online visit, the [mobile app](docs/wiki/Mobile-shortcuts.md) can reopen cached presets and guide text offline. Connect for new builds, PDFs and shared updates. The service makes [private recovery copies](docs/wiki/Data-and-privacy.md) on active days. Export device-only rosters separately.
+
 ## Personal and group collections
 
-Choose **Sign in** on the main page to open your passkey profile. **Group models** uses your Game history code. Select an army, enter counts or copy your own, then confirm **Save to group**. Anyone with the code can edit them. **Use group models** starts a fresh list without replacing private counts. [Group guide](docs/wiki/Group-models.md) · [Optional MongoDB and Socket.IO hosting](services/users/README.md)
+Choose **Sign in** on the main page to open your passkey profile. **Group models** uses your Game history code. Select an army, enter counts or copy your own, then confirm **Save to group**. Anyone with the code can edit them. **Use group models** starts a fresh list without replacing private counts. [Group guide](docs/wiki/Group-models.md)
 
-**Optional local edition** · [Muster Local](docs/wiki/Muster-Local.md) includes a double-click Atlas edition for Windows and Mac. It runs Socket.IO on your computer without installing Docker, Node.js or Python. It has separate accounts and data. The public builder and shared groups remain available independently.
+[Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup) with a passkey or join a group with its private code. Profiles, shared results and group collections run on the hosted service even when your computer is off. [Moving from the retired server edition](docs/wiki/Muster-Local.md)
 
 ## Check official points
 
@@ -32,7 +34,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 ## Shared game history
 
-Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.4 desktop app. Guests can play without signing in.
+Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.5 desktop app. Guests can play without signing in.
 
 ### Join or start a playgroup
 
@@ -42,7 +44,7 @@ Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the
 2. Choose **Invite → Copy phone link** or **Share invite** where available. Send it privately. Anyone with the link can access shared games, add players and edit group model counts.
 3. Your friend opens the link and taps **Join group**. Open **Group models** for the selected army or stay in **Game history** to see standings. Only one player needs to submit each result with **Share with group**.
 
-Keep Game history open to see new results and ladder changes automatically. Group models also updates while visible. The hosted service checks a small revision number about once a second during an open request. Updates pause when you switch apps and resume when you return. Players need an internet connection. No installation, personal account or database credentials are required. Muster Local uses a separate database. Local groups and device-only games stay where you saved them.
+Keep Game history open to see new results and ladder changes automatically. Group models also updates while visible. The hosted service checks a small revision number about once a second during an open request. Updates pause when you switch apps and resume when you return. Players need an internet connection. No installation, personal account or database credentials are required. Games saved with **Save on device** stay in the browser that recorded them.
 
 
 - **Join with code** accepts seven letters or digits. Older 32-character codes still work. If you only see a prompt for a long code, reload the site or update the desktop app.
@@ -74,7 +76,7 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 #### Set up an account
 
 1. Choose **Set up account** in the toolbar. On phones, open **More tools** first.
-2. Choose **Sign in or create profile** to open [Muster profiles](https://muster-battle-log.aquatickite129.chatgpt.site/profile). Under **New to Muster?**, enter your display name and select **Create profile**.
+2. Open [Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup). Enter your display name and select **Create profile**.
 3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.
 4. Returning players choose **Sign in with a passkey**. If the prompt does not appear, open the profile link in a current Safari, Chrome or Edge browser with device unlock enabled.
 
@@ -94,14 +96,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.4.2
+## Download Muster 3.5.0
 
-Choose the ZIP for your computer from the [latest release](https://github.com/laforgiamatt/muster/releases/latest). Extract the entire ZIP. The desktop builds include Python.
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.5.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.5.0)
 
-- **Windows x64** — open the Muster folder and double-click Muster.exe.
-- **Mac** — choose Apple Silicon or Intel and open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-3.5.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-3.5.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-3.5.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.4.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.5.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

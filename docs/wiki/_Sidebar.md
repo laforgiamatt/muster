@@ -52,7 +52,7 @@
 ## Mobile, roster tools and accounts
 
 - [Install and update Muster](Mobile-shortcuts.md)
-- [Muster Local with Atlas Free](Muster-Local.md)
+- [Move from the retired server edition](Muster-Local.md)
 - [Transfer a collection](Account-collections.md)
 - [Record Battle Honours](Battle-Honours.md)
 - [Control usage reporting](Usage-reporting.md)

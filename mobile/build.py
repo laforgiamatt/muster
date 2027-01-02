@@ -59,6 +59,9 @@ s=s.replace('<title>', '<link rel="preload" href="./ac0.jpg.webp" as="image" fet
 s=s.replace('#hero{background-color:#181719}', '#hero{background-color:#181719;background-image:url(./ac0.jpg.webp)}#boot:empty{display:none}')
 s=s.replace('<span id=artName></span>', '<span id=artName>Adeptus Custodes</span>')
 s=s.replace("img.src='./'+asset","img.src='./'+asset+'.webp'").replace("url(/'+asset+')","url(/'+asset+'.webp)")
+# Avoid speculative slideshow downloads for users with Data Saver enabled.
+s=s.replace("let paused=matchMedia", "let paused=!!navigator.connection?.saveData||!navigator.onLine||matchMedia")
+s=s.replace("if(!paused&&!document.hidden", "if(!paused&&navigator.onLine&&!document.hidden")
 s=s.replace('url(/','url(./').replace('/learn.pdf?download=1','./learn.pdf').replace("'/guide","'./guide")
 s=s.replace("fetch('/gallery')","mobileRequest('/gallery')").replace("fetch('/data')","mobileRequest('/data')").replace("fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:payload})","mobileRequest(url,payload)")
 s=s.replace("fetch('/desktop')","Promise.resolve(Response.json({}))").replace("fetch(manual?'/refresh':'/status',{cache:'no-store'})","fetch('./status.json')")
@@ -96,9 +99,16 @@ for name in ('engine.zip','print-fonts.zip'):
         for entry in sorted(archive.namelist()):
             digest.update(entry.encode())
             digest.update(archive.read(entry))
-for name in ('worker.js','muster.webmanifest','status.json','guide.json'):
+# Cache only generated presets and reader/UI assets, never arbitrary files from dist.
+cacheable={'guide.json','status.json','learn.pdf',*data_files.values()}-{'inline'}
+for folder,pattern in [(repo/'mobile','*.woff2'),(repo/'mobile/previews','*.webp'),(assets,'guide*.webp')]:
+    cacheable.update(p.name for p in folder.glob(pattern))
+sw=sw.replace('ASSET_LIST',json.dumps(sorted(cacheable)))
+for name in ('worker.js','muster.webmanifest',*sorted(cacheable)):
+    digest.update(name.encode())
     digest.update((out/name).read_bytes())
 build=digest.hexdigest()[:16]
+s=s.replace('<title>',f'<meta name="muster-build" content="{build}"><title>')
 worker=(out/'worker.js').read_text().replace('?v=340b','?v='+build).replace("bytes('print-fonts.zip')",f"bytes('print-fonts.zip?v={build}')")
 (out/'worker.js').write_text(worker)
 s=s.replace('./worker.js?v=340b','./worker.js?v='+build)

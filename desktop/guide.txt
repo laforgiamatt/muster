@@ -1,4 +1,4 @@
-MUSTER 3.4.2   •   Personal edition
+MUSTER 3.5.0   •   Personal edition
 If updating, use Quit in the older version before launching this build. Use a current browser (Safari 15.4+, Chrome, Edge or Firefox).
 
 No Python installation, admin account or API key is required. The launcher starts a private service on this computer and opens the default browser. Use Quit in the app to stop it. Double-click the launcher again to reopen it. Browser storage is per profile and local port. Keep a copy of important lists with Share file.
@@ -17,6 +17,9 @@ List tools lets you copy or download plain text and compare with a saved roster.
 
 Game tools
 Save named armies in Rosters. Share a .json file to transfer a list. Opening a list checks the recipient's collection and does not overwrite it. Packing tracks the current roster. Score keeps the five rounds on this device. Enter only end-of-battle awards in the End row. Include end-of-turn points in their normal round. Odds calculates unmodified 2D6 rolls with an optional modifier and one full re-roll. Scores and saved rosters do not sync online.
+
+Shared play
+Create a profile at https://muster-battle-log.aquatickite129.chatgpt.site/signup or choose Sign in to use an existing passkey. Joining a playgroup only requires its private code. Shared results and model counts update automatically while their panels are visible. These features need an internet connection.
 
 Event rules and LCT
 For pickup games, choose an unlocked Force Disposition before each battle. At a Warhammer Event, record one disposition from your detachments for the entire event. When paired, enter the opposing disposition to see both primaries and the three official map pages. Use Event rules & LCT export to download a Tabletop Simulator bag. Place the JSON file in Tabletop Simulator/Saves/Saved Objects, then use Objects > Saved Objects and search the bag. It supplies reference cards, tokens and counters. Bring your own miniatures and set up the mod manually.
