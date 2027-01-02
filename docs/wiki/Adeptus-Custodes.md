@@ -1,6 +1,6 @@
 [Handbook](Home.md) / **Army references**
 
-Check Guard and Sentinel Guard counts separately. If a single chassis represents the Land Raider or Coronus, keep vehicle sharing on. Include Trajann Valoris to see compulsory Warlord selection.
+Check Guard and Sentinel Guard counts separately. If a single chassis represents the Land Raider or Coronus, keep vehicle sharing on. The automatic builder can use the standard Coronus. Pin the Legends Land Raider to choose it instead. Include Trajann Valoris to see compulsory Warlord selection.
 
 > **Legends** · The official [Custodes points table](https://40k-rules.warhammer-community.com/en/adeptus-custodes) lists the Venerable Land Raider at 230 points under **Show Legends** in v1.7. Confirm that your event or opponent allows Legends before including it. [How to check points](Checking-points.md)
 
