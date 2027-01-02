@@ -36,6 +36,15 @@ Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the
 
 ### Join or start a playgroup
 
+**Play from a phone, even when the host’s laptop is off**
+
+1. Open [Muster](https://laforgiamatt.github.io/muster/?launch=home) in Chrome or Safari. Under **Game history**, create a group or join your existing hosted group.
+2. Choose **Invite → Copy phone link** or **Share invite** where available. Send it privately. Anyone with the link can access shared games, add players and edit group model counts.
+3. Your friend opens the link and taps **Join group**. Open **Group models** for the selected army or stay in **Game history** to see standings. Only one player needs to submit each result with **Share with group**.
+
+The hosted app checks for changes about every 20 seconds while the shared view is open and visible. Players need an internet connection. No installation, personal account or database credentials are required. Muster Local uses a separate database. Local groups and device-only games stay where you saved them.
+
+
 - **Join with code** accepts seven letters or digits. Older 32-character codes still work. If you only see a prompt for a long code, reload the site or update the desktop app.
 - **Create group** lets you name a group, list players separated by commas and optionally choose an unused seven-character code. Leave the code blank to generate one.
 - **Invite → Copy code** copies your group code. Share it privately. Anyone with it can see the games, add members and report results. Use nicknames. A code is intended for friendly groups and is not proof of identity.

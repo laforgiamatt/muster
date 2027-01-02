@@ -15,6 +15,10 @@
 3. Check each count. Choose **Save to group** and confirm the group and army. A new revision number confirms the save.
 4. Repeat for each army. Anyone with the code can view and edit these totals. The group has one shared list per army. It does not add together personal accounts or reserve physical models between games.
 
+## When two players edit together
+
+On the hosted site, the open editor checks for updates about every 20 seconds. If you see **Review latest counts**, make a note of your edits first. Confirming the reload discards unsaved changes. Check what your teammate saved, then apply any remaining edits and save again. Changes leave your current roster untouched.
+
 ## Build from shared models
 
 Save any unfinished roster first. Choose **Group models → Use group models** to start a fresh list with the displayed counts. A banner shows the group and army. Both automatic and manual builds use these quantities. **Use my models** starts a fresh build with your private counts. Changing armies or reloading also ends the temporary selection.

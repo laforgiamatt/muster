@@ -95,4 +95,26 @@ with sync_playwright() as pw:
     page.tap('#sendGame')
     assert 'Game not sent' in page.inner_text('#toolError')
     assert page.is_enabled('#sendGame')
+    guest = b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
+    sent = []
+    def mock_group(route):
+        data = route.request.post_data_json
+        sent.append(data['action'])
+        body = {'name':'Phone league','members':['One','Two'],'code':'EXAMPLE'}
+        if data['action']=='list':
+            body.update(games=[],revision='test')
+        route.fulfill(json=body)
+    guest.route('**/games',mock_group)
+    guest.goto('http://127.0.0.1:8090/#join=EXAMPLE')
+    guest.wait_for_selector('#acceptInvite')
+    assert not sent and '#' not in guest.url
+    guest.tap('#acceptInvite')
+    guest.wait_for_selector('#standings table')
+    assert sent[:2]==['join','list']
+    assert guest.inner_text('#leagueTitle')=='Phone league'
+    guest.tap('#inviteBtn')
+    assert guest.is_visible('#copyInviteLink')
+    guest.keyboard.press('Escape')
+    guest.evaluate('updateSharedView()')
+    assert sent==['join','list']
     b.close()

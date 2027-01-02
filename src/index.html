@@ -597,7 +597,25 @@ checkStatus()
 let fixedPool=null
 const cacheGet=(k,init)=>JSON.parse(localStorage.getItem('muster.'+k)||'null')??init
 const cachePut=(k,v)=>localStorage.setItem('muster.'+k,JSON.stringify(v))
+let syncView=null
+function watchShared(active,refresh){
+ if(localEdition)return
+ const view={active,refresh,busy:false}
+ syncView=view
+}
+async function updateSharedView(){
+ const view=syncView
+ if(!view||view.busy||document.hidden||!navigator.onLine)return
+ if(!view.active()){syncView=null;return}
+ view.busy=true
+ try{await view.refresh()}finally{view.busy=false}
+}
+setInterval(updateSharedView,20000)
+document.addEventListener('visibilitychange',updateSharedView)
+addEventListener('online',updateSharedView)
+$('toolbox').addEventListener('close',()=>{if(!$('toolbox').open)syncView=null})
 function showTool(title,markup){
+ syncView=null
  $('toolTitle').textContent=title;$('body').innerHTML=markup;$('toolError').textContent=''
  if(!$('toolbox').open)$('toolbox').showModal()
  $('toolbox').scrollTop=0
@@ -682,7 +700,7 @@ function packing(){
 const token32=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
 async function clubRequest(code,action,fields={}){
  const res=await fetch('https://muster-battle-log.aquatickite129.chatgpt.site/games',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,action,code}),signal:AbortSignal.timeout(15000)})
- if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Game service unavailable. Check your connection and retry.')
+ if(!res.ok)throw Object.assign(Error((await res.json().catch(()=>({}))).error||'Game service unavailable. Check your connection and retry.'),{status:res.status})
  return res.json()
 }
 function recordGame(){
@@ -796,7 +814,30 @@ function groupModels(){
   })
   status.textContent=data.revision?'Shared collection · revision '+data.revision:'No shared counts yet. Enter models below or copy your own counts for review.'
   $('modelEditor').hidden=false
-  $('copyCounts').onclick=()=>{for(const {q,u} of rows)q.value=physical(u);status.textContent='Copied for review. Nothing sent.'}
+  let stale=false
+  const reload=document.createElement('button')
+  reload.id='reloadCounts';reload.textContent='Review latest counts';reload.hidden=true
+  reload.onclick=()=>{if(confirm('Discard these unsaved edits and load the latest group counts?'))groupModels()}
+  status.after(reload)
+  const warnChanged=()=>{
+   stale=true
+   reload.hidden=false
+   $('saveGroup').disabled=true
+   status.textContent='Another player saved new counts. Your edits are still here. Review the latest counts before sharing.'
+  }
+  watchShared(active,async()=>{
+   if(stale||$('saveGroup').disabled)return
+   try{
+    const newest=await clubRequest(code,'models',{army:f})
+    if(!active()||$('saveGroup').disabled||stale||newest.revision<=data.revision)return
+    const editing=rows.some(({u,q})=>q===document.activeElement||q.value!==String(data.counts?.[u.id]??0))
+    if(editing){warnChanged();return}
+    for(const {q,u} of rows)q.value=newest.counts[u.id]
+    Object.assign(data,newest)
+    status.textContent='Group counts updated · revision '+data.revision
+   }catch{if(active()&&!stale)status.textContent='Could not check for newer counts. Your entries are still here.'}
+  })
+  $('copyCounts').onclick=()=>{for(const {q,u} of rows)q.value=physical(u);if(!stale)status.textContent='Copied for review. Nothing sent.'}
   function read(){
    if(!active()){status.textContent='Group changed. Reopen Group models.';return}
    if(rows.every(({q})=>q.reportValidity()))return Object.fromEntries(rows.map(({q,u})=>[u.id,+q.value]))
@@ -818,10 +859,14 @@ function groupModels(){
    button.disabled=true
    try{
     const result=await clubRequest(code,'shareModels',{army:f,counts,revision:data.revision})
-    data.revision=result.revision
+    data.revision=result.revision;data.counts=counts
+    if(!active())return
     status.textContent='Saved to group · revision '+data.revision+'. Choose Use group models to build.'
-   }catch(err){status.textContent=err.message}
-   finally{button.disabled=false}
+   }catch(err){
+    if(active()&&err.status===409)warnChanged()
+    else status.textContent=err.message
+   }
+   finally{button.disabled=stale}
   }
  }).catch(err=>status.textContent=err.message)
 }
@@ -843,7 +888,7 @@ function groupForm(mode,models=false){
   try{
    const g=await clubRequest(code,create?'create':'join',fields)
    if(!form.isConnected||!$('toolbox').open)return
-   cachePut('groupInfo',g);cachePut('club',g.code);if(groupPool&&currentCode!==g.code)usePersonal();if(models&&!create)groupModels();else{gameLog(create);if(models){let btn=document.createElement('button');btn.textContent='Open group models';btn.onclick=groupModels;$('leagueTitle').after(btn)}}
+   cachePut('groupInfo',g);cachePut('club',g.code);if(groupPool&&currentCode!==g.code)usePersonal();if(models&&!create)groupModels();else{gameLog(create);}
   }catch(e){if(form.isConnected)$('toolError').textContent=e.message}
   finally{submit.disabled=false}
  }
@@ -889,7 +934,7 @@ function accountToolsDialog(link=false){
 async function gameLog(reveal=false){
  const code=cacheGet('club','')
  showTool('Game history','<div class=toolBtns><button class=goldAction id=record onclick="recordGame()">Record game</button><button onclick="gameLog()">Refresh</button></div><a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Cloud profile</b><span>Sign in or create ↗</span></a><div class=toolBtns><button onclick="accountToolsDialog(true)">Link existing player</button></div>'+
- (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep this code private. Anyone with it can read games and add results.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
+ (code?'<div class=league><h3 id=leagueTitle></h3><div class=toolBtns><button onclick="groupForm(\'add\')">Add player</button><button id=inviteBtn>Invite</button></div><div id=invitation hidden><label>Private invite code<input readonly id=clubKey></label><div class=toolBtns><button id=copyKey>Copy code</button><button id=leave>Leave group</button></div><p class=muted>Keep invitations private. Anyone with access can read games, add players and results, and change shared model counts.</p></div><h3>Standings</h3><div id=standings></div><p class=muted>Win 3 · Draw 1 · Loss 0. Ties use victory point difference. Only shared games with two players count.</p></div>':
  '<div class=league><h3>Play with friends</h3><p>Join your group to compare standings and share battles.</p><div class=toolBtns><button id=joinGroup>Join with code</button><button id=createGroup>Create group</button></div></div>')+
  '<h3>Recent games</h3><div id=clubStatus role=status></div><div id=matches></div>')
  const list=$('matches'),status=$('clubStatus')
@@ -898,9 +943,14 @@ async function gameLog(reveal=false){
   $('joinGroup').onclick=()=>groupForm('join')
  }else{
   $('leagueTitle').textContent=groupState(code).name
+  const models=document.createElement('button')
+  models.id='browseModels';models.textContent='Group models'
+  models.onclick=()=>{if(db&&army)groupModels();else status.textContent='Armies are loading. Try again in a moment.'}
+  $('inviteBtn').before(models)
   $('invitation').hidden=!reveal
   $('inviteBtn').onclick=()=>$('invitation').hidden=!$('invitation').hidden
   $('clubKey').value=code
+  enableInviteLink(code)
   $('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(code);status.textContent='Code copied'}catch{$('clubKey').select()}}
   $('leave').onclick=()=>{if(confirm('Keep your code to rejoin. Leave this group on this device?')){cachePut('club','');localStorage.removeItem('muster.groupInfo');if(groupPool)usePersonal();gameLog()}}
  }
@@ -911,6 +961,7 @@ async function gameLog(reveal=false){
   if(!games.length)list.textContent='No games yet. Choose Record game to log the first battle.'
   for(const g of games){
    const card=document.createElement('details'),heading=document.createElement('summary')
+   card.dataset.match=g.id
    heading.textContent=g.date+' · '+(g.shared?'Group':'Device')+' · '+(g.a.player||g.a.army)+'  '+g.a.vp+' – '+g.b.vp+'  '+(g.b.player||g.b.army)+(g.a.vp===g.b.vp?' · Draw':'')
    card.append(heading)
    for(const side of [g.a,g.b]){
@@ -937,15 +988,30 @@ async function gameLog(reveal=false){
  render([])
  if(code){
   status.textContent='Loading shared games…'
-  try{
-   let all=[],page
-   do{page=await clubRequest(code,'list',{offset:all.length});all.push(...page.games)}while(page.more&&list.isConnected)
-   if(!list.isConnected||cacheGet('club','')!==code)return
-   cachePut('groupInfo',{code,name:page.name,members:page.members})
-   $('leagueTitle').textContent=page.name
-   renderLadder($('standings'),page.members,all)
-   status.textContent=all.length+' shared · '+local.length+' on this device';render(all)
-  }catch{status.textContent='Shared history unavailable. Check your connection and refresh.'}
+  let revision=null,summary=''
+  const active=()=>list.isConnected&&$('toolbox').open&&cacheGet('club','')===code
+  async function refresh(){
+   try{
+    let all=[],page
+    do{
+     page=await clubRequest(code,'list',{offset:all.length,known:revision})
+     if(!active())return
+     if(page.unchanged){status.textContent=summary;return}
+     all.push(...page.games)
+    }while(page.more)
+    revision=page.revision||null
+    cachePut('groupInfo',{code,name:page.name,members:page.members})
+    $('leagueTitle').textContent=page.name
+    renderLadder($('standings'),page.members,all)
+    summary=all.length+' shared · '+local.length+' on this device'+(localEdition?'':' · Checks every 20s')
+    status.textContent=summary
+    const expanded=new Set([...list.querySelectorAll('details[open]')].map(x=>x.dataset.match))
+    render(all)
+    for(const el of list.querySelectorAll('details'))el.open=expanded.has(el.dataset.match)
+   }catch{if(active())status.textContent='Shared history unavailable. Check your connection and refresh.'}
+  }
+  await refresh()
+  if(active())watchShared(active,refresh)
  }
 }
 function scoreTotal(data,k){
@@ -1318,4 +1384,63 @@ addEventListener('error',e=>{if(e instanceof ErrorEvent)countUse('app_error')})
 addEventListener('unhandledrejection',()=>countUse('app_error'))
 countUse('open')
 
+const localEdition=accountOrigin===location.origin
+function enableInviteLink(code){
+ if(localEdition)return
+ const url='https://laforgiamatt.github.io/muster/#join='+encodeURIComponent(code)
+ const copy=document.createElement('button')
+ copy.id='copyInviteLink';copy.textContent='Copy phone link'
+ const note=document.createElement('p')
+ note.className='muted';note.setAttribute('role','status')
+ $('invitation').append(note)
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);note.textContent='Private invite copied. Send it only to your group.'}
+  catch{
+   const field=document.createElement('input')
+   field.readOnly=true;field.value=url;field.setAttribute('aria-label','Private phone link')
+   note.textContent='Copy this private link manually.';note.append(field);field.select()
+  }
+ }
+ $('copyKey').after(copy)
+ if(navigator.share){
+  const share=document.createElement('button')
+  share.id='sendInviteLink';share.textContent='Share invite'
+  share.onclick=async()=>{
+   try{await navigator.share({title:'Muster',text:'Join our Muster playgroup',url})}
+   catch(e){if(e.name!=='AbortError')note.textContent='Use Copy phone link instead.'}
+  }
+  copy.after(share)
+ }
+}
+function checkPhoneInvite(){
+ if(localEdition||!location.hash.startsWith('#join='))return
+ const code=location.hash.slice(6)
+ history.replaceState(history.state,'',location.pathname+location.search)
+ if(!/^(?:[A-Z0-9]{7}|[a-f0-9]{32})$/.test(code)){
+  showTool('Invalid invite','<p>Ask the group for a new link or enter the invite code in Game history.</p>')
+  return
+ }
+ const previous=cacheGet('club','')
+ if(previous===code){gameLog();return}
+ showTool('Playgroup invitation','<p>Join this group to see its standings, record battles and use shared models. No account or app installation is required.</p>'+
+  (previous?'<p>Joining replaces the active group in this browser. Keep your previous code to return later.</p>':'')+
+  '<p class=muted>Your private collection and saved lists stay on this device. Only share this link with trusted players.</p><div class=toolBtns><button id=acceptInvite class=goldAction>Join group</button><button id=skipInvite>Cancel</button></div>')
+ $('skipInvite').onclick=()=>$('toolbox').close()
+ $('acceptInvite').onclick=async e=>{
+  const btn=e.currentTarget
+  btn.disabled=true;btn.textContent='Joining…'
+  try{
+   const group=await clubRequest(code,'join')
+   if(!btn.isConnected||!$('toolbox').open)return
+   if(cacheGet('club','')!==previous)throw Error('Your group changed. Open the invitation again.')
+   if(group.code!==code)throw Error('Check your invitation.')
+   cachePut('groupInfo',group);cachePut('club',code)
+   if(groupPool)usePersonal()
+   gameLog()
+  }catch(err){if(btn.isConnected)$('toolError').textContent=err.message}
+  finally{btn.disabled=false;btn.textContent='Join group'}
+ }
+}
+window.addEventListener('hashchange',checkPhoneInvite)
+checkPhoneInvite()
 </script></html>
