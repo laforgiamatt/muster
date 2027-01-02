@@ -1,5 +1,7 @@
 [Handbook](Home.md) / **Transfer a collection**
 
+[Switch playgroups](Shared-game-history.md#switch-playgroups-without-retyping-codes) · Sign in once, then choose **Active playgroup** in Game history or Group models.
+
 ## Build from a collection
 
 In **Army setup**, select an army and tap **Build from → Change**. Save unfinished work in **Rosters** first.
@@ -9,7 +11,7 @@ In **Army setup**, select an army and tap **Build from → Change**. Save unfini
 | **This device** | Quantities in **My collection** on this browser |
 | **Personal account** | Your last **My collection → Save to account** for this army |
 | **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
-| **Current group** | The group joined in Game history on this device. If you haven't joined yet, enter a private invite code. |
+| **Active group** | The playgroup selected in Game history or Group models. |
 
 For an account or linked group, sign in if prompted, pick the collection and choose **Use this collection → Return to builder**. Check the quantities and choose **Start new list**. Both **Auto build** and **Build Your Own List** use this copy. Choosing a linked group leaves your Game history group and personal counts unchanged.
 

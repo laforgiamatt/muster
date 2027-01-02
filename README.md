@@ -12,6 +12,16 @@ The mobile edition runs locally in your browser. Saved rosters stay in that brow
 
 After an online visit, the [mobile app](docs/wiki/Mobile-shortcuts.md) can reopen cached presets and guide text offline. Connect for new builds, PDFs and shared updates. The service makes [private recovery copies](docs/wiki/Data-and-privacy.md) on active days. Export device-only rosters separately.
 
+## Switch playgroups without retyping codes
+
+Sign in with your Muster passkey. **Game history** and **Group models** share one **Active playgroup** menu. It lists the groups linked to your profile, with your player name beside each one. Choose a group in either screen to change the results, standings, live tables and shared models you see. Muster remembers your last selection in this browser. On a new device, sign in and select a linked group.
+
+**First visit to a group?** Join with its private invite once, then choose **Link this group**. Muster fills in the code. Check the group name, select your player and choose **Link group**. If your name is missing, use **Game history → Add player** first. Repeat for other groups. A guest group marked **On this device** stays local until linked.
+
+In **Army setup**, choose an army and tap **My account** or **Group · [name]**. If no group is active, use **Choose group**. Review the counts and tap **Start new list**. Switching the active group leaves your existing roster intact. **Build from → Linked groups** lets you borrow a collection for one list while keeping your current game group.
+
+Use **My groups → Unlink** to remove a profile link. Signing out ends profile access. If you also joined by code, use **Leave group** on shared devices. A linked session cannot display the original invitation. Share it from the device that joined by code.
+
 ## Personal and group collections
 
 In **Army setup**, select an army and tap **Build from → Change**. Save unfinished work in **Rosters** first.
@@ -21,7 +31,7 @@ In **Army setup**, select an army and tap **Build from → Change**. Save unfini
 | **This device** | Quantities in **My collection** on this browser |
 | **Personal account** | Your last **My collection → Save to account** for this army |
 | **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
-| **Current group** | The group joined in Game history on this device. If you haven't joined yet, enter a private invite code. |
+| **Active group** | The playgroup selected in Game history or Group models. |
 
 For an account or linked group, sign in if prompted, pick the collection and choose **Use this collection → Return to builder**. Check the quantities and choose **Start new list**. Both **Auto build** and **Build Your Own List** use this copy. Choosing a linked group leaves your Game history group and personal counts unchanged.
 
@@ -47,7 +57,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.6.4
+## Live play in 3.6.5
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -109,7 +119,7 @@ On GitHub Pages and the default desktop address (port 8765), sign-in opens insid
 
 #### Link an existing player
 
-1. Open **Game history → Link existing player**. If you have already joined the group, check the player list and choose **Copy code**. Otherwise ask a member for the invite code.
+1. If you joined by code, select **Link this group** in Game history to fill it in automatically, then jump to step 3. Otherwise ask a member for the invite code.
 2. Choose **Sign in or create profile**. Under **My groups**, paste the invite code and choose **Find group**. Check the group name, then select your existing player from **My name in this group**. Your profile name can be different.
 3. Choose **Link group**. Previous shared games under that nickname appear in **Recent battles**. Keep selecting that same player when recording new games. There is no need to add a second player or re-enter matches.
 
@@ -123,14 +133,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.6.4
+## Download Muster 3.6.5
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.4 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.4)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.5 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.5)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.4/Muster-3.6.4-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.4/Muster-3.6.4-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.4/Muster-3.6.4-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.5/Muster-3.6.5-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.5/Muster-3.6.5-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.5/Muster-3.6.5-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.4/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.5/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

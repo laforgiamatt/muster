@@ -1,5 +1,7 @@
 [Handbook](Home.md) / **Accounts and leagues**
 
+[Switch playgroups](Shared-game-history.md#switch-playgroups-without-retyping-codes) · Sign in once, then choose **Active playgroup** in Game history or Group models.
+
 Every account has a private [global profile](https://muster-battle-log.aquatickite129.chatgpt.site/profile). It combines all recorded results for your linked players, with separate records for each group. Find your stable player ID under **Profile settings**.
 
 | Where you play | What gets saved | What you need |
@@ -21,7 +23,7 @@ On GitHub Pages and the default desktop address (port 8765), sign-in opens insid
 
 ## Link an existing player
 
-1. Open **Game history → Link existing player**. If you have already joined the group, check the player list and choose **Copy code**. Otherwise ask a member for the invite code.
+1. If you joined by code, select **Link this group** in Game history to fill it in automatically, then jump to step 3. Otherwise ask a member for the invite code.
 2. Choose **Sign in or create profile**. Under **My groups**, paste the invite code and choose **Find group**. Check the group name, then select your existing player from **My name in this group**. Your profile name can be different.
 3. Choose **Link group**. Previous shared games under that nickname appear in **Recent battles**. Keep selecting that same player when recording new games. There is no need to add a second player or re-enter matches.
 
@@ -37,7 +39,7 @@ Select a battle to see both armies and unit lists. To fix a mistaken link, find 
 
 Sign in with the original passkey. Open **Profile settings** and compare the player ID with the one on your first device. A display name alone cannot reconnect you. If you signed in with a different account, sign out and choose the original credential.
 
-To record a game from a new browser, join the group there with its private code. Signing in to your profile and joining the group in the builder are separate actions. See [Data and privacy](Data-and-privacy.md).
+Sign in, open Game history and select a linked group. You only need a code for groups you have yet to link. See [Data and privacy](Data-and-privacy.md).
 
 ---
 
