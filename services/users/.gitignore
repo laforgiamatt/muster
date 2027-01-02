@@ -1,2 +1,9 @@
 node_modules/
 .env*
+local-bundle.js
+data/
+public/
+atlas-uri.txt
+runtime/
+atlas.env
+Muster-Local.zip

@@ -8,9 +8,9 @@ const token = () => randomBytes(32).toString('hex')
 const validName = value => typeof value === 'string' && value.trim() &&
   value.length <= 32 && !/[<>\p{C}]/u.test(value)
 
-export async function start({uri, key, port, host = '0.0.0.0'}) {
+export async function start({uri, key, port, localHandler, host = '0.0.0.0'}) {
   if (!/^[a-f0-9]{64}$/.test(key || '')) throw Error('Missing service key')
-  if (!uri || (!uri.startsWith('mongodb+srv://') && !uri.startsWith('mongodb://127.0.0.1:')))
+  if (!uri || (!(localHandler && uri === "mongodb://database:27017") && !uri.startsWith('mongodb+srv://') && !uri.startsWith('mongodb://127.0.0.1:')))
     throw Error('Configure Atlas or a loopback test instance')
   const db = new MongoClient(uri, {maxPoolSize: 8, serverSelectionTimeoutMS: 5000,
     ...(uri.startsWith('mongodb+srv:') ? {tls: true} : {})})
@@ -25,6 +25,7 @@ export async function start({uri, key, port, host = '0.0.0.0'}) {
       res.end(JSON.stringify(value))
     }
     try {
+      if (localHandler && req.url !== "/internal/profile") return await localHandler(req,res)
       if (req.url === '/health' && req.method === 'GET') return reply(200, {ready:true})
       if (req.url !== '/internal/profile' || req.method !== 'POST') return reply(404)
       const actual = Buffer.from(req.headers.authorization || '')
@@ -71,7 +72,7 @@ export async function start({uri, key, port, host = '0.0.0.0'}) {
   }, 30000).unref()
   const io = new Server(server, {
     serveClient:false, transports:['websocket'], maxHttpBufferSize:1024,
-    allowRequest:(req, done) => done(null, req.headers.origin === origin)
+    allowRequest:(req, done) => done(null, req.headers.origin === (localHandler ? "http://localhost:8787" : origin))
   })
   io.use((socket, next) => {
     const {ticket} = socket.handshake.auth || {}

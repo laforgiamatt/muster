@@ -1,1 +1,20 @@
-{"name":"muster-users","private":true,"type":"module","scripts":{"test":"node --test test.js","start":"node server.js"},"dependencies":{"mongodb":"^7.10.1","socket.io":"^4.8.4"},"devDependencies":{"socket.io-client":"^4.8.4"}}
+{
+  "name": "muster-users",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node server.js",
+    "local": "node bundle-local.js && node local.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4",
+    "esbuild": "^0.27.7",
+    "@simplewebauthn/server": "^13.3.3",
+    "@simplewebauthn/browser": "^13.3.0"
+  }
+}

@@ -1,0 +1,25 @@
+name: muster-local
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - accounts:/srv/data
+    environment:
+      MONGODB_URI: mongodb://database:27017
+    depends_on:
+      database:
+        condition: service_healthy
+  database:
+    image: mongo:8.0
+    volumes:
+      - records:/data/db
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  accounts:
+  records:
