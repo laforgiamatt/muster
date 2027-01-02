@@ -48,7 +48,7 @@ def test_expansion():
     r=exact('GK',{380:1,395:1,396:1,381:10,383:5})
     assert all(u.get('passengers') for u in r['units'] if int(u['sheet_id']) in (395,396))
     reject('transport','AC',{2518:1,2524:1})
-    assert exact('AC',{2520:1,4252:4,2524:1})
+    assert exact('AC',{2520:1,4252:4,2524:1},detachments=['Null Maiden Vigil'])
     reject('Changehost','TS',{2500:1,4124:1})
     change=['Changehost of Deceit']
     reject('500','TS',{2500:1,4124:1,4123:1},detachments=change)
@@ -66,7 +66,7 @@ def test_expansion():
 
 def audit_regressions():
     def auto(f,counts,pins=()):
-        return app.plan(dict(army=f,limit=1000,owned={str(k):n for k,n in counts.items()},pins=pins))
+        return app.plan(dict(army=f,limit=1000,owned={str(k):n for k,n in counts.items()},pins=pins,**({'detachments':['Null Maiden Vigil']} if f=='AC' else {})))
     # A mandatory formation occupies one vehicle even with two Rhinos available.
     for pins in ([],[2520]):
         r=auto('AC',{2520:1,4252:4,2524:2},pins)
@@ -86,7 +86,7 @@ def audit_regressions():
     print('Support Warlord, mandatory passengers, multiple transports and enhancement conflicts passed')
 
 def test_campaign_armies():
-    for f,core in [('AC',{2518:1,4252:min(app.rates(4252,1))}),('TS',{2500:1,1020:5})]:
+    for f,core in [('AC',{2518:1,4252:min(app.rates(4252,1))}),('TS',{2500:1,1020:5}),('GK',{380:1,381:5}),('CSM',{929:1,2570:5})]:
         for limit in (1000,2000):
             pool={str(i):min(app.rates(i,1)) for i in app.stock[f][3]}
             for owned in (pool,{str(i):n for i,n in core.items()}):
@@ -96,7 +96,32 @@ def test_campaign_armies():
                 replay=dict(args,pins=[],manual=True,edits={u['slot']:dict(size=u['models'],kit=u['kit']) for u in roster['units']})
                 assert app.plan(json.loads(json.dumps(replay)))['points']==roster['points']
 
+def test_imperial_armour():
+    for i in (2520,2088):
+        models={i:1,4252:4}
+        reject('Null Maiden Vigil','AC',models)
+        for manual in (True,False):
+            args=dict(army='AC',owned={str(k):v for k,v in models.items()},limit=1000,
+                      manual=manual,edits={f'{k}-1':dict(size=v) for k,v in models.items()} if manual else {},
+                      pins=[] if manual else [i],detachments=['Null Maiden Vigil'])
+            assert app.plan(args)['warlordOptions']==[f'{i}-1']
+            args['detachments']=['Lions of the Emperor']
+            try:app.plan(args)
+            except ValueError as e:assert 'Null Maiden' in str(e)
+            else:raise AssertionError('Anathema Warlord without Vigil')
+    assert exact('AC',{1446:1,2520:1,4252:4},detachments=['Null Maiden Vigil'])['warlordOptions']==['1446-1']
+    for i in (1098,1100):
+        assert [w['A'] for w in app.card(i)['weapons'] if 'chainsword' in w['name'].lower()]==['4','12']
+    assert 'frame' not in app.flags(1197)
+    for i,n in [(1099,6),(1197,4),(1663,15)]:
+        kits=app.gear(i,1,app.card(i))
+        assert len({text for _,text,_ in kits})==n
+        assert all('following' not in text for _,text,_ in kits)
+    for i in (1680,1564,1197,1662,1099,1094,1095,1096,1097,1098,1100,1663):
+        assert app.db['sources'][app.card(i)['source_id']]['edition']=='11'
+
 if __name__=='__main__':
+    test_imperial_armour()
     test_expansion()
     audit_regressions()
     test_campaign_armies()

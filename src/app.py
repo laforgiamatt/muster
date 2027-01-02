@@ -66,12 +66,16 @@ def unit_info(i,num):
              extraCopies=[d['name'] for d in orders.menu(db,c['faction_id']) if copy_cap(i,1000,{d['name']})>copy_cap(i,1000,set())],
              mandate=warlord_rule(c),kits={n:gear(i,n,c) for n in rates(i,1)},kitCosts={n:[o[2] for o in gear(i,n,c)] for n in rates(i,1)},art=arts.get(sid(i)))
 
+def can_lead(i,names):
+ return warlord_rule(card(i))!='barred' and ('anathema psykana' not in flags(i) or 'Null Maiden Vigil' in names)
+
 def name_warlord(r,requested):
+ names={d['name'] for d in r['detachments']}
  eligible=[]
  for u in r['units']:
   i=int(u['sheet_id'])
   rule=warlord_rule(card(i))
-  if not summoned(i) and not u.get('allied') and (char(i) or u.get('packLeader')) and rule!='barred':
+  if not summoned(i) and not u.get('allied') and (char(i) or u.get('packLeader')) and can_lead(i,names):
    eligible.append(u)
    if rule=='required':u['must_lead']=True
  mandatory=[u for u in eligible if u.get('must_lead')]
@@ -137,7 +141,9 @@ def reference(f):
          'CSM':{'Dark Pacts','Cult of the Dark Gods'},'QT':{'Harbingers of Dread','Super-heavy Walker','Dreadblades'}}
  notes=['Pin or manually select Legends only by agreement. Check current event restrictions.']
  if f=='AC':notes.append('Check the current Custodes Codex. The official public downloads do not include every Codex rule.')
- if f in ('GK','QT','AC'):notes.append('Forge World entries are listed in the official points table. The secondary profile export leaves their edition unspecified. Verify the current sheet before play.')
+ if f=='AC':notes.append('Anathema Psykana Characters can lead the army only with Null Maiden Vigil. A compulsory Warlord still takes priority. Ares and Orion profiles use the 11th Edition Wahapedia pages.')
+ if f=='GK':notes.append('Thunderhawk Gunship · Grey Knights Faction Pack v1.3, pp. 7–8. The printed sheet omits Frame.')
+ if f=='QT':notes.append('Imperial Armour · Chaos Knights Faction Pack v1.3, pp. 7–24. The Lancer names Tank Shock. Confirm whether your event allows Crushing Impact before claiming a free use.')
  if f=='TS':notes.append('Scintillating Legions require Changehost of Deceit. Allow up to 500 points in Incursion or 1,000 in Strike Force. Choose a Thousand Sons Warlord.')
  return dict(pack=pack,asOf=db['as_of'],faq=notes,
   cards={i:dict(card(i),category=category(card(i))) for i in ids},
@@ -386,7 +392,7 @@ def plan(x):
     for sizes in ([tuple(int(edits[f'{i}-{j}']['size']) for j in range(1,count+1))] if manual else itertools.combinations_with_replacement(costs[0],count) if not edits and all(c==costs[0] for c in costs) else itertools.product(*costs)):
      if sum(sizes)>own[i] or any(int(edits.get(f'{i}-{j}',{}).get('size',n))!=n for j,n in enumerate(sizes,1)):continue
      rows=[(i,n,c[n]) for n,c in zip(sizes,costs)]
-     options.append((sum(z[2] for z in rows),not allied and not summoned(i) and char(i) and warlord_rule(card(i))!='barred',bias+sum(sizes)*.45-3*(count-1),rows))
+     options.append((sum(z[2] for z in rows),not allied and not summoned(i) and char(i) and can_lead(i,names),bias+sum(sizes)*.45-3*(count-1),rows))
   require(options,'Not enough models for a full unit of '+card(group[0])['name']+'.')
   nxt={}
   options=[(*o,seats(o[-1]),tokens(o[-1])) for o in options]
@@ -429,6 +435,8 @@ def plan(x):
    if own[i] and support(i) and i not in legends:
     try:return plan(dict(x,pins=sorted(pins|{i})))
     except ValueError:continue
+ if not valid and f=='AC' and 'Null Maiden Vigil' not in names and any(own[i] and char(i) and 'anathema psykana' in flags(i) for i in units):
+  require(False,'No legal fit. To lead with an Anathema Psykana Character, choose Null Maiden Vigil under the roster. Otherwise include an eligible Custodes Character.')
  if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every dedicated transport and a Warlord.')
  if pack:require(valid,'Houndpack Lance needs three War Dog units within budget.')
  if manual:require(valid,'Add an eligible Character from your faction to lead this army.')

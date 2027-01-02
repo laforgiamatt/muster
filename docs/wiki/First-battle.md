@@ -1,5 +1,9 @@
 [Handbook](Home.md) / **Start here**
 
+### Guided turns
+
+Open **How to play → Guide me through a turn**. Player A takes the first turn. Each step gives the active player a task and the other player a response. Tap the page link for details and **Resume guided turn** to return. Use **Done**, **Skip** or **Undo**. **Pause** saves your place on this device. Reopen the guide after going offline once the app has cached it. The five-round checklist keeps scores separate. Use your mission’s actual end conditions and enter scores yourself.
+
 ## Before you roll
 
 1. Open **How to play** and use the page selector to start on page 2. The arrows move one page at a time. The [printable guide](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-How-to-Play.pdf) includes worksheets. Print its page 40 template at actual size.
