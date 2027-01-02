@@ -23,20 +23,20 @@ Check the availability of Tzaangors after selecting a detachment that changes Ba
 
 Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.
 
-## Starting collection
+## Searchable units
 
-| Unit | Models in the default pool |
+| Unit | Models per unit |
 | --- | ---: |
 | Magnus The Red | 1 |
 | Ahriman | 1 |
-| Tzaangor Shaman | 2 |
+| Tzaangor Shaman | 1 |
 | Daemon Prince of Tzeentch | 1 |
-| Tzaangors | 20 |
-| Scarab Occult Terminators | 5 |
-| Rubric Marines | 10 |
-| Chaos Rhino | 2 |
+| Tzaangors | 10 / 20 |
+| Scarab Occult Terminators | 5 / 10 |
+| Rubric Marines | 5 / 10 |
+| Chaos Rhino | 1 |
 
-These are starting inventory counts. Legal unit sizes and equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
+New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->
 
 ---

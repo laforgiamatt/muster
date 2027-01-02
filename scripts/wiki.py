@@ -26,10 +26,10 @@ def reference(army):
     for row in sorted(army['library'], key=lambda r:r['name']):
         lines.append('| {} | {} | {} | {} |'.format(row['name'],row['dp'],row['force_disposition'],row['tag'] or '—'))
     lines += ['', 'Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.',
-              '', '## Starting collection', '', '| Unit | Models in the default pool |', '| --- | ---: |']
+              '', '## Searchable units', '', '| Unit | Models per unit |', '| --- | ---: |']
     for unit in army['units']:
-        lines.append(f"| {unit['name']} | {unit['owned']} |")
-    lines += ['', 'These are starting inventory counts. Legal unit sizes and equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.',
+        lines.append(f"| {unit['name']} | {' / '.join(str(n) for n in unit['rates'])} |")
+    lines += ['', 'New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.',
               '<!-- /collection -->']
     return '\n'.join(lines)
 

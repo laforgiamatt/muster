@@ -22,17 +22,17 @@ For a War Dog force using Houndpack Lance, confirm which models received promoti
 
 Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.
 
-## Starting collection
+## Searchable units
 
-| Unit | Models in the default pool |
+| Unit | Models per unit |
 | --- | ---: |
 | Knight Desecrator | 1 |
 | Knight Abominant | 1 |
-| War Dog Karnivore | 2 |
-| War Dog Executioner | 2 |
-| War Dog Huntsman | 2 |
+| War Dog Karnivore | 1 |
+| War Dog Executioner | 1 |
+| War Dog Huntsman | 1 |
 
-These are starting inventory counts. Legal unit sizes and equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
+New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->
 
 ---

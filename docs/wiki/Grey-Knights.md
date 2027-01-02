@@ -23,20 +23,20 @@ If you include both Castellan Crowe and Grand Master Voldus, check **Current War
 
 Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.
 
-## Starting collection
+## Searchable units
 
-| Unit | Models in the default pool |
+| Unit | Models per unit |
 | --- | ---: |
 | Grand Master Voldus | 1 |
 | Castellan Crowe | 1 |
 | Nemesis Dreadknight | 1 |
-| Brotherhood Terminator Squad | 5 |
-| Interceptor Squad | 5 |
-| Purgation Squad | 5 |
-| Strike Squad | 5 |
-| Purifier Squad | 5 |
+| Brotherhood Terminator Squad | 4 / 5 / 8 / 10 |
+| Interceptor Squad | 5 / 10 |
+| Purgation Squad | 5 / 10 |
+| Strike Squad | 5 / 10 |
+| Purifier Squad | 5 / 10 |
 
-These are starting inventory counts. Legal unit sizes and equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
+New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->
 
 ---

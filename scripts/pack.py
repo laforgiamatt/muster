@@ -11,7 +11,7 @@ files=['learn.pdf','orders.py','tabletop.py','app.py','equipment.py','checks.py'
 files+=['engine/scripts/'+n+'.py' for n in ('learn','manual','layout','chapters','muster','roster','catalog','voices')]
 files+=[str(p.relative_to(base)) for p in (base/'engine/references').glob('*.json')]
 files+=[str(p.relative_to(base)) for p in (base/'engine/assets').rglob('*') if p.is_file()]
-files=['src/'+name for name in files]+['Start.py','README.md','tests/verify.py']
+files=['src/'+name for name in files]+['Start.py','README.md','tests/verify.py','tests/fixture_models.py','tests/original-models.json']
 path=Path(sys.argv[1])
 with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
  for name in files:z.write(repo/name,'Muster/'+name)

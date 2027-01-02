@@ -2,10 +2,10 @@
 <style>
 @font-face{font-display:swap;font-family:C;src:url(/Cinzel700n.ttf)}@font-face{font-display:swap;font-family:B;src:url(/BarlowCondensed600n.ttf)}@font-face{font-display:swap;font-family:S;src:url(/SourceSans3400n.ttf)}
 *{box-sizing:border-box}body{margin:0;color:#ede8db;background:radial-gradient(ellipse at 70% 10%,#282526,transparent 62%),#111214;font:16px S,sans-serif;min-height:100vh;--gold:#ddb979;--muted:#b2ada3;color-scheme:dark}
-header,footer,.row,.item,.tags,button,.brand{display:flex;align-items:center;gap:12px}header,footer,.row{justify-content:space-between}main,header,footer{width:min(1130px,92%);margin:auto}header{height:80px}.brand{font:24px C;letter-spacing:3px}.small,label,button,.stamp,.num{font:15px B;letter-spacing:1.45px;text-transform:uppercase}.brand svg{width:52px;height:44px;fill:var(--gold)}.small,.num{color:var(--gold)}button,input,select{font-family:inherit;border:1px solid #514a40;border-radius:4px;padding:10px 14px;background:#131417;color:inherit;font-size:16px}button{font:15px B;justify-content:center;cursor:pointer;transition:.18s;background:#222225;letter-spacing:1.1px}button:hover,.active{background:#393127;color:var(--gold);border-color:#c59958}button:disabled{opacity:.48;cursor:default}svg{height:19px;width:19px;flex-shrink:0}button svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}header button{background:transparent;border-color:#63543f;color:#ead3a8}
+header,footer,.row,.item,.tags,button,.brand{display:flex;align-items:center;gap:12px}header,footer,.row{justify-content:space-between}main,header,footer{width:min(1130px,92%);margin:auto}header{height:80px}.brand{font:24px C;letter-spacing:3px}.small,label,button,.stamp,.num{font:15px B;letter-spacing:1.45px;text-transform:uppercase}.brand img{width:44px;height:44px}.small,.num{color:var(--gold)}button,input,select{font-family:inherit;border:1px solid #514a40;border-radius:4px;padding:10px 14px;background:#131417;color:inherit;font-size:16px}button{font:15px B;justify-content:center;cursor:pointer;transition:.18s;background:#222225;letter-spacing:1.1px}button:hover,.active{background:#393127;color:var(--gold);border-color:#c59958}button:disabled{opacity:.48;cursor:default}svg{height:19px;width:19px;flex-shrink:0}button svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}header button{background:transparent;border-color:#63543f;color:#ead3a8}
 .hero{border:1px solid #796145;position:relative;isolation:isolate;overflow:hidden;background:#181618;padding:37px 40px;border-radius:6px}.hero:before{content:'';position:absolute;inset:6px;border:1px solid #dabc772f;pointer-events:none}.art{position:absolute;right:0;top:0;width:68%;height:100%;z-index:-2;background-size:cover;background-position:50% 29%}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#181719 8%,#181719fa 32%,#181719c7 45%,transparent 77%),linear-gradient(0deg,#100f12aa,transparent 50%);z-index:-1}.stamp{color:var(--gold);letter-spacing:3px;display:flex;align-items:center;gap:10px}.stamp:before{content:'';width:28px;height:1px;background:var(--gold)}h1,h2,h3{font-family:C;margin:0}h1{font-size:clamp(34px,4.3vw,62px);line-height:1.15;margin:12px 0 6px;letter-spacing:-2px}.hero p{margin:0;font-size:17px;color:#d4cfc6}.hero .seal{position:absolute;right:26px;bottom:17px;font:14px B;letter-spacing:2px;text-shadow:0 1px 4px #000;text-transform:uppercase}
 .grid{display:grid;grid-template-columns: .86fr 1.14fr;gap:21px;margin:22px 0;align-items:start}section,dialog{border:1px solid #413e39;border-radius:6px;background:linear-gradient(140deg,#242426,#191a1c 85%);box-shadow:0 10px 25px #0001}section{padding:24px 27px}h2{font-size:22px;line-height:1.4}.title{display:flex;align-items:center;gap:13px;padding-bottom:17px;border-bottom:1px solid #494239}.num{border:1px solid #866a46;width:27px;height:27px;text-align:center;line-height:25px;border-radius:50%}label{display:block;margin:20px 0 8px;color:#ddc7a3}label em{font:14px S;text-transform:none;letter-spacing:0;color:var(--muted);float:right}input,select{width:100%;height:44px}select{cursor:pointer}input:focus,select:focus{outline:1px solid var(--gold)}.presets{display:flex;gap:7px;margin-bottom:9px}.presets button{flex:1;letter-spacing:.5px}.field{position:relative}.field span{position:absolute;right:32px;top:13px;font:14px B;color:var(--muted)}.tags{flex-wrap:wrap;gap:6px;margin-top:10px}.tags button{font:14px S;letter-spacing:0;text-transform:none;padding:4px 8px;color:#ecd3a6}.muted,footer{font-size:14px;color:var(--muted)}.primary{background:linear-gradient(130deg,#f1d79b,#ce9e5a);color:#221a12;border:1px solid #f6d993;font-size:17px;width:100%;height:50px;margin-top:20px}.primary:hover{background:#f1d293;color:black}.plain{padding:4px 1px;background:transparent;border:none;color:var(--gold);font-size:14px}.plain:hover{background:transparent;color:white}.summary{margin:18px 0 10px}.points{font:29px C;color:var(--gold)}.points span{font:17px B;color:#c5bfb3;letter-spacing:.7px}.bar{height:5px;background:#49403a;border-radius:4px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,#956c38,#edcd89);transition:width .25s}.sub{margin:10px 0 14px}.item{border-top:1px solid #393839;padding:10px 0;gap:13px}.thumb{width:48px;height:48px;border-radius:4px;border:1px solid #755f47;flex:none;background-color:#171717}.desc{flex:1;min-width:0}.unit{font-size:17px;line-height:1.14}.badge{color:#e4be78;font:12px B;text-transform:uppercase;letter-spacing:1px;margin-left:6px}.price{font:19px B;color:#e5d8c0;white-space:nowrap}.pin{padding:6px;color:#9c988f;border-color:transparent;background:none}.pin.on{color:var(--gold)}.on svg{fill:#9a773f}.error{color:#ffb795;padding:22px 0}.bottom{border-top:1px solid #484239;padding-top:14px;margin-top:10px}footer{padding:0 0 24px}footer a{color:#c4b9a7}dialog{color:#ede8db;width:min(560px,95vw);max-height:88vh;padding:24px}dialog::backdrop{background:#060708cb;backdrop-filter:blur(5px)}dialog input[type=number]{width:80px;height:36px}dialog input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}dialog .item{padding:7px 0}#sharedLabel{font:16px S;text-transform:none;letter-spacing:0}#msg{text-align:center;color:var(--gold);font-size:14px}#msg:empty{display:none}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.hero{padding:28px 22px}.hero p{max-width:65%;font-size:15px}.seal{display:none}.brand{font-size:20px}.brand svg{width:39px}.art{width:76%}.stamp{font-size:12px;letter-spacing:1.5px}section{padding:20px}header{height:68px}header button{font-size:13px;padding:9px}.hero h1{max-width:70%;font-size:32px}footer{flex-wrap:wrap}.title{gap:8px}h2{font-size:19px}.item{gap:8px}.unit{font-size:15px}.thumb{width:39px;height:41px}.summary{flex-wrap:wrap}.sub{align-items:start}.sub span:last-child{text-align:right}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.hero{padding:28px 22px}.hero p{max-width:65%;font-size:15px}.seal{display:none}.brand{font-size:20px}.brand img{width:39px;height:39px}.art{width:76%}.stamp{font-size:12px;letter-spacing:1.5px}section{padding:20px}header{height:68px}header button{font-size:13px;padding:9px}.hero h1{max-width:70%;font-size:32px}footer{flex-wrap:wrap}.title{gap:8px}h2{font-size:19px}.item{gap:8px}.unit{font-size:15px}.thumb{width:39px;height:41px}.summary{flex-wrap:wrap}.sub{align-items:start}.sub span:last-child{text-align:right}}
 textarea{width:100%;height:120px;padding:10px;background:#18191a;border:1px solid #756247;color:white}#checks a{color:var(--gold)}#checks .row{padding:6px 0;margin:0}#checks span{text-align:right}.option{display:flex;align-items:center;gap:8px;font:15px S;letter-spacing:0;text-transform:none}.option input{width:17px;height:17px;accent-color:var(--gold)}.config{font:14px S;text-align:left;letter-spacing:0;text-transform:none;padding:0;color:var(--gold);background:none;border:0;display:inline}.config:hover{text-decoration:underline;background:none}.error{padding:7px 0}.sub{flex-wrap:wrap}#summary{margin-top:8px}#gear{font-size:15px}#edit select{max-width:100%}#selectDet{width:100%;text-align:left;justify-content:space-between;white-space:normal;line-height:1.4}.drow{display:flex;gap:12px;padding:13px 0;align-items:start;border-bottom:1px solid #86745666}.drow summary{cursor:pointer;color:#efcf93;font-weight:600}.drow p,#diff{white-space:pre-line;line-height:1.45}.drow button{padding:4px 8px}#marked[hidden]{display:none}#math{display:grid;grid-template-columns:1fr 1fr;gap:10px}#math label{display:block}#math input{margin-top:5px;width:100%}#plain{width:100%}#toolbox .drow>div{flex:1}#toolbox .drow input{margin:2px 0}#toolbox .drow input:disabled{opacity:.35}
 #datasheets{width:100%;margin-top:10px;min-height:44px;color:var(--gold);border-color:#92774d}
 [hidden]{display:none!important}
@@ -101,7 +101,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 #profilePanel #externalAccount{margin:5px;min-height:44px}
 #personalLogin{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:620px){#personalLogin{max-width:29vw}#profilePanel{height:100dvh;max-height:100dvh;width:100vw;border:0;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
-</style><dialog id=profilePanel aria-label="Muster account"><div class=profileTop><b>Muster · Account</b><button id=closeAccount>Done</button></div><div id=accountLoading role=status>Opening profile…</div><iframe id=accountFrame title="Muster profile and sign-in" allow="publickey-credentials-get; publickey-credentials-create"></iframe><button id=externalAccount>Open in browser</button></dialog><header><div class=brand><svg viewBox="0 0 64 46"><path d="M32 0l5 10-3 21-2 13-2-13-3-21zM21 17h22l-3 4H24zM0 7h24l2 7H7zm7 10h11l6 7H14zm8 10h10l3 7h-6zM64 7H40l-2 7h19zm-7 10H46l-6 7h10zm-8 10H39l-3 7h6z"/></svg>Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
+</style><dialog id=profilePanel aria-label="Muster account"><div class=profileTop><b>Muster · Account</b><button id=closeAccount>Done</button></div><div id=accountLoading role=status>Opening profile…</div><iframe id=accountFrame title="Muster profile and sign-in" allow="publickey-credentials-get; publickey-credentials-create"></iframe><button id=externalAccount>Open in browser</button></dialog><header><div class=brand><img id=headerIcon width=44 height=44 alt="">Muster</div><nav id=access aria-label="Player access"><a href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer" id=personalLogin>Sign in</a><button disabled id=groupModelsBtn onclick="groupModels()">Group models</button><button id=collection disabled><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7M12 12v10"/></svg>My collection</button></nav></header>
 <div class=row hidden id=poolBar style="width:min(1130px,92%);margin:0 auto 1rem"><b id=poolName></b><button onclick="chooseSource()">Change collection</button></div>
 <style>
 #access{display:flex;align-items:center;gap:8px}#personalLogin{color:#f1ce8c;padding:11px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
@@ -136,7 +136,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <label for=sourceButton>Build from</label>
 <button type=button id=sourceButton disabled aria-haspopup=dialog onclick="chooseSource()"><span id=sourceName>This device</span><span>Change ›</span></button>
 <div id=fastSources><button type=button disabled id=personalShortcut onclick="quickSource('useAccount')">Personal account</button><button type=button disabled id=activeShortcut hidden onclick="quickSource('useActive')"></button></div>
-<label for=limit>Points limit</label><div class=presets id=presets></div><div class=field><input id=limit type=number value=1000 step=5 min=100 max=2000><span>PTS</span></div>
+<div id=firstModels hidden class=toolBtns><button id=addFirst>+ Add my models</button></div><label for=limit>Points limit</label><div class=presets id=presets></div><div class=field><input id=limit type=number value=1000 step=5 min=100 max=2000><span>PTS</span></div>
 <label for=selectDet>Detachments <em>Choose &amp; preview</em></label><button id=selectDet onclick="chooseDet()"><span id=detLabel>Select detachments</span> ›</button>
 <details id=filters><summary style="cursor:pointer;color:#eac583;padding:12px 0">Search units &amp; filter keywords</summary>
 <label for=findUnit>Search by name, role or keyword</label><input type=search id=findUnit style="width:100%" placeholder="Find a unit">
@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.8 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.9 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -188,7 +188,66 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div id="guideScroll"><div id="guideSheet"></div><div id="guideText" hidden></div></div>
 <div class="muted">Use the downloaded PDF to fill in worksheets or print the pieces on page 40.</div>
 </dialog>
-<dialog id=inventory><div class=row><h2 id=heading></h2><button id=close aria-label="Close">×</button></div><p class=muted>Enter the number of models you own. Save collection keeps changes here. Use Save to account to access them on other devices.</p><div class=row style="margin-bottom:14px"><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div><details style="margin:12px 0"><summary style="color:#f0ca85;cursor:pointer">Browser tab icon</summary><div id=iconOptions class=toolBtns></div></details><div class=toolBtns><button id=cloudSave onclick="cloudCounts('upload')">Save to account</button><button id=cloudLoad onclick="cloudCounts('restore')">Restore from account</button></div><details id=manualBackup><summary>Transfer manually</summary><p>When the profile opens in a separate browser, copy your counts here before choosing Save to account. Paste them in the profile and confirm. To restore, copy the profile counts and paste below.</p><button id=copyModels>Copy device counts</button><label>Model counts<textarea id=backupText rows=3 maxlength=1800 spellcheck=false></textarea></label><button id=pasteModels>Review pasted counts</button></details><div id=notice class=muted role=status></div><div id=items></div><div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Use a split when both armies play at once. This applies to new builds in this browser.</p></div><label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label><div id=details class=muted></div><div class="row bottom"><button class=plain id=reset>Reset counts</button><button id=save>Save collection</button></div></dialog>
+<style>
+#inventory{width:min(690px,96vw);padding:0;max-height:92dvh;background:#1d1d20}
+#inventory .shelf{padding:18px 22px}
+#firstModels[hidden]{display:none!important}
+#firstModels{margin-top:10px}
+#inventory h2{font-size:25px;margin:0}
+#inventory .shelfHead,#inventory .shelfFoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#inventory .shelfFoot{position:sticky;bottom:0;background:#242324;border-top:1px solid #625036;padding:12px 22px;z-index:1}
+#inventory #save,#addFirst{background:#e7bd78;color:#191716;font-weight:700}
+#inventory input[type=search]{width:100%;min-width:0;padding:13px;border:1px solid #786044;border-radius:5px;background:#151517;color:#fff;font-size:16px}
+#inventory .catalogBar{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,35%);gap:8px;margin:8px 0}
+#inventory .catalogBar select{margin:0;min-width:0}
+#inventory .shelfRow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #393839}
+#inventory .shelfName{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+#inventory .shelfName small{color:#c4b9a7;display:block;font-size:14px;margin-top:4px}
+#inventory .shelfRow input{width:62px;font-size:16px;min-height:44px;text-align:center;padding:4px}
+#inventory button{min-height:44px}
+#inventory .removeModel{color:#d6b9ac;border:0;background:transparent;padding:6px}
+#inventory summary{cursor:pointer;color:#efcd92;padding:12px 0}
+#inventory #catalogMatches{max-height:32dvh;overflow:auto;overscroll-behavior:contain}
+#inventory #catalogMatches:not(:empty){padding:0 12px;background:#151517;border-radius:6px}
+#inventory #shelfEmpty{padding:20px 12px;border:1px dashed #675840;text-align:center;border-radius:6px}
+#inventory #shelfCount{font-weight:600;color:#f6deb3}
+#inventory [hidden],#addFirst[hidden]{display:none!important}
+#inventory .shelfHead h3{margin:18px 0 10px}
+#inventory #notice:not(:empty){padding:10px 0;color:#edcc97}
+#inventory #catalogInfo{font-size:14px}
+#inventory .removeModel:hover{color:white}
+@media(max-width:510px){
+#inventory .shelf,#inventory .shelfFoot{padding:12px}
+#inventory .catalogBar{grid-template-columns:minmax(0,1fr)}
+#inventory .shelfRow{gap:7px}
+#inventory .shelfRow input{width:48px}
+#inventory .shelfRow .thumb{width:34px;height:38px}
+#inventory .shelfRow button{padding:6px 8px}
+#inventory .shelfFoot button{padding:8px 12px}
+#inventory .shelfName{font-size:16px}
+#inventory .removeModel{font-size:14px}
+}
+</style>
+<dialog id=inventory aria-labelledby=heading>
+<div class=shelf>
+<div class=shelfHead><h2 id=heading>My collection</h2><button id=close aria-label="Close">×</button></div>
+<label for=catalogQuery>Find a model</label>
+<div class=catalogBar><input type=search id=catalogQuery placeholder="Search names or keywords" autocomplete=off><select id=catalogFilter aria-label="Filter model database by army"></select></div>
+<div class=muted id=catalogInfo aria-live=polite></div><div id=catalogMatches></div>
+<div class=shelfHead><h3>On this device</h3><button class=plain id=reset>Clear all</button></div>
+<div id=shelfEmpty><strong>Your collection is empty</strong><br>Search above or select an army to add your first model.</div>
+<div id=items></div>
+<div id=allocation hidden><label for=split>Shared Chaos Rhinos</label><select id=split></select><p class=muted>Split the models when both armies play at once.</p></div>
+<label id=sharedLabel><input type=checkbox id=shared> Land Raider and Coronus share one hull</label>
+<p class=muted>Enter individual model counts. Save collection keeps all armies on this device.</p>
+<details id=collectionTransfer><summary>Account and CSV transfers</summary>
+<label for=transferArmy>Transfer one army</label><select id=transferArmy></select>
+<p class=muted id=details></p>
+<div class=toolBtns><button id=cloudSave onclick="cloudCounts('upload')">Save to account</button><button id=cloudLoad onclick="cloudCounts('restore')">Restore from account</button></div>
+<div class=toolBtns><button id=export>Export CSV</button><button id=load>Import CSV</button><input type=file id=file accept=".csv,.txt" hidden style="display:none"></div>
+<details id=manualBackup><summary>Transfer manually</summary><p>When the profile opens in a separate browser, copy your counts here before choosing Save to account. Paste them in the profile and confirm. To restore, copy the profile counts and paste below.</p><button id=copyModels>Copy device counts</button><label>Model counts<textarea id=backupText rows=3 maxlength=1800 spellcheck=false></textarea></label><button id=pasteModels>Review pasted counts</button></details></details>
+<div id=notice role=status class=muted style="scroll-margin-bottom:90px"></div></div>
+<div class=shelfFoot><span id=shelfCount aria-live=polite></span><button id=save>Save collection</button></div></dialog>
 <dialog id=edit><div class=row><h2 id=ename></h2><button onclick="$('edit').close()" aria-label="Close">×</button></div>
 <p class=muted id=base></p>
 <label for=kit>Equipment package</label><select id=kit></select><p id=gear></p>
@@ -255,7 +314,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pin='<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 8 4 4H6l4-4zM12 15v7"/></svg>';
 let prev="",db,army,pins=[],seed=0,version=0,busy=false,valid=false,storage=JSON.parse(localStorage.musterV1||'{}')
-const cur=()=>db[army],physical=(u,f=army)=>storage[f]?.[u.id]??u.owned,owned=(u,f=army)=>{if(groupPool?.army===f)return groupPool.counts[u.id]??0;return deviceOwned(u,f)},deviceOwned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:knightCounts(),auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
+const cur=()=>db[army],physical=(u,f=army)=>[956,1022].includes(u.id)?Math.max(storage.CSM?.[956]??0,storage.TS?.[1022]??0):storage[f]?.[u.id]??0,owned=(u,f=army)=>{if(groupPool?.army===f)return groupPool.counts[u.id]??0;return deviceOwned(u,f)},deviceOwned=(u,f=army)=>{let n=physical(u,f);return storage.split==null||![956,1022].includes(u.id)?n:u.id===956?Math.min(n,storage.split):Math.max(0,n-storage.split)},unit=id=>cur().units.find(u=>u.id==id)||db.QT.units.find(u=>u.id==id),min=u=>Math.min(...Object.keys(u.rates)),snapshot=()=>({army,manual,warlordSlot,detachments,pins,seed,edits,disposition:chosenDisposition,opponent,knights:knightCounts(),auto:$('auto').checked,export:$('exportText').value,ally:army==='CSM'?+$('ally').value:0,limit:Number($('limit').value),owned: fixedPool||Object.fromEntries(cur().units.map(u=>[u.id,owned(u)])),shared:storage.shared??true})
 function thumb(u){let {asset,grid:[w,h],cell}=u.art;return '<div class="thumb" style="background-image:url(/'+asset+');background-size:'+w*100+'% '+h*100+'%;background-position:'+(cell%w)*100/(w-1)+'% '+Math.floor(cell/w)*100/Math.max(1,h-1)+'%"></div>'}
 $('moreTools').onclick=()=>{
  const on=$('extraTools').classList.toggle('expanded')
@@ -265,17 +324,8 @@ $('moreTools').onclick=()=>{
 const favicons=['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjZjVjZjdhIiBkPSJNMjkgNCAyMiAxNyAyNyAxOCAyNyA0NiAzMiA2MCAzNiA0NCAzMyAxNyAzOCAxNloiLz4KPHBhdGggZmlsbD0iI2ZmZjBiYyIgZD0iTTIgMTIgMjMgMTggMjMgMjUgNiAyMVpNNSAyNSAyMyAyOSAyMyAzNSAxMCAzM1pNMTAgMzcgMjMgMzkgMjUgNDhaIi8+CjxwYXRoIGZpbGw9IiNlMzQzMmIiIGQ9Ik00MCA3IDQ4IDIwIDQzIDIwIDQzIDI3IDUxIDIwIDQ4IDE3IDYyIDEwIDU5IDI3IDU1IDI0IDQ5IDMxIDU2IDMxIDU2IDI3IDY0IDM3IDUyIDQzIDUzIDM4IDQ1IDM3IDUxIDQ2IDU0IDQzIDU2IDU3IDQyIDUyIDQ2IDUwIDM4IDM5IDM3IDI1WiIvPgo8cGF0aCBmaWxsPSIjMTAwZTEyIiBkPSJNMTYgMzAgMzEgMjIgNDYgMzIgMzIgNDNaIi8+CjxwYXRoIGZpbGw9IiNmZmQzODAiIGQ9Ik0yMCAzMSAzMSAyNiA0MiAzMiAzMiAzOFoiLz4KPHBhdGggZmlsbD0iIzhlMTAwYyIgZD0iTTMxIDI1IDM1IDMyIDMxIDM5IDI4IDMyWiIvPjwvc3ZnPg==', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjNzA0MjFkIiBkPSJNNyAxMEwzMSAyNCA1NyA5IDU0IDQ2IDMyIDYxIDEwIDQ2WiIvPgo8cGF0aCBkPSJNMTUgMTAgMjYgNiAzMiAzIDM4IDYgNDkgMTAgMzIgMjNaIi8+CjxwYXRoIGZpbGw9IiNmZmYyYzUiIGQ9Ik0zIDYgMzEgMjYgMzIgNTYgMjUgNTAgMjMgMzQgMTQgMjkgMTYgNDMgOSA0MFoiLz4KPHBhdGggZD0iTTYxIDYgMzMgMjYgMzIgNTYgMzkgNTAgNDEgMzQgNTAgMjkgNDggNDMgNTUgNDBaIi8+CjxwYXRoIGZpbGw9IiMxMzBlMTEiIGQ9Ik05IDIwIDI2IDI5IDI2IDM3IDExIDMxWk01NSAyMCAzOCAyOSAzOCAzNyA1MyAzMVoiLz4KPHBhdGggZmlsbD0iI2ZmNDQyNiIgZD0iTTEyIDI0IDI0IDMxIDI0IDM0IDEzIDI5Wk01MiAyNCA0MCAzMSA0MCAzNCA1MSAyOVoiLz4KPHBhdGggZmlsbD0iI2ZmZmFlMSIgZD0iTTMyIDQgMzUgMTIgMzIgMTkgMjkgMTJaIi8+PC9zdmc+', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0iI2YxYzM3NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMDExMTUiLz48cGF0aCBmaWxsPSIjOWE2NzMzIiBkPSJNNCAxMFEyMCA3IDMyIDE1UTQ0IDcgNjAgMTBWNTJRNDQgNDggMzIgNTZRMTggNDggNCA1MloiLz4KPHBhdGggZmlsbD0iI2ZmZTFhNSIgZD0iTTUgNlExOCA1IDI5IDEyVjQ2UTE3IDM5IDUgNDJaTTU5IDZRNDYgNSAzNSAxMlY0NlE0NyAzOSA1OSA0MloiLz4KPHBhdGggZmlsbD0iIzQ3MzAyYyIgZD0iTTEwIDEzIDI1IDE4VjI5TDEwIDI0Wk00MCAxOCA1NCAxM1YyNEw0MCAyOVoiLz4KPHBhdGggZmlsbD0iI2ZmZGU5NSIgZD0iTTEwIDE2IDIwIDIwIDE3IDIyIDEwIDIwWk01NCAxNiA0NCAyMCA0NyAyMiA1NCAyMFoiLz4KPHBhdGggZmlsbD0iI2QyMjIyNyIgZD0iTTI1IDQyIDM5IDQyIDQyIDYzIDMyIDU4IDIzIDYzWiIvPgo8cGF0aCBmaWxsPSIjODcxMzI0IiBzdHJva2U9IiNmZjY5NDAiIHN0cm9rZS13aWR0aD0iMyIgZD0iTTMyIDI2IDQyIDI5IDQ2IDM5IDQyIDQ4IDMyIDUyIDIyIDQ4IDE4IDM5IDIyIDI5WiIvPgo8cGF0aCBmaWxsPSIjZmZlMGEyIiBkPSJNMzIgMzAgMzUgMzYgNDEgMzkgMzUgNDIgMzIgNDggMjkgNDIgMjMgMzkgMjkgMzZaIi8+PC9zdmc+']
 function tabStyle(i){
  $('tabIcon').href=favicons[i]||favicons[0]
- for(const [n,b] of [...$('iconOptions').children].entries()){
-  b.setAttribute('aria-pressed',n===i)
-  b.style.borderColor=n===i?'#ffd179':''
- }
+ $('headerIcon').src=$('tabIcon').href
 }
-favicons.forEach((src,i)=>{
- const b=document.createElement('button'),img=new Image()
- img.src=src;img.width=28;img.height=28;img.alt=''
- b.append(img,['Schism','Vigil','Oathbound'][i]);b.onclick=()=>{tabStyle(i);localStorage.setItem('muster.icon',String(i))}
- $('iconOptions').append(b)
-})
 tabStyle(Number(localStorage.getItem('muster.icon')||0))
 let manual=false,warlordSlot='',previousAuto=true
 let slides=[],slide=0,artToken=0
@@ -449,11 +499,17 @@ function showLord(r){
  $('lordPanel').hidden=false
 }
 $('lordChoice').onchange=()=>{warlordSlot=$('lordChoice').value;update()}
+function refreshAllies(){
+ const previous=$('ally').value
+ $('ally').innerHTML='<option value="0">No allied Knight</option>'+db.QT.units.filter(u=>[1660,2567].includes(u.id)&&(knightCounts()[u.id]??0)>0).map(u=>'<option value="'+u.id+'">'+u.name+' · '+u.rates[1]+' pts</option>').join('')
+ if([...$('ally').options].some(o=>o.value===previous))$('ally').value=previous
+ else{delete edits['1660-1'];delete edits['2567-1']}
+}
 function selectArmy(skip=false){drawArmySource();if(groupPool&&groupPool.army!==$('army').value)clearPool();$('added').textContent='';fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
  army=$('army').value;detachments=[...cur().defaults];pins=[];edits={};$('exportText').value='';seed=0;$('seal').textContent=cur().name
  $('dispo').replaceChildren();$('enemy').replaceChildren()
  $('allies').hidden=army!=='CSM'
- $('ally').innerHTML='<option value="0">No allied Knight</option>'+db.QT.units.filter(u=>[1660,2567].includes(u.id)&&(knightCounts()[u.id]??u.owned)>0).map(u=>'<option value="'+u.id+'">'+u.name+' · '+u.rates[1]+' pts</option>').join('')
+ $('ally').value='0';refreshAllies()
  resetSearch();$('pickUnit').replaceChildren();paintSlide(Object.keys(db).indexOf(army));showMode()
  if(skip!==true)update()
 }
@@ -479,6 +535,16 @@ async function update(reroll=false){
  $('tags').innerHTML=pins.map(i=>'<button onclick="toggle('+i+')">'+unit(i).name+' ×</button>').join('')
  document.querySelectorAll('#presets button').forEach(el=>el.classList.toggle('active',el.value==$('limit').value))
  let x=snapshot(),r
+ const empty=!Object.values(x.owned).some(n=>n>0)
+ $('firstModels').hidden=!empty||!!groupPool
+ $('roll').disabled=empty
+ if(empty){
+  current=null
+  $('results').inert=false
+  $('results').className='muted'
+  $('results').textContent='No '+cur().name+' models available. Add models to My collection or choose another collection in Army setup.'
+  return
+ }
  try{
  if(manual&&!Object.keys(edits).length)throw Error('Choose a unit and tap + Add unit. Include an eligible Character to lead your army.')
  if(!Number.isInteger(x.limit))throw Error('Enter whole points.')
@@ -524,49 +590,149 @@ async function downloadRoster(sheets){
  catch(e){countUse('pdf_error');$('msg').textContent=e.message}finally{busy=false;button()}
 }
 $('export').onclick=()=>{
- const url=URL.createObjectURL(new Blob(['Unit,Models\n'+cur().units.map(u=>u.name+','+$('q'+u.id).value).join('\n')],{type:'text/csv'}))
- let a=document.createElement('a');a.href=url;a.download=army+'-collection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ const url=URL.createObjectURL(new Blob(['Unit,Models\n'+db[shelfArmy].units.map(u=>u.name+','+$('q'+shelfId(u.id)).value).join('\n')],{type:'text/csv'}))
+ let a=document.createElement('a');a.href=url;a.download=shelfArmy+'-collection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 $('load').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  let file=e.target.files[0];if(!file)return
+ const selected=shelfArmy
  let lines=(await file.text()).trim().split(/\r?\n/),changes=new Map()
  e.target.value=''
+ if(selected!==shelfArmy||!$('inventory').open)return
  for(let line of lines){
   if(!line.trim()||line.trim()==='Unit,Models')continue
-  let [name,n,extra]=line.split(',').map(v=>v.trim()),u=cur().units.find(v=>v.name.toLowerCase()===name.toLowerCase())
+  let [name,n,extra]=line.split(',').map(v=>v.trim()),u=db[shelfArmy].units.find(v=>v.name.toLowerCase()===name.toLowerCase())
   if(extra!==undefined||!u||!/^\d+$/.test(n)||+n>200||changes.has(u.id)){ $('notice').textContent='Check this row against the exported template • '+line;return}
   changes.set(u.id,+n)
  }
- changes.forEach((v,id)=>{let q=$('q'+id);q.value=v;q.oninput?.()})
+ changes.forEach((v,id)=>{setCount(shelfId(id),v)})
  $('notice').textContent=changes.size+' counts imported. Review and save below.'
 }
-function edit(reset){
- $('notice').textContent='Use the exported CSV as a template for this army.'
- $('heading').textContent=cur().name
- $('items').innerHTML=cur().units.map(u=>'<div class=item>'+thumb(u)+'<div class=desc>'+u.name+'<div class=muted>Squad sizes · '+Object.keys(u.rates).join(' / ')+'</div></div><input aria-label="'+u.name+'" type=number min=0 max=200 required id="q'+u.id+'" value="'+(reset?u.owned:physical(u))+'"></div>').join('')
- $('allocation').hidden=!['TS','CSM'].includes(army)
- if(!$('allocation').hidden){
-  let el=$('q'+(army==='TS'?1022:956))
-  el.oninput=()=>{
-   let n=Math.min(200,Math.max(0,Math.floor(+el.value)))
-   formOptions($('split'),[['','Separate games · full pool for either army'],...Array.from({length:n+1},(_,i)=>[i,i+' Black Legion / '+(n-i)+' Thousand Sons'])],reset||storage.split==null||storage.split>n?'':storage.split)
-  };el.oninput()
+let catalog=[],shelfArmy,shelfRevision
+const normalizeName=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()
+const quantity=id=>+$('q'+id).value
+function renderCatalog(){
+ const filter=$('catalogFilter').value,query=normalizeName($('catalogQuery').value)
+ const box=$('catalogMatches')
+ box.replaceChildren()
+ const browsing=filter||query
+ const hits=browsing?catalog.filter(({f,u,text})=>
+  (!filter||filter===f||u.id===956&&filter==='TS')&&query.split(' ').every(word=>text.includes(word))):[]
+ $('catalogInfo').textContent=!browsing?'Search all five armies or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
+ for(const {u,label} of hits){
+  const row=document.createElement('div')
+  row.className='shelfRow'
+  row.innerHTML=thumb(u)+'<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+Object.keys(u.rates).join(' / ')+'</small></div>'
+  const btn=document.createElement('button')
+  const n=quantity(u.id)
+  btn.textContent=n?'Added · '+n:'+ Add'
+  btn.disabled=n>0
+  btn.setAttribute('aria-label',(n?'Added ':'Add ')+u.name)
+  btn.onclick=()=>{
+   setCount(u.id,1)
+   const input=$('q'+u.id)
+   input.focus();input.select()
+   input.scrollIntoView({block:'nearest'})
+  }
+  row.append(btn);box.append(row)
  }
- $('sharedLabel').style.display=army==='AC'?'flex':'none';$('shared').checked=reset?true:storage.shared??true
- $('details').textContent=({AC:'Each Custodian Guard or Sentinel Guard squad needs three models.',CSM:'Rhino count is shared with Thousand Sons. Dark Apostle includes two Disciples. Fabius Bile includes his acolyte. Allied Knights are in Chaos Knights.',TS:'Rhino count is shared with Black Legion. Ahriman and both Shamans use the indexed profiles. The Daemon Prince is the version without wings.'})[army]||''
 }
-$('collection').onclick=()=>{edit(false);$('inventory').showModal()}
-$('reset').onclick=()=>edit(true);$('close').onclick=()=>$('inventory').close()
-$('save').onclick=()=>{
- for(let el of document.querySelectorAll('#items input'))if(!el.reportValidity())return
- storage[army]=Object.fromEntries(cur().units.map(u=>[u.id,+$('q'+u.id).value]))
- if(army==='TS'||army==='CSM'){
-  storage.split=$('split').value===''?null:+$('split').value
-  let other=army==='CSM'?'TS':'CSM';storage[other]??={};storage[other][other==='TS'?1022:956]=storage[army][army==='TS'?1022:956]
+function showCounts(){
+ let total=0
+ for(const {u} of catalog){
+  const q=$('q'+u.id)
+  total+=quantity(u.id)||0
+  q.closest('.shelfRow').hidden=!quantity(u.id)&&document.activeElement!==q&&q.validity.valid
  }
- if(army==='AC')storage.shared=$('shared').checked
- localStorage.musterV1=JSON.stringify(storage);$('inventory').close();if(!groupPool){fixedPool=null;update()}
+ $('shelfCount').textContent=total+' model'+(total===1?'':'s')
+ $('shelfEmpty').hidden=total>0
+ $('reset').disabled=!total
+ $('allocation').hidden=!quantity(956)
+ $('sharedLabel').hidden=!quantity(884)&&!quantity(1461)
+ renderCatalog()
+}
+function setCount(id,n){
+ const input=$('q'+id)
+ input.value=n
+ input.oninput()
+}
+function transferDetails(){
+ shelfArmy=$('transferArmy').value
+ transfer=null
+ $('backupText').value='';$('notice').textContent=''
+ $('details').textContent=({AC:'Guard and Sentinel Guard squads each need three models.',CSM:'Rhinos are shared with Thousand Sons. Dark Apostle includes two Disciples. Fabius Bile includes his acolyte.',TS:'Rhinos are shared with Black Legion.'})[shelfArmy]||'Choose Export CSV for a complete template.'
+}
+function edit(reset){
+ const armies=Object.entries(db).map(([f,a])=>[f,a.name])
+ if(!reset){
+  shelfRevision=localStorage.musterV1
+  storage=JSON.parse(shelfRevision||'{}')
+  $('catalogQuery').value=''
+  formOptions($('catalogFilter'),[['','All armies'],...armies],'')
+  formOptions($('transferArmy'),armies,army)
+  $('collectionTransfer').open=false
+ }
+ transferDetails()
+ catalog=[]
+ for(const [f,a] of Object.entries(db))for(const u of a.units){
+  if(u.id===1022)continue
+  const label=u.id===956?'Black Legion & Thousand Sons':a.name
+  catalog.push({f,u,label,text:normalizeName([label,u.name,u.role,...u.keywords].join(' '))})
+ }
+ const box=$('items')
+ box.replaceChildren()
+ for(const {f,u,label} of catalog){
+  const row=document.createElement('div')
+  row.className='shelfRow'
+  row.innerHTML='<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+Object.keys(u.rates).join(' / ')+'</small></div><input aria-label="'+u.name+'" inputmode=numeric type=number min=0 max=200 required id="q'+u.id+'"><button class=removeModel aria-label="Remove '+u.name+'">Remove</button>'
+  const q=row.querySelector('input')
+  q.value=reset?0:physical(u,f)
+  row.querySelector('button').onclick=()=>{setCount(u.id,0);row.hidden=true}
+  q.oninput=()=>{
+   if(u.id===956){
+    const n=Math.max(0,Math.min(200,Math.floor(+q.value)))
+    const split=$('split').value
+    formOptions($('split'),[['','Separate games · full pool for either army'],...Array.from({length:n+1},(_,i)=>[i,i+' Black Legion / '+(n-i)+' Thousand Sons'])],split!==''&&+split<=n?split:'')
+   }
+   showCounts()
+  }
+  q.onchange=()=>{if(q.value==='')setCount(u.id,0)}
+  q.onblur=()=>{if(!q.value)setCount(u.id,0);if(q.validity.valid&&!quantity(u.id))row.hidden=true}
+  box.append(row)
+ }
+ $('shared').checked=reset?true:storage.shared??true
+ $('q956').oninput()
+ $('split').value=reset||storage.split==null||storage.split>quantity(956)?'':storage.split
+}
+const shelfId=id=>id===1022?956:id
+$('catalogQuery').oninput=$('catalogFilter').onchange=renderCatalog
+$('transferArmy').onchange=transferDetails
+$('collection').onclick=()=>{edit(false);$('inventory').showModal();$('inventory').scrollTop=0}
+$('addFirst').onclick=()=>$('collection').click()
+$('reset').onclick=()=>{if(confirm('Clear all armies in this draft? Save collection to apply your changes.'))edit(true)}
+$('close').onclick=()=>$('inventory').close()
+$('save').onclick=()=>{
+ for(const el of document.querySelectorAll('#items input'))if(!el.reportValidity())return
+ if(localStorage.musterV1!==shelfRevision){
+  $('notice').textContent='Your collection changed in another tab. Close and reopen My collection before saving. Your newer counts are safe.'
+  $('notice').scrollIntoView({block:'center'})
+  return
+ }
+ const next={...storage,split:$('split').value===''?null:+$('split').value,shared:$('shared').checked}
+ for(const [f,a] of Object.entries(db))next[f]={...storage[f],...Object.fromEntries(a.units.map(u=>[u.id,quantity(shelfId(u.id))]))}
+ try{
+  for(const k of Object.keys(localStorage))if(k.startsWith('muster.localPlan.'))localStorage.removeItem(k)
+  localStorage.musterV1=JSON.stringify(next)
+ }catch{$('notice').textContent='Could not save. Check your browser storage and try again.';return}
+ storage=next
+ $('inventory').close()
+ if(!groupPool){
+  fixedPool=null
+  pins=pins.filter(id=>owned(unit(id))>=min(unit(id)))
+  if(army==='CSM')refreshAllies()
+  update()
+ }
 }
 fetch('/data').then(r=>r.json()).then(d=>{db=d;startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('sourceButton').disabled=$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
 let current,edits={},focusUnit
@@ -2109,7 +2275,7 @@ addEventListener('focus',refreshPlayer)
 let transfer=null
 function knightCounts(f=army){
  if(f==='CSM'&&groupPool?.army===f)return groupPool.knights
- return storage.QT||{}
+ return {1660:0,2567:0,...storage.QT}
 }
 function startSource(label,counts,knights,viaCode=false){
  const allies={}
@@ -2148,7 +2314,8 @@ function chooseSource(){
   }
   const units=cur().units.filter(u=>counts[u.id]>0)
   const n=units.reduce((sum,u)=>sum+counts[u.id],0)
-  if(!n){info.textContent='No models saved for this army. Add counts before starting.';return}
+  if(!n&&kind!=='device'){info.textContent='No models saved for this army. Add counts before starting.';return}
+  $('applySource').textContent=n?'Start new list':'Use empty collection'
   info.textContent='Both build modes will use this copy. Your saved collections stay unchanged.'
   $('previewName').textContent=label+' · '+n+' models'
   $('previewUnits').replaceChildren(...units.map(u=>Object.assign(document.createElement('div'),{textContent:u.name+' × '+counts[u.id]})))
@@ -2199,51 +2366,56 @@ function chooseSource(){
 }
 $('toolbox').addEventListener('close',()=>{if(transfer?.preview&&!transfer.active())transfer=null})
 
-function parseModels(id){
+function parseModels(id,f=army){
  try{
   const x=JSON.parse($(id).value)
   const qty=n=>Number.isInteger(n)&&n>=0&&n<=200
-  if(x.muster===1&&x.army===army&&cur().units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
+  if(x.muster===1&&x.army===f&&db[f].units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
  }catch{}
 }
 $('copyModels').onclick=async()=>{
  const counts={}
- for(const u of cur().units){
-  const input=$('q'+u.id)
+ for(const u of db[shelfArmy].units){
+  const input=$('q'+shelfId(u.id))
   if(!input.reportValidity())return
   counts[u.id]=+input.value
  }
  const box=$('backupText')
- box.value=JSON.stringify({muster:1,army,counts})
+ box.value=JSON.stringify({muster:1,army:shelfArmy,counts})
  try{await navigator.clipboard.writeText(box.value);$('notice').textContent='Copied. Choose Save to account and paste if prompted.'}
  catch{box.focus();box.select();$('notice').textContent='Copy the selected text, then choose Save to account.'}
 }
 $('pasteModels').onclick=()=>{
- const x=parseModels('backupText')
- if(!x){$('notice').textContent='Paste complete counts for '+cur().name+'.';return}
+ const x=parseModels('backupText',shelfArmy)
+ if(!x){$('notice').textContent='Paste complete counts for '+db[shelfArmy].name+'.';return}
  transfer=null
  fillCounts(x.counts)
 }
 function cloudCounts(mode){
  const counts={}
- if(mode==='upload')for(const u of cur().units){
-  const input=$('q'+u.id)
+ if(mode==='upload')for(const u of db[shelfArmy].units){
+  const input=$('q'+shelfId(u.id))
   if(!input.reportValidity())return
   counts[u.id]=+input.value
  }
- const popup=accountView('/profile#models='+army+'-'+mode)
- transfer={popup,mode,army,counts}
+ if(mode==='upload'&&!Object.values(counts).some(n=>n>0)){
+  $('notice').textContent='Add models for this army before saving to your account. No changes were sent.'
+  $('notice').scrollIntoView({block:'center'})
+  return
+ }
+ const popup=accountView('/profile#models='+shelfArmy+'-'+mode)
+ transfer={popup,mode,army:shelfArmy,counts}
  $('notice').textContent=popup?'Confirm in your profile. If asked to paste counts, open Transfer manually here.':'Allow the profile tab to open and try again.'
 }
 $('inventory').addEventListener('close',()=>{transfer=null;$('backupText').value='';$('manualBackup').open=false})
 addEventListener('message',e=>{
- if(!transfer||e.origin!==accountOrigin||e.source!==transfer.popup||army!==transfer.army||!(transfer.preview?transfer.active():$('inventory').open))return
+ if(!transfer||e.origin!==accountOrigin||e.source!==transfer.popup||(transfer.preview?army:shelfArmy)!==transfer.army||!(transfer.preview?transfer.active():$('inventory').open))return
  const {popup,mode,counts}=transfer
  if(e.data?.type==='muster-ready'){
-  popup.postMessage({type:'muster-transfer',mode,army,counts},accountOrigin)
+  popup.postMessage({type:'muster-transfer',mode,army:transfer.army,counts},accountOrigin)
   return
  }
- if(e.data?.type!=='muster-result'||e.data.army!==army||e.data.mode!==mode)return
+ if(e.data?.type!=='muster-result'||e.data.army!==transfer.army||e.data.mode!==mode)return
  const selected=transfer
  transfer=null
  if(selected.preview){
@@ -2254,8 +2426,8 @@ addEventListener('message',e=>{
  fillCounts(e.data.counts)
 })
 function fillCounts(saved){
- if(!cur().units.every(u=>Number.isInteger(saved?.[u.id])&&saved[u.id]>=0&&saved[u.id]<=200))return
- for(const u of cur().units){let q=$('q'+u.id);q.value=saved[u.id];q.oninput?.()}
+ if(!db[shelfArmy].units.every(u=>Number.isInteger(saved?.[u.id])&&saved[u.id]>=0&&saved[u.id]<=200))return
+ for(const u of db[shelfArmy].units){let q=$('q'+shelfId(u.id));q.value=saved[u.id];q.oninput?.()}
  $('notice').textContent='Restored for review. Choose Save collection to keep these counts on this device.'
 }
 function matchUnit(u){
@@ -2323,7 +2495,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.8'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.9'})
  }).catch(()=>{})
 }
 function usageOptions(){

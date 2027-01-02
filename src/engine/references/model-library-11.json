@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "edition": 11,
+  "rules": "catalog.json",
+  "armies": {
+    "AC": {
+      "name": "Adeptus Custodes",
+      "detachment": "Lions of the Emperor",
+      "cover": "ac0.jpg",
+      "datasheets": [
+        1446,
+        2518,
+        1453,
+        1557,
+        4251,
+        1450,
+        4252,
+        4255,
+        1479,
+        1454,
+        884,
+        1461
+      ]
+    },
+    "GK": {
+      "name": "Grey Knights",
+      "detachment": "Warpbane Task Force",
+      "cover": "gk0.jpg",
+      "datasheets": [
+        374,
+        380,
+        389,
+        382,
+        387,
+        388,
+        381,
+        383
+      ]
+    },
+    "CSM": {
+      "name": "Black Legion",
+      "detachment": "Veterans of the Long War",
+      "cover": "bl0.jpg",
+      "datasheets": [
+        924,
+        929,
+        936,
+        939,
+        928,
+        966,
+        965,
+        2570,
+        954,
+        2572,
+        947,
+        1586,
+        959,
+        956
+      ]
+    },
+    "TS": {
+      "name": "Thousand Sons",
+      "detachment": "Grand Coven",
+      "cover": "ts0.jpg",
+      "datasheets": [
+        1031,
+        1032,
+        1472,
+        1036,
+        1034,
+        1035,
+        1020,
+        1022
+      ]
+    },
+    "QT": {
+      "name": "Chaos Knights",
+      "detachment": "Traitoris Lance",
+      "cover": "qt.jpg",
+      "datasheets": [
+        1660,
+        2567,
+        2564,
+        2562,
+        2566
+      ]
+    }
+  },
+  "pending": {
+    "AoI": [],
+    "AM": [],
+    "GC": [],
+    "NEC": [],
+    "AE": [],
+    "TL": [],
+    "ORK": [],
+    "GK": [],
+    "TAU": [],
+    "LoV": [],
+    "AdM": [],
+    "TS": [],
+    "DG": [],
+    "EC": [],
+    "WE": [],
+    "QT": [],
+    "CD": [],
+    "QI": [],
+    "SM": [],
+    "TYR": [],
+    "AC": [],
+    "AS": [],
+    "CSM": [],
+    "DRU": [],
+    "UA": []
+  }
+}

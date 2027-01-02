@@ -35,12 +35,14 @@ Use **My groups → Unlink** to remove a profile link. Signing out ends profile 
 
 ## Personal and group collections
 
+New collections start empty. Under **My collection**, search the database by name or keyword, or choose an army to browse. Select **+ Add**, enter how many models you own, then **Save collection**. Your saved counts stay on this device. **Account and CSV transfers** handles one army at a time. A playgroup’s shared models remain separate.
+
 In **Army setup**, select an army and tap **Build from → Change**. Save unfinished work in **Rosters** first.
 
 | Choose | Where the counts come from |
 | --- | --- |
 | **This device** | Quantities in **My collection** on this browser |
-| **Personal account** | Your last **My collection → Save to account** for this army |
+| **Personal account** | Your last **My collection → Account and CSV transfers → Save to account** for this army |
 | **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
 | **Active group** | The playgroup selected in Game history or Group models. |
 
@@ -66,9 +68,9 @@ Choose **Build Your Own List**, an army and a points limit. Choose a unit, squad
 
 On phones, **More tools** opens rules, comparison, calculators and Tabletop Simulator export. Each new PDF draws one of five illustrations for each supported unit and includes a short in-character remark labelled Field fiction. Saved PDFs keep the same art and text.
 
-**Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
+**Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.6.8
+## Live play in 3.6.9
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -138,20 +140,20 @@ Repeat for other groups. Each account links one nickname per group. Linking anot
 
 ## Proposing new units
 
-A PR adding a new datasheet ID to the collection in `src/app.py` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
+A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` automatically opens a linked issue for rules, costs, images and tests. For proposals without a collection change, put one line per unit in the PR description, outside comments. For example, `New unit: Intercessor Squad`. Use the datasheet name. Quantity changes alone are ignored. The bot appends new items to the same issue and preserves completed checks. Mark withdrawn requests in the issue.
 
 ## Download just your datasheets
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.6.8
+## Download Muster 3.6.9
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.8 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.8)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.9 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.9)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-3.6.8-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-3.6.8-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-3.6.8-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-3.6.9-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-3.6.9-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-3.6.9-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
@@ -169,7 +171,7 @@ The launcher listens only on this computer, normally at http://127.0.0.1:8765. I
 
 ## Build a manual
 
-1. Select one of the five armies. Open My collection and edit the individual model counts for that army. Export the CSV as a template for importing changes. Do this for each army you use. Each friend's copy starts with the same original model counts.
+1. Choose an army. Open **My collection**, search for your models, select **+ Add**, enter your quantities and choose **Save collection**. You can also build from a saved account or shared playgroup.
 2. Choose a budget from 100 to 2,000. Incursion is used up to 1,000 and Strike Force above. Pin required units. The builder maximizes base points within the limit after reserving locked upgrades. Reroll varies equally priced alternatives. Available models, size tiers, rising costs for repeat units and ordinary copy limits apply.
 3. Configure a unit to select an equipment package, change a Leader's bodyguard or select a qualifying enhancement. A locked loadout reserves the squad and its size. Applying a change can replace other unlocked units. Clear locks to start over. Automatic enhancements spend spare points on eligible bearers. Turn that option off to leave points unused.
 4. Open Rules & points check and paste your current Warhammer 40,000 app export. Review the result before exporting. The comparison checks selected unit names and prices including upgrades. It cannot authenticate the export or prove that gear, attachments and edition match. Recheck it when you change your force.
@@ -177,7 +179,7 @@ The launcher listens only on this computer, normally at http://127.0.0.1:8765. I
 
 ## Scope
 
-Muster contains 47 collection entries across five armies. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
+Muster supports 47 army entries across five armies. The shared Chaos Rhino appears once in My collection. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
 
 The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. On desktop, at startup and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 
@@ -311,4 +313,4 @@ Update the [player handbook](docs/wiki/Home.md) alongside changes to player-faci
 
 ## Account extras
 
-**My collection → Save to account** stores a snapshot per army. **Restore from account** lets you review counts before saving locally. On your profile, import a roster JSON from **Rosters → Share file** to record private Battle Honours by unit. Deleting your profile also removes these backups and awards. [Collection transfers](https://github.com/laforgiamatt/muster/wiki/Account-collections) · [Battle Honours](https://github.com/laforgiamatt/muster/wiki/Battle-Honours) · [Optional reporting](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
+**My collection → Account and CSV transfers → Save to account** stores a snapshot per army. **Restore from account** lets you review counts before saving locally. On your profile, import a roster JSON from **Rosters → Share file** to record private Battle Honours by unit. Deleting your profile also removes these backups and awards. [Collection transfers](https://github.com/laforgiamatt/muster/wiki/Account-collections) · [Battle Honours](https://github.com/laforgiamatt/muster/wiki/Battle-Honours) · [Optional reporting](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)

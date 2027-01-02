@@ -17,20 +17,20 @@ Need a group code? Contact [the developer](https://github.com/laforgiamatt) priv
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
-## Download Muster 3.6.8
+## Download Muster 3.6.9
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.8 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.8)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.9 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.9)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-3.6.8-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-3.6.8-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-3.6.8-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-3.6.9-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-3.6.9-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-3.6.9-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.8/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.9/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
 ### First battle
 
-Open **My collection** and count models, including the characters and vehicles you own. Choose an army and points limit. Start with **Auto build** for a suggested list or **Build Your Own List** for exact choices. Read **How to play** in the toolbar for the turn sequence and printable worksheets.
+New personal collections start empty. Open **My collection**, search by name or keyword, choose **+ Add**, enter each quantity and select **Save collection**. Choose an army and points limit. Start with **Auto build** for a suggested list or **Build Your Own List** for exact choices. Read **How to play** in the toolbar for the turn sequence and printable worksheets.
 
 Before leaving home, check **Packing** against your actual models. During the game, use **Score** for VP and command points. At the end, record the result once for both players.
 

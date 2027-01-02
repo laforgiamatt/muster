@@ -16,12 +16,17 @@ for sheet,options in json.loads((E/'references/options.json').read_text()).items
  db['cards'][sheet]['options']=options
 arts=json.loads((E/'assets/portraits.json').read_text(encoding='utf8'))
 def sid(i):return str(i).zfill(9)
-stock={
-'AC':('Adeptus Custodes','Lions of the Emperor','ac0.jpg',{1446:1,2518:1,1453:6,1557:1,4251:2,1450:5,4252:5,4255:4,1479:1,1454:3,884:1,1461:1}),
-'GK':('Grey Knights','Warpbane Task Force','gk0.jpg',{374:1,380:1,389:1,382:5,387:5,388:5,381:5,383:5}),
-'CSM':('Black Legion','Veterans of the Long War','bl0.jpg',{924:1,929:2,936:3,939:1,928:2,966:5,965:2,2570:10,954:1,2572:1,947:10,1586:1,959:5,956:2}),
-'TS':('Thousand Sons','Grand Coven','ts0.jpg',{1031:1,1032:1,1472:2,1036:1,1034:20,1035:5,1020:10,1022:2}),
-'QT':('Chaos Knights','Traitoris Lance','qt.jpg',{1660:1,2567:1,2564:2,2562:2,2566:2})}
+# Supported IDs are independent of the model counts in any collection.
+library=json.loads((E/'references/model-library-11.json').read_text(encoding='utf8'))
+if library['edition']!=db['edition'] or library['schema']!=1:
+ raise ValueError('Unsupported model library ')
+stock={}
+for f,army in library['armies'].items():
+ ids=army['datasheets']
+ if len(ids)!=len(set(ids)) or any(db['cards'][sid(i)]['faction_id']!=f for i in ids):
+  raise ValueError('Check datasheet IDs for '+f)
+ stock[f]=(army['name'],army['detachment'],army['cover'],dict.fromkeys(ids,0))
+
 orders.setup(db,stock)
 titles={'AC':'The Auric Watch','GK':'The Silver Vigil','CSM':'The Iron Debt','TS':'The Ninth Seal','QT':'The Dread March'}
 lore={'AC':'The order came on a strip of vellum bearing the oldest seal on Terra. One gate was to remain open until the last pilgrim had crossed. The rest of the wall could fall.','GK':'A dead astropath spoke through the teeth of every man in the choir. By the third word the silver warriors had sealed the doors. By the fourth they had drawn their blades.','CSM':'The governor offered his crown in exchange for the lives of his sons. The warriors in black and gold had come for the names engraved inside it.','TS':'Dust rose from the books before the shelves caught fire. Each grain carried a syllable of the spell that had bound a legion to its armour.','QT':'Each stride drove another foundation stone into the mud. Inside the first engine, a choir of long-dead pilots argued over who would take the honour of breaking the keep.'}
@@ -78,7 +83,7 @@ def require(test,msg):
 def plan(x):
  f=x['army'];name,det,pic,units=stock[f];limit=int(x['limit'])
  require(100<=limit<=2000,'Choose a budget between 100 and 2,000 points.')
- own={i:int(x.get('owned',{}).get(str(i),v)) for i,v in units.items()}
+ own={i:int(x.get('owned',{}).get(str(i),0)) for i in units}
  require(all(0<=v<=200 for v in own.values()),'Use model counts from 0 to 200.')
  pins={int(i) for i in x.get('pins',[])}
  require(pins<=units.keys(),'Choose units from this army.')
@@ -89,7 +94,7 @@ def plan(x):
   require(not {884,1461}<=pins,'These vehicles share a hull. Disable shared vehicle in Collection to use both.')
  ally=int(x.get('ally',0))
  require(not ally or (f=='CSM' and ally in (1660,2567)),'Invalid allied Knight')
- if ally:require(int(x.get('knights',{}).get(str(ally),stock['QT'][3][ally]))>=1,'The selected allied Knight is not in your collection.')
+ if ally:require(int(x.get('knights',{}).get(str(ally),0))>=1,'The selected allied Knight is not in your collection.')
  surcharge=rates(ally,1)[1] if ally else 0
  manual=x.get('manual') is True
  edits=x.get('edits',{})
