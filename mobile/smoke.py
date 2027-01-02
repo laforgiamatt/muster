@@ -87,6 +87,7 @@ with sync_playwright() as pw:
         page.tap('#addUnit')
         page.wait_for_function('valid')
     assert page.evaluate("current.units.find(u=>u.slot==='389-1').gearPts===15")
+    page.once('dialog',lambda dialog:dialog.accept())
     page.select_option('#army','AC')
     for i, points in [(2518,165),(1453,345),(1453,525),(1446,805)]:
         page.select_option('#pickUnit',str(i))
