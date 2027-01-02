@@ -32,6 +32,9 @@ import sys
 sys.path.insert(0,str(root))
 import app
 (out/'drukhari.json').write_text(json.dumps(app.drukhari_rules(),ensure_ascii=False,separators=(',',':')),encoding='utf8')
+references={'rules-'+f+'.json':f for f in app.stock if f!='DRU'}
+for file,f in references.items():
+    (out/file).write_text(json.dumps(app.reference(f),ensure_ascii=False,separators=(',',':')),encoding='utf8')
 data=dict(armies=app.collection_data(),gallery=app.gallery())
 models={f:dict(name=a["name"],units={str(u["id"]):u["name"] for u in a["units"]}) for f,a in data["armies"].items()}
 (out/"models.json").write_text(json.dumps(models,ensure_ascii=False,sort_keys=True),encoding="utf8")
@@ -84,7 +87,7 @@ for name in ('engine.zip','print-fonts.zip'):
             digest.update(entry.encode())
             digest.update(archive.read(entry))
 # Cache only generated presets and reader/UI assets, never arbitrary files from dist.
-cacheable={'drukhari.json','guide.json','status.json','learn.pdf'}
+cacheable={*references,'drukhari.json','guide.json','status.json','learn.pdf'}
 for folder,pattern in [(repo/'mobile','*.woff2'),(repo/'mobile/previews','*.webp'),(assets,'guide*.webp')]:
     cacheable.update(p.name for p in folder.glob(pattern))
 sw=sw.replace('ASSET_LIST',json.dumps(sorted(cacheable)))

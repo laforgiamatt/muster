@@ -1,3 +1,4 @@
+import itertools
 import re,collections
 def need(ok,m):
  if not ok:raise ValueError(m)
@@ -82,6 +83,58 @@ def gear(i,n,c):
     title=' + '.join(x for x in (main,extra,havoc) if x)
     if title.lower()==bolter.lower() or any(o[0]==title for o in options):continue
     add(title,title+' and armoured tracks.')
+ # Expanded faction sheets. Keep kit zero free so automatic lists never omit a surcharge.
+ if i==1447:
+  options=[]
+  for w in ('Guardian Spear','Castellan Axe'):add(w,w)
+  for w in ('Pyrithite Spear','Eternity-pattern Paragon Blade'):add(w+' + shield',w+' and Praesidium Shield.',35)
+ if i==1360:
+  guns=['gatling psilencer','heavy incinerator','heavy psycannon','sublimator']
+  options=[]
+  for hand in ['dreadfists','Nemesis daemon greathammer','Nemesis flail','Nemesis greatsword','Nemesis mace']:
+   for n_guns in range(3):
+    for pair in itertools.combinations(guns,n_guns):
+     for frag in ([],['fragstorm grenade launcher']):
+      text=', '.join([hand,*pair,*frag])
+      add(text,text,15*sum(g in guns[2:] for g in pair))
+ if i==384:
+  for k in range(1,2*(n//5)+2):
+   for w in ('incinerator','psilencer','psycannon'):
+    for med in (0,1):
+     text=[f'{n} Nemesis force weapons',f'{k} × {w}',f'{n-k-med} storm bolters','Ancient’s banner on a '+w+' bearer']
+     if med:text.append('Apothecary’s narthecium on a separate Paladin')
+     add(f'{k} × {w} + banner'+(' + medic' if med else ''),', '.join(text),5*k if w=='psycannon' else 0)
+ if i in (398,969,1030,967,1028,1658):
+  if i==398:
+   sets=[['twin assault cannon','twin heavy plasma cannon','twin lascannon'],['typhoon missile launcher','twin heavy bolter','twin multi-melta'],['','2 hurricane bolters']]
+   fixed='2 stormstrike missile launchers, armoured hull'
+  if i in (969,1030):
+   extras=['Hades lascannon','heavy reaper autocannon','electroscourge']
+   sets=[['Hades battle cannon','ectoplasma destructor'],['2 excruciator cannons','2 '+('pyraflux ' if i==1030 else '')+'magma cutters'],['heavy missile launcher',*extras],['heavy baleflamer',*extras]]
+   fixed='shearing claws'
+  if i in (967,1028):
+   sets=[['2 Hades autocannons','2 ectoplasma cannons'],['Forgefiend jaws','1 ectoplasma cannon and '+('Forgefiend claws' if i==1028 else 'armoured limbs')]]
+   fixed=''
+  if i==1658:
+   extras=['daemonbreath thermal cannon','despoiler gatling cannon and heavy darkflamer','despoiler battle cannon and diabolus heavy stubber']
+   sets=[['daemonbreath meltagun','diabolus heavy stubber'],['reaper chainsword',*extras],['warpstrike claw',*extras],['','havoc missile pod','ruinspear rocket pod','hellstorm autocannons']]
+   fixed='titanic feet'
+  options=[]
+  for parts in itertools.product(*sets):
+   if parts.count('electroscourge')>1:continue
+   text=', '.join(filter(None,parts))
+   price=20*text.count('2 hurricane bolters')+10*text.count('Hades lascannon')+15*text.count('heavy reaper autocannon')+10*text.count('2 ectoplasma cannons')+5*text.count('1 ectoplasma cannon')+25*text.count('despoiler gatling cannon')+10*text.count('despoiler battle cannon')
+   add(text,', '.join(filter(None,[text,fixed])),price)
+ if len(options)==1 and c.get('options') and i not in (4169,):
+  # Offer literal single-model swaps only when the printed source weapon is present.
+  for entry in c['options']:
+   rule=entry['description'] if isinstance(entry,dict) else entry
+   match=re.fullmatch(r"This model[’']s (.+?) can be replaced with (?:one of the following:\s*)?(.+)",rule,re.S)
+   if not match or match[1].lower() not in base.lower():continue
+   for replacement in match[2].strip('.').splitlines():
+    if len(replacement)>85 or '*' in replacement or '(' in replacement:continue
+    new=re.sub(r'^1 ','',replacement) if '1 '+match[1] in base else replacement
+    add(replacement,re.sub(re.escape(match[1]),new,base,count=1,flags=re.I))
  return options
 
 def norm(s):return re.sub('[^a-z0-9]','',s.lower())
@@ -113,6 +166,7 @@ def equip(u,c,k):
 
 def attach(us,card,edits):
  taken=set()
+ def slot(u,target):return (target,u.get('support',False))
  by={u['slot']:u for u in us}
  for u in us:
   allowed=card(int(u['sheet_id'])).get('leaders',[])
@@ -120,13 +174,15 @@ def attach(us,card,edits):
   target=edits.get(u['slot'],{}).get('target','auto')
   u['target']=target
   if target and target!='auto':
-   need(target in u['targets'] and target not in taken,'Bodyguard unavailable or already assigned.')
-   u['joins']=by[target]['id'];taken.add(target)
- for u in sorted(us,key=lambda v:len(v['targets'])):
+   need(target in u['targets'] and slot(u,target) not in taken,'Bodyguard unavailable or already assigned.')
+   u['joins']=by[target]['id'];taken.add(slot(u,target))
+ for u in sorted(us,key=lambda v:(not v.get('support'),len(v['targets']))):
   if u['target']=='auto':
-   free=[by[t] for t in u['targets'] if t not in taken and not (edits.get(u['slot'],{}).get('enh') and edits.get(t,{}).get('enh'))]
+   free=[by[t] for t in u['targets'] if slot(u,t) not in taken and not (edits.get(u['slot'],{}).get('enh') and edits.get(t,{}).get('enh'))]
    if free:
-    v=max(free,key=lambda z:z['models']);u['joins']=v['id'];taken.add(v['slot'])
+    v=max(free,key=lambda z:z['models']);u['joins']=v['id'];taken.add(slot(u,v['slot']))
+ for u in us:
+  need(not u.get('support') or u.get('joins'),u['name']+' needs an eligible bodyguard. One Support and one Leader can join each unit.')
 def compare(text,r):
  if not text.strip():return ''
  if len(text)>24000:return 'Comparison unavailable. Shorten the roster export.'

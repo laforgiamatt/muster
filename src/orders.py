@@ -7,13 +7,22 @@ TAGS={
  'Nightmare':{'Nightmare Hunt','Murdertalon Raiders'},
  'Rubricae':{'Rubricae Phalanx','Ritual of Regeneration'},
  'Mutant':{'Servants of Change'}}
-DOGS={2564,2562,2566}
+DOGS={2564,2562,2566,2565,2563,1663}
 RIDERS={929,936,928,966,2570,1032,1472,1034,1020}
-RHINOS={956,1022}
+RHINOS={956,1022,2524,395,396,2768}
+RAZORS={395,2768}
 MARKS=['Chaos Undivided','Khorne','Tzeentch','Slaanesh','Nurgle']
 def need(test,msg):
  if not test:raise ValueError(msg)
 def setup(db,factions):
+ for f in ('CSM','TS','GK','AC'):
+  for i in factions[f][3]:
+   kw={k.get('keyword','').lower() for k in db['cards'][str(i).zfill(9)]['keywords']}
+   if 'infantry' not in kw or 'terminator' in kw:continue
+   if f=='CSM' and kw&{'jump pack','mutilators','obliterators','possessed'}:continue
+   if f=='AC' and 'anathema psykana' not in kw:continue
+   if f=='TS' and 'thousand sons' not in kw:continue
+   RIDERS.add(i)
  for d in db['detachments'].values():
   if d['faction_id'] not in factions:continue
   name=d['name']
@@ -29,8 +38,8 @@ def setup(db,factions):
    'Hunting Warpack':'The December update removes Unique War Dogs. Its summary also repeats old tag wording. Confirm at events.',
    'Houndpack Lance':'Include at least three War Dog units. Designate three as Characters with Strategic Commander. All War Dogs gain Battleline.',
    'Renegade Warband':'Lose Dark Pacts. Cults of the Dark Gods is unavailable. Heretic Astartes ranged weapons gain Assault.',
-   'Changehost of Deceit':'Optional Scintillating Legions allies are outside this collection.',
    'Iconoclast Fiefdom':'Optional Damned allies are outside this collection.',
+   'Changehost of Deceit':'Scintillating Legions may take up to 500 / 1,000 points and cannot provide your Warlord.',
    'Null Maiden Vigil':'Prosecutor Squads gain Battleline.',
    'Warpmeld Pact':'Tzaangors gain Battleline. Tzaangor models in those units gain +1 OC while the unit is not Battle-shocked.',
    'Servants of Change':'Tzaangors gain Battleline.',
@@ -153,7 +162,7 @@ def pact_marks(us,edits,flags,names):
    if rest is not None:return {k:shared[0],v:shared[0],**rest}
   return None
  fixed=match(0,riders)
- need(fixed is not None,'Each Rhino needs its own eligible unit with the same Mark of Chaos. Check locked Marks and attachments.')
+ need(fixed is not None,'Each dedicated transport needs its own eligible unit with the same Mark of Chaos. Check locked Marks and attachments.')
  return {slot:fixed.get(k,allowed[k][0]) for k,g in groups.items() for slot in g}
 def assign(us,edits,names,card,flags,ds,warlord=None):
  assigned=pact_marks(us,edits,flags,names)
@@ -184,24 +193,25 @@ def assign(us,edits,names,card,flags,ds,warlord=None):
 def embark(us,edits):
  rides=[u for u in us if int(u['sheet_id']) in RHINOS]
  used=set()
- for ride in rides:
+ for ride in sorted(rides,key=lambda v:int(v['sheet_id']) not in RAZORS):
+  capacity=6 if int(ride['sheet_id']) in RAZORS else 12
   def eligible():
    for v in us:
     if v['id'] in used or v.get('joins') or int(v['sheet_id']) not in RIDERS or v['mark']!=ride['mark']:continue
     group=[v]+[l for l in us if l.get('joins')==v['id']]
-    if sum(a['models'] for a in group)<=12 and all(int(a['sheet_id']) in RIDERS for a in group):yield group
+    if sum(a['models'] for a in group)<=capacity and all(int(a['sheet_id']) in RIDERS for a in group):yield group
   choices=list(eligible())
   if not choices:
    for v in us:
-    if v.get('joins') and int(v['sheet_id']) in RIDERS and v['mark']==ride['mark'] and edits.get(v['slot'],{}).get('target','auto')=='auto' and v['joins'] not in used:
+    if v.get('joins') and not v.get('support') and int(v['sheet_id']) in RIDERS and v['mark']==ride['mark'] and edits.get(v['slot'],{}).get('target','auto')=='auto' and v['joins'] not in used:
      del v['joins'];break
    choices=list(eligible())
-  need(choices,'Each Rhino needs a separate eligible passenger. Check Marks, attachments, squad sizes and the budget.')
+  need(choices,'Each dedicated transport needs a separate eligible passenger. Check Marks, attachments, squad sizes and the budget.')
   group=max(choices,key=lambda g:sum(a['models'] for a in g))
   used.add(group[0]['id'])
   ride['passengers']=[u['id'] for u in group]
   ride['gear'].append('Start embarked • '+', '.join('#'+v['id']+' '+v['name'] for v in group))
-  for v in group:v['gear'].append('Embarked in Rhino #'+ride['id'])
+  for v in group:v['gear'].append('Embarked in '+ride['name']+' #'+ride['id'])
 def guides(r,ds):
  us=r['units']
  def unit(u):return '#'+u['id']+' '+u['name']
@@ -220,7 +230,9 @@ def guides(r,ds):
    if r['faction_id']=='DRU':
     manifest.append(entry(unit(u),u['gear'][-1],'Capacity '+('11' if int(u['sheet_id'])==656 else '6')))
     continue
-   manifest.append(entry(unit(u),'Start with '+', '.join(map(unit,load))+' embarked. Keep attached units together.',str(sum(a['models'] for a in load))+' / 12 seats'))
+   manifest.append(entry(unit(u),'Start with '+', '.join(map(unit,load))+' embarked. Keep attached units together.',str(sum(a['models'] for a in load))+(' / 6 seats' if int(u['sheet_id']) in RAZORS else ' / 12 seats')))
+ for u in us:
+  if u.get('reserve'):manifest.append(entry(unit(u),'Aircraft starts in Strategic Reserves. Add any passengers to this cost. Fly or Hover alone does not require reserves.',str(u['total'])+' pts'))
  manifest.extend([entry('Declare in secret','Record passengers first, then Strategic Reserves. Reveal both players’ plans together. A Dedicated Transport left empty at this step is destroyed. Count the full cost of embarked units and attachments in reserves.','Core 18–20'),
  entry('Starting reserves','Your ordinary starting ceiling is '+('500' if r['format']=='Incursion' else '1,000')+' points. Record formation numbers from the preceding page, including transports. Follow the mission’s arrival restrictions.','Event play'),
  entry('Deployment order','Defender places first. Alternate deployments. Resolve redeployments before rolling for the first turn. Mark units with special deployment rules before placing them.','Setup')])

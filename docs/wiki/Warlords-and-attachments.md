@@ -8,7 +8,7 @@ The bundled rules prioritise eligible compulsory Warlords. Examples include Traj
 
 ## Assign a Leader
 
-Open the unit configuration and check the available bodyguards. Choose the exact squad, then review its size, marks and transport before exporting. Muster models one Leader per bodyguard. A Warlord choice and a Leader attachment serve different functions.
+Open the unit configuration and check the available bodyguards. Choose the exact squad, then review its size, marks and transport before exporting. Muster models one Leader and one Support per bodyguard. A Warlord choice and a Leader attachment serve different functions.
 
 ## Choose an enhancement
 
@@ -19,3 +19,13 @@ After changing a detachment, review any promotions and check **Current Warlord**
 ---
 
 Related guide · [Force Dispositions](Force-dispositions.md) · [All topics](Home.md)
+
+## Support and transports
+
+Core 19.01 and 25.04 require Support to join an eligible bodyguard. A Leader may deploy separately. A bodyguard can take one of each. Use the official points table when a printed attachment list differs.
+
+At Declare Battle Formations, assign an eligible embarked unit to each Dedicated Transport. Check the entire formation against capacity. A Razorback carries six eligible models, a Rhino twelve. A dedicated transport left empty is destroyed.
+
+## Aircraft and reserves
+
+Core 20.01 and 23.01 put Aircraft in Strategic Reserves. Muster counts their points against the normal 500 or 1,000 point ceiling. Include any embarked units and other voluntary reserves in your final declaration. Fly and Hover alone do not impose this requirement. Check the mission for exceptions.

@@ -31,6 +31,21 @@ Choose at most one entry with the same named exclusion group. Other restrictions
 | War Dog Karnivore | 1 |
 | War Dog Executioner | 1 |
 | War Dog Huntsman | 1 |
+| Chaos Acastus Knight Asterius | 1 |
+| Chaos Acastus Knight Porphyrion | 1 |
+| Chaos Cerastus Knight Acheron | 1 |
+| Chaos Cerastus Knight Atrapos | 1 |
+| Chaos Cerastus Knight Castigator | 1 |
+| Chaos Cerastus Knight Lancer | 1 |
+| Chaos Questoris Knight Magaera | 1 |
+| Chaos Questoris Knight Styrix | 1 |
+| Knight Despoiler | 1 |
+| Knight Rampager | 1 |
+| Knight Ruinator | 1 |
+| Knight Tyrant | 1 |
+| War Dog Brigand | 1 |
+| War Dog Moirax | 1 |
+| War Dog Stalker | 1 |
 
 New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->

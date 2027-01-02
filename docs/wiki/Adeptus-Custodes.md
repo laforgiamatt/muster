@@ -43,8 +43,32 @@ Choose at most one entry with the same named exclusion group. Other restrictions
 | Sentinel Guard Sodality | 3 |
 | Telemon Heavy Dreadnought | 1 |
 | Vertus Praetors | 2 / 3 |
-| Venerable Land Raider | 1 |
+| Venerable Land Raider · Legends | 1 |
 | Coronus Grav-Carrier | 1 |
+| Aquilon Terminators with Solarite Power Gauntlets | 3 |
+| Aquilon Terminators with Solarite Power Talons | 3 |
+| Ares Gunship | 1 |
+| Caladius Annihilator Grav-Tank | 1 |
+| Caladius Grav-Tank | 1 |
+| Contemptor-Achillus Dreadnought | 1 |
+| Gyrfalcon Jetbike Sodality | 2 |
+| Orion Assault Dropship | 1 |
+| Pallas Grav-Attack | 1 |
+| Shield-Captain | 1 |
+| Shield-Captain in Allarus Terminator Armour | 1 |
+| Shield-Captain on Dawneagle Jetbike | 1 |
+| Venatari with Kinetic Destroyers | 3 |
+| Venatari with Verutum Lances | 3 |
+| Anathema Psykana Rhino | 1 |
+| Knight-Centura | 1 |
+| Vigilator Squad | 4 / 5 / 9 / 10 |
+| Witchseeker Squad | 4 / 5 / 9 / 10 |
+| Aleya · Legends | 1 |
+| Custodian Guard Sodality with Adrasite Spears · Legends | 3 |
+| Custodian Guard Sodality with Pyrithite Spears · Legends | 3 |
+| Sagittarum Custodians Sodality · Legends | 3 |
+| Valerian · Legends | 1 |
+| Venerable Contemptor Dreadnought · Legends | 1 |
 
 New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->

@@ -79,7 +79,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.7.2
+## Live play in 3.8.0
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -162,14 +162,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.7.2
+## Download Muster 3.8.0
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.7.2 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.7.2)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.0)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-3.7.2-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-3.7.2-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-3.7.2-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.0/Muster-3.8.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.0/Muster-3.8.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.0/Muster-3.8.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.7.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
@@ -195,11 +195,19 @@ The launcher listens only on this computer, normally at http://127.0.0.1:8765. I
 
 ## Scope
 
-The roster builder supports 93 entries across six armies, including 46 Drukhari entries. The shared Chaos Rhino appears once in My collection. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
+Each field manual opens with an original narrated scene and a character perspective. Datasheets mix field observations with short lines about other units in the list. Generated locally, with no account required.
+
+Muster supports 252 entries across six armies. The [five-faction update](https://github.com/laforgiamatt/muster/issues/38) covers 36 Adeptus Custodes, 31 Grey Knights, 85 Chaos Space Marines under Black Legion, 34 Thousand Sons and 20 Chaos Knights. The Drukhari library includes 30 native entries and 16 allied sheets.
+
+Choose an army in **My collection** and tap a unit name for its rules. Open **Army rules and datasheets** for detachments, enhancements and Stratagems. New entries start at zero and use text layouts until illustrated. Pin or manually select Legends only by agreement. For automatic builds, pin Support units to reserve a bodyguard. A formation can have one Leader and one Support. Support must attach.
+
+The shared Chaos Rhino appears once in My collection. Counts include the Apostle’s two Disciples and Bile’s acolyte. Guard and Sentinel Guard are separate pools. The Custodes Land Raider and Coronus share one hull unless you change the setting. Black Legion can take an available Desecrator or Abominant as a Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
+
+The official v1.7 points lists include twelve Forge World entries with no edition assigned in the secondary export. Check the current profiles for the Ares, Orion, Grey Knights Thunderhawk, Chaos Acastus, Cerastus and Questoris variants and War Dog Moirax before play. Automatic checks compare points and attachment lists. They cannot confirm every profile or rules interpretation.
 
 The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. On desktop, at startup and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 
-PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 65 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
+PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 65 indexed detachments, one Leader and one Support per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
 The [Mobile playgroups checks](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) run on pull requests and pushes to main. They check group switching, profile message handling, cross-tab sign-out and group token privacy in Chromium and WebKit with fictional accounts. See [how to run the tests](docs/wiki/Contributing.md#mobile-playgroup-tests).
 

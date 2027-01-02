@@ -155,6 +155,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div id=manualError class=error role=status></div>
 <button id=jumpRoster class=plain>View roster &amp; configure ↓</button>
 </div>
+<p class=muted id=libraryHint>Pin or manually choose Legends by agreement. Pin Support units to reserve an eligible bodyguard.</p>
 <p class=muted id=raidHint hidden>Include a Drukhari Character to lead the raid. Pin or manually add Legends only with your opponent’s permission. Each dedicated transport needs passengers. Text-only PDFs are available while artwork is pending.</p>
 <div id=pinOptions><label for=include>Must-bring units <em>Optional</em></label><select id=include></select><div class=tags id=tags></div>
 <div class=muted>Pick any units you want included every time you build.</div></div>
@@ -163,7 +164,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.7.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.8.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -259,7 +260,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <dialog id=inventory aria-labelledby=heading>
 <div class=shelf>
 <div class=shelfHead><h2 id=heading>My collection</h2><button id=close aria-label="Close">×</button></div>
-<button id=raidJump>Drukhari · Army rules and datasheets</button>
+<button id=raidJump>Army rules and datasheets</button>
 <label for=catalogQuery>Find a model</label>
 <div class=catalogBar><input type=search id=catalogQuery placeholder="Search names or keywords" autocomplete=off><select id=catalogFilter aria-label="Filter model database by army"></select></div>
 <div class=muted id=catalogInfo aria-live=polite></div><div id=catalogMatches></div>
@@ -539,6 +540,8 @@ function selectArmy(skip=false){drawArmySource();if(groupPool&&groupPool.army!==
  army=$('army').value;detachments=[...cur().defaults];pins=[];edits={};$('exportText').value='';seed=0;$('seal').textContent=cur().name
  $('dispo').replaceChildren();$('enemy').replaceChildren()
  $('raidHint').hidden=army!=='DRU'
+ $('libraryHint').hidden=army==='DRU'
+ $('libraryHint').textContent=(army==='TS'?'Scintillating Legions require Changehost of Deceit. ':army==='AC'||army==='CSM'?'Pin Support units to reserve an eligible bodyguard. ':'')+'Pin or manually choose Legends only by agreement.'
  $('allies').hidden=army!=='CSM'
  $('ally').value='0';refreshAllies()
  resetSearch();$('pickUnit').replaceChildren();paintSlide(Math.max(0,slides.findIndex(v=>v.name===cur().name)));showMode()
@@ -641,7 +644,7 @@ $('file').onchange=async e=>{
  $('notice').textContent=changes.size+' counts imported. Review and save below.'
 }
 let catalog=[],shelfArmy,shelfRevision,shelfDb
-let raidData,raidPending
+let raidData,raidSeq=0
 function refNode(parent,tag,text,cls){
  const el=document.createElement(tag)
  el.textContent=text??''
@@ -655,37 +658,44 @@ function raidUnitName(row,u){
  const btn=refNode(slot,'button',u.name,'unitLink')
  slot.prepend(btn)
  btn.setAttribute('aria-label','Rules for '+u.name)
- btn.onclick=()=>openRaid(u.id)
+ btn.onclick=()=>{const ts=u.id===956&&$('catalogFilter').value==='TS';openRaid(ts?1022:u.id,ts?'TS':u.army)}
 }
-async function openRaid(id='army'){
+async function openRaid(id='army',f='DRU'){
+ const seq=++raidSeq
+ $('raidTitle').textContent=shelfDb[f].name
  const modal=$('raid'),picker=$('raidView')
  if(!modal.open)modal.showModal()
  $('raidBody').textContent='Opening rules…'
  try{
-  if(!raidData){
-   raidPending??=fetch('./drukhari.json').then(res=>{if(!res.ok)throw Error();return res.json()})
-   raidData=await raidPending
-  }
+  picker.replaceChildren()
+  $('raidSource').replaceChildren()
+  const file=f==='DRU'?'drukhari.json':'rules-'+f+'.json'
+  const response=await fetch('./'+file)
+  if(!response.ok)throw Error()
+  const reference=await response.json()
+  if(seq!==raidSeq)return
+  raidData={...reference,f}
   const d=raidData
   picker.replaceChildren(new Option('Army rules and FAQs','army'))
   const section=label=>{const group=refNode(picker,'optgroup');group.label=label;return group}
   const orders=section('Detachments')
   for(const det of d.detachments)orders.append(new Option(det.name+' · '+det.dp+' DP','d'+det.id))
   const groups=new Map()
-  for(const u of shelfDb.DRU.units){
-   if(!groups.has(u.category))groups.set(u.category,section(u.category))
-   groups.get(u.category).append(new Option(u.name,u.id))
+  for(const u of shelfDb[f].units){
+   const group=u.category||shelfDb[f].name
+   if(!groups.has(group))groups.set(group,section(group))
+   groups.get(group).append(new Option(u.name,u.id))
   }
   picker.value=String(id)
   const source=$('raidSource')
   source.replaceChildren()
-  const link=refNode(source,'a','Official faction pack '+d.version)
+  const link=refNode(source,'a',f==='AC'?'Official downloads':'Official faction pack '+(d.version||''))
   link.href=d.pack;link.target='_blank';link.rel='noopener'
-  source.append(' · Effective '+d.effective+' · Wahapedia snapshot '+d.asOf+'. Verify live points in the official app.')
+  source.append((d.effective?' · Effective '+d.effective:'')+' · Wahapedia snapshot '+d.asOf+'. Verify live points in the official app.')
   showRaid()
  }catch{
-  raidPending=null
-  $('raidBody').textContent='Could not load Drukhari rules. Reconnect, then close and reopen this reference.'
+  if(seq!==raidSeq)return
+  $('raidBody').textContent='Could not load the rules. Reconnect, then close and reopen this reference.'
  }
 }
 function showRaid(){
@@ -710,8 +720,8 @@ function showRaid(){
  }
  const display=q=>q.name+(q.parameter?' '+q.parameter:'')
  if(id==='army'){
-  h('Raids from Commorragh')
-  p('Browse 23 Drukhari datasheets, 7 Drukhari Legends and 16 allied entries, including 2 allied Legends. Check event permission for Legends. This library supports collection tracking and rules lookup. Choose Drukhari in Army setup to generate a list or build your own, then download a manual or datasheets.')
+  h(d.f==='DRU'?'Raids from Commorragh':shelfDb[d.f].name)
+  if(d.f==='DRU')p('Browse 23 Drukhari datasheets, 7 Drukhari Legends and 16 allied entries, including 2 allied Legends. Check event permission for Legends. This library supports collection tracking and rules lookup. Choose Drukhari in Army setup to generate a list or build your own, then download a manual or datasheets.')
   for(const q of d.army)fold(q.name,q.description,q.name==='Power from Pain')
   h('Detachments')
   for(const det of d.detachments){
@@ -719,7 +729,7 @@ function showRaid(){
    b.style.width='100%';b.style.whiteSpace='normal'
    b.onclick=()=>{$('raidView').value='d'+det.id;showRaid()}
   }
-  h('Faction pack FAQs')
+  h('Rules notes')
   for(const note of d.faq)p(note)
   return
  }
@@ -758,15 +768,16 @@ function showRaid(){
   stats(box,{Range:ranged?(/^\d+$/.test(w.range)?w.range+'"':w.range):'Melee',A:w.A,[ranged?'BS':'WS']:/^\d+$/.test(w.BS_WS)?w.BS_WS+'+':w.BS_WS,S:w.S,AP:w.AP,D:w.D})
   if(w.description)refNode(box,'small',w.description)
  }
- if(c.options?.length)fold('Wargear options',c.options.map(q=>q.description.replace(/:(?=\d)/g,':\n')).join('\n\n'))
+ if(c.options?.length)fold('Wargear options',c.options.map(q=>(q.description||q).replace(/:(?=\d)/g,':\n')).join('\n\n'))
  const attached=(c.leaders||[]).map(k=>d.cards[Number(k)]?.name).filter(Boolean)
  const leaders=Object.values(d.cards).filter(q=>q.leaders?.includes(c.id)).map(q=>q.name)
- if(attached.length)p('Can lead · '+attached.join(', '))
+ if(attached.length)p((c.is_support==='true'?'Must support · ':'Can lead · ')+attached.join(', '))
  if(leaders.length)p('Eligible leaders · '+leaders.join(', '))
  h('Abilities')
  for(const q of c.rules)fold(display(q),q.description,q.type==='Datasheet')
  const keywords=new Map()
  for(const k of c.keywords){
+  if(!k.keyword)continue
   const scope=k.is_faction_keyword==='true'?'Faction keywords':k.model||'Keywords'
   if(!keywords.has(scope))keywords.set(scope,new Set())
   keywords.get(scope).add(k.keyword)
@@ -778,7 +789,7 @@ function showRaid(){
 }
 $('raidView').onchange=showRaid
 $('raidExit').onclick=()=>$('raid').close()
-$('raidJump').onclick=()=>openRaid()
+$('raidJump').onclick=()=>openRaid('army',$('catalogFilter').value||army||'DRU')
 
 const normalizeName=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()
 const quantity=id=>+$('q'+id).value
@@ -794,7 +805,7 @@ function renderCatalog(){
   const row=document.createElement('div')
   row.className='shelfRow'
   row.innerHTML=(u.art?thumb(u):'')+'<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+(u.sizes||Object.keys(u.rates).join(' / '))+'</small></div>'
-  if(u.category)raidUnitName(row,u)
+  raidUnitName(row,u)
   const btn=document.createElement('button')
   const n=quantity(u.id)
   btn.textContent=n?'Added · '+n:'+ Add'
@@ -857,7 +868,7 @@ function edit(reset){
   const row=document.createElement('div')
   row.className='shelfRow'
   row.innerHTML='<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+(u.sizes||Object.keys(u.rates).join(' / '))+'</small></div><input aria-label="'+u.name+'" inputmode=numeric type=number min=0 max=200 required id="q'+u.id+'"><button class=removeModel aria-label="Remove '+u.name+'">Remove</button>'
-  if(u.category)raidUnitName(row,u)
+  raidUnitName(row,u)
   const q=row.querySelector('input')
   q.value=reset?0:physical(u,f)
   row.querySelector('.removeModel').onclick=()=>{setCount(u.id,0);row.hidden=true}
@@ -955,7 +966,7 @@ function configure(j){
  $('base').textContent=u.models+' models · '+(u.base-u.gearPts)+' base points · '+u.total+' equipped'
  formOptions($('kit'),u.kits.map(([a,b,c],k)=>[k,a+(c?'  +'+c+' pts':'')]),u.kit)
  $('leader').hidden=!u.targets.length
- formOptions($('target'),[['auto','Automatic'],['','Deploy separately'],...u.targets.map(t=>{let v=current.units.find(q=>q.slot===t);return [t,'#'+v.id+' '+v.name+' ('+v.models+')']})],u.target)
+ formOptions($('target'),[['auto','Automatic'],...(u.support?[]:[['','Deploy separately']]),...u.targets.map(t=>{let v=current.units.find(q=>q.slot===t);return [t,'#'+v.id+' '+v.name+' ('+v.models+')']})],u.target)
  $('marked').hidden=!u.marks.length;formOptions($('mark'),u.marks.map(m=>[m,m]),u.mark)
  $('dogRow').style.display=u.canPromote?'flex':'none';$('dog').checked=!!edits[u.slot]?.commander
  const options=()=>$('dog').checked&&u.promotionOffers?u.promotionOffers:u.markOffers?.[$('mark').value]||u.offers
@@ -2585,6 +2596,11 @@ function parseModels(id,f=army){
  try{
   const x=JSON.parse($(id).value)
   const qty=n=>Number.isInteger(n)&&n>=0&&n<=200
+  if(x.muster===1&&x.army===f&&x.counts&&typeof x.counts==="object"&&!Array.isArray(x.counts)){
+   const ids=new Set(shelfDb[f].units.map(u=>String(u.id)))
+   if(!Object.keys(x.counts).length||Object.keys(x.counts).some(k=>!ids.has(k)))return
+   for(const k of ids)if(!(k in x.counts))x.counts[k]=0
+  }
   if(x.muster===1&&x.army===f&&shelfDb[f].units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
  }catch{}
 }
@@ -2720,7 +2736,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.7.2'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.0'})
  }).catch(()=>{})
 }
 function usageOptions(){
