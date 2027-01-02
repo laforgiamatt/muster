@@ -7,8 +7,12 @@ import worker from './local-bundle.js'
 
 const root = 'http://localhost:8787'
 const key = randomBytes(32).toString('hex')
-mkdirSync('data',{recursive:true,mode:0o700})
-const sqlite = new DatabaseSync('data/muster.db')
+const desktop=process.argv.includes('--desktop')
+const checking=process.argv.includes('--check')
+const helper=desktop?await import('./desktop.js'):null
+const folder=helper?.dataFolder||'data'
+mkdirSync(folder,{recursive:true,mode:0o700})
+const sqlite = new DatabaseSync(folder+'/muster.db')
 sqlite.exec(readFileSync('local/schema.sql','utf8'))
 const DB = {
   prepare(sql) {
@@ -71,10 +75,27 @@ async function localHandler(req,res) {
   createReadStream(base+file).pipe(res)
 }
 try {
-  const uri=process.env.MONGODB_URI||readFileSync('atlas-uri.txt','utf8').trim()
-  await start({uri,key,port:8787,host:process.env.CONTAINER==='1'?'0.0.0.0':'127.0.0.1',localHandler})
-  console.log('Muster Local is ready at '+root)
-} catch {
-  console.error('Startup failed. Check MongoDB access and local port 8787.')
+  const config=helper?.readAtlas()
+  const uri=config?.uri||process.env.MONGODB_URI||readFileSync('atlas-uri.txt','utf8').trim()
+  if(desktop)console.log('Connecting to Atlas…')
+  if(checking && desktop){
+    await helper.testAtlas(uri)
+    helper.remember(config.file)
+    sqlite.close()
+  }else{
+    await start({uri,key,port:8787,host:!desktop&&process.env.CONTAINER==='1'?'0.0.0.0':'127.0.0.1',localHandler})
+    console.log('Muster Local is ready at '+root)
+    if(desktop){
+      helper.remember(config.file)
+      console.log('Leave this window open while playing. Press Ctrl+C to stop.')
+      helper.openApp()
+    }
+  }
+} catch (err) {
+  if(err.code==='EADDRINUSE')console.error('Port 8787 is busy. Close the other copy of Muster Local or the Docker edition and retry.')
+  else if(err.message==='CONFIG'||err.code==='ENOENT'||err.code==='ERR_INVALID_URL')console.error('Select a valid atlas.env file or place it beside the launcher and retry.')
+  else if(err.code===18||err.code===8000)console.error('Atlas rejected the credentials. Check your atlas.env file.')
+  else if(err.code===13)console.error('Atlas requires readWrite access on the muster database.')
+  else console.error('Could not reach MongoDB. Check your internet connection, Atlas IP access list and database configuration.')
   process.exit(1)
 }
