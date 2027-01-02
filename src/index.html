@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.7 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.8 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -1988,14 +1988,25 @@ const accountOrigin='https://muster-battle-log.aquatickite129.chatgpt.site'
 // Keep the account origin isolated so existing passkeys and HttpOnly sessions
 // stay there. Only trusted frames may report a display name or return counts.
 const canEmbed=['https://laforgiamatt.github.io','http://127.0.0.1:8765'].includes(location.origin)
-const panel=$('profilePanel'),frame=$('accountFrame')
+const panel=$('profilePanel')
+let frame=$('accountFrame'),checkingProfile=false
+const rememberedBrowser=()=>localStorage.getItem('muster.checkProfile')==='browser'
+function discardProfileFrame(){
+ // A different WindowProxy prevents late messages from a previous login.
+ checkingProfile=false
+ const clean=frame.cloneNode(false)
+ clean.removeAttribute('src')
+ frame.replaceWith(clean)
+ frame=clean
+}
 let accountTab,profilePath='/profile',verifiedAt=0,externalSession=false
 function accountView(path='/profile'){
  profilePath=path
- if(!canEmbed||externalSession){
+ if(!canEmbed||externalSession||rememberedBrowser()){
   accountTab=window.open(accountOrigin+path,'_blank')
   return accountTab
  }
+ if(checkingProfile)discardProfileFrame()
  $('accountLoading').hidden=false
  frame.src=accountOrigin+path
  if(!panel.open)panel.showModal()
@@ -2005,6 +2016,9 @@ const inviteLaunch=location.hash.startsWith('#join=')
 let welcomeTimer
 function showWelcome(){
  clearTimeout(welcomeTimer)
+ const resume=rememberedBrowser()&&!profileTag
+ $('welcomeLogin').textContent=resume?'Reconnect in browser':'Sign in'
+ if(!profileTag)$('personalLogin').textContent=resume?'Reconnect':'Sign in'
  $('welcome').hidden=inviteLaunch||!!profileTag||cacheGet('welcomeGuest',false)
 }
 $('guestContinue').onclick=()=>{
@@ -2016,19 +2030,20 @@ function welcomeAccount(path){
 }
 $('welcomeLogin').onclick=()=>welcomeAccount('/profile')
 $('welcomeSignup').onclick=()=>welcomeAccount('/signup')
-function playerName(name){
+function playerName(name,persist=true){
  const link=$('personalLogin')
  link.textContent=name?'● '+name:'Sign in'
  link.title=name?'Signed in as '+name+' · Open profile':'Sign in or create a profile'
  link.setAttribute('aria-label',link.title)
  verifiedAt=Date.now()
- try{if(name)localStorage.setItem('muster.checkProfile','1');else localStorage.removeItem('muster.checkProfile')}catch{}
+ if(!persist)return
+ try{if(name)localStorage.setItem('muster.checkProfile',externalSession?'browser':'1');else localStorage.removeItem('muster.checkProfile')}catch{}
 }
 $('closeAccount').onclick=()=>panel.close()
 panel.onclose=()=>{
  if(linkWindow?.popup===frame.contentWindow)linkWindow=null
  if(transfer?.popup===frame.contentWindow)transfer=null
- frame.src='about:blank'
+ discardProfileFrame()
 }
 $('externalAccount').onclick=()=>{
  accountTab=window.open(accountOrigin+profilePath,'_blank')
@@ -2049,12 +2064,13 @@ addEventListener('message',e=>{
  if(!inside&&e.source!==accountTab)return
  if(e.data?.type==='muster-back'&&inside&&panel.open)panel.close()
  if(e.data?.type!=='muster-player'||typeof e.data.name!=='string'||e.data.name.length>32)return
- if(inside&&externalSession)return
+ if(inside&&(externalSession||(!panel.open&&(!checkingProfile||localStorage.getItem('muster.checkProfile')!=='1'))))return
+ checkingProfile=false
  $('accountLoading').hidden=true
  externalSession=!inside&&!!e.data.name
  playerName(e.data.name)
  setClubs(e.data)
- if(inside&&!panel.open&&e.data.name)frame.src='about:blank'
+ if(inside&&!panel.open)discardProfileFrame()
  if(e.data.name)localStorage.removeItem('muster.welcomeGuest')
  showWelcome()
  if(e.data.name&&linkWindow?.popup===e.source){
@@ -2065,20 +2081,26 @@ addEventListener('message',e=>{
 })
 function refreshPlayer(){
  if(!canEmbed||panel.open||externalSession||Date.now()-verifiedAt<60000)return
- try{if(localStorage.getItem('muster.checkProfile')==='1')frame.src=accountOrigin+'/profile'}catch{}
+ try{if(localStorage.getItem('muster.checkProfile')==='1'){discardProfileFrame();checkingProfile=true;frame.src=accountOrigin+'/profile'}}catch{}
 }
 if(!canEmbed||localStorage.getItem('muster.checkProfile')!=='1')showWelcome()
 else welcomeTimer=setTimeout(showWelcome,12000)
 addEventListener('pageshow',refreshPlayer)
 addEventListener('online',refreshPlayer)
 addEventListener('storage',e=>{
- if(!canEmbed||externalSession)return
  if(e.key==='muster.checkProfile'||!e.key){
   verifiedAt=0
-  if(!localStorage.getItem('muster.checkProfile')){
+  const mode=localStorage.getItem('muster.checkProfile')
+  if(!mode||mode==='browser'||externalSession){
    if(panel.open)panel.close()
-   playerName('');setClubs({});showWelcome()
-  }else refreshPlayer()
+   accountTab=null
+   externalSession=false
+   linkWindow=null
+   transfer=null
+   discardProfileFrame()
+   playerName('',false);setClubs({});showWelcome()
+  }
+  if(mode==='1')refreshPlayer()
  }
  if(e.key==='muster.welcomeGuest')showWelcome()
 })
@@ -2301,7 +2323,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.7'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.8'})
  }).catch(()=>{})
 }
 function usageOptions(){
