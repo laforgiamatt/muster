@@ -4,14 +4,14 @@
 
 | Main page | Access | What it does |
 | --- | --- | --- |
-| **Sign in** | Personal passkey | Opens your profile in a separate tab. Create a profile there if this is your first visit. |
+| **Sign in** | Personal passkey | Opens your Muster profile. Create a profile there if this is your first visit. |
 | **My collection** | This browser | Edit local quantities. Use [account transfers](Account-collections.md) to save or restore your own counts. |
 | **Group models** | Playgroup code | Read and update the group’s list for the selected faction. |
 
 ## First game with friends
 
 1. Each player [opens or installs Muster](Mobile-shortcuts.md) and selects **Sign in** to create a personal profile with a passkey. Players who only need the group on one device can skip sign-in.
-2. One player chooses **Group models → Create a group**, enters a group name and distinct nicknames separated by commas, and chooses **Create group**. Share the displayed invite code privately. Select **Group models** in Game history to open the editor.
+2. One player chooses **Group models → Create a group**, enters a group name and distinct nicknames separated by commas, and chooses **Create group**. Look for **Group created** and share the displayed invite code privately. If you skipped names, choose **Add player** to add your nickname before linking your account. Select **Group models** in Game history to open the editor.
 3. The organizer saves counts using the steps below. Everyone else chooses **Group models → Join a group**, enters the code and checks the same army and quantities. If the list is empty, confirm the organizer saved that faction.
 4. To use the group across devices, open **Sign in → My groups**, look up the invite code, select your nickname and choose **Link group**. Repeat with other groups as needed.
 5. Back in Army setup, choose [Build from → Linked groups](Account-collections.md). Check the group name and counts before starting your list. For code-only access use **Current group**.

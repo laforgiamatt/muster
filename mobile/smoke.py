@@ -99,6 +99,8 @@ with sync_playwright() as pw:
     sent = []
     def mock_group(route):
         data = route.request.post_data_json
+        if data['action']=='create':
+            return route.fulfill(json={'name':data['name'],'code':'EXAMPLE','members':data['members']})
         if data['action']=='models':
             return route.fulfill(json={'counts':guest_counts,'revision':1})
         if data['action']=='presence':
@@ -162,4 +164,28 @@ with sync_playwright() as pw:
     guest.tap('#useDevice')
     guest.tap('#applySource')
     assert guest.evaluate("groupPool===null && cacheGet('club','')==='EXAMPLE'")
+    guest.tap('#sourceButton')
+    guest.tap('#manualBuild summary')
+    import json
+    payload = dict(muster=1,army='GK',counts=guest_counts,label='Linked group')
+    guest.fill('#buildText',json.dumps(payload))
+    guest.tap('#pasteBuild')
+    assert guest.is_hidden('#applySource')
+    payload['army'] = guest.evaluate('army')
+    guest.fill('#buildText',json.dumps(payload))
+    guest.tap('#pasteBuild')
+    guest.tap('#applySource')
+    assert guest.text_content('#sourceName')=='Linked group · pasted'
+    guest.tap('#groupModelsBtn')
+    guest.once('dialog',lambda d:d.accept())
+    guest.tap('#exitGroup')
+    guest.tap('#createModels')
+    guest.fill('#groupName','Phone league')
+    guest.fill('#members','One, Two')
+    guest.tap('#confirmGroup')
+    guest.wait_for_selector('#clubKey')
+    assert 'Group created' in guest.text_content('#leagueTitle')
+    for selector in ['#clubKey','#browseModels']:
+        box=guest.locator(selector).bounding_box()
+        assert 0 <= box['y'] and box['y']+box['height'] <= 844
     b.close()

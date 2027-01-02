@@ -36,12 +36,12 @@ for arch,platform,label in [('win','win_amd64','Windows-x64'),('aarch64','macosx
  else:
   mac=content/'MacOS';mac.mkdir(exist_ok=True)
   shutil.copy(work/('Muster-'+arch),mac/'Muster')
-  (content/'Info.plist').write_bytes(plistlib.dumps(dict(CFBundleName='Muster',CFBundleDisplayName='Muster',CFBundleExecutable='Muster',CFBundlePackageType='APPL',CFBundleIdentifier='local.muster.fieldmanual',CFBundleVersion='17',CFBundleShortVersionString='3.6.2',LSMinimumSystemVersion='11.0',NSHighResolutionCapable=True)))
+  (content/'Info.plist').write_bytes(plistlib.dumps(dict(CFBundleName='Muster',CFBundleDisplayName='Muster',CFBundleExecutable='Muster',CFBundlePackageType='APPL',CFBundleIdentifier='local.muster.fieldmanual',CFBundleVersion='18',CFBundleShortVersionString='3.6.3',LSMinimumSystemVersion='11.0',NSHighResolutionCapable=True)))
   signer=next(work.glob('apple-codesign-*/rcodesign'))
   with (work/(arch+'.sign')).open('w') as log:subprocess.run([signer,'sign',app],check=True,stdout=log,stderr=log)
  (stage/'Read me.txt').write_text(('Windows 10 or 11 on x64. Extract the entire ZIP, open Muster and double-click Muster.exe. Keep Resources beside it.' if win else 'macOS 11 or newer. Extract the ZIP and double-click Muster.app. Choose the build for your Mac processor.')+'\n\n'+(here/'guide.txt').read_text()+'\n'+(root/'README.md').read_text().split('## Build a manual')[1].split('For developers')[0].replace(' Run python src/checks.py in the app folder to refresh that local cache separately.',''),encoding='utf8')
  shutil.copy(root/'src/learn.pdf',stage/'How to play.pdf')
- archive=out/('Muster-3.6.2-'+label+'.zip')
+ archive=out/('Muster-3.6.3-'+label+'.zip')
  with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
   for f in stage.rglob('*'):
    if f.is_file():z.write(f,f.relative_to(stage))
