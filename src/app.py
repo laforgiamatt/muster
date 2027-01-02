@@ -25,6 +25,7 @@ for f,army in library['armies'].items():
  ids=army['datasheets']
  if len(ids)!=len(set(ids)) or any(db['cards'][sid(i)]['faction_id']!=f for i in ids):
   raise ValueError('Check datasheet IDs for '+f)
+ if army.get('referenceOnly'):continue
  stock[f]=(army['name'],army['detachment'],army['cover'],dict.fromkeys(ids,0))
 
 orders.setup(db,stock)
@@ -80,6 +81,31 @@ def gallery():
  return [dict(name=stock[f][0],art=a) for f in stock for a in extra_covers(f)]+[dict(name=db['cards'][i]['name'],art=art)
          for n in range(5) for i,original in arts.items() if i in db['cards']
          for art in [original,*variants.get(i,[])][n:n+1]]
+def library_cards():
+ return [card(i) for i in library['armies']['DRU']['datasheets']]
+
+def category(c):
+ src=db['sources'][c['source_id']]['name']
+ return ('Aeldari ally' if src.startswith('Aeldari') else 'Drukhari')+(' · Legends' if 'Legends' in src else '')
+
+def collection_data():
+ data=public()
+ data['DRU']=dict(name='Drukhari',referenceOnly=True,units=[
+  dict(id=int(c['id']),name=c['name'],role=c['role'],category=category(c),
+       keywords=sorted({k['keyword'] for k in c['keywords'] if k.get('keyword')}),
+       sizes=' / '.join(dict.fromkeys(q['description'] for q in c['prices'] if re.fullmatch(r'[0-9–-]+ models?',q['description']))))
+  for c in library_cards()])
+ return data
+
+def drukhari_rules():
+ f=library['armies']['DRU']
+ cards=library_cards()
+ return dict(pack=f['pack'],version=f['version'],effective=f['effective'],asOf=db['as_of'],faq=f['faq'],
+  cards={int(c['id']):dict(c,category=category(c)) for c in cards},
+  army=list({q['name']:q for q in db['supplements'] if q.get('faction_id')=='DRU' and q['name'] in
+   ('Power from Pain','Strategic Commander','Aerialist Reactions','Corsairs and Travelling Players')}.values()),
+  detachments=[dict(db['detachments'][k],tag=f['tags'].get(db['detachments'][k]['name'])) for k in f['detachments']])
+
 def public():
  return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[unit_info(i,num) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
 def require(test,msg):
@@ -280,7 +306,8 @@ class Handler(BaseHTTPRequestHandler):
    self.end_headers();return self.wfile.write(data)
   if url=='/desktop':return self.send(b'{}')
   if url=='/gallery':return self.send(json.dumps(gallery()).encode())
-  if url=='/data':return self.send(json.dumps(public()).encode())
+  if url=='/drukhari.json':return self.send(json.dumps(drukhari_rules()).encode())
+  if url=='/data':return self.send(json.dumps(collection_data()).encode())
   if re.fullmatch(r'/[a-zA-Z0-9]+\.(jpg|png|ttf)',url):
    p=E/'assets'/('fonts' if url.endswith('ttf') else '')/url[1:]
    if p.exists():return self.send(p.read_bytes(),{'.jpg':'image/jpeg','.png':'image/png','.ttf':'font/ttf'}[p.suffix])

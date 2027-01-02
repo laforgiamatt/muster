@@ -23,6 +23,7 @@
 - [Black Legion](Black-Legion.md)
 - [Thousand Sons](Thousand-Sons.md)
 - [Chaos Knights](Chaos-Knights.md)
+- [Drukhari](Drukhari.md)
 
 **Prepare and play**
 

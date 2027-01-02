@@ -2,7 +2,7 @@
 
 ## Model database
 
-The bundled 11th Edition index in `src/engine/references/catalog.json` holds datasheets and rules keyed by ID. The builder uses `model-library-11.json` to choose which sheets are supported. Personal and group quantities do not belong in either file.
+The bundled 11th Edition index in `src/engine/references/catalog.json` holds datasheets and rules keyed by ID. The library manifest `model-library-11.json` lists supported sheets. A faction marked `referenceOnly` is available for collections and rules without entering the roster planner. Personal and group quantities do not belong in either file.
 
 For a proposed unit, add its numeric datasheet ID to the faction’s **pending** array. Pending IDs stay out of search and generated lists. Before moving an ID to **armies → datasheets**, verify its faction, rules, points, legal sizes, equipment, Leader options and artwork. Update the hosted collection mapping, preserve earlier inventories and test mobile, desktop and PDF output. For a new faction, also add its detachment support and presentation details. An indexed datasheet alone does not make a unit playable.
 
@@ -10,7 +10,7 @@ For a proposed unit, add its numeric datasheet ID to the faction’s **pending**
 
 See [Check official points](Checking-points.md) for faction links, pricing examples and instructions for comparing an app export.
 
-Muster supports 47 army entries across five armies. The shared Chaos Rhino appears once in My collection. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
+The roster builder supports 47 entries across five armies. The database also includes 46 Drukhari entries for collection tracking and rules lookup. The shared Chaos Rhino appears once in My collection. These are independent builds. Counts include the Apostle's two Disciples and Bile's acolyte. Guard and Sentinel Guard are separate pools. The two Custodes transports share one hull unless you change the setting. Ahriman and Shamans use their indexed profiles. The Prince is unwinged. Black Legion can take one available large Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
 
 The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. On the desktop build, at startup and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 

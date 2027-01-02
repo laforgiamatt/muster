@@ -31,7 +31,8 @@ sources=json.loads((root/'sources.json').read_text())
 import sys
 sys.path.insert(0,str(root))
 import app
-data=dict(armies=app.public(),gallery=app.gallery())
+(out/'drukhari.json').write_text(json.dumps(app.drukhari_rules(),ensure_ascii=False,separators=(',',':')),encoding='utf8')
+data=dict(armies=app.collection_data(),gallery=app.gallery())
 starter=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 s=(root/'index.html').read_text().replace('.ttf)', '.woff2)')
 # Small UI renditions are independent of the full-resolution print assets.
@@ -81,7 +82,7 @@ for name in ('engine.zip','print-fonts.zip'):
             digest.update(entry.encode())
             digest.update(archive.read(entry))
 # Cache only generated presets and reader/UI assets, never arbitrary files from dist.
-cacheable={'guide.json','status.json','learn.pdf'}
+cacheable={'drukhari.json','guide.json','status.json','learn.pdf'}
 for folder,pattern in [(repo/'mobile','*.woff2'),(repo/'mobile/previews','*.webp'),(assets,'guide*.webp')]:
     cacheable.update(p.name for p in folder.glob(pattern))
 sw=sw.replace('ASSET_LIST',json.dumps(sorted(cacheable)))

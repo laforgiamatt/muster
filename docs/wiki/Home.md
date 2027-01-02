@@ -2,7 +2,7 @@
 
 ## Muster player handbook
 
-**Version 3.6.10** · Warhammer 40,000 · 11th Edition
+**Version 3.6.11** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
@@ -24,7 +24,7 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 
 **Army references**
 
-[Adeptus Custodes](Adeptus-Custodes.md) · [Grey Knights](Grey-Knights.md) · [Black Legion](Black-Legion.md) · [Thousand Sons](Thousand-Sons.md) · [Chaos Knights](Chaos-Knights.md)
+[Adeptus Custodes](Adeptus-Custodes.md) · [Grey Knights](Grey-Knights.md) · [Black Legion](Black-Legion.md) · [Thousand Sons](Thousand-Sons.md) · [Chaos Knights](Chaos-Knights.md) · [Drukhari](Drukhari.md)
 
 **Prepare and play**
 

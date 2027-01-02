@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.10 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.11 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -228,9 +228,37 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 #inventory .removeModel{font-size:14px}
 }
 </style>
+<style>
+#raid{width:min(740px,96vw);max-height:90dvh;padding:0;background:#141c1e;color:#eee9df;border:1px solid #629991;overflow:auto;overscroll-behavior:contain}
+#raid header{display:flex;align-items:center;justify-content:space-between;background:#142628;position:sticky;top:0;z-index:2;border-bottom:1px solid #3b625f;padding:10px 16px}
+#raid h2,#raid h3{margin:6px 0;line-height:1.25;color:#eee2c4}
+#raid section{padding:12px 16px;background:transparent;border:0;margin:0}
+#raid select,#raid button{min-height:44px;max-width:100%;margin:4px 0}
+#raid p,#raid summary{font-size:16px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+#raid p{margin:8px 0 16px}
+#raid details{border-top:1px solid #395451;padding:10px 0}
+#raid summary,#raid a,#raid small{color:#91ded1;cursor:pointer}
+#raid small{font-size:14px;cursor:default}
+#raid .stats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#raid .stats span{background:#233334;padding:6px 9px;font:600 16px system-ui;border-radius:3px}
+#raid .stats small{font-weight:400}
+#raid .weapon{padding:10px 0;border-bottom:1px solid #354342}
+#inventory .unitLink{display:block;text-align:left;border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:#9eddd0;white-space:normal;overflow-wrap:anywhere;font:inherit;padding:0}
+#raidJump{color:#9eddd0;text-align:left;margin:8px 0}
+</style>
+<dialog id=raid aria-labelledby=raidTitle>
+<header><h2 id=raidTitle>Drukhari</h2><button id=raidExit>Done</button></header>
+<section>
+<label for=raidView>11th Edition reference</label>
+<select id=raidView></select>
+<div id=raidBody aria-live=polite></div>
+<p><small id=raidSource></small></p>
+</section></dialog>
+
 <dialog id=inventory aria-labelledby=heading>
 <div class=shelf>
 <div class=shelfHead><h2 id=heading>My collection</h2><button id=close aria-label="Close">×</button></div>
+<button id=raidJump>Drukhari · Army rules and datasheets</button>
 <label for=catalogQuery>Find a model</label>
 <div class=catalogBar><input type=search id=catalogQuery placeholder="Search names or keywords" autocomplete=off><select id=catalogFilter aria-label="Filter model database by army"></select></div>
 <div class=muted id=catalogInfo aria-live=polite></div><div id=catalogMatches></div>
@@ -591,7 +619,7 @@ async function downloadRoster(sheets){
  catch(e){countUse('pdf_error');$('msg').textContent=e.message}finally{busy=false;button()}
 }
 $('export').onclick=()=>{
- const url=URL.createObjectURL(new Blob(['Unit,Models\n'+db[shelfArmy].units.map(u=>u.name+','+$('q'+shelfId(u.id)).value).join('\n')],{type:'text/csv'}))
+ const url=URL.createObjectURL(new Blob(['Unit,Models\n'+shelfDb[shelfArmy].units.map(u=>u.name+','+$('q'+shelfId(u.id)).value).join('\n')],{type:'text/csv'}))
  let a=document.createElement('a');a.href=url;a.download=shelfArmy+'-collection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 $('load').onclick=()=>$('file').click()
@@ -603,14 +631,153 @@ $('file').onchange=async e=>{
  if(selected!==shelfArmy||!$('inventory').open)return
  for(let line of lines){
   if(!line.trim()||line.trim()==='Unit,Models')continue
-  let [name,n,extra]=line.split(',').map(v=>v.trim()),u=db[shelfArmy].units.find(v=>v.name.toLowerCase()===name.toLowerCase())
+  let [name,n,extra]=line.split(',').map(v=>v.trim()),u=shelfDb[shelfArmy].units.find(v=>v.name.toLowerCase()===name.toLowerCase())
   if(extra!==undefined||!u||!/^\d+$/.test(n)||+n>200||changes.has(u.id)){ $('notice').textContent='Check this row against the exported template • '+line;return}
   changes.set(u.id,+n)
  }
  changes.forEach((v,id)=>{setCount(shelfId(id),v)})
  $('notice').textContent=changes.size+' counts imported. Review and save below.'
 }
-let catalog=[],shelfArmy,shelfRevision
+let catalog=[],shelfArmy,shelfRevision,shelfDb
+let raidData,raidPending
+function refNode(parent,tag,text,cls){
+ const el=document.createElement(tag)
+ el.textContent=text??''
+ if(cls)el.className=cls
+ parent.append(el)
+ return el
+}
+function raidUnitName(row,u){
+ const slot=row.querySelector('.shelfName')
+ slot.firstChild.remove()
+ const btn=refNode(slot,'button',u.name,'unitLink')
+ slot.prepend(btn)
+ btn.setAttribute('aria-label','Rules for '+u.name)
+ btn.onclick=()=>openRaid(u.id)
+}
+async function openRaid(id='army'){
+ const modal=$('raid'),picker=$('raidView')
+ if(!modal.open)modal.showModal()
+ $('raidBody').textContent='Opening rules…'
+ try{
+  if(!raidData){
+   raidPending??=fetch('./drukhari.json').then(res=>{if(!res.ok)throw Error();return res.json()})
+   raidData=await raidPending
+  }
+  const d=raidData
+  picker.replaceChildren(new Option('Army rules and FAQs','army'))
+  const section=label=>{const group=refNode(picker,'optgroup');group.label=label;return group}
+  const orders=section('Detachments')
+  for(const det of d.detachments)orders.append(new Option(det.name+' · '+det.dp+' DP','d'+det.id))
+  const groups=new Map()
+  for(const u of shelfDb.DRU.units){
+   if(!groups.has(u.category))groups.set(u.category,section(u.category))
+   groups.get(u.category).append(new Option(u.name,u.id))
+  }
+  picker.value=String(id)
+  const source=$('raidSource')
+  source.replaceChildren()
+  const link=refNode(source,'a','Official faction pack '+d.version)
+  link.href=d.pack;link.target='_blank';link.rel='noopener'
+  source.append(' · Effective '+d.effective+' · Wahapedia snapshot '+d.asOf+'. Verify live points in the official app.')
+  showRaid()
+ }catch{
+  raidPending=null
+  $('raidBody').textContent='Could not load Drukhari rules. Reconnect, then close and reopen this reference.'
+ }
+}
+function showRaid(){
+ const id=$('raidView').value,d=raidData,body=$('raidBody')
+ body.replaceChildren()
+ $('raid').scrollTop=0
+ const h=t=>refNode(body,'h3',t),p=t=>refNode(body,'p',t)
+ const fold=(title,text,show=false)=>{
+  const el=refNode(body,'details')
+  refNode(el,'summary',title)
+  if(text)refNode(el,'p',text)
+  el.open=show
+  return el
+ }
+ const stats=(box,values)=>{
+  const line=refNode(box,'div','','stats')
+  for(const [k,v] of Object.entries(values)){
+   if(v==null||v==='')continue
+   const cell=refNode(line,'span')
+   refNode(cell,'small',k+' ');cell.append(v)
+  }
+ }
+ const display=q=>q.name+(q.parameter?' '+q.parameter:'')
+ if(id==='army'){
+  h('Raids from Commorragh')
+  p('Browse 23 Drukhari datasheets, 7 Drukhari Legends and 16 allied entries, including 2 allied Legends. Check event permission for Legends. This library supports collection tracking and rules lookup. Automatic roster generation is unavailable for Drukhari.')
+  for(const q of d.army)fold(q.name,q.description,q.name==='Power from Pain')
+  h('Detachments')
+  for(const det of d.detachments){
+   const b=refNode(body,'button',det.name+' · '+det.dp+' DP · '+det.force_disposition)
+   b.style.width='100%';b.style.whiteSpace='normal'
+   b.onclick=()=>{$('raidView').value='d'+det.id;showRaid()}
+  }
+  h('Faction pack FAQs')
+  for(const note of d.faq)p(note)
+  return
+ }
+ if(id.startsWith('d')){
+  const det=d.detachments.find(q=>'d'+q.id===id)
+  h(det.name)
+  p(det.dp+' DP · '+det.force_disposition)
+  if(det.tag)p(det.tag+' tag · Cannot be combined with another '+det.tag+' detachment.')
+  for(const q of det.rules)fold(q.name,q.description,true)
+  h('Enhancements')
+  for(const q of det.enhancements)fold(q.name+' · '+q.cost+' pts',q.description)
+  h('Stratagems')
+  for(const q of det.stratagems)fold(q.name+' · '+q.cp_cost+' CP',[q.phase,q.turn,q.description].filter(Boolean).join('\n'))
+  return
+ }
+ const c=d.cards[id]
+ h(c.name)
+ p(c.category+' · '+c.role)
+ if(c.category.includes('Legends'))p('Legends · Check with your opponent or event organiser before including this unit.')
+ if(c.category.includes('ally'))p('Allied entry · Check Corsairs and Travelling Players and any detachment exceptions. Aeldari rules with a different army faction requirement do not activate automatically.')
+ fold('Points · '+d.asOf,c.prices.map(q=>q.description+(q.cost?' · '+q.cost+' pts':'')).join('\n')+'\nCheck the official app for live costs.',true)
+ for(const v of c.profiles){
+  h(v.name)
+  stats(body,{M:v.M,T:v.T,Sv:v.Sv,Inv:v.inv_sv&&v.inv_sv!=='-'?v.inv_sv+'+':null,W:v.W,Ld:v.Ld,OC:v.OC})
+  if(v.inv_sv_descr)p(v.inv_sv_descr)
+  if(v.base_size)refNode(body,'small','Base · '+[v.base_size,v.base_size_descr].filter(Boolean).join(' · '))
+ }
+ if(c.damaged_w)p('Damaged · '+c.damaged_w+' wounds remaining\n'+c.damaged_description)
+ p(c.composition.map(q=>q.description).join('\n')+'\n'+c.loadout)
+ if(c.transport)fold('Transport',c.transport,true)
+ const weapons=fold('Weapon profiles',null,true)
+ for(const w of c.weapons){
+  const box=refNode(weapons,'div','','weapon')
+  refNode(box,'strong',w.name)
+  const ranged=w.type==='Ranged'
+  stats(box,{Range:ranged?(/^\d+$/.test(w.range)?w.range+'"':w.range):'Melee',A:w.A,[ranged?'BS':'WS']:/^\d+$/.test(w.BS_WS)?w.BS_WS+'+':w.BS_WS,S:w.S,AP:w.AP,D:w.D})
+  if(w.description)refNode(box,'small',w.description)
+ }
+ if(c.options?.length)fold('Wargear options',c.options.map(q=>q.description.replace(/:(?=\d)/g,':\n')).join('\n\n'))
+ const attached=(c.leaders||[]).map(k=>d.cards[Number(k)]?.name).filter(Boolean)
+ const leaders=Object.values(d.cards).filter(q=>q.leaders?.includes(c.id)).map(q=>q.name)
+ if(attached.length)p('Can lead · '+attached.join(', '))
+ if(leaders.length)p('Eligible leaders · '+leaders.join(', '))
+ h('Abilities')
+ for(const q of c.rules)fold(display(q),q.description,q.type==='Datasheet')
+ const keywords=new Map()
+ for(const k of c.keywords){
+  const scope=k.is_faction_keyword==='true'?'Faction keywords':k.model||'Keywords'
+  if(!keywords.has(scope))keywords.set(scope,new Set())
+  keywords.get(scope).add(k.keyword)
+ }
+ for(const [scope,words] of keywords)p(scope+' · '+[...words].join(', '))
+ if(c.legend)fold('Lore',c.legend)
+ const a=refNode(body,'a','View datasheet on Wahapedia')
+ a.href=c.link;a.target='_blank';a.rel='noopener'
+}
+$('raidView').onchange=showRaid
+$('raidExit').onclick=()=>$('raid').close()
+$('raidJump').onclick=()=>openRaid()
+
 const normalizeName=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()
 const quantity=id=>+$('q'+id).value
 function renderCatalog(){
@@ -620,11 +787,12 @@ function renderCatalog(){
  const browsing=filter||query
  const hits=browsing?catalog.filter(({f,u,text})=>
   (!filter||filter===f||u.id===956&&filter==='TS')&&query.split(' ').every(word=>text.includes(word))):[]
- $('catalogInfo').textContent=!browsing?'Search all five armies or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
+ $('catalogInfo').textContent=!browsing?'Search all six collections or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
  for(const {u,label} of hits){
   const row=document.createElement('div')
   row.className='shelfRow'
-  row.innerHTML=thumb(u)+'<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+Object.keys(u.rates).join(' / ')+'</small></div>'
+  row.innerHTML=(u.art?thumb(u):'')+'<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+(u.sizes||Object.keys(u.rates).join(' / '))+'</small></div>'
+  if(u.category)raidUnitName(row,u)
   const btn=document.createElement('button')
   const n=quantity(u.id)
   btn.textContent=n?'Added · '+n:'+ Add'
@@ -662,10 +830,10 @@ function transferDetails(){
  shelfArmy=$('transferArmy').value
  transfer=null
  $('backupText').value='';$('notice').textContent=''
- $('details').textContent=({AC:'Guard and Sentinel Guard squads each need three models.',CSM:'Rhinos are shared with Thousand Sons. Dark Apostle includes two Disciples. Fabius Bile includes his acolyte.',TS:'Rhinos are shared with Black Legion.'})[shelfArmy]||'Choose Export CSV for a complete template.'
+ $('details').textContent=({DRU:'Collection and rules reference only. Count Legends and allied entries separately.',AC:'Guard and Sentinel Guard squads each need three models.',CSM:'Rhinos are shared with Thousand Sons. Dark Apostle includes two Disciples. Fabius Bile includes his acolyte.',TS:'Rhinos are shared with Black Legion.'})[shelfArmy]||'Choose Export CSV for a complete template.'
 }
 function edit(reset){
- const armies=Object.entries(db).map(([f,a])=>[f,a.name])
+ const armies=Object.entries(shelfDb).map(([f,a])=>[f,a.name])
  if(!reset){
   syncDeviceModels()
   shelfRevision=localStorage.musterV1
@@ -676,20 +844,21 @@ function edit(reset){
  }
  transferDetails()
  catalog=[]
- for(const [f,a] of Object.entries(db))for(const u of a.units){
+ for(const [f,a] of Object.entries(shelfDb))for(const u of a.units){
   if(u.id===1022)continue
-  const label=u.id===956?'Black Legion & Thousand Sons':a.name
-  catalog.push({f,u,label,text:normalizeName([label,u.name,u.role,...u.keywords].join(' '))})
+  const label=u.category||(u.id===956?'Black Legion & Thousand Sons':a.name)
+  catalog.push({f,u,label,text:normalizeName([a.name,label,u.name,u.role,...u.keywords].join(' '))})
  }
  const box=$('items')
  box.replaceChildren()
  for(const {f,u,label} of catalog){
   const row=document.createElement('div')
   row.className='shelfRow'
-  row.innerHTML='<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+Object.keys(u.rates).join(' / ')+'</small></div><input aria-label="'+u.name+'" inputmode=numeric type=number min=0 max=200 required id="q'+u.id+'"><button class=removeModel aria-label="Remove '+u.name+'">Remove</button>'
+  row.innerHTML='<div class=shelfName>'+u.name+'<small>'+label+' · Sizes '+(u.sizes||Object.keys(u.rates).join(' / '))+'</small></div><input aria-label="'+u.name+'" inputmode=numeric type=number min=0 max=200 required id="q'+u.id+'"><button class=removeModel aria-label="Remove '+u.name+'">Remove</button>'
+  if(u.category)raidUnitName(row,u)
   const q=row.querySelector('input')
   q.value=reset?0:physical(u,f)
-  row.querySelector('button').onclick=()=>{setCount(u.id,0);row.hidden=true}
+  row.querySelector('.removeModel').onclick=()=>{setCount(u.id,0);row.hidden=true}
   q.oninput=()=>{
    if(u.id===956){
     const n=Math.max(0,Math.min(200,Math.floor(+q.value)))
@@ -707,7 +876,12 @@ function edit(reset){
  $('split').value=reset||storage.split==null||storage.split>quantity(956)?'':storage.split
 }
 const shelfId=id=>id===1022?956:id
-$('catalogQuery').oninput=$('catalogFilter').onchange=renderCatalog
+$('catalogQuery').oninput=renderCatalog
+$('catalogFilter').onchange=()=>{
+ const filter=$('catalogFilter').value
+ if(filter){$('transferArmy').value=filter;transferDetails()}
+ renderCatalog()
+}
 $('transferArmy').onchange=transferDetails
 $('collection').onclick=()=>{edit(false);$('inventory').showModal();$('inventory').scrollTop=0}
 $('addFirst').onclick=()=>$('collection').click()
@@ -721,7 +895,7 @@ $('save').onclick=()=>{
   return
  }
  const next={...storage,split:$('split').value===''?null:+$('split').value,shared:$('shared').checked}
- for(const [f,a] of Object.entries(db))next[f]={...storage[f],...Object.fromEntries(a.units.map(u=>[u.id,quantity(shelfId(u.id))]))}
+ for(const [f,a] of Object.entries(shelfDb))next[f]={...storage[f],...Object.fromEntries(a.units.map(u=>[u.id,quantity(shelfId(u.id))]))}
  try{
   for(const k of Object.keys(localStorage))if(k.startsWith('muster.localPlan.'))localStorage.removeItem(k)
   localStorage.musterV1=JSON.stringify(next)
@@ -748,7 +922,7 @@ addEventListener('storage',event=>{
  if((event.key==='musterV1'||event.key===null)&&!$('inventory').open)syncDeviceModels()
 })
 $('inventory').addEventListener('close',syncDeviceModels)
-fetch('/data').then(r=>r.json()).then(d=>{db=d;startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('sourceButton').disabled=$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
+fetch('/data').then(r=>r.json()).then(d=>{shelfDb=d;db=Object.fromEntries(Object.entries(d).filter(([,a])=>!a.referenceOnly));startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('sourceButton').disabled=$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
 let current,edits={},focusUnit
 function formOptions(el,opts,sel){
  el.replaceChildren(...opts.map(([v,l])=>new Option(l,v)));if(sel!==undefined)el.value=sel
@@ -1344,21 +1518,31 @@ function groupModels(){
   $('createModels').onclick=()=>groupForm('create',true)
   return
  }
- const f=army,group=groupState(code)
- showTool('Group models','<h3 id=groupHeading></h3><p id=modelState role=status>Loading shared counts…</p><div id=modelEditor hidden><div class=toolBtns><button id=useGroup>Use group models</button><button id=saveGroup>Save to group</button><button id=copyCounts>Copy my counts</button></div><p>Anyone with the group code can read or edit these counts. Only Save to group publishes changes. Using a collection starts a new list for this army.</p><div id=groupRows></div></div><div class=toolBtns><button id=groupGames>Game history</button><button id=exitGroup>Leave group</button></div>')
+ const f=$('toolbox').open&&$('groupScope')?.value==='DRU'?'DRU':army,group=groupState(code)
+ showTool('Group models','<label for=groupScope>Shared collection</label><select id=groupScope></select><h3 id=groupHeading></h3><p id=modelState role=status>Loading shared counts…</p><div id=modelEditor hidden><div class=toolBtns><button id=useGroup>Use group models</button><button id=saveGroup>Save to group</button><button id=copyCounts>Copy my counts</button></div><p>Anyone with the group code can read or edit these counts. Only Save to group publishes changes. Using a collection starts a new list for this army.</p><div id=groupRows></div></div><div class=toolBtns><button id=groupGames>Game history</button><button id=exitGroup>Leave group</button></div>')
  showSwitcher(groupModels)
+ formOptions($('groupScope'),[[army,cur().name],['DRU','Drukhari · Collection only']],f)
+ $('groupScope').onchange=()=>{
+  if($('groupRows').dataset.dirty&&!confirm('Discard unsaved counts and switch collections?')){$('groupScope').value=f;return}
+  groupModels()
+ }
+ if(f==='DRU'){
+  $('useGroup').hidden=true
+  $('useGroup').disabled=true
+  $('modelEditor').querySelector('p').textContent='Anyone with the code can edit these shared counts. Drukhari supports collection tracking and rules lookup only.'
+ }
  $('groupRows').oninput=()=>{$('groupRows').dataset.dirty='1'}
  if(selectedClub)$('exitGroup').hidden=true
- $('groupHeading').textContent=group.name+' · '+cur().name
+ $('groupHeading').textContent=group.name+' · '+shelfDb[f].name
  $('groupGames').onclick=()=>gameLog()
  $('exitGroup').onclick=()=>{if(confirm('Leave this group on this device? Keep your code to rejoin.')){
   cachePut('club','');localStorage.removeItem('muster.groupInfo');drawArmySource();groupModels()
  }}
  const status=$('modelState')
- const active=()=>status.isConnected&&$('toolbox').open&&army===f&&code===currentClub()
+ const active=()=>status.isConnected&&$('toolbox').open&&$('groupScope').value===f&&code===currentClub()
  clubRequest(code,'models',{army:f}).then(data=>{
   if(!active())return
-  const rows=cur().units.map(u=>{
+  const rows=shelfDb[f].units.map(u=>{
    const label=document.createElement('label'),q=document.createElement('input')
    label.className='item';label.textContent=u.name
    Object.assign(q,{type:'number',min:'0',max:'200',required:true,id:'groupQ'+u.id,value:data.counts?.[u.id]??0})
@@ -1397,7 +1581,7 @@ function groupModels(){
     status.textContent='Group counts updated · revision '+data.revision
    }catch{if(active()&&!stale)status.textContent='Could not check for newer counts. Your entries are still here.'}
   },()=>data.revision,status,f)
-  $('copyCounts').onclick=()=>{$('groupRows').dataset.dirty='1';for(const {q,u} of rows)q.value=physical(u);if(!stale)status.textContent='Copied for review. Nothing sent.'}
+  $('copyCounts').onclick=()=>{$('groupRows').dataset.dirty='1';for(const {q,u} of rows)q.value=physical(u,f);if(!stale)status.textContent='Copied for review. Nothing sent.'}
   function read(){
    if(!active()){status.textContent='Group changed. Reopen Group models.';return}
    if(rows.every(({q})=>q.reportValidity()))return Object.fromEntries(rows.map(({q,u})=>[u.id,+q.value]))
@@ -1416,7 +1600,7 @@ function groupModels(){
   }
   $('saveGroup').onclick=async e=>{
    const counts=read(),button=e.currentTarget
-   if(!counts||!confirm('Share these '+cur().name+' counts with '+group.name+'? Everyone with the code can use or change them.'))return
+   if(!counts||!confirm('Share these '+shelfDb[f].name+' counts with '+group.name+'? Everyone with the code can use or change them.'))return
    button.disabled=true
    try{
     const result=await clubRequest(code,'shareModels',{army:f,counts,revision:data.revision})
@@ -1424,7 +1608,7 @@ function groupModels(){
     if(active())delete $('groupRows').dataset.dirty
     if(!active())return
     $('versions').open=false
-    status.textContent='Saved to group · revision '+data.revision+'. Choose Use group models to build.'
+    status.textContent='Saved to group · revision '+data.revision+(f==='DRU'?'.':'. Choose Use group models to build.')
    }catch(err){
     if(active()&&err.status===409)warnChanged()
     else status.textContent=err.message
@@ -2405,12 +2589,12 @@ function parseModels(id,f=army){
  try{
   const x=JSON.parse($(id).value)
   const qty=n=>Number.isInteger(n)&&n>=0&&n<=200
-  if(x.muster===1&&x.army===f&&db[f].units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
+  if(x.muster===1&&x.army===f&&shelfDb[f].units.every(u=>qty(x.counts[u.id]))&&[1660,2567].every(k=>qty(x.knights?.[k]??0)))return x
  }catch{}
 }
 $('copyModels').onclick=async()=>{
  const counts={}
- for(const u of db[shelfArmy].units){
+ for(const u of shelfDb[shelfArmy].units){
   const input=$('q'+shelfId(u.id))
   if(!input.reportValidity())return
   counts[u.id]=+input.value
@@ -2428,13 +2612,13 @@ $('copyModels').onclick=async()=>{
 }
 $('pasteModels').onclick=()=>{
  const x=parseModels('backupText',shelfArmy)
- if(!x){$('notice').textContent='Paste complete counts for '+db[shelfArmy].name+'.';return}
+ if(!x){$('notice').textContent='Paste complete counts for '+shelfDb[shelfArmy].name+'.';return}
  transfer=null
  fillCounts(x.counts)
 }
 function cloudCounts(mode){
  const counts={}
- if(mode==='upload')for(const u of db[shelfArmy].units){
+ if(mode==='upload')for(const u of shelfDb[shelfArmy].units){
   const input=$('q'+shelfId(u.id))
   if(!input.reportValidity())return
   counts[u.id]=+input.value
@@ -2467,12 +2651,12 @@ addEventListener('message',e=>{
  fillCounts(e.data.counts)
 })
 function fillCounts(saved){
- if(!db[shelfArmy].units.every(u=>Number.isInteger(saved?.[u.id])&&saved[u.id]>=0&&saved[u.id]<=200))return
+ if(!shelfDb[shelfArmy].units.every(u=>Number.isInteger(saved?.[u.id])&&saved[u.id]>=0&&saved[u.id]<=200))return
  if(!Object.values(saved).some(n=>n>0)){
   $('notice').textContent='This copy has no models. Your current counts have been kept.'
   return
  }
- for(const u of db[shelfArmy].units){let q=$('q'+shelfId(u.id));q.value=saved[u.id];q.oninput?.()}
+ for(const u of shelfDb[shelfArmy].units){let q=$('q'+shelfId(u.id));q.value=saved[u.id];q.oninput?.()}
  $('notice').textContent='Restored for review. Choose Save collection to keep these counts on this device.'
 }
 function matchUnit(u){
@@ -2540,7 +2724,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.10'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.11'})
  }).catch(()=>{})
 }
 function usageOptions(){
