@@ -118,10 +118,14 @@ with sync_playwright() as pw:
     page.wait_for_selector('#invite')
     assert 'developer' in page.inner_text('.codeHelp')
     page.get_by_role('button',name='Cancel').tap()
-    page.route('**/games', lambda route: route.fulfill(json={'games':[], 'name':'League', 'members':['One','Two']}))
+    page.route('**/games', lambda route: route.fulfill(json={'games':[], 'name':'League', 'members':['One','Two'], 'pictures':[['One',['ac1.jpg',2,3,0,1]]]}))
     page.evaluate("localStorage.setItem('muster.club',JSON.stringify('EXAMPLE'))")
     page.evaluate("gameLog()")
     page.wait_for_selector('#standings table')
+    page.wait_for_selector('#standings .playerBadge img')
+    assert page.locator('#standings .playerBadge').count()==2
+    assert page.locator('#standings .playerBadge').last.inner_text()=='T'
+    assert page.evaluate("playerBadge('Two',['../untrusted',1,1,0,1]).innerText")=='T'
     page.get_by_role('button',name='Link existing player').tap()
     assert 'One' in page.inner_text('#memberList')
     assert page.get_attribute('#profileInvite','type')=='password'

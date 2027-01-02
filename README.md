@@ -113,7 +113,7 @@ The ladder awards 3 points for a win, 1 for a draw and 0 for a loss. Ties use to
 
 Every account has a private [global profile](https://muster-battle-log.aquatickite129.chatgpt.site/profile). It combines all recorded results for your linked players, with separate records for each group. Find your stable player ID under **Profile settings**.
 
-Open your profile and expand **Profile picture**. Search by unit or faction, tap an illustration to preview it, then choose **Save picture**. Choose **Use initial** and save to remove it. Your choice follows your account across devices and stays private. The app header uses your browser tab icon independently.
+Open your profile and expand **Profile picture**. Search by unit or faction, tap an illustration to preview it, then choose **Save picture**. Choose **Use initial** and save to remove it. Your picture follows your account across devices and appears beside your linked name in **Game history** for each playgroup. Anyone with group access can see it. If several accounts link the same name, the ladder shows an initial. The app header uses your browser tab icon independently.
 
 | Where you play | What gets saved | What you need |
 | --- | --- | --- |

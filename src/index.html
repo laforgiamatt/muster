@@ -267,6 +267,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 #toolbox .goldAction{background:#e5bd76;color:#161412;font-weight:bold}
 .league{border:1px solid #725e3b;background:#191818;border-radius:9px;padding:12px;margin:10px 0 20px;overflow-wrap:anywhere}
 .league h3{color:#f2cd88;margin:4px 0 10px}
+.ladderPlayer{display:flex;align-items:center;gap:6px}.playerBadge{position:relative;display:grid;place-items:center;width:clamp(26px,7vw,40px);aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;background:#473822;border:1px solid #ad8b56;color:#ffdc98}
 #standings table{width:100%;border-collapse:collapse;font-size:clamp(13px,3vw,16px);font-variant-numeric:tabular-nums}
 #standings th,#standings td{padding:9px 3px;text-align:center;border-bottom:1px solid #55452f}
 #standings td:nth-child(2),#standings th:nth-child(2){text-align:left;width:42%;overflow-wrap:anywhere}
@@ -1275,7 +1276,24 @@ function standings(members,games){
  }
  return [...table.values()].sort((a,b)=>b.pts-a.pts||b.diff-a.diff||a.player.localeCompare(b.player))
 }
-function renderLadder(el,members,games){
+function playerBadge(player,art){
+ const badge=document.createElement('span')
+ badge.className='playerBadge'
+ badge.setAttribute('aria-hidden','true')
+ badge.textContent=Array.from(player)[0]?.toUpperCase()||'•'
+ if(Array.isArray(art)){
+  const [asset,x,y,n,ratio]=art
+  if(typeof asset!=='string'||!/^[a-z0-9]+[.](jpg|png)$/.test(asset)||![x,y,n].every(Number.isInteger)||x<1||y<1||x>10||y>10||n<0||n>=x*y||!Number.isFinite(ratio)||ratio<=0||ratio>10)return badge
+  const img=new Image(),w=Math.max(1,ratio),h=Math.max(1,1/ratio)
+  img.alt=''
+  img.style.cssText='position:absolute;max-width:none;width:'+100*w*x+'%;height:'+100*h*y+'%;left:'+100*((1-w)/2-n%x*w)+'%;top:'+100*((1-h)*.38-Math.floor(n/x)*h)+'%'
+  img.onload=()=>badge.replaceChildren(img)
+  img.src='./'+asset
+ }
+ return badge
+}
+function renderLadder(el,members,games,pictures=[]){
+ const portraits=new Map(pictures)
  el.replaceChildren()
  if(!members.length){el.textContent='Add players to start the ladder.';return}
  const table=document.createElement('table')
@@ -1286,6 +1304,10 @@ function renderLadder(el,members,games){
   previous=r
   const row=table.insertRow(-1)
   for(const v of [rank,r.player,r.w,r.d,r.l,r.diff>0?'+'+r.diff:r.diff,r.pts])row.insertCell().textContent=v
+  const label=document.createElement('span')
+  label.className='ladderPlayer'
+  label.append(playerBadge(r.player,portraits.get(r.player)),r.player)
+  row.cells[1].replaceChildren(label)
  })
  el.append(table)
 }
@@ -1666,7 +1688,7 @@ async function gameLog(reveal=false){
     updateGroupInfo({code,name:page.name,members:page.members})
     $('leagueTitle').textContent=(reveal?'Group created · ':'')+page.name
     playerChoices(page.members)
-    renderLadder($('standings'),page.members,all)
+    renderLadder($('standings'),page.members,all,page.pictures)
     summary=all.length+' shared · '+local.length+' on this device'
     status.textContent=summary
     const expanded=new Set([...list.querySelectorAll('details[open]')].map(x=>x.dataset.match))
