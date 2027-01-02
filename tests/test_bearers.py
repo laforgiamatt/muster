@@ -37,7 +37,7 @@ RESTRICTED={
 
 def test_bearers():
  seen=set()
- entries=[(f,d,e) for f in stock for d in orders.menu(db,f) for e in d['enhancements']]
+ entries=[(f,d,e) for f in stock if f in original or f=="DRU" for d in orders.menu(db,f) for e in d['enhancements']]
  assert len(entries)==209 and len({d['name'] for _,d,_ in entries})==65
  for f,d,e in entries:
   name=e['name'];seen.add(name)

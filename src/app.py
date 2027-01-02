@@ -37,6 +37,8 @@ titles={'AC':'The Auric Watch','GK':'The Silver Vigil','CSM':'The Iron Debt','TS
 lore={'AC':'The order came on a strip of vellum bearing the oldest seal on Terra. One gate was to remain open until the last pilgrim had crossed. The rest of the wall could fall.','GK':'A dead astropath spoke through the teeth of every man in the choir. By the third word the silver warriors had sealed the doors. By the fourth they had drawn their blades.','CSM':'The governor offered his crown in exchange for the lives of his sons. The warriors in black and gold had come for the names engraved inside it.','TS':'Dust rose from the books before the shelves caught fire. Each grain carried a syllable of the spell that had bound a legion to its armour.','QT':'Each stride drove another foundation stone into the mud. Inside the first engine, a choir of long-dead pilots argued over who would take the honour of breaking the keep.'}
 titles['DRU']='The Price of Dawn'
 lore['DRU']='The governor had paid for one more dawn. In the dark over his capital, a blade cut the last cable of the orbital mirror. Sunlight swept across the prison yards. Only then did the raiders open the gates.'
+titles.update(AE='Threads of Tomorrow',QI='The Last Banner',SM='The Unbroken Line')
+lore.update(AE='The runes came to rest on a single name.',QI='The throne remembered its first pilot.',SM='At dawn the watchfires went dark.')
 def card(i):return db['cards'][sid(i)]
 def flags(i):return {a.get('keyword','').lower() for a in card(i)['keywords']}
 def char(i):return 'character' in flags(i)
@@ -56,7 +58,7 @@ def rates(i,n):
  return out
 def copy_cap(i,limit,names):
  if 'epic hero' in flags(i) or any(q['name'].upper()=='TRAVELLING PLAYERS' for q in card(i)['rules']):return 1
- double='battleline' in flags(i) or i in orders.RHINOS or i in RAID_BOATS or orders.battleline(i,names)
+ double=i in CARRIERS or 'battleline' in flags(i) or i in orders.RHINOS or i in RAID_BOATS or orders.battleline(i,names)
  return (2 if limit<=1000 else 3)*(2 if double else 1)
 def unit_info(i,num):
  c=card(i)
@@ -78,6 +80,9 @@ def name_warlord(r,requested):
   if not summoned(i) and not u.get('allied') and (char(i) or u.get('packLeader')) and can_lead(i,names):
    eligible.append(u)
    if rule=='required':u['must_lead']=True
+ if 'Devoted of Ynnead' in names:
+  eligible=[u for u in eligible if u['name'] in ('Yvraine','The Yncarne')]
+  for u in eligible:u['must_lead']=True
  mandatory=[u for u in eligible if u.get('must_lead')]
  candidates=mandatory or eligible
  require(candidates,'Add an eligible Character from your army to serve as Warlord.')
@@ -87,7 +92,10 @@ def name_warlord(r,requested):
  r['warlordRequired']=bool(mandatory)
  r['story'][0]['text']=r['story'][0]['text'].replace(r['units'][0]['name'],selected['name'])
 
+def army_covers(f):
+ return [dict(asset='vigil47.jpg',grid=[5,5],cell=5*{'AE':2,'QI':3,'SM':4}[f]+i,focus=[.5,.5]) for i in range(5)]
 def extra_covers(f):
+ if f in ('AE','QI','SM'):return army_covers(f)[1:]
  if f=='DRU':return []
  key={'CSM':'bl'}.get(f,f.lower())
  return [dict(asset='cover'+key+'.jpg',grid=[2,2],cell=i,focus=[.5,.22]) for i in range(4)]
@@ -136,10 +144,15 @@ def reference(f):
  name,_,_,ids=stock[f]
  title=library['armies'][f].get('officialName',name)
  pack=checks.manifest.get('Official Faction Pack: '+title,checks.manifest['Official downloads'])[0]
- common={'AC':{'Aegis of the Emperor','Daughters of the Abyss','Anathema Psykana','Aquila Commander','Martial Ka’tah'},
+ common={'AE':{'Battle Focus','Agile Manoeuvres','Disparate Paths'},
+         'QI':{'Code Chivalric','Bondsman','Super-heavy Walker','Freeblades'},
+         'SM':{'Space Marine Chapters','Combat Doctrines','Assault Doctrine','Devastator Doctrine','Tactical Doctrine','Transhuman Strategist'},
+         'AC':{'Aegis of the Emperor','Daughters of the Abyss','Anathema Psykana','Aquila Commander','Martial Ka’tah'},
          'GK':{'Gate of Infinity'},'TS':{'Cabal of Sorcerers','Pact of Sorcery'},
          'CSM':{'Dark Pacts','Cult of the Dark Gods'},'QT':{'Harbingers of Dread','Super-heavy Walker','Dreadblades'}}
  notes=['Pin or manually select Legends only by agreement. Check current event restrictions.']
+ if f=='SM':notes.append('Check Codex: Space Marines and current chapter restrictions. Separate supplement armies are outside this list.')
+ if f=='AE':notes.append('Check Devoted of Ynnead requirements and allied profiles. The Phantom Titan exceeds the supported 2,000 point maximum.')
  if f=='AC':notes.append('Check the current Custodes Codex. The official public downloads do not include every Codex rule.')
  if f=='AC':notes.append('Anathema Psykana Characters can lead the army only with Null Maiden Vigil. A compulsory Warlord still takes priority. Ares and Orion profiles use the 11th Edition Wahapedia pages.')
  if f=='GK':notes.append('Thunderhawk Gunship · Grey Knights Faction Pack v1.3, pp. 7–8. The printed sheet omits Frame.')
@@ -205,6 +218,43 @@ def pain_tracker(us,names):
 def enhancement_key(e):
  return e['name'].split(' • ')[0]
 
+# Capacity and exclusions for dedicated transports outside the original six armies.
+CARRIERS={599:12,2541:6,3920:11,3921:6,87:12,129:6,1991:12,2568:7,2720:6,2723:12}
+def seat_cost(boat,i):
+ kw=flags(i)
+ if 'infantry' not in kw:return 999
+ if boat==2541:return 1 if 'harlequins' in kw else 999
+ if boat in (3920,3921):return 1 if i in (2543,3914,3918,3916,3915,3917,2542) else 999
+ if 'jump pack' in kw:return 999
+ if boat==599:
+  if 'ynnari' in kw and 'asuryani' not in kw and i not in (2542,2543):return 999
+  return 2 if 'wraith construct' in kw else 1
+ if 'terminator' in kw or 'gravis' in kw and boat!=2568 or 'centurion' in kw and boat in (129,1991,2720):return 999
+ return 2 if 'gravis' in kw else 1
+
+def embark(us):
+ # Match whole attached units, reassigning earlier riders when a later
+ # transport has only one eligible passenger.
+ assigned={}
+ def match(boat,seen):
+  i=int(boat['sheet_id'])
+  for v in us:
+   k=v['id']
+   if v.get('joins') or k in seen:continue
+   group=[v]+[l for l in us if l.get('joins')==k]
+   if sum(seat_cost(i,int(w['sheet_id']))*w['models'] for w in group)>CARRIERS[i]:continue
+   seen.add(k)
+   if k not in assigned or match(assigned[k],seen):
+    assigned[k]=boat
+    boat['passengers']=[w['id'] for w in group]
+    boat['gear']=[*boat['gear'],'Embark '+', '.join(w['name'] for w in group)]
+    return True
+  return False
+ for b in us:
+  if int(b['sheet_id']) in CARRIERS:require(match(b,set()),'Choose a separate eligible passenger unit for '+b['name']+'. Check seats and attached Characters.')
+def chapter(i):
+ return next((k['keyword'] for k in card(i)['keywords'] if k.get('is_faction_keyword')=='true' and k['keyword']!='Adeptus Astartes'),None)
+
 def plan(x):
  f=x['army'];name,det,pic,units=stock[f];limit=int(x['limit'])
  require(100<=limit<=2000,'Choose a budget between 100 and 2,000 points.')
@@ -229,6 +279,32 @@ def plan(x):
  required=collections.Counter()
  dets=orders.select(db,f,det,x,limit)
  names={q['name'] for q in dets}
+ if f in ('AE','SM'):
+  locked=pins|{int(slot.split('-')[0]) for slot in edits}
+  require(locked<=units.keys(),'Check your selected army.')
+  restricted=set()
+  if f=='SM':
+   chapters={chapter(i) for i in locked if chapter(i)}
+   for d in dets:
+    for rule in d.get('rules',[]):
+     m=re.search(r'Your army can include (.+?) units, but it cannot include',rule['description'],re.I)
+     if m:chapters.add(m[1].title())
+   require(len(chapters)<=1,'Select units and detachments from a single Space Marine Chapter.')
+   chosen_chapter=next(iter(chapters),next((chapter(i) for i in units if own[i] and chapter(i) and char(i)),None))
+   restricted={i for i in units if chapter(i) and chapter(i)!=chosen_chapter}
+  elif 'Devoted of Ynnead' not in names:
+   restricted={i for i in units if 'ynnari' in flags(i) and 'asuryani' not in flags(i)}
+  else:
+   commanders=[i for i in units if card(i)['name'] in ('Yvraine','The Yncarne') and own[i]]
+   require(commanders and (not manual or locked.intersection(commanders)),'Devoted of Ynnead requires Yvraine or The Yncarne as Warlord.')
+   if not manual and not locked.intersection(commanders):pins.add(commanders[0])
+  require(not restricted.intersection(locked),'Check Chapter restrictions or select Devoted of Ynnead for Ynnari.')
+  for i in restricted|(CARRIERS.keys()-locked):own[i]=0
+  if not manual:
+   for boat in sorted(locked&CARRIERS.keys()):
+    riders=[i for i in units if own[i] and i not in restricted and i not in library['armies'][f]['legends'] and min(rates(i,1))*seat_cost(boat,i)<=CARRIERS[boat] and own[i]>=min(rates(i,1))]
+    require(riders,'Add a compatible passenger unit to your collection.')
+    pins.add(min(riders,key=lambda i:(i not in locked,char(i),min(rates(i,1).values()))))
  pack='Houndpack Lance' in names
  det=dets[0]['name']
  raid=f=='DRU'
@@ -461,7 +537,10 @@ def plan(x):
    us[-1]['notes']=[compact]
  lord=us[0]['name']
  r=dict(edition=11,format='Incursion' if limit<=1000 else 'Strike Force',faction=name,faction_id=f,points=total[0],models=sum(z[1] for z in rows),units=us,disposition=d['force_disposition'].split(',')[0].strip(),detachments=[dict(name=det,dp=int(d['dp']))],title=titles[f],series='Muster   /   Collection field manual',source='Collection draft. Indexed base costs as of '+db['as_of']+'. Confirm current points, detachment restrictions, equipment and attachments before play. Extra wargear and enhancements are excluded.',briefing='Budget '+str(limit)+' points. '+str(limit-total[0])+' unspent. Confirm your weapons, mandatory assignments and Warlord eligibility before play. No paid upgrades included.',story=[dict(title=titles[f],text=lore[f]+'\n\nThe vox broke its silence. The first name on the order of battle was '+lord+'. The second transmission was a recitation of coordinates, repeated until the guns drowned it out.',after='Identify the route to your first objective. Check lines of sight from the actual models before deploying.')],trackers=[dict(title=det,instructions='Record your chosen effects, eligible units and remaining command points at the end of each round.',columns=['Active effect','Unit','Result','CP left'])])
- if f=='QT':r['cover']=arts.get(sid(1660))
+ if f in ('AE','QI','SM'):
+  r['cover']=army_covers(f)[0]
+  r['army_rules']=[dict(name=q['name'],text=q['description']) for q in reference(f)['army']]
+ elif f=='QT':r['cover']=arts.get(sid(1660))
  elif pic:r['cover']={'asset':pic}
  if raid:
   r['credits']='Unofficial field fiction. Text edition for the Drukhari.'
@@ -487,6 +566,7 @@ def plan(x):
      text='Use Tactical Leader. The Chaos Space Marines pack v1.4 marks this replacement in red on p. 38, indicating a later change. Ignore the older Dark Destiny entry on that page that awards CP for a Dark Pact roll of 7+. Strategic Commander is separate.',
      source=pack_url+'#page=38')]
  orders.assign(us,locks,names,card,flags,dets,x.get('warlordSlot'))
+ if f in ('AE','SM'):embark(us)
  name_warlord(r,x.get('warlordSlot'))
  if manual:require({u['slot'] for u in us if raid or not u.get('allied')}=={s for s in edits if int(s.split('-')[0])!=ally},'Check selected units.')
  attach(us,card,locks)

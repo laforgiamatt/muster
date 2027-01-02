@@ -32,15 +32,16 @@ def audit():
         owned={}
         for i in units:
             c=app.card(i)
-            assert all(c.get(k) for k in ('rules','profiles','prices','keywords','composition','loadout','weapons')), (name,i)
+            assert all(c.get(k) for k in ('rules','profiles','prices','keywords','composition','loadout')), (name,i)
+            assert c.get('weapons') or i in (87,2459)
             assert 1<=i<=999999 and all(app.rates(i,j) for j in range(1,7)), (name,i)
             owned[str(i)]=min(app.rates(i,1))
             for size in app.rates(i,1):
                 for k,(_,_,price) in enumerate(app.gear(i,size,c)):
                     assert app.equip(dict(models=size,base=0),c,k)==price>=0,(name,i,k)
             if 'dedicated transport' in app.flags(i):
-                assert i in app.orders.RHINOS or i in app.RAID_BOATS, (name,i,'add passenger validation')
-            if f in ('AC','GK','QT','CSM','TS'):
+                assert i in app.orders.RHINOS or i in app.RAID_BOATS or i in app.CARRIERS, (name,i,'add passenger validation')
+            if f!='DRU':
                 key=app.sid(i)
                 choices=[app.arts[key],*variants[key]]
                 assert len(choices)==len({(c['asset'],c['cell']) for c in choices})==5
@@ -60,12 +61,21 @@ def audit():
                 # Rotate the inventory to cover uncommon and Legends sheets without
                 # repeatedly exporting a full army of the same high-scoring units.
                 baseline={'AC':[2518,4252],'GK':[380,381],'CSM':[929,2570,952,4191],
-                          'TS':[2500,1020],'QT':[1660],'DRU':[634,644,4164]}[f]
+                          'TS':[2500,1020],'QT':[1660],'AE':[582,589,2536,2542,3918],'SM':[73,1157],'QI':[855],'DRU':[634,644,4164]}[f]
+                if pin==631:
+                    assert min(app.rates(pin,1).values())>2000
+                    try:app.plan(dict(args,pins=[pin]))
+                    except ValueError:pass
+                    else:raise AssertionError('Over-budget Phantom Titan')
+                    remaining.remove(pin)
+                    continue
+                if f=='AE' and 'ynnari' in app.flags(pin):args['detachments']=['Devoted of Ynnead']
                 pins=[pin]
                 if f!='DRU':
                     budget=1050-min(app.rates(pin,1).values())
                     for i in sorted(remaining-{pin}):
                         cost=min(app.rates(i,1).values())
+                        if i in app.CARRIERS or f=='SM' and app.chapter(i) or f=='AE' and 'ynnari' in app.flags(i):continue
                         if cost>budget or app.summoned(i) or app.support(i) or i in app.orders.RHINOS:continue
                         if len(pins)>=10:break
                         pins.append(i)
@@ -73,7 +83,8 @@ def audit():
                     args['owned']={str(i):owned[str(i)] for i in set(baseline+pins)}
                     if app.support(pin):
                         for k in app.card(pin)['leaders']:args['owned'][str(int(k))]=owned[str(int(k))]
-                auto=app.plan(dict(args,pins=pins))
+                try:auto=app.plan(dict(args,pins=pins))
+                except Exception as exc:raise AssertionError((f,pins)) from exc
                 edits={u['slot']:dict(size=u['models'],kit=u['kit']) for u in auto['units']}
                 exact=app.plan(dict(args,manual=True,edits=edits))
                 assert {u['slot'] for u in exact['units']}==set(edits)

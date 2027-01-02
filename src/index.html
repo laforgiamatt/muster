@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><button id=datasheets disabled>Download datasheets</button>
 <p id=msg aria-live=polite></p>
 </section></div>
-</main><footer><span>Muster 3.8.4 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.9.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -847,7 +847,7 @@ function renderCatalog(){
  const browsing=filter||query
  const hits=browsing?catalog.filter(({f,u,text})=>
   (!filter||filter===f||u.id===956&&filter==='TS')&&query.split(' ').every(word=>text.includes(word))):[]
- $('catalogInfo').textContent=!browsing?'Search all six collections or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
+ $('catalogInfo').textContent=!browsing?'Search across all armies or browse one army.':hits.length?hits.length+(hits.length===1?' match':' matches'):'No matches. Try a shorter name or another army.'
  for(const {u,label} of hits){
   const row=document.createElement('div')
   row.className='shelfRow'
@@ -2921,7 +2921,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.4'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.9.0'})
  }).catch(()=>{})
 }
 function usageOptions(){
