@@ -12,7 +12,8 @@ Search units by keyword, open **Stratagems** on a unit and choose phone, printer
 
 Choose **Sign in** to use your passkey, **Sign up** to create a profile, or **Continue as guest** to dismiss the prompt on this browser. The header still lets guests sign in later. Opening a private invitation takes you straight to the invitation.
 
-Muster checks for a saved session when you reopen the app. A session lasts up to seven days in the same browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
+Muster checks for a saved session when you reopen the app. Each successful profile check renews your login for another year on that browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
+
 
 Need a group code? Contact [the developer](https://github.com/laforgiamatt) privately or ask your group organizer. Keep invite codes out of public issues and screenshots.
 
@@ -65,7 +66,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.6.6
+## Live play in 3.6.7
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -141,14 +142,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.6.6
+## Download Muster 3.6.7
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.6 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.6)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.7 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.7)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-3.6.6-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-3.6.6-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-3.6.6-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-3.6.7-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-3.6.7-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-3.6.7-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
@@ -180,7 +181,7 @@ The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia
 
 PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 56 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
-The [Mobile playgroups checks](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) run on pull requests and pushes to main. They exercise group switching in Chromium and WebKit with isolated sample groups. See [how to run the tests](docs/wiki/Contributing.md#mobile-playgroup-tests).
+The [Mobile playgroups checks](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) run on pull requests and pushes to main. They check group switching, profile message handling, cross-tab sign-out and group token privacy in Chromium and WebKit with fictional accounts. See [how to run the tests](docs/wiki/Contributing.md#mobile-playgroup-tests).
 
 For developers, install src/engine/requirements.txt and run python tests/verify.py to exercise the builder and check example PDFs.
 

@@ -8,20 +8,21 @@ Open the link in Safari or Chrome. No installation is needed. Allow a moment for
 
 Choose **Sign in** to use your passkey, **Sign up** to create a profile, or **Continue as guest** to dismiss the prompt on this browser. The header still lets guests sign in later. Opening a private invitation takes you straight to the invitation.
 
-Muster checks for a saved session when you reopen the app. A session lasts up to seven days in the same browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
+Muster checks for a saved session when you reopen the app. Each successful profile check renews your login for another year on that browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
+
 
 Need a group code? Contact [the developer](https://github.com/laforgiamatt) privately or ask your group organizer. Keep invite codes out of public issues and screenshots.
 
 The mobile edition runs locally in your browser. Saved rosters stay in that browser. It uses bundled rules and points, so check the official sources before playing.
 
-## Download Muster 3.6.6
+## Download Muster 3.6.7
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.6 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.6)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.7 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.7)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-3.6.6-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-3.6.6-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-3.6.6-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-3.6.7-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-3.6.7-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-3.6.7-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.6/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.7/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
