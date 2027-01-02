@@ -141,3 +141,16 @@ Building the mobile client and installing browsers requires network access. The 
 5. After merge, the Pages build publishes [public model metadata](https://laforgiamatt.github.io/muster/models.json). The [account service copy](https://muster-battle-log.aquatickite129.chatgpt.site/models.json) refreshes on use, normally within five minutes. Missing counts start at zero. If a client is stale, update it and reopen the collection before saving. Existing offline desktop installations need a new download for new rules and units.
 
 See [official comparisons](Checking-points.md) and [friends lists](https://github.com/laforgiamatt/muster/issues/37).
+
+## Testing the sample campaign
+
+Run these commands from the repository root in a Python 3.12 virtual environment on Linux. The tests start their own local server on a free port.
+
+```sh
+python mobile/build.py
+python -m pip install playwright==1.62.0 pypdf==6.21.4
+python -m playwright install --with-deps chromium webkit
+python tests/test_campaign.py
+```
+
+The test checks the map, guide and table kit under the same path used by GitHub Pages. It also exercises the register on phone and desktop layouts. Pages waits for both browser jobs. When upgrading a GitHub Action, verify its runtime and pin the release commit. The handbook check uploads and downloads a copy on pull requests and compares the files before publication.
