@@ -14,6 +14,8 @@ The mobile edition runs locally in your browser. Saved rosters stay in that brow
 
 Choose **Sign in** on the main page to open your passkey profile. **Group models** uses your Game history code. Select an army, enter counts or copy your own, then confirm **Save to group**. Anyone with the code can edit them. **Use group models** starts a fresh list without replacing private counts. [Group guide](docs/wiki/Group-models.md) · [Optional MongoDB and Socket.IO hosting](services/users/README.md)
 
+**Optional local edition** · [Muster Local](docs/wiki/Muster-Local.md) runs Socket.IO on your computer with MongoDB Atlas Free or a local database. It has separate accounts and data. The public builder and shared groups remain available independently.
+
 ## Check official points
 
 Open [Faction Points](https://40k-rules.warhammer-community.com/en) and check model counts, repeat costs and upgrades. In Muster, open **Rules & points check**, paste a fresh Warhammer 40,000 app export and select **Compare roster**. The export stays on your device.

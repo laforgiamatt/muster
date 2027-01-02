@@ -43,6 +43,7 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 ## Mobile, roster tools and accounts
 
 - [Install and update Muster](Mobile-shortcuts.md)
+- [Muster Local with Atlas Free](Muster-Local.md)
 - [Transfer a collection](Account-collections.md)
 - [Record Battle Honours](Battle-Honours.md)
 - [Control usage reporting](Usage-reporting.md)
