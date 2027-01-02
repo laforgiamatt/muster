@@ -210,7 +210,10 @@ with sync_playwright() as pw:
     with offline.expect_response(lambda r:'/version.json?check=' in r.url) as check:
         home=offline.reload()
     assert home.headers.get('x-muster-test')=='cached' and check.value.ok
-    fresh=offline.goto('http://127.0.0.1:8090/?build=1234567890abcdef')
+    build=offline.locator('meta[name=muster-build]').get_attribute('content')
+    mismatch=offline.goto('http://127.0.0.1:8090/?build=1234567890abcdef')
+    assert mismatch.ok and mismatch.headers.get('x-muster-test')=='cached'
+    fresh=offline.goto('http://127.0.0.1:8090/?build='+build)
     assert fresh.ok and 'x-muster-test' not in fresh.headers
     offline.goto('http://127.0.0.1:8090/?launch=home')
     use_saved_collection(offline)
