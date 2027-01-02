@@ -10,6 +10,8 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
+In **Build Your Own List**, a greyed-out squad may have reached its copy limit. Raising the budget above 1,000 points switches to Strike Force. Select the squad again to see its next eligible price.
+
 ### Battle reference
 
 Build a list and select **Battle reference · Track models** above the points total. Search by unit or equipment, open **Datasheet** for profiles, or expand **Stratagems** and search for a phase. Check timing, cost and targets before spending CP. Use **Lost** and **Restore** for whole models. The counts stay on this device for the same unit lineup, separate from your collection, opponents and live scores. Choose **Reset casualties** before replaying that lineup.
