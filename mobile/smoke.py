@@ -39,6 +39,7 @@ with sync_playwright() as pw:
     use_saved_collection(page)
     page.wait_for_function("valid", timeout=120000)
     before=page.evaluate("localStorage.musterV1")
+    workers.clear()
     page.reload()
     page.wait_for_function('db && army')
     assert page.evaluate("localStorage.musterV1") == before
