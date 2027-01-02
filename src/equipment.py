@@ -176,11 +176,13 @@ def attach(us,card,edits):
   if target and target!='auto':
    need(target in u['targets'] and slot(u,target) not in taken,'Bodyguard unavailable or already assigned.')
    u['joins']=by[target]['id'];taken.add(slot(u,target))
+ enhanced={v.get('joins',v['id']) for v in us if edits.get(v['slot'],{}).get('enh')}
  for u in sorted(us,key=lambda v:(not v.get('support'),len(v['targets']))):
   if u['target']=='auto':
-   free=[by[t] for t in u['targets'] if slot(u,t) not in taken and not (edits.get(u['slot'],{}).get('enh') and edits.get(t,{}).get('enh'))]
+   free=[by[t] for t in u['targets'] if slot(u,t) not in taken and not (edits.get(u['slot'],{}).get('enh') and by[t]['id'] in enhanced)]
    if free:
     v=max(free,key=lambda z:z['models']);u['joins']=v['id'];taken.add(slot(u,v['slot']))
+    if edits.get(u['slot'],{}).get('enh'):enhanced.add(v['id'])
  for u in us:
   need(not u.get('support') or u.get('joins'),u['name']+' needs an eligible bodyguard. One Support and one Leader can join each unit.')
 def compare(text,r):

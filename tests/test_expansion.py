@@ -1,6 +1,6 @@
 """Five faction expansion, core 19–25 and current points table regression cases."""
 from pathlib import Path
-import sys
+import sys,json
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import app
 from voices import SCENES,EXTRA
@@ -63,4 +63,40 @@ def test_expansion():
     assert {i for i in app.stock['QT'][3] if 'war dog' in app.flags(i)}==app.orders.DOGS
     print('Expansion, support, passengers, allied caps, reserves, lore and paid kits passed')
 
-if __name__=='__main__':test_expansion()
+
+def audit_regressions():
+    def auto(f,counts,pins=()):
+        return app.plan(dict(army=f,limit=1000,owned={str(k):n for k,n in counts.items()},pins=pins))
+    # A mandatory formation occupies one vehicle even with two Rhinos available.
+    for pins in ([],[2520]):
+        r=auto('AC',{2520:1,4252:4,2524:2},pins)
+        rides=[u for u in r['units'] if u.get('passengers')]
+        assert len(rides)==1 and len(rides[0]['passengers'])==2
+    r=auto('CSM',{929:1,1584:1,2570:5,956:3},[1584])
+    loads=[u['passengers'] for u in r['units'] if u.get('passengers')]
+    assert len(loads)==2 and sorted(map(len,loads))==[1,2] and len(set(sum(loads,[])))==3
+    assert next(u for u in r['units'] if u.get('support')).get('joins')
+    # Two paid enhancements cannot accidentally be grouped on the same bodyguard.
+    options=dict(army='CSM',manual=True,limit=1000,owned={'929':1,'1584':1,'2570':5},
+                 detachments=['Veterans of the Long War'],edits={'929-1':dict(size=1,enh='Eye of Abaddon'),
+                 '1584-1':dict(size=1,enh='Mark of Legend'),'2570-1':dict(size=5)})
+    r=app.plan(options)
+    assert sum('joins' in u for u in r['units'])==1
+    assert all('target' not in e for e in options['edits'].values())
+    print('Support Warlord, mandatory passengers, multiple transports and enhancement conflicts passed')
+
+def test_campaign_armies():
+    for f,core in [('AC',{2518:1,4252:min(app.rates(4252,1))}),('TS',{2500:1,1020:5})]:
+        for limit in (1000,2000):
+            pool={str(i):min(app.rates(i,1)) for i in app.stock[f][3]}
+            for owned in (pool,{str(i):n for i,n in core.items()}):
+                args=dict(army=f,limit=limit,owned=owned,pins=list(core),auto=False)
+                roster=app.plan(args)
+                assert roster['points']<=limit and set(core)<={int(u['sheet_id']) for u in roster['units']}
+                replay=dict(args,pins=[],manual=True,edits={u['slot']:dict(size=u['models'],kit=u['kit']) for u in roster['units']})
+                assert app.plan(json.loads(json.dumps(replay)))['points']==roster['points']
+
+if __name__=='__main__':
+    test_expansion()
+    audit_regressions()
+    test_campaign_armies()
