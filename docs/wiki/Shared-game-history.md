@@ -2,7 +2,7 @@
 
 One player records each match. Both players see the result when they refresh the group, even if neither has created a profile.
 
-Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.4 desktop app. Guests can play without signing in.
+Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the 3.5 desktop app. Guests can play without signing in.
 
 ## Join or start a playgroup
 
@@ -12,7 +12,7 @@ Open **Game history** in [Muster](https://laforgiamatt.github.io/muster/) or the
 2. Choose **Invite → Copy phone link** or **Share invite** where available. Send it privately. Anyone with the link can access shared games, add players and edit group model counts.
 3. Your friend opens the link and taps **Join group**. Open **Group models** for the selected army or stay in **Game history** to see standings. Only one player needs to submit each result with **Share with group**.
 
-Keep Game history open to see new results and ladder changes automatically. Group models also updates while visible. The hosted service checks a small revision number about once a second during an open request. Updates pause when you switch apps and resume when you return. Players need an internet connection. No installation, personal account or database credentials are required. Muster Local uses a separate database. Local groups and device-only games stay where you saved them.
+Keep Game history open to see new results and ladder changes automatically. Group models also updates while visible. The hosted service checks a small revision number about once a second during an open request. Updates pause when you switch apps and resume when you return. Players need an internet connection. No installation, personal account or database credentials are required. Games saved with **Save on device** stay in the browser that recorded them.
 
 
 - **Join with code** accepts seven letters or digits. Older 32-character codes still work. If you only see a prompt for a long code, reload the site or update the desktop app.

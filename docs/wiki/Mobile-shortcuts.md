@@ -20,6 +20,10 @@ Use **Check for updates** while online. Muster also checks at launch, on return 
 
 [All topics](Home.md) · [Troubleshooting](Troubleshooting.md)
 
+## What works offline
+
+Open Muster once online and let the first load finish. The app can reopen the cached interface, guide text and previously used army presets when the connection drops. New images, custom builds, PDF generation, account access and shared updates can require a connection. Save an important PDF to your device before travelling. Once connected, reopen the group to confirm any result you tried to share.
+
 ## Installation checks
 
 A [clean Chromium test on GitHub Actions](https://github.com/laforgiamatt/muster/actions/runs/53216836509) loaded the published site with a Pixel 7 browser profile. The manifest and installation checks reported no errors, the service worker controlled the page and **Install Muster** appeared. Browser simulations also checked saved rosters across updates on Android and iPhone. The final installation prompt depends on your device and browser.

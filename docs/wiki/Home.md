@@ -1,8 +1,8 @@
-[**Launch Muster**](https://laforgiamatt.github.io/muster/) · [Desktop downloads](https://github.com/laforgiamatt/muster/releases/latest) · [Player profile](https://muster-battle-log.aquatickite129.chatgpt.site/profile) · [Report a problem](https://github.com/laforgiamatt/muster/issues/new)
+[**Launch Muster**](https://laforgiamatt.github.io/muster/) · [Desktop downloads](https://github.com/laforgiamatt/muster/releases/latest) · [Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup) · [Sign in](https://muster-battle-log.aquatickite129.chatgpt.site/profile) · [Report a problem](https://github.com/laforgiamatt/muster/issues/new)
 
 ## Muster player handbook
 
-**Version 3.4.2** · Warhammer 40,000 · 11th Edition
+**Version 3.5.0** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
@@ -43,7 +43,7 @@ New to Muster? Start with [your first battle](First-battle.md). You can build, p
 ## Mobile, roster tools and accounts
 
 - [Install and update Muster](Mobile-shortcuts.md)
-- [Muster Local with Atlas Free](Muster-Local.md)
+- [Move from the retired server edition](Muster-Local.md)
 - [Transfer a collection](Account-collections.md)
 - [Record Battle Honours](Battle-Honours.md)
 - [Control usage reporting](Usage-reporting.md)

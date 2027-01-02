@@ -106,7 +106,7 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.4.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.5.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -606,7 +606,6 @@ function stopWatch(){
  view.controller=null
 }
 function watchShared(active,refresh,revision,anchor,army){
- if(localEdition)return
  stopWatch()
  const label=document.createElement('small')
  label.className='muted'
@@ -944,7 +943,7 @@ function accountToolsDialog(link=false){
  const group=groupState(code)
  showTool('Muster account',`
   <p>Play as a guest, or use a passkey to see your shared results across devices. Your device handles the unlock. No password or ChatGPT account required.</p>
-  <a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/profile" target="_blank" rel="noopener noreferrer"><b>Sign in or create profile ↗</b></a>
+  <a class=profileLink href="https://muster-battle-log.aquatickite129.chatgpt.site/signup" target="_blank" rel="noopener noreferrer"><b>Sign in or create profile ↗</b></a>
   <p class=muted>New player? Enter a display name on the profile page, choose Create profile and save your passkey. Keep it synced or backed up for future access.</p>
   <button id=showLink aria-controls=linkHelp aria-expanded=false>Link existing player</button>
   <div id=linkHelp hidden>
@@ -1038,14 +1037,15 @@ async function gameLog(reveal=false){
   const active=()=>list.isConnected&&$('toolbox').open&&cacheGet('club','')===code
   async function refresh(){
    try{
-    let all=[],page
+    let all=[],page,nextCursor
     do{
      page=await clubRequest(code,'list',{offset:all.length,known:revision})
      if(!active())return
-     if(!all.length)cursor=page.cursor
-     if(page.unchanged){status.textContent=summary;return}
+     if(!all.length)nextCursor=page.cursor
+     if(page.unchanged){cursor=nextCursor;status.textContent=summary;return}
      all.push(...page.games)
     }while(page.more)
+    cursor=nextCursor
     revision=page.revision||null
     cachePut('groupInfo',{code,name:page.name,members:page.members})
     $('leagueTitle').textContent=page.name
@@ -1055,7 +1055,7 @@ async function gameLog(reveal=false){
     const expanded=new Set([...list.querySelectorAll('details[open]')].map(x=>x.dataset.match))
     render(all)
     for(const el of list.querySelectorAll('details'))el.open=expanded.has(el.dataset.match)
-   }catch{if(active())status.textContent='Shared history unavailable. Check your connection and refresh.'}
+   }catch{cursor=null;if(active())status.textContent='Shared history unavailable. Retrying when connected.'}
   }
   await refresh()
   if(active())watchShared(active,refresh,()=>cursor,status)
@@ -1407,7 +1407,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.4.2'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.5.0'})
  }).catch(()=>{})
 }
 function usageOptions(){
@@ -1431,9 +1431,7 @@ addEventListener('error',e=>{if(e instanceof ErrorEvent)countUse('app_error')})
 addEventListener('unhandledrejection',()=>countUse('app_error'))
 countUse('open')
 
-const localEdition=accountOrigin===location.origin
 function enableInviteLink(code){
- if(localEdition)return
  const url='https://laforgiamatt.github.io/muster/#join='+encodeURIComponent(code)
  const copy=document.createElement('button')
  copy.id='copyInviteLink';copy.textContent='Copy phone link'
@@ -1460,7 +1458,7 @@ function enableInviteLink(code){
  }
 }
 function checkPhoneInvite(){
- if(localEdition||!location.hash.startsWith('#join='))return
+ if(!location.hash.startsWith('#join='))return
  const code=location.hash.slice(6)
  history.replaceState(history.state,'',location.pathname+location.search)
  if(!/^(?:[A-Z0-9]{7}|[a-f0-9]{32})$/.test(code)){
