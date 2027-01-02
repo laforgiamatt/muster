@@ -35,6 +35,29 @@ Choose at most one entry with the same named exclusion group. Other restrictions
 | Purgation Squad | 5 / 10 |
 | Strike Squad | 5 / 10 |
 | Purifier Squad | 5 / 10 |
+| Brother-captain | 1 |
+| Brotherhood Champion | 1 |
+| Brotherhood Chaplain | 1 |
+| Brotherhood Librarian | 1 |
+| Brotherhood Techmarine | 1 |
+| Grand Master | 1 |
+| Grand Master In Nemesis Dreadknight | 1 |
+| Grey Knights Thunderhawk Gunship | 1 |
+| Land Raider | 1 |
+| Land Raider Crusader | 1 |
+| Land Raider Redeemer | 1 |
+| Paladin Squad | 4 / 5 / 8 / 10 |
+| Razorback | 1 |
+| Rhino | 1 |
+| Stormhawk Interceptor | 1 |
+| Stormraven Gunship | 1 |
+| Stormtalon Gunship | 1 |
+| Venerable Dreadnought | 1 |
+| Brother-captain Stern · Legends | 1 |
+| Grey Knights Dreadnought · Legends | 1 |
+| Grey Knights Relic Razorback · Legends | 1 |
+| Kaldor Draigo · Legends | 1 |
+| Servitors · Legends | 4 |
 
 New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->

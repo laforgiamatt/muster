@@ -47,7 +47,24 @@ def audit():
             while remaining:
                 pin=min(remaining)
                 args=dict(army=f,owned=owned,shared=False,limit=2000,auto=False)
-                auto=app.plan(dict(args,pins=[pin]))
+                if app.summoned(pin):args['detachments']=['Changehost of Deceit']
+                # Rotate the inventory to cover uncommon and Legends sheets without
+                # repeatedly exporting a full army of the same high-scoring units.
+                baseline={'AC':[2518,4252],'GK':[380,381],'CSM':[929,2570,952,4191],
+                          'TS':[2500,1020],'QT':[1660],'DRU':[634,644,4164]}[f]
+                pins=[pin]
+                if f!='DRU':
+                    budget=1050-min(app.rates(pin,1).values())
+                    for i in sorted(remaining-{pin}):
+                        cost=min(app.rates(i,1).values())
+                        if cost>budget or app.summoned(i) or app.support(i) or i in app.orders.RHINOS:continue
+                        if len(pins)>=10:break
+                        pins.append(i)
+                        budget-=cost
+                    args['owned']={str(i):owned[str(i)] for i in set(baseline+pins)}
+                    if app.support(pin):
+                        for k in app.card(pin)['leaders']:args['owned'][str(int(k))]=owned[str(int(k))]
+                auto=app.plan(dict(args,pins=pins))
                 edits={u['slot']:dict(size=u['models'],kit=u['kit']) for u in auto['units']}
                 exact=app.plan(dict(args,manual=True,edits=edits))
                 assert {u['slot'] for u in exact['units']}==set(edits)

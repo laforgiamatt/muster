@@ -40,6 +40,8 @@ lore['DRU']='The governor had paid for one more dawn. In the dark over his capit
 def card(i):return db['cards'][sid(i)]
 def flags(i):return {a.get('keyword','').lower() for a in card(i)['keywords']}
 def char(i):return 'character' in flags(i)
+def support(i):return card(i).get('is_support')=='true'
+def summoned(i):return 'scintillating legions' in flags(i)
 def rates(i,n):
  tier=1;out={}
  for a in card(i)['prices']:
@@ -69,7 +71,7 @@ def name_warlord(r,requested):
  for u in r['units']:
   i=int(u['sheet_id'])
   rule=warlord_rule(card(i))
-  if not u.get('allied') and (char(i) or u.get('packLeader')) and rule!='barred':
+  if not summoned(i) and not u.get('allied') and (char(i) or u.get('packLeader')) and rule!='barred':
    eligible.append(u)
    if rule=='required':u['must_lead']=True
  mandatory=[u for u in eligible if u.get('must_lead')]
@@ -95,11 +97,22 @@ def library_cards():
  return [card(i) for i in library['armies']['DRU']['datasheets']]
 
 def category(c):
+ # Category labels come from the active army, including restricted entries.
  src=db['sources'][c['source_id']]['name']
+ f=c['faction_id']
+ if f!='DRU':
+  label=stock[f][0]
+  if summoned(int(c['id'])):label+=' · Changehost only'
+  if int(c['id']) in library['armies'][f]['legends']:label+=' · Legends'
+  return label
  return ('Aeldari ally' if src.startswith('Aeldari') else 'Drukhari')+(' · Legends' if 'Legends' in src else '')
 
 def collection_data():
  data=public()
+ for f,a in data.items():
+  for u in a['units']:
+   u['army']=f
+   if f!='DRU' and (' · ' in category(card(u['id']))):u['category']=category(card(u['id']))
  for u in data['DRU']['units']:
   u['category']=category(card(u['id']))
   if u['id']>=4158:u['keywords']=[k for k in u['keywords'] if k!='Drukhari']
@@ -113,6 +126,23 @@ def drukhari_rules():
   army=list({q['name']:q for q in db['supplements'] if q.get('faction_id')=='DRU' and q['name'] in
    ('Power from Pain','Strategic Commander','Aerialist Reactions','Corsairs and Travelling Players')}.values()),
   detachments=[dict(db['detachments'][k],tag=f['tags'].get(db['detachments'][k]['name'])) for k in f['detachments']])
+
+def reference(f):
+ if f=='DRU':return drukhari_rules()
+ name,_,_,ids=stock[f]
+ title=library['armies'][f].get('officialName',name)
+ pack=checks.manifest.get('Official Faction Pack: '+title,checks.manifest['Official downloads'])[0]
+ common={'AC':{'Aegis of the Emperor','Daughters of the Abyss','Anathema Psykana','Aquila Commander','Martial Ka’tah'},
+         'GK':{'Gate of Infinity'},'TS':{'Cabal of Sorcerers','Pact of Sorcery'},
+         'CSM':{'Dark Pacts','Cult of the Dark Gods'},'QT':{'Harbingers of Dread','Super-heavy Walker','Dreadblades'}}
+ notes=['Pin or manually select Legends only by agreement. Check current event restrictions.']
+ if f=='AC':notes.append('Check the current Custodes Codex. The official public downloads do not include every Codex rule.')
+ if f in ('GK','QT','AC'):notes.append('Forge World entries are listed in the official points table. The secondary profile export leaves their edition unspecified. Verify the current sheet before play.')
+ if f=='TS':notes.append('Scintillating Legions require Changehost of Deceit. Allow up to 500 points in Incursion or 1,000 in Strike Force. Choose a Thousand Sons Warlord.')
+ return dict(pack=pack,asOf=db['as_of'],faq=notes,
+  cards={i:dict(card(i),category=category(card(i))) for i in ids},
+  army=[q for q in db['supplements'] if q['faction_id']==f and q['name'] in common[f]|{'Strategic Commander'}],
+  detachments=orders.menu(db,f))
 
 def public():
  return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[unit_info(i,num) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
@@ -240,6 +270,34 @@ def plan(x):
     slot=f'{i}-{j}'
     if edits.get(slot,{}).get('target','auto') in ('auto','') and n+attached[slot]<=12:result+=1
   return result
+ legends=set(library['armies'][f].get('legends',[]))
+ if not raid:
+  # Pinning or choosing a Legends unit explicitly opts in to that sheet only.
+  groups=[g for g in groups if not legends.intersection(g) or pins.intersection(g)]
+ if f=='TS':
+  allowed='Changehost of Deceit' in names
+  require(allowed or not any(summoned(i) for i in pins),'Scintillating Legions require Changehost of Deceit.')
+  groups=[g for g in groups if allowed or not summoned(g[0])]
+  groups.sort(key=lambda g:not summoned(g[0]))
+  daemon_cap=500 if limit<=1000 else 1000
+  daemon_fees=sum(gear(int(k.split('-')[0]),int(a['size']),card(int(k.split('-')[0])))[int(a.get('kit',0))][2]+int(chosen.get(k,{}).get('cost',0)) for k,a in edits.items() if summoned(int(k.split('-')[0])))
+ if not manual:
+  # Reserve one distinct legal bodyguard per required Support before spending spare points.
+  reserved=collections.Counter()
+  for i in sorted((v for v in pins if support(v)),key=lambda v:len(card(v)['leaders'])):
+   for seq in range(1,max(required[i],1)+1):
+    target=edits.get(f'{i}-{seq}',{}).get('target','auto')
+    candidates=[]
+    for key in card(i)['leaders']:
+     body=int(key)
+     if body not in units or body in legends-pins:continue
+     j=reserved[body]+1
+     if j>copy_cap(body,limit,names) or own[body]<min(rates(body,1))*j:continue
+     if target!='auto' and (not target or int(target.split('-')[0])!=body):continue
+     candidates.append((body not in pins,min(rates(body,j).values()),body))
+    require(candidates,card(i)['name']+' needs an eligible bodyguard in this collection.')
+    body=min(candidates)[2];reserved[body]+=1;pins.add(body);required[body]=max(reserved[body],required[body])
+  groups=[g for g in groups if not support(g[0]) or g[0] in pins]
  if raid:
   require(not wager or not any(i>=4168 for i in pins),'Reaper’s Wager allows Harlequins only as allies.')
   groups=[g for g in groups if g[0] in pins or ('Legends' not in category(card(g[0])) and (not wager or g[0]<4168))]
@@ -250,6 +308,8 @@ def plan(x):
   groups.sort(key=priority)
   seats_needed=min(6,own[657])+min(6,own[656])+min(6,own[4162])
  def tokens(rows):
+  if f=='GK':
+   return sum((int(n+attached[f'{i}-{j}']<=6 and edits.get(f'{i}-{j}',{}).get('target','auto') in ('','auto')) if i in orders.RIDERS else -int(i in orders.RAZORS)) for j,(i,n,_) in enumerate(rows,1))
   if not raid or not seats_needed:return ''
   return ''.join(passenger(i,n,attached[f'{i}-{j}']) for j,(i,n,_) in enumerate(rows,1)
                  if edits.get(f'{i}-{j}',{}).get('target','auto') in ('','auto'))
@@ -268,14 +328,19 @@ def plan(x):
   if i==657:return 'r'*min(len(count),r)
   if count.count('v')>=v and len(count)>=r+v:return 'v'*(r+v)
   return ''.join(k*min(count.count(k),cap) for k,cap in [('v',v+r),('r',r),('s',v+r)])
- dp={(surcharge+fee,False,0):(0,[])}
+ # Resolve mandatory reserves last, pinned Aircraft first. Fly alone does not qualify.
+ aircraft={i for i in units if 'aircraft' in flags(i)}
+ groups.sort(key=lambda g:0 if g[0] not in aircraft else 1 if g[0] in pins else 2)
+ reserve_cap=500 if limit<=1000 else 1000
+ dp={(surcharge+fee,False,(0,0) if f=='GK' else 0):(0,[])}
  for group in groups:
   allied=raid and group[0]>=4158
-  if raid and not own[group[0]] and group[0] not in RAID_BOATS and group[0] not in pins:continue
+  if len(group)==1 and not own[group[0]] and group[0] not in RAID_BOATS and group[0] not in pins:continue
   options=[] if pins.intersection(group) else [(0,False,0,[])]
   for i in group:
    if pins.intersection(group) and i not in pins:continue
    cap=copy_cap(i,limit,names)
+   if support(i) and not manual:cap=min(cap,max(required[i],1))
    if manual:
     if i not in required:continue
     require(required[i]<=cap,f"Limit of {cap} for {card(i)['name']} at this battle size.")
@@ -289,37 +354,47 @@ def plan(x):
      for j,cost in enumerate(costs,1):
       if f'{i}-{j}' not in edits:costs[j-1]={n:p for n,p in cost.items() if n in (5,10)}
     if sum(min(c) for c in costs)>own[i]:break
-    for sizes in ([tuple(int(edits[f'{i}-{j}']['size']) for j in range(1,count+1))] if manual else itertools.product(*costs)):
+    for sizes in ([tuple(int(edits[f'{i}-{j}']['size']) for j in range(1,count+1))] if manual else itertools.combinations_with_replacement(costs[0],count) if not edits and all(c==costs[0] for c in costs) else itertools.product(*costs)):
      if sum(sizes)>own[i] or any(int(edits.get(f'{i}-{j}',{}).get('size',n))!=n for j,n in enumerate(sizes,1)):continue
      rows=[(i,n,c[n]) for n,c in zip(sizes,costs)]
-     options.append((sum(z[2] for z in rows),not allied and char(i) and warlord_rule(card(i))!='barred',bias+sum(sizes)*.45-3*(count-1),rows))
+     options.append((sum(z[2] for z in rows),not allied and not summoned(i) and char(i) and warlord_rule(card(i))!='barred',bias+sum(sizes)*.45-3*(count-1),rows))
   require(options,'Not enough models for a full unit of '+card(group[0])['name']+'.')
   nxt={}
   options=[(*o,seats(o[-1]),tokens(o[-1])) for o in options]
-  if raid:
+  if options:
    unique={}
    for o in options:
-    key=o[0],o[1],o[-1],len(o[3]) if group[0] in RAID_BOATS else 0
+    key=o[0],o[1],o[4],o[5],len(o[3]) if group[0] in RAID_BOATS or pack else 0
     if key not in unique or unique[key][2]<o[2]:unique[key]=o
    options=list(unique.values())
+  plane=group[0] in aircraft
   for (spent,leader,counted),(score,rows) in dp.items():
+   reserved=sum(cost for i,n,cost in rows if i in aircraft) if plane else 0
    for add,isleader,weight,units2,capacity,riders in options:
+    if plane and reserved+add>reserve_cap:continue
     count=counted
     if raid:
      if allied and spent+add-fee+ally_fee>allowance:continue
      count=capacity_after(counted,riders,group[0],len(units2))
      if count is None:continue
     if pack:count=min(3,counted+sum(v[0] in orders.DOGS for v in units2))
-    if f in ('CSM','TS'):
+    if f=='TS' and summoned(group[0]) and spent+add-fee+daemon_fees>daemon_cap:continue
+    if f in ('CSM','TS','AC'):
      count=min(6,counted+capacity)
+    if f=='GK':
+     # Keep independent balances for small squads and all passengers.
+     small,all_seats=counted
+     count=(min(6,small+riders),min(12,all_seats+capacity))
     k=(spent+add,leader or isleader or (pack and count>=3),count)
     if k[0]<=limit and (k not in nxt or nxt[k][0]<score+weight):nxt[k]=(score+weight,rows+units2)
+  if plane and not nxt:raise ValueError(f'Aircraft must start in Strategic Reserves. Check the {reserve_cap} point ceiling and your remaining budget.')
+  if not nxt and f=='TS' and summoned(group[0]):raise ValueError(f'Changehost of Deceit allows up to {daemon_cap} points of Scintillating Legions.')
   if raid and not nxt:
    if allied:raise ValueError(f'Check the {allowance} point ally limit and Starweaver passengers.')
    if group[0] in RAID_BOATS:raise ValueError('Allow points for eligible passengers in each dedicated transport.')
   dp=nxt
- valid=[k for k in dp if k[1] and (raid or k[2]>=(3 if pack else 0))]
- if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every Rhino and a Warlord.')
+ valid=[k for k in dp if k[1] and (raid or (min(k[2])>=0 if f=='GK' else k[2]>=(3 if pack else 0)))]
+ if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every dedicated transport and a Warlord.')
  if pack:require(valid,'Houndpack Lance needs three War Dog units within budget.')
  if manual:require(valid,'Add an eligible Character from your faction to lead this army.')
  require(valid,'No fit with a Warlord. Raise the limit, check your collection or remove a required unit.')
@@ -356,7 +431,12 @@ def plan(x):
   i=int(u['sheet_id']);counter[i]+=1
   slot=u['slot']=f'{i}-{counter[i]}'
   equip(u,card(i),int(edits.get(slot,{}).get('kit',0)))
-  if raid and 'Legends' in category(card(i)):u['gear'].append('Legends • confirm permission before play.')
+  if i in aircraft:
+   u['reserve']=True
+   u['gear'].append('Aircraft • start in Strategic Reserves (Core 23.01). Count any passengers too.')
+  if support(i):u['support']=True
+  if summoned(i):u['gear'].append('Changehost of Deceit • Scintillating Legions. Cannot be Warlord.')
+  if i in legends or raid and 'Legends' in category(card(i)):u['gear'].append('Legends • confirm permission before play.')
   if i==4169 and 5<u['models']<10:u['gear'].append('Confirm intermediate size before play. The official table lists 5 and 10 models. The index charges the 10-model price for 6–9.')
   if i==924:
    pack_url=json.loads((ROOT/'sources.json').read_text(encoding='utf8'))['Official Faction Pack: Chaos Space Marines'][0]
@@ -376,7 +456,7 @@ def plan(x):
  require(all(any(e['name']==chosen[u['slot']]['name'] for e in u['offers']) for u in us if u['slot'] in chosen),'Invalid enhancement bearer.')
  for u in us:
   slot=u['slot'];e=chosen.get(slot)
-  if not e and not u.get('allied') and x.get('auto',not manual) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
+  if not e and not summoned(int(u['sheet_id'])) and not u.get('allied') and x.get('auto',not manual) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
    e=max((e for e in u['offers'] if spent[enhancement_key(e)]<orders.repeats(e) and (spent[enhancement_key(e)] or len(spent)<(2 if limit<=1000 else 4)) and int(e['cost'])<=limit-r['points']),key=lambda a:int(a['cost']),default=None)
    if e:
     spent[enhancement_key(e)]+=1;used.add(groups[slot]);r['points']+=int(e['cost']);u['automatic']=True
@@ -428,6 +508,7 @@ class Handler(BaseHTTPRequestHandler):
    self.end_headers();return self.wfile.write(data)
   if url=='/desktop':return self.send(b'{}')
   if url=='/gallery':return self.send(json.dumps(gallery()).encode())
+  if url in ('/rules-'+f+'.json' for f in stock):return self.send(json.dumps(reference(url[7:-5])).encode())
   if url=='/drukhari.json':return self.send(json.dumps(drukhari_rules()).encode())
   if url=='/data':return self.send(json.dumps(collection_data()).encode())
   if re.fullmatch(r'/[a-zA-Z0-9]+\.(jpg|png|ttf)',url):

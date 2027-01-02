@@ -27,20 +27,88 @@ SOLO={
  'QT':("I can still hear the pilot who sat here before me. He begs me to turn back.", "I let the defenders finish their hymn. My war horn knows the final note.")
 }
 
+# Each observation is narrated, without putting speech in a silent character's mouth.
+SCENES={
+ 'AC':('At the approach of {unit}, the sentries knelt. One remained standing. He had been given no order to leave his post.',
+       'A scribe began to record the names of {unit}. By the time the column passed, he had finished the first.',
+       'The oldest seal on the door bore the name of {speaker}. The wax was still warm.',
+       'The palace guns fell silent for six heartbeats. In that interval {unit} crossed the killing ground.'),
+ 'GK':('In the wake of {unit}, every mirror in the hospice showed an empty room.',
+       'The ward beneath the flagstones broke at the touch of {speaker}. Something below breathed out.',
+       'The ship’s rolls listed {unit} among the dead. The ink had been dry for three centuries.',
+       'A child had drawn the heraldry of {unit} on the cellar wall. No mortal had seen it before.'),
+ 'CSM':('The herald read the terms of surrender. Halfway through the first sentence, {unit} came through the wall.',
+        'An officer recognised the old campaign badge of {unit}. He tore its twin from his coat.',
+        'The last signal from the bastion was a request for the correct form of address for {speaker}.',
+        'The defenders had struck the name of {speaker} from the monument. The stone remembered.'),
+ 'TS':('A gust of red dust traced the route of {unit} across the map. The dust moved against the wind.',
+       'Every clock in the observatory stopped as {unit} passed. One began to count backwards.',
+       'The ninth reflection of {speaker} stayed behind to finish the spell.',
+       'A scholar had translated the inscription as a warning. At the approach of {unit}, it became an invitation.'),
+ 'QT':('The surveyor drew a lake where {unit} had stood. By morning the footprint had filled with rain.',
+       'A brass tooth fell from the chapel bell as {unit} drew near. The bell had never had teeth.',
+       'The auspex counted one more engine than the scouts could see. It walked in the shadow of {speaker}.',
+       'A hundred voices answered the challenge of {speaker}. All came from inside the cockpit.'),
+ 'DRU':('The arena seats sold out an hour before {unit} made the first cut.',
+        'The escape route had been left unguarded. At its end, {unit} waited in perfect darkness.',
+        'A glass vial changed hands in the gallery. Inside it hung the first scream won by {speaker}.',
+        'The last survivor gave a perfect description of {unit}. The next morning he paid to forget it.')}
+EXTRA={
+ 'AC':('I have seen {unit} hold a narrower gate against worse odds. I remember the names of those who paid for it.',
+       'Let {unit} see the seal upon this order. They will know why I broke it.',
+       'I will take the lower stair. Tell {unit} that nothing is to ascend it, even in my likeness.'),
+ 'GK':('I heard {unit} answer the challenge twice. The second voice came from beneath the ice.',
+       'I have struck one word from the litany of {unit}. It was listening.',
+       'When {unit} return, I shall ask each for a memory we never shared. Pray none can give it.'),
+ 'CSM':('I still have the keys to this fortress. Tell {unit} to bring me the doors.',
+        'I have promised the first gun to {unit}. The gunners are mine.',
+        'I carved the oath of {unit} into my armour. Tonight I shall see how deep it goes.'),
+ 'TS':('I sealed the hour of our defeat in glass. Tell {unit} to tread carefully.',
+       'I dreamt of {unit} in a city of blue fire. This morning I found ash in my gauntlet.',
+       'I have spent nine lives seeking the road that brings {unit} home. This is the tenth.'),
+ 'QT':('I remember when this valley was a city. Tell {unit} to keep pace.',
+       'The throne knows the tread of {unit}. So did my father, before it swallowed him.',
+       'I have silenced the warning runes. I want to hear {unit} break their line.'),
+ 'DRU':('I have sold the applause twice. Now {unit} must earn it.',
+        'I let one sentry escape. How else would {unit} find the rest?',
+        'My rivals paid to see {unit} die. I do adore a disappointed audience.')}
+PERSONAL={
+ 1446:'I set {unit} a test of vigilance. Only they thought to challenge me.',
+ 374:'I have hidden the last page of the prophecy from {unit}. It was written in my hand.',
+ 380:'The sword knows what {unit} fear. Tonight it must make do with me.',
+ 924:'I marched beneath the Emperor’s eagles once. Tell {unit} to leave one standing for me.',
+ 928:'I have a sample from {unit} older than this empire. Let us see what time has improved.',
+ 1031:'Once I would have moved a mountain for {unit}. Today I need move only a single thought.',
+ 1032:'I asked the dust for the names of {unit}. For a moment I heard my brothers laugh.',
+ 373:'I have walked this road in the warp. This time I see the footprints of {unit} beside mine.',
+ 640:'I gave {unit} the whole arena. For myself I need only the width of a blade.',
+ 1660:'I have sighted along the barrels of my destructor. Tell {unit} to clear the ridge.'}
+for sheet,line in PERSONAL.items():
+    LINES[sheet]=LINES.get(sheet,())+(line,)
+
+
 def write_voices(r):
     rng=SystemRandom()
     units=r['units']
     lord=next(u for u in units if u['id']==r['warlord'])
     used=set()
-    def say(speaker,target):
+    def say(speaker,target,narrate=False):
+        sheet=int(speaker['sheet_id'])
+        narrate=narrate or sheet in (2088,643,4160)
         fid=speaker.get('faction_id',r['faction_id'])
         fallback=SOLO.get(fid,("I will hold this ground until the last of us has crossed.",))
-        lines=LINES.get(int(speaker["sheet_id"]),LINES.get(fid,fallback)) if target else fallback
+        if narrate:
+            lines=SCENES[fid]
+        elif target:
+            lines=LINES.get(sheet,LINES.get(fid,()))+EXTRA[fid]
+        else:
+            lines=fallback
         # Prefer unused lines for each speaker, then vary the addressed formation.
         options=[s for s in lines if (speaker['id'],s) not in used] or lines
         line=rng.choice(options)
         used.add((speaker['id'],line))
-        name=target['name'] if target else ''
+        name=(target or speaker)['name']
+        if narrate:return line.format(unit=name,speaker=speaker['name'])
         return '“'+line.format(unit=name)+'”   —   '+speaker['name']
     def companion(speaker):
         others=[v for v in units if v['id']!=speaker['id']]
@@ -48,10 +116,13 @@ def write_voices(r):
         return rng.choice(bonds or others) if others else None
     r['story']=[dict(title='Words before battle',text=say(lord,companion(lord)),art=lord.get('art'),
                      after=r['disposition']+'   /   '+', '.join(d['name'] for d in r['detachments']))]
-    if r['faction_id']=='DRU':r['story'][0]['text']="The governor had paid for one more dawn. A blade cut the last cable of the orbital mirror. Sunlight swept across the prison yards. Only then did the raiders open the gates.\n\n"+r['story'][0]['text']
-    for u in units:
+    # Give each manual a narrated opening, then alternate styles across the files.
+    lead=companion(lord)
+    r['story'][0]['text']=say(lord,lead,True)+'\n\n'+r['story'][0]['text']
+    offset=rng.randrange(3)
+    for n,u in enumerate(units):
         if u.get('character'):
-            u['voice']=say(u,companion(u))
+            u['voice']=say(u,companion(u),(offset+n)%3==0)
         else:
             speaker=next((v for v in units if v.get('joins')==u['id']),lord)
-            u['voice']=say(speaker,u)
+            u['voice']=say(speaker,u,(offset+n)%3==0)

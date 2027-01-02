@@ -4,7 +4,7 @@
 
 [All faction issues](https://github.com/laforgiamatt/muster/issues/38) · [Friends lists](https://github.com/laforgiamatt/muster/issues/37) · [Automated checks](Checking-points.md) · [Add a model](Contributing.md)
 
-**Version 3.7.2** · Warhammer 40,000 · 11th Edition
+**Version 3.8.0** · Warhammer 40,000 · 11th Edition
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 

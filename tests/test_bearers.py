@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from app import card, db, flags, orders, stock
 from fixture_models import plan
+original=__import__('json').loads(Path(__file__).with_name('original-models.json').read_text())
 
 # Core 25.04. The Moritoi upgrades each override the usual three-copy allowance.
 UPGRADES={
@@ -54,7 +55,7 @@ def test_bearers():
    if name in MARKS:
     expected=({929,936} if mark=='Khorne' else DEFAULT[f]) if MARKS[name]==mark else set()
    if d['name']=='Houndpack Lance':expected=set()
-   actual={i for i in stock[f][-1] if e in orders.offers(i,card,flags,[d],mark)}
+   actual={i for i in stock[f][-1] if (f=='DRU' or str(i) in original[f]) and e in orders.offers(i,card,flags,[d],mark)}
    assert actual==expected,(name,mark,actual,expected)
   if f=='QT':
    for i in (2562,2564,2566):

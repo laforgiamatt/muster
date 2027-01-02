@@ -50,7 +50,7 @@ def tables(lines):
             while k+1 < len(lines) and re.fullmatch(r'\d+ models?', lines[k]) and cost(lines[k+1]) is not None:
                 sizes[int(lines[k].split()[0])] = cost(lines[k+1])
                 k += 2
-        elif unit and line == 'LEADER':
+        elif unit and line in ('LEADER','SUPPORT'):
             unit['leaders'] = {key(v) for v in lines[j+1].split(',')}
         elif unit and line == 'WARGEAR OPTIONS':
             k = j+1

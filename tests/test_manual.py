@@ -95,6 +95,6 @@ for faction,(_,_,_,units) in app.stock.items():
     plan_art(r,r,app.ROOT)
     assert r['cover']==chosen
     write_voices(r)
-    assert all(u['voice'].split('—')[-1].strip() in [v['name'] for v in r['units']] for u in r['units'])
+    assert all('—' not in u['voice'] or u['voice'].split('—')[-1].strip() in [v['name'] for v in r['units']] for u in r['units'])
     assert len({(u['art']['asset'],u['art']['cell']) for u in r['units']})==len(r['units'])
 print('All five factions have illustrated units and roster-specific speakers')

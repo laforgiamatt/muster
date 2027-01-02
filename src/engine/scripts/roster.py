@@ -174,6 +174,7 @@ def resolve(r,db):
     for u in units.values():
         if u.get('joins') and units[u['joins']]['card']['id'] not in u['card'].get('leaders',[]) and not u.get('attachment_source'):warnings.append('Confirm attachment for '+u['name']+' with the current Leader rule.')
     for i in calc['review_multi_attach']:
+        if sorted(bool(u.get('support')) for u in units.values() if u.get('joins')==i)==[False,True]:continue
         if not units[i].get('attachment_source'):warnings.append('Verify multiple Leaders on '+i+'.')
         else:r.setdefault('sources',[]).append(dict(name='Attachment • '+units[i]['name'],text=units[i]['attachment_source']))
     return r,ds,calc,choices,warnings

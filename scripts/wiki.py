@@ -28,7 +28,8 @@ def reference(army):
     lines += ['', 'Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.',
               '', '## Searchable units', '', '| Unit | Models per unit |', '| --- | ---: |']
     for unit in army['units']:
-        lines.append(f"| {unit['name']} | {' / '.join(str(n) for n in unit['rates'])} |")
+        label=unit['name']+(' · Legends' if 'Legends' in unit.get('category','') else '')
+        lines.append(f"| {label} | {' / '.join(str(n) for n in unit['rates'])} |")
     lines += ['', 'New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.',
               '<!-- /collection -->']
     return '\n'.join(lines)
@@ -40,7 +41,7 @@ def main():
     parser.add_argument('--output',type=Path,help='write rendered pages to this directory')
     args=parser.parse_args()
     pages={p.stem:p.read_text(encoding='utf8') for p in source.glob('*.md')}
-    for army in app.public().values():
+    for army in app.collection_data().values():
         slug=army['name'].replace(' ','-')
         text=pages[slug]
         updated,n=re.subn('<!-- collection -->.*?<!-- /collection -->',lambda _:reference(army),text,flags=re.S)

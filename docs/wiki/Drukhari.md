@@ -83,13 +83,13 @@ Choose at most one entry with the same named exclusion group. Other restrictions
 | Voidraven Bomber | 1 |
 | Wracks | 5 / 8 / 10 |
 | Wyches | 10 |
-| Beastmaster | 7 |
-| Court of the Archon | 4 |
-| Grotesques | 3 / 6 |
-| Raven Strike Fighter | 1 |
-| Reaper | 1 |
-| Tantalus | 1 |
-| Urien Rakarth | 1 |
+| Beastmaster · Legends | 7 |
+| Court of the Archon · Legends | 4 |
+| Grotesques · Legends | 3 / 6 |
+| Raven Strike Fighter · Legends | 1 |
+| Reaper · Legends | 1 |
+| Tantalus · Legends | 1 |
+| Urien Rakarth · Legends | 1 |
 | Corsair Skyreavers | 5 / 10 |
 | Corsair Voidreavers | 5 / 10 |
 | Corsair Voidscarred | 5 / 6 / 7 / 8 / 9 / 10 |
@@ -104,8 +104,8 @@ Choose at most one entry with the same named exclusion group. Other restrictions
 | Troupe | 5 / 6 / 11 / 12 |
 | Troupe Master | 1 |
 | Voidweaver | 1 |
-| Corsair Cloud Dancer Band | 3 / 4 / 6 / 7 |
-| Corsair Reaver Band | 5 / 6 / 10 / 11 |
+| Corsair Cloud Dancer Band · Legends | 3 / 4 / 6 / 7 |
+| Corsair Reaver Band · Legends | 5 / 6 / 10 / 11 |
 
 New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
 <!-- /collection -->
