@@ -102,7 +102,14 @@ with sync_playwright() as pw:
         sent.append(data['action'])
         body = {'name':'Phone league','members':['One','Two'],'code':'EXAMPLE'}
         if data['action']=='list':
-            body.update(games=[],revision='test')
+            changed = 'watch' in sent
+            body.update(games=[],revision='new' if changed else 'test',cursor=int(changed))
+            if changed:
+                body['members'].append('Three')
+        if data['action']=='watch':
+            if data['after']==1:
+                return route.abort()
+            body={'current':1}
         route.fulfill(json=body)
     guest.route('**/games',mock_group)
     guest.goto('http://127.0.0.1:8090/#join=EXAMPLE')
@@ -112,9 +119,10 @@ with sync_playwright() as pw:
     guest.wait_for_selector('#standings table')
     assert sent[:2]==['join','list']
     assert guest.inner_text('#leagueTitle')=='Phone league'
+    guest.wait_for_function("document.querySelector('#standings')?.innerText.includes('Three')")
+    assert sent[:4]==['join','list','watch','list']
     guest.tap('#inviteBtn')
     assert guest.is_visible('#copyInviteLink')
     guest.keyboard.press('Escape')
-    guest.evaluate('updateSharedView()')
-    assert sent==['join','list']
+    assert guest.evaluate('syncView===null')
     b.close()

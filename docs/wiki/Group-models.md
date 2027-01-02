@@ -17,7 +17,7 @@
 
 ## When two players edit together
 
-On the hosted site, the open editor checks for updates about every 20 seconds. If you see **Review latest counts**, make a note of your edits first. Confirming the reload discards unsaved changes. Check what your teammate saved, then apply any remaining edits and save again. Changes leave your current roster untouched.
+On the hosted site, the open editor picks up saved changes automatically. Updates pause in the background and resume when you return. If you see **Review latest counts**, make a note of your edits first. Confirming the reload discards unsaved changes. Check what your teammate saved, then apply any remaining edits and save again. Changes leave your current roster untouched.
 
 ## Build from shared models
 
