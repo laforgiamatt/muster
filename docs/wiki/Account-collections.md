@@ -4,6 +4,8 @@
 
 ## Build from a collection
 
+Muster refreshes device counts across tabs. If you have unsaved changes, the editor keeps your draft and blocks overwriting a newer save. Reopen the collection to review the latest counts. Empty account transfers are blocked. To delete an account copy, use **Profile → My collections → Remove**.
+
 In **Army setup**, select an army and tap **Build from → Change**. Save unfinished work in **Rosters** first.
 
 | Choose | Where the counts come from |
