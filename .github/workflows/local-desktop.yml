@@ -31,6 +31,7 @@ jobs:
   smoke:
     needs: package
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
@@ -44,18 +45,24 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: local-downloads
-      - shell: bash
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive Muster-Local-Windows-x64.zip -DestinationPath .
+          Set-Location 'Muster Local'
+          Set-Content -Encoding ascii atlas.env 'MONGODB_URI=invalid'
+          $output = 'y' | & '.\Test Atlas.cmd' 2>&1 | Out-String
+          Write-Output $output
+          if ($output -notmatch 'Select a valid atlas.env') { throw 'Launcher did not validate configuration' }
+          exit 0
+      - if: runner.os == 'macOS'
+        shell: bash
         run: |
           unzip -q 'Muster-Local-${{ matrix.edition }}.zip'
           cd 'Muster Local'
           echo 'MONGODB_URI=invalid' > atlas.env
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            cp 'Test Atlas.cmd' smoke.cmd
-            printf '\n' | cmd.exe //d //c smoke.cmd > check.txt 2>&1 || true
-          else
-            printf '\n' | './Test Atlas.command' > check.txt 2>&1 || true
-            sh -n './Start Muster.command'
-          fi
+          printf '\n' | './Test Atlas.command' > check.txt 2>&1 || true
+          sh -n './Start Muster.command'
           cat check.txt
           grep -q 'Select a valid atlas.env' check.txt
   publish:
