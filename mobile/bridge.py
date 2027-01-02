@@ -17,7 +17,7 @@ def handle(route, payload):
     if route == "/gallery":
         return json.dumps(app.gallery())
     if route == "/data":
-        return json.dumps(app.public())
+        return json.dumps(app.collection_data())
     if route in ('/pdf','/datasheets') and prepared and prepared[0]==payload:
         roster=prepared[1]
         prepared=None
