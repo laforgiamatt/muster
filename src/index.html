@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 </style>
 <main><aside id=welcome hidden aria-labelledby=welcomeTitle>
 <div><h2 id=welcomeTitle>Welcome to Muster</h2>
-<p>Sign in to use your collections and playgroups. This browser remembers your login for up to 7 days.</p>
+<p>Sign in to use your collections and playgroups. This browser remembers your login for up to 30 days.</p>
 <p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
 <div id=welcomeActions><button id=welcomeLogin>Sign in</button><button id=welcomeSignup>Sign up</button><button id=guestContinue>Continue as guest</button></div>
 </aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.6 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.7 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -2301,7 +2301,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.6'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.7'})
  }).catch(()=>{})
 }
 function usageOptions(){
