@@ -9,7 +9,20 @@ if sys.stdout is None:sys.stdout=log
 sys.path[:0]=[str(root),str(root/'packages')]
 import certifi
 os.environ['SSL_CERT_FILE']=certifi.where()
-import app,checks
+import refresh
+release=root if '--test' in sys.argv else refresh.select(cache/'releases',root)
+if release!=root:
+ sys.path.insert(0,str(release))
+ try:
+  import app,checks
+  app.public()
+ except Exception:
+  traceback.print_exc()
+  (release/'.failed').touch()
+  # Restart in a clean interpreter so no partial imports survive.
+  os.execv(sys.executable,[sys.executable,'-I','-B',__file__,*sys.argv[1:]])
+else:
+ import app,checks
 checks.last=cache/'last-check.json'
 test='--test' in sys.argv
 class Desktop(app.Handler):

@@ -23,6 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 mobile/build.py
+      - run: node tests/test_updates.mjs && python3 tests/test_refresh.py
       - run: python3 -BS tests/test_drukhari.py
       - run: |
           python3 -m venv /tmp/qa

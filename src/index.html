@@ -121,7 +121,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <main><aside id=welcome hidden aria-labelledby=welcomeTitle>
 <div><h2 id=welcomeTitle>Welcome to Muster</h2>
 <p>Sign in to use your collections and playgroups. Muster keeps you signed in. Sign out when using a shared device.</p>
-<p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
+<p><button class=plain onclick="usageOptions()">Usage and anonymous game margins · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
 <div id=welcomeActions><button id=welcomeLogin>Sign in</button><button id=welcomeSignup>Sign up</button><button id=guestContinue>Continue as guest</button></div>
 </aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><button id=datasheets disabled>Download datasheets</button>
 <p id=msg aria-live=polite></p>
 </section></div>
-</main><footer><span>Muster 3.8.3 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.8.4 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -1540,7 +1540,7 @@ function recordGame(cardId){
  let code=currentClub(),saved=db?cacheGet('rosters',[]):[],choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
  const group=groupState(code)
  const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
- showTool('Record game','<form id=gameForm><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
+ showTool('Record game','<form id=gameForm><p class=muted>'+(resultReporting()?'Anonymous margin reporting is on. Change it under Usage reporting in the footer.':'Anonymous margin reporting is off.')+'</p><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
  $('gameDestination').textContent=code?group.name+' · '+(group.members.length<2?'Add players in Game history first':'Choose both players to update the ladder'):'On this device'
  const now=new Date()
  $('played').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
@@ -1576,6 +1576,10 @@ function recordGame(cardId){
     cachePut(queueKey(id),{target,game,secret,created:Date.now()})
     pending=!await sendPending(code,id)
    }else cachePut('games',[{...game,id:token32()},...cacheGet('games',[])])
+   if(resultReporting()){
+    const margin=Math.abs(game.a.vp-game.b.vp)
+    countUse(!margin?'result_draw':margin<=5?'result_close':margin<=15?'result_clear':'result_wide')
+   }
    if(form.isConnected){
     gameLog()
     $('matches').before(Object.assign(document.createElement('p'),{textContent:pending?'Saved here for '+group.name+'. Check Pending shares in Game history.':shared?'Game shared with '+group.name+'.':'Game saved on this device.',role:'status'}))
@@ -1754,7 +1758,7 @@ function groupForm(mode,models=false){
  if(!create&&!add){
   const note=document.createElement('p')
   note.className='codeHelp'
-  note.innerHTML='Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
+  note.innerHTML='<button class=plain onclick="usageOptions()">Usage and anonymous game margins · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
   $('invite').closest('label').after(note)
  }
  form.onsubmit=async e=>{
@@ -2569,7 +2573,7 @@ function discardProfileFrame(){
 let accountTab,profilePath='/profile',verifiedAt=0,externalSession=false
 function accountView(path='/profile'){
  profilePath=path
- if(!canEmbed||externalSession||rememberedBrowser()){
+ if(!canEmbed||(path!=='/signup'&&(externalSession||rememberedBrowser()))){
   accountTab=window.open(accountOrigin+path,'_blank')
   return accountTab
  }
@@ -2631,7 +2635,7 @@ addEventListener('message',e=>{
  if(!inside&&e.source!==accountTab)return
  if(e.data?.type==='muster-back'&&inside&&panel.open)panel.close()
  if(e.data?.type!=='muster-player'||typeof e.data.name!=='string'||e.data.name.length>32)return
- if(inside&&(externalSession||(!panel.open&&(!checkingProfile||localStorage.getItem('muster.checkProfile')!=='1'))))return
+ if(inside&&((externalSession&&profilePath!=='/signup')||(!panel.open&&(!checkingProfile||localStorage.getItem('muster.checkProfile')!=='1'))))return
  checkingProfile=false
  $('accountLoading').hidden=true
  externalSession=!inside&&!!e.data.name
@@ -2904,8 +2908,11 @@ async function rosterImage(){
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 
+function resultReporting(){
+ try{return usageAllowed()&&localStorage.getItem('muster.results')!=='no'}catch{return false}
+}
 function usageAllowed(){
- try{return localStorage.getItem('muster.metrics')==='yes'&&navigator.globalPrivacyControl!==true}catch{return false}
+ try{return localStorage.getItem('muster.metrics')!=='no'&&navigator.globalPrivacyControl!==true}catch{return false}
 }
 function countUse(event){
  if(!usageAllowed())return
@@ -2914,15 +2921,24 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.3'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.4'})
  }).catch(()=>{})
 }
 function usageOptions(){
- showTool('Usage reporting','<p>Optional. Help improve Muster by sharing feature counts and broad error categories, along with the app version and platform. Reports go to the private Muster dashboard.</p><p>No player identifiers, game contents, lists, group codes or error text are sent. Reports are counted by day. The dashboard covers the last 30 days.</p><label class=option><input type=checkbox id=allowUsage>Share usage on this device</label><p role=status id=usageState></p>')
+ showTool('Usage reporting','<p>On by default unless disabled here or blocked by your browser privacy signal. Help improve Muster by sharing feature counts and broad error categories, along with the app version and platform. Reports go to the private Muster dashboard.</p><p>Game totals report only draws or a winning margin of 1–5, 6–15 or 16+ VP. No names, exact scores, armies, group codes or error text are sent. Recurring error categories may trigger public bug reports. Reports are counted by day. The dashboard covers the last 30 days.</p><label class=option><input type=checkbox id=allowUsage>Share usage on this device</label><label class=option><input id=allowResults type=checkbox>Include anonymous game margins</label><p role=status id=usageState></p>')
  const box=$('allowUsage'), state=$('usageState')
  box.checked=usageAllowed()
  box.disabled=navigator.globalPrivacyControl===true
- const refresh=()=>state.textContent=box.disabled?'Your browser privacy signal keeps reporting off.':box.checked?'On. Turn off here at any time.':'Off. No usage reports are sent.'
+ const results=$('allowResults')
+ const refresh=()=>{
+  results.disabled=!box.checked
+  results.checked=resultReporting()
+  state.textContent=box.disabled?'Your browser privacy signal keeps reporting off.':box.checked?'On. Turn off here at any time.':'Off. No usage reports are sent.'
+ }
+ results.onchange=()=>{
+  try{localStorage.setItem('muster.results',results.checked?'yes':'no');refresh()}
+  catch{results.checked=resultReporting();state.textContent='Storage unavailable. Preference unchanged.'}
+ }
  box.onchange=()=>{
   try{localStorage.setItem('muster.metrics',box.checked?'yes':'no');refresh()}
   catch{box.checked=usageAllowed();state.textContent='Browser storage unavailable. Preference unchanged.'}

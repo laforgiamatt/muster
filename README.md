@@ -4,7 +4,34 @@
 
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/?launch=home)
 
-Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. In Android Chrome choose **Install Muster** or **Menu → Add to Home screen → Install**. In iPhone Safari choose **Share → Add to Home Screen**, then **Open as Web App** if offered. [Installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
+You can use Muster in your browser or put it on your home screen. **Open the [Muster link](https://laforgiamatt.github.io/muster/?launch=home) on your phone.** If it opens inside a chat app, use the menu to open it in Chrome or Safari.
+
+### Android · Chrome
+
+1. Tap **Install Muster** at the top of the page.
+2. Tap **Install** in the Android prompt. If it doesn’t appear, tap **⋮** in Chrome, then **Add to Home screen → Install**.
+3. Open the new **Muster** icon and sign in there.
+
+Only see **Create shortcut**? Look for Muster in your app drawer first. If it’s missing, update Chrome and reopen the link online in a regular tab.
+
+### iPhone or iPad · Safari
+
+1. In Safari, tap **Share** (the square with an up arrow).
+2. Scroll down and tap **Add to Home Screen**. If it’s missing, check **Edit Actions**.
+3. Turn on **Open as Web App** if shown, then tap **Add**.
+4. Open **Muster** from the new icon and sign in there.
+
+The install button disappears when Muster can confirm installation. Some browsers can only tell when you launch from the icon. [Help with installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
+
+## Automatic updates and saved data
+
+On a phone or in a web browser, open Muster online. An idle launch checks for a fresh build and reloads after verification. If you have started working, save your draft in **Rosters** and choose **Update now** when ready. Keep the same browser, address and home-screen icon. Reinstalling or clearing site data can erase local records.
+
+On Windows and Mac, download 3.8.4 or later once. Quit the older launcher first. From then on, each launch checks the latest published 3.x release on GitHub. Both platforms use the same portable app files inside the Windows ZIP. Muster verifies GitHub’s SHA-256 checksum, skips native executables and stages the files in your user cache. This trusts the Muster GitHub release publisher. A failed download leaves the previous version available. Changes to the launcher or bundled Python still require a new desktop download.
+
+Updates leave your browser storage and account records in place. Stay in the same browser profile at 127.0.0.1 on port 8765 for desktop. Keep a backup of important local lists and collections using **Rosters → Share file** and **My collection → Export CSV**. Unsaved edits are not backups.
+
+## Build your first roster
 
 Use **Setup**, **Roster**, **Rules** or **Downloads** to jump to that part of the builder. Select your army in Setup. Below the roster, open **Army rules and datasheets** for that army or choose **Detachments** to change the list. Choose your PDF layout under Downloads. My collection manages model counts and links to individual sheets.
 
@@ -18,7 +45,7 @@ Build a list and select **Battle reference · Track models** above the points to
 
 When starting an army, **Add my models** opens its collection filter. A new squad starts at its minimum size. Older backups leave unlisted model counts alone. Save a manual draft in **Rosters** before switching armies.
 
-Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or opt into usage reporting. Reporting starts off.
+Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or control **Usage reporting**. Anonymous counts and broad victory margins start on. Existing opt-outs and Global Privacy Control are respected. [What gets reported](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
 
 ### First visit
 
@@ -95,7 +122,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.8.3
+## Live play in 3.8.4
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -178,14 +205,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.8.3
+## Download Muster 3.8.4
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.3 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.3)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.4 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.4)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-3.8.4-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.4/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

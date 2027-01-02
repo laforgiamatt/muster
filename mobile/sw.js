@@ -35,7 +35,12 @@ async function navigate(req){
  const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),updating?12000:1800)})
  const res=await Promise.race([online,timeout])
  clearTimeout(timer)
- return res?.ok?res:fallback
+ if(!res?.ok)return fallback
+ if(updating){
+  const build=url.searchParams.get('build')
+  if(!/^[a-f0-9]{16}$/.test(build)||!(await res.clone().text()).includes('name="muster-build" content="'+build+'"'))return fallback
+ }
+ return res
 }
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url)

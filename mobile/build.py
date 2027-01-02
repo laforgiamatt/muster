@@ -72,11 +72,26 @@ s=s.replace('</header>', '''</header>
 <p id="versionNote">Save any unfinished list in Rosters before reloading. Saved lists and game history stay on this device.</p>
 <button id="applyVersion">Update now</button> <button id="laterVersion">Later</button></aside>''')
 s=s.replace('</footer>', '''</footer><div style="width:min(1130px,92%);margin:0 auto 32px">
-<button id="installApp" hidden>Install Muster</button>
-<div id="installHelp" hidden><p><b>Android</b> · Open this site directly in Chrome. Choose ⋮ → Add to Home screen → Install. If only a shortcut appears, refresh once and check that Muster is not already installed.</p>
-<p><b>iPhone or iPad</b> · In Safari, choose Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p></div>
 <button id="checkVersion">Check for updates</button> <span id="versionStatus" role="status"></span>
 <a style="color:#edca87" href="https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts">Phone setup</a></div>''')
+s=s.replace('<main>','''<main>
+<style>
+#installBar{margin:0 0 14px;border:1px solid #977849;border-radius:6px;padding:12px 14px;background:#28231e}
+#installBar[hidden],#installHelp[hidden]{display:none}
+#installBar .row{gap:10px;flex-wrap:wrap}
+#installBar button{background:#e1bd7f;color:#191511;min-height:44px;letter-spacing:0}
+#installBar small{display:block;font-size:15px;color:#d4ccbd}
+#installHelp{border-top:1px solid #675639;margin-top:12px}
+#installHelp ol{padding-left:22px;line-height:1.55}
+</style>
+<aside id="installBar" hidden aria-label="Install Muster"><div class=row>
+<div><strong>Muster on your phone</strong><small>Launch from your home screen.</small></div>
+<button id="installApp" aria-controls="installHelp" aria-expanded="false">Install Muster</button></div>
+<div id="installHelp" hidden>
+<div id="installAndroid"><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap <b>⋮</b>, then <b>Add to Home screen</b>.</li><li>Choose <b>Install</b> and confirm.</li></ol>
+<p>Only see Create shortcut? Check your app drawer for Muster. Update Chrome and reopen this page online in a regular tab.</p></div>
+<div id="installIOS"><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b> (square with an up arrow). Scroll to <b>Add to Home Screen</b>.</li><li>Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li></ol></div>
+<p>Open the new Muster icon before signing in.</p></div></aside>''',1)
 update=(repo/'mobile/updates.js').read_text()
 # Hash decompressed entries in a stable order to ignore checkout timestamps.
 sw=(repo/'mobile/sw.js').read_text()
