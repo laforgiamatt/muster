@@ -15,7 +15,7 @@ python scripts/wiki.py
 git diff -- docs/wiki
 ```
 
-The refresh command updates only the marked tables on the five army pages. The check detects missing local destinations, unlisted topics and stale faction tables. It cannot verify prose or external rules. Test the instructions as a new player.
+The refresh command updates only the marked tables on the six army pages. The check detects missing local destinations, unlisted topics and stale faction tables. It cannot verify prose or external rules. Test the instructions as a new player.
 
 ## Publication
 

@@ -6,6 +6,24 @@ def gear(i,n,c):
  options=[('Standard issue',base,0)]
  def add(label,text,points=0):options.append((label,text,points))
  def swap(a,b):add(b,base.replace(a,b))
+ if i==634:
+  swap('splinter pistol','blast pistol')
+  swap('huskblade','agoniser')
+ if i==656:swap('dark lance','disintegrator cannon')
+ if i==657:swap('twin splinter rifle','splinter cannon')
+ if i==665:
+  options=[]
+  for k in range(4):
+   label=' + '.join(str(count)+' '+gun for count,gun in [(k,'dark lance'),(3-k,'disintegrator cannon')] if count)
+   add(label,label+'; bladevanes.',5*k)
+ if i==662:
+  for weapon in ('dark lance','haywire blaster','blaster','heat lance','shredder'):
+   for k in range(1,5):
+    load=f'Solarite: shardcarbine. {k} Scourges: {weapon}.'+(f' {4-k} Scourges: splinter cannon.' if k<4 else '')+' All: close combat weapon.'
+    add(f'{k} × {weapon}',load,5*k if weapon in ('dark lance','haywire blaster') else 0)
+ if i==663:
+  for k in range(1,n+1):
+   add(f'{k} × twin haywire blaster',f'{k} with twin haywire blaster.'+(' One with twin splinter cannon.' if n>k else '')+' Each has 2 macro-scalpels.',5*k)
  if i in (1453,1450,4255,4251):
   if i in (1453,1450):swap('Guardian Spear','Castellan Axe')
   for label,text,_ in options[:]:add(label+' + Vexilla',text+' One bearer also has a Vexilla.')

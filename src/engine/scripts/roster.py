@@ -135,6 +135,8 @@ def resolve(r,db):
     if not ds and not r.get('limits'):warnings.append('No detachment supplied.')
     for u in r['units']:
         c=copy.deepcopy(match(u,fid,db))
+        if fid=='DRU' and u.get('allied'):
+            c['keywords']=[a for a in c['keywords'] if a.get('keyword')!='Drukhari']
         if c['faction_id']!=fid and not u.get('allied'):raise ValueError('Verify the ally declaration for '+u['name'])
         if any(u.get(k) for k in ('grants','renegade','dreadLord','flare','raider')):
             from orders import modify_card

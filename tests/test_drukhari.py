@@ -23,7 +23,44 @@ def test_drukhari():
  assert all(cards[i]['profiles'][0]['M']=='-' and cards[i]['profiles'][0]['OC']=='-' for i in (660,661))
  assert all(any(q['name']=='Strategic Commander' for q in cards[i]['rules']) for i in (634,4155))
  assert 'Hand of the Archon' in cards[657]['transport']
- assert 'DRU' not in app.stock
+ assert 'DRU' in app.stock
  assert {u['id'] for u in app.collection_data()['DRU']['units']}==set(cards)
 
-if __name__=='__main__':test_drukhari()
+def test_raids():
+ def exact(sizes,**extra):
+  edits={f'{i}-1':dict(size=n) for i,n in sizes.items()}
+  return app.plan(dict(dict(army='DRU',manual=True,limit=1000,owned={str(i):n for i,n in sizes.items()},edits=edits),**extra))
+ def reject(sizes,**options):
+  try:exact(sizes,**options)
+  except ValueError:return
+  raise AssertionError(sizes)
+ for i in app.stock['DRU'][3]:
+  sizes={634:1,i:min(app.rates(i,1))}
+  if i==4162:sizes[4164]=5
+  if i in (656,657):sizes[644]=10
+  r=exact(sizes)
+  assert {int(u['sheet_id']) for u in r['units']}==set(sizes)
+  assert r['points']==sum(app.rates(j,1)[n] for j,n in sizes.items())
+  assert all(not u.get('allied') for u in r['units'] if u['id']==r['warlord'])
+ wager=['Reaper’s Wager']
+ reject({4158:1,4164:5})
+ reject({634:1,4164:12,4165:1})
+ reject({634:1,4169:6},detachments=wager)
+ reject({634:1,4162:1})
+ reject({641:1,657:1,650:10},edits={'641-1':dict(size=1,target='650-1'),'657-1':dict(size=1),'650-1':dict(size=10)})
+ r=exact({634:1,4164:12,4165:1},detachments=wager)
+ troupe=next(u for u in r['units'] if u['name']=='Troupe')
+ assert len([q for q in troupe['tactics'] if q.startswith(wager[0]+'/')])==6
+ assert not any(q['name']=='Corsairs and Travelling Players' for q in r['army_rules'])
+ assert exact({634:1,4169:8})['points']==205
+ assert exact({634:1,665:1},edits={'634-1':dict(size=1),'665-1':dict(size=1,kit=3)})['points']==205
+ r=app.plan(dict(army='DRU',limit=500,owned={'634':1,'657':2,'644':10,'666':1},pins=[657],
+                 edits={'634-1':dict(size=1,target='644-1'),'657-2':dict(size=1)}))
+ assert len([u for u in r['units'] if u.get('passengers')])==2
+ assert all(int(u['sheet_id'])!=666 for u in r['units'])
+ assert len(app.plan(dict(army='DRU',limit=500,owned={'634':1,'666':1},pins=[666]))['units'])==2
+
+if __name__=='__main__':
+ test_drukhari()
+ test_raids()
+ print('Drukhari catalogue, exact rosters, allies, transports and Legends passed')

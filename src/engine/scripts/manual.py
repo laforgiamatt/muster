@@ -69,7 +69,15 @@ def prepare(raw,r,db,warnings,target,base):
 
 def cover(b,r,calc):
     p=b.add('cover',r['title'],'Cover',kind='cover')
-    p.box(0,0,612,792,b.ink);p.img(r.get('cover'),0,0,612,596)
+    p.box(0,0,612,792,b.ink)
+    if r.get('cover'):p.img(r['cover'],0,0,612,596)
+    else:
+        lord=next(u for u in r['units'] if u['id']==r['warlord'])
+        p.text(306,143,'COMMORRAGH    /    RAID ORDERS','Cap',16,HONEY,.5,500)
+        p.line(90,167,522,167,GOLD,.8)
+        for j,(label,value) in enumerate([('Warlord',lord['name']),('Detachments','   /   '.join(d['name'] for d in r['detachments'])),('Force disposition',r['disposition'])]):
+            p.text(306,225+126*j,label.upper(),'Cond',15,HONEY,.5,500)
+            p.text(306,269+126*j,value,'Title',30,WHITE,.5,510)
     p.box(0,0,612,48,b.ink);p.box(0,47,612,1.8,GOLD)
     p.text(32,31,r['faction'].upper(),'Cap',16,HONEY,0,333)
     p.text(580,30,'11TH EDITION     /     '+('DRAFT' if b.draft else 'FIELD MANUAL'),'Cond',13.2,WHITE,1,210)
@@ -127,7 +135,8 @@ def story(b,r):
     for i,scene in enumerate(parts):
         f=Flow(b,'story' if i==0 else 'story'+str(i),scene['title'],'Chronicle',r['faction']+'    /    '+str(i+1).zfill(2)+'    /    '+('Field fiction' if r.get('story') else 'Unit background'))
         pic=scene.get('art',r['units'][(i+1)%len(r['units'])].get('art'))
-        p=f.p;p.img(pic,38,110,536,212,.5,.32);p.box(38,322,536,3,GOLD);p.y=347
+        p=f.p
+        if pic:p.img(pic,38,110,536,212,.5,.32);p.box(38,322,536,3,GOLD);p.y=347
         f.text(scene['text'],15,'Story')
         if scene.get('after'):f.card('At the table',scene['after'],'Play note')
 def rulename(q):
@@ -197,7 +206,13 @@ def unitfile(b,r,u,n,calc,db,sheets=False):
     if u['id']==r['warlord']:info.append('Warlord')
     if u.get('allied'):info.append('Allied')
     f=Flow(b,'u'+str(n),u['name'],'Unit files','    /    '.join(unique(info)))
-    p=f.p;p.box(38,110,169,169,b.ink,GOLD);p.img(u.get('art'),39,111,167,167);p.jump(38,110,169,169,link)
+    p=f.p;p.box(38,110,169,169,b.ink,GOLD)
+    if u.get('art'):p.img(u['art'],39,111,167,167)
+    else:
+        p.text(122,149,'RAID   /   '+str(n).zfill(2),'Cond',16,HONEY,.5,147)
+        p.text(122,209,str(calc['prices'][u['id']])+' pts','Title',32,WHITE,.5,147)
+        p.text(122,250,'ALLIED' if u.get('allied') else 'DRUKHARI','Cap',14,HONEY,.5,147)
+    p.jump(38,110,169,169,link)
     p.small(222,123,'File '+str(n).zfill(2)+'   /   '+('Field fiction' if u.get('voice') else c['name']),352)
     lore=u.get('lore') or c.get('legend') or u.get('note') or r['faction']
     if u.get('voice'):
@@ -234,7 +249,7 @@ def unitfile(b,r,u,n,calc,db,sheets=False):
         f.table(['Weapon','Range','A','Skill','S','AP','D','Abilities'],rows,[157,49,40,41,33,35,49,132],10.6,heading)
     composition=' • '.join(row.get('description','') for row in c.get('composition',[]))
     f.card('Unit composition',composition+'\n'+c.get('loadout',''),'Default equipment',link,11.1)
-    options=c.get('options',[])
+    options=[o['description'] if isinstance(o,dict) else o for o in c.get('options',[])]
     f.card('Wargear options',('\n'.join('• '+o for o in options) if options else 'No alternatives in the index. Check the current datasheet.')+'\nOnly the roster equipment above is selected. Verify points and options before changing it.','Check current sheet',link,11)
     if u.get('formation'):f.card('Attached formation',u['formation'],'Roster IDs')
     if u.get('tactics'):
@@ -314,7 +329,10 @@ def summary_sheet(b,r,u,n,calc):
     info=f"#{n}   /   {u['models']} models   /   {calc['prices'][u['id']]} points"+('   /   WARLORD' if u['id']==r['warlord'] else '')
     f=Flow(b,'u'+str(n),u['name'],'Unit files',info)
     p=f.p
-    if b.r.get('layout')!='print':
+    if b.r.get('layout')!='print' and not u.get('art'):
+        p.para(38,112,530,u.get('voice') or r['faction'],11.8,'Story')
+        p.y=171
+    elif b.r.get('layout')!='print':
         p.img(u['art'],38,109,92,92)
         p.para(143,112,420,u.get('voice') or r['faction'],11.8,'Story')
         p.y=211
@@ -346,6 +364,7 @@ def build(raw,db,base,path,draft=False,*,datasheets=False):
     b=Book(r,base,draft)
     missing=[]
     for obj,k,unit in [(r,'cover','cover')]+[(u,'art',u['name']) for u in r['units']]+[(c,'art',c['title']) for c in r.get('story',[])+r.get('chapters',[]) if 'art' in c]:
+        if r['faction_id']=='DRU' and not obj.get(k):continue
         if not obj.get(k) or not b.artpath(obj[k])[0].is_file():
             missing.append(unit);obj[k]=None
     if missing:warnings.append('Images needed for '+', '.join(missing))

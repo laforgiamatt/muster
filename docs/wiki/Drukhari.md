@@ -4,7 +4,15 @@
 
 Choose **My collection → Drukhari** in the army filter. Tap a unit name to read its datasheet. Use **+ Add** to enter model counts and **Save collection** to keep them on this device. The **Drukhari** reference button opens army rules, FAQs and all nine detachments.
 
-[Save to an account](Account-collections.md) or choose **Group models → Shared collection → Drukhari** to review your group’s counts. Automatic lists and illustrated PDF exports are not available for this faction.
+[Save to an account](Account-collections.md) or select Drukhari in **Army setup** and open **Group models** to use a shared collection. Existing counts carry over.
+
+## Build a raid
+
+1. Choose **Drukhari**, your collection and a points limit. Realspace Raiders is the default. Select another detachment to change the available orders.
+2. Generate automatically and pin any must-have units, or choose **Build Your Own List** for exact sizes and equipment. Include an eligible native Character. Legends must be pinned or added manually.
+3. Check the Warlord and Leader assignments. Review weapon presets against your models. A Ravager starts with three disintegrator cannons. Each dark lance adds 5 indexed points. Mixed loadouts outside the presets need manual checks.
+4. Review the deployment manifest. A Venom can split a ten-model Kabalite Warriors, Hand of the Archon or Wyches unit. Record both halves and the weapons in each before attaching a Leader. The planner assigns passengers to dedicated transports. Declare optional transport arrangements at the table.
+5. Download the interactive field manual for orders, Pain tokens and scoring, or download the detailed or one-page datasheets. Drukhari exports use a text layout pending [illustrations](https://github.com/laforgiamatt/muster/issues/34).
 
 ## Army rules
 
@@ -12,79 +20,78 @@ Start with two Pain tokens. Gain one at the start of each of your Command phases
 
 Under Corsairs and Travelling Players, the combined limit for Harlequins and Anhrathe is 250 points in Incursion, 500 in Strike Force and 750 in Onslaught. These allies cannot be Warlord or take enhancements under this rule. **Reaper’s Wager** replaces this allowance with its own Harlequins rules. Check permission for Legends separately.
 
-## Detachments
+<!-- collection -->
+## Detachment reference
 
-| Detachment | DP | Force Disposition | Exclusion tag |
-| --- | --- | --- | --- |
-| Skysplinter Assault | 2 | Reconnaissance | — |
-| Reaper’s Wager | 2 | Priority Assets | — |
-| Realspace Raiders | 2 | Priority Assets | — |
-| Spectacle of Spite | 2 | Purge the Foe | — |
+**Default selection** · Realspace Raiders
+
+| Detachment | DP | Force Disposition options | Exclusion group |
+| --- | ---: | --- | --- |
 | Covenite Coterie | 2 | Take and Hold | — |
-| Kabalite Cartel | 2 | Disruption | — |
 | Exhibition of Slaughter | 1 | Reconnaissance | Wych Cult |
 | Kabalite Agonysts | 1 | Disruption | Kabal |
+| Kabalite Cartel | 2 | Disruption | — |
+| Realspace Raiders | 2 | Priority Assets | — |
+| Reaper’s Wager | 2 | Priority Assets | — |
+| Skysplinter Assault | 2 | Reconnaissance | — |
+| Spectacle of Spite | 2 | Purge the Foe | — |
 | Tools of Torment | 1 | Take and Hold | Covens |
 
-A detachment with an exclusion tag cannot be taken with another detachment sharing that tag.
+Choose at most one entry with the same named exclusion group. Other restrictions still apply. Expand a detachment in Muster to read its full conditions.
 
-## Drukhari (23)
+## Searchable units
 
-- [Archon](https://wahapedia.ru/wh40k11ed/factions/drukhari/Archon)
-- [Cronos](https://wahapedia.ru/wh40k11ed/factions/drukhari/Cronos)
-- [Drazhar](https://wahapedia.ru/wh40k11ed/factions/drukhari/Drazhar)
-- [Haemonculus](https://wahapedia.ru/wh40k11ed/factions/drukhari/Haemonculus)
-- [Hand of the Archon](https://wahapedia.ru/wh40k11ed/factions/drukhari/Hand-of-the-Archon)
-- [Hellions](https://wahapedia.ru/wh40k11ed/factions/drukhari/Hellions)
-- [Incubi](https://wahapedia.ru/wh40k11ed/factions/drukhari/Incubi)
-- [Kabalite Warriors](https://wahapedia.ru/wh40k11ed/factions/drukhari/Kabalite-Warriors)
-- [Lady Malys](https://wahapedia.ru/wh40k11ed/factions/drukhari/Lady-Malys)
-- [Lelith Hesperax](https://wahapedia.ru/wh40k11ed/factions/drukhari/Lelith-Hesperax)
-- [Mandrakes](https://wahapedia.ru/wh40k11ed/factions/drukhari/Mandrakes)
-- [Raider](https://wahapedia.ru/wh40k11ed/factions/drukhari/Raider)
-- [Ravager](https://wahapedia.ru/wh40k11ed/factions/drukhari/Ravager)
-- [Razorwing Jetfighter](https://wahapedia.ru/wh40k11ed/factions/drukhari/Razorwing-Jetfighter)
-- [Reavers](https://wahapedia.ru/wh40k11ed/factions/drukhari/Reavers)
-- [Scourges with Heavy Weapons](https://wahapedia.ru/wh40k11ed/factions/drukhari/Scourges-with-Heavy-Weapons)
-- [Scourges with Shardcarbines](https://wahapedia.ru/wh40k11ed/factions/drukhari/Scourges-with-Shardcarbines)
-- [Succubus](https://wahapedia.ru/wh40k11ed/factions/drukhari/Succubus)
-- [Talos](https://wahapedia.ru/wh40k11ed/factions/drukhari/Talos)
-- [Venom](https://wahapedia.ru/wh40k11ed/factions/drukhari/Venom)
-- [Voidraven Bomber](https://wahapedia.ru/wh40k11ed/factions/drukhari/Voidraven-Bomber)
-- [Wracks](https://wahapedia.ru/wh40k11ed/factions/drukhari/Wracks)
-- [Wyches](https://wahapedia.ru/wh40k11ed/factions/drukhari/Wyches)
+| Unit | Models per unit |
+| --- | ---: |
+| Archon | 1 |
+| Cronos | 1 / 2 |
+| Drazhar | 1 |
+| Haemonculus | 1 |
+| Hand of the Archon | 10 |
+| Hellions | 5 / 10 |
+| Incubi | 5 / 10 |
+| Kabalite Warriors | 10 |
+| Lady Malys | 1 |
+| Lelith Hesperax | 1 |
+| Mandrakes | 5 / 10 |
+| Raider | 1 |
+| Ravager | 1 |
+| Razorwing Jetfighter | 1 |
+| Reavers | 3 / 6 |
+| Scourges with Heavy Weapons | 5 |
+| Scourges with Shardcarbines | 5 |
+| Succubus | 1 |
+| Talos | 1 / 2 |
+| Venom | 1 |
+| Voidraven Bomber | 1 |
+| Wracks | 5 / 8 / 10 |
+| Wyches | 10 |
+| Beastmaster | 7 |
+| Court of the Archon | 4 |
+| Grotesques | 3 / 6 |
+| Raven Strike Fighter | 1 |
+| Reaper | 1 |
+| Tantalus | 1 |
+| Urien Rakarth | 1 |
+| Corsair Skyreavers | 5 / 10 |
+| Corsair Voidreavers | 5 / 10 |
+| Corsair Voidscarred | 5 / 6 / 7 / 8 / 9 / 10 |
+| Death Jester | 1 |
+| Kharseth | 1 |
+| Prince Yriel | 1 |
+| Shadowseer | 1 |
+| Skyweavers | 2 / 4 |
+| Solitaire | 1 |
+| Starfangs | 1 / 2 |
+| Starweaver | 1 |
+| Troupe | 5 / 6 / 11 / 12 |
+| Troupe Master | 1 |
+| Voidweaver | 1 |
+| Corsair Cloud Dancer Band | 3 / 4 / 6 / 7 |
+| Corsair Reaver Band | 5 / 6 / 10 / 11 |
 
-## Drukhari · Legends (7)
-
-- [Beastmaster](https://wahapedia.ru/wh40k11ed/factions/drukhari/Beastmaster)
-- [Court of the Archon](https://wahapedia.ru/wh40k11ed/factions/drukhari/Court-of-the-Archon)
-- [Grotesques](https://wahapedia.ru/wh40k11ed/factions/drukhari/Grotesques)
-- [Raven Strike Fighter](https://wahapedia.ru/wh40k11ed/factions/drukhari/Raven-Strike-Fighter)
-- [Reaper](https://wahapedia.ru/wh40k11ed/factions/drukhari/Reaper)
-- [Tantalus](https://wahapedia.ru/wh40k11ed/factions/drukhari/Tantalus)
-- [Urien Rakarth](https://wahapedia.ru/wh40k11ed/factions/drukhari/Urien-Rakarth)
-
-## Aeldari ally (14)
-
-- [Corsair Skyreavers](https://wahapedia.ru/wh40k11ed/factions/drukhari/Corsair-Skyreavers)
-- [Corsair Voidreavers](https://wahapedia.ru/wh40k11ed/factions/drukhari/Corsair-Voidreavers)
-- [Corsair Voidscarred](https://wahapedia.ru/wh40k11ed/factions/drukhari/Corsair-Voidscarred)
-- [Death Jester](https://wahapedia.ru/wh40k11ed/factions/drukhari/Death-Jester)
-- [Kharseth](https://wahapedia.ru/wh40k11ed/factions/drukhari/Kharseth)
-- [Prince Yriel](https://wahapedia.ru/wh40k11ed/factions/drukhari/Prince-Yriel)
-- [Shadowseer](https://wahapedia.ru/wh40k11ed/factions/drukhari/Shadowseer)
-- [Skyweavers](https://wahapedia.ru/wh40k11ed/factions/drukhari/Skyweavers)
-- [Solitaire](https://wahapedia.ru/wh40k11ed/factions/drukhari/Solitaire)
-- [Starfangs](https://wahapedia.ru/wh40k11ed/factions/drukhari/Starfangs)
-- [Starweaver](https://wahapedia.ru/wh40k11ed/factions/drukhari/Starweaver)
-- [Troupe](https://wahapedia.ru/wh40k11ed/factions/drukhari/Troupe)
-- [Troupe Master](https://wahapedia.ru/wh40k11ed/factions/drukhari/Troupe-Master)
-- [Voidweaver](https://wahapedia.ru/wh40k11ed/factions/drukhari/Voidweaver)
-
-## Aeldari ally · Legends (2)
-
-- [Corsair Cloud Dancer Band](https://wahapedia.ru/wh40k11ed/factions/drukhari/Corsair-Cloud-Dancer-Band)
-- [Corsair Reaver Band](https://wahapedia.ru/wh40k11ed/factions/drukhari/Corsair-Reaver-Band)
+New collections start empty. Equipped costs appear in the builder. Check [official updates](Rules-and-collection.md) before play.
+<!-- /collection -->
 
 ## Sources
 

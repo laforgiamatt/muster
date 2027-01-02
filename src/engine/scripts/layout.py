@@ -13,7 +13,7 @@ import math,re,hashlib
 FONTS=dict(Title='Cinzel700n',Strong='SourceSans3700n',Body='SourceSans3400n',Story='CrimsonPro500n',Italic='CrimsonPro500i',Cap='BarlowCondensed700n',Cond='BarlowCondensed600n')
 for name,path in FONTS.items():fm.registerFont(TTFont(name,str(ROOT/'assets/fonts'/(path+'.ttf'))))
 PAPER='#FAF8F0';WHITE='#FFFFFF';GOLD='#BA9050';HONEY='#F2D59A';MUTED='#605F5B';LINE='#D7CEBC';WHITE2='#F2EEE3'
-THEMES={'NEC':('#102A28','#096650'),'CSM':('#211C24','#901F27'),'AC':('#2D1F21','#854717'),'GK':('#19273E','#654066'),'TS':('#0E203B','#09627B'),'TYR':('#2A163C','#7F254B'),'ORK':('#182E20','#3E6527'),'AS':('#241C29','#982C43'),'SM':('#122741','#184F7F'),'QT':('#211B27','#962232'),'TAU':('#162F3C','#985219')}
+THEMES={'DRU':('#0D2528','#116457'),'NEC':('#102A28','#096650'),'CSM':('#211C24','#901F27'),'AC':('#2D1F21','#854717'),'GK':('#19273E','#654066'),'TS':('#0E203B','#09627B'),'TYR':('#2A163C','#7F254B'),'ORK':('#182E20','#3E6527'),'AS':('#241C29','#982C43'),'SM':('#122741','#184F7F'),'QT':('#211B27','#962232'),'TAU':('#162F3C','#985219')}
 def theme(fid):
     if fid in THEMES:return THEMES[fid]
     return list(THEMES.values())[int(hashlib.md5(fid.encode()).hexdigest()[:5],16)%len(THEMES)]

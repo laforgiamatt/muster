@@ -2,6 +2,7 @@
 from collections import Counter
 import re
 TAGS={
+ 'Wych Cult':{'Exhibition of Slaughter'},'Kabal':{'Kabalite Agonysts'},'Covens':{'Tools of Torment'},
  'Shield Host':{'Emissaries Imperatus','Emperor’s Chosen','Dread Host','Shadowkeepers','Solar Watch','Aquilan Shield'},
  'Nightmare':{'Nightmare Hunt','Murdertalon Raiders'},
  'Rubricae':{'Rubricae Phalanx','Ritual of Regeneration'},
@@ -67,6 +68,11 @@ def permits(e,c,kw,mark,dog):
  if any(r['name']=='A Class of Their Own' for r in c['rules']):return False
  # The first sentence names the bearer. Exclusions apply to both printed and selected keywords.
  s,_,excluded=e['description'].lower().split('.')[0].partition('(excluding ')
+ if c['faction_id']=='DRU':
+  if s.startswith('cronos/talos'):return int(c['id']) in (663,664)
+  bearer=s.split(' model only')[0].split(' or ')
+  if int(c['id'])>=4158:return 'harlequins' in bearer and 'harlequins' in kw
+  return bool(set(bearer)&kw)
  if e['detachment']=='Pactbound Zealots' and mark not in marks(None,kw,{'Pactbound Zealots'}):return False
  if mark:kw=kw|{mark.lower()}
  if any(k in excluded and k in kw for k in ('terminator','jump pack','damned','khorne')):return False
@@ -205,6 +211,9 @@ def guides(r,ds):
   formations.append(entry(unit(u),'\n'.join(detail),str(sum(a['total'] for a in g))+' pts'))
   if 'passengers' in u:
    load=[a for a in us if a['id'] in u['passengers']]
+   if r['faction_id']=='DRU':
+    manifest.append(entry(unit(u),u['gear'][-1],'Capacity '+('11' if int(u['sheet_id'])==656 else '6')))
+    continue
    manifest.append(entry(unit(u),'Start with '+', '.join(map(unit,load))+' embarked. Keep attached units together.',str(sum(a['models'] for a in load))+' / 12 seats'))
  manifest.extend([entry('Declare in secret','Record passengers first, then Strategic Reserves. Reveal both players’ plans together. A Dedicated Transport left empty at this step is destroyed. Count the full cost of embarked units and attachments in reserves.','Core 18–20'),
  entry('Starting reserves','Your ordinary starting ceiling is '+('500' if r['format']=='Incursion' else '1,000')+' points. Record formation numbers from the preceding page, including transports. Follow the mission’s arrival restrictions.','Event play'),
@@ -230,6 +239,11 @@ def guides(r,ds):
 def stratagem_targets(q,keywords):
  import re
  text=q['description'].partition('TARGET:')[2].partition('EFFECT:')[0].lower()
+ if text.strip()=='that unit.' and 'drukhari or harlequins unit' in q['description'].lower():
+  return bool({'drukhari','harlequins'}&keywords)
+ if text.strip()=='that transport.':return 'transport' in keywords
+ if text.startswith(' one drukhari transport from'):return {'drukhari','transport'}<=keywords
+ if text.startswith(' one archon warlord from'):return {'archon','warlord'}<=keywords
  if not text or text.startswith(' that enemy'):return False
  for exclusion in re.findall(r'excluding ([^)]+)',text):
   if any(k in keywords for k in re.split(r'/| and ',exclusion.replace(' units','').replace('monsters','monster').replace('vehicles','vehicle'))):return False
@@ -272,11 +286,12 @@ def unit_tactics(r,ds,core,flags):
   root=u.get('joins') or u['id']
   formation=[v for v in r['units'] if (v.get('joins') or v['id'])==root]
   def tags(v):
-   return flags(int(v['sheet_id']))|{v['name'].lower(),*(s.lower() for s in v.get('grants',[]))}
+   return (flags(int(v['sheet_id']))-({'drukhari'} if v.get('allied') else set()))|({'warlord'} if v['id']==r['warlord'] else set())|{v['name'].lower(),*(s.lower() for s in v.get('grants',[]))}
   keywords=set().union(*(tags(v) for v in formation))
   picks=[name for name in core_names if (name not in filters or filters[name]&keywords) and omit.get(name) not in keywords]
-  if not u.get('allied'):
+  if not u.get('allied') or r['faction_id']=='DRU':
    for d in ds:
+    if u.get('allied') and d['name']!='Reaper’s Wager':continue
     for q in d['stratagems']:
      target=q['description'].partition('TARGET:')[2].partition('EFFECT:')[0].lower()
      if not stratagem_targets(q,tags(u) if ' model ' in target or ' model.' in target else keywords):continue

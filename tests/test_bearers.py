@@ -7,6 +7,7 @@ from fixture_models import plan
 
 # Core 25.04. The Moritoi upgrades each override the usual three-copy allowance.
 UPGRADES={
+ 'Elixir of the Corpse Courts':{663,664},
  'Memento Moritoi (one per army)':{1557,1479},'Augury Uplink (one per army)':{1557,1479},
  'Celeritous Sentries':{4251,1450,4255},'Auric Eagle':{2518,4251,1450,4252,4255,1454},
  'Anti-gravitic Mobility':{1461},'Combat Deployment':{1461},
@@ -15,7 +16,7 @@ UPGRADES={
  'Thicket of Bladed Bone':set(),'Soul-Spoor Auspicator':{2566},'Snarling Rivalry':{2562}}
 MARKS={'Eye of Tzeentch':'Tzeentch','Intoxicating Elixir':'Slaanesh',
        'Orbs of Unlife':'Nurgle','Talisman of Burning Blood':'Khorne'}
-DEFAULT={'AC':{2518},'GK':set(),'CSM':{929,936,939},'TS':{1472,1036},'QT':{1660,2567}}
+DEFAULT={'DRU':{634,641,639,652},'AC':{2518},'GK':set(),'CSM':{929,936,939},'TS':{1472,1036},'QT':{1660,2567}}
 RESTRICTED={
  **UPGRADES,
  **dict.fromkeys(["Oblivion Knight","Huntress' Eye","Lightning Descent","Leonine Ferocity",
@@ -36,7 +37,7 @@ RESTRICTED={
 def test_bearers():
  seen=set()
  entries=[(f,d,e) for f in stock for d in orders.menu(db,f) for e in d['enhancements']]
- assert len(entries)==179 and len({d['name'] for _,d,_ in entries})==56
+ assert len(entries)==209 and len({d['name'] for _,d,_ in entries})==65
  for f,d,e in entries:
   name=e['name'];seen.add(name)
   assert (e['upgrade']=='true')==(name in UPGRADES),name
@@ -44,6 +45,12 @@ def test_bearers():
   assert orders.repeats(e)==copies,name
   for mark in orders.MARKS if name in MARKS else ['']:
    expected=RESTRICTED.get(name,DEFAULT[f])
+   if f=='DRU':
+    if d['name'] in ('Spectacle of Spite','Exhibition of Slaughter') or name=='Eye of Spite':expected={639}
+    if d['name'] in ('Kabalite Cartel','Kabalite Agonysts') or name=='Labyrinthine Cunning':expected={634}
+    if d['name']=='Covenite Coterie' or name in ('Gnarlskin Experimentor','Crucible of Malediction'):expected={641}
+    if name in ('Archraider','Webway Walker'):expected=DEFAULT[f]|{4158,4159,4161}
+    if name=='Reaper’s Cowl':expected={4158,4159,4161}
    if name in MARKS:
     expected=({929,936} if mark=='Khorne' else DEFAULT[f]) if MARKS[name]==mark else set()
    if d['name']=='Houndpack Lance':expected=set()

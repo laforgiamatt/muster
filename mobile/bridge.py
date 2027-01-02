@@ -27,7 +27,7 @@ def handle(route, payload):
         from manual import plan_art
         plan_art(roster,roster,app.ROOT)
         prepared=(payload,roster)
-        return json.dumps(sorted({v['art']['asset'] for v in roster['units']} | {roster['cover']['asset']}))
+        return json.dumps(sorted({a['asset'] for a in [roster.get('cover'),*[v.get('art') for v in roster['units']]] if a}))
     if route == "/plan":
         return json.dumps(roster)
     if route == "/tts":
