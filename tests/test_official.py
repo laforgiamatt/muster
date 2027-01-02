@@ -26,4 +26,25 @@ def test_official():
     assert 4158 in page['Aeldari'][0] and 634 in page['Drukhari'][0] and 924 in page['Chaos Space Marines'][0]
     print('Official table, coverage, prices, gear, detachment, missing data and reporting passed')
 
-if __name__=='__main__':test_official()
+
+def test_retries():
+    from unittest.mock import Mock, patch
+    from official import check_source
+    browser = Mock()
+    result = (['A real difference'], [])
+    with patch('official.time.sleep') as wait, patch('official.read') as read, patch('official.compare', return_value=result):
+        read.side_effect = [TimeoutError(), TimeoutError(), ['table']]
+        assert check_source(browser, 'Thousand Sons', [1], []) == result
+        assert [x.args[0] for x in wait.call_args_list] == [5, 30]
+        assert browser.new_page.return_value.close.call_count == 3
+        read.side_effect = TimeoutError()
+        diff, gaps = check_source(browser, 'Thousand Sons', [1], [])
+        assert not diff and 'TimeoutError' in gaps[0]
+        read.side_effect = None
+        read.reset_mock()
+        assert check_source(browser, 'Thousand Sons', [1], []) == result
+        assert read.call_count == 1
+
+if __name__=='__main__':
+    test_official()
+    test_retries()

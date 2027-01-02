@@ -5,6 +5,7 @@ repo = Path(__file__).resolve().parents[1]
 root = repo/'src'
 out = repo/'dist'
 out.mkdir(exist_ok=True)
+shutil.copytree(repo/'mobile/campaign',out/'campaign',dirs_exist_ok=True)
 assets = root/'engine/assets'
 for preview in (repo/'mobile/previews').glob('*.webp'):
     shutil.copy(preview,out/preview.name)

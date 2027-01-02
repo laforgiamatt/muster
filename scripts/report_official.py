@@ -63,4 +63,6 @@ if __name__=='__main__':
         stream.write(body+'\n')
     if os.environ.get('GH_TOKEN') and os.environ.get('GITHUB_REF')=='refs/heads/main':
         notify(failed,body)
+    if failed:
+        print('::error::Official comparison failed or was incomplete. See the run summary for sources and differences.')
     raise SystemExit(int(failed))

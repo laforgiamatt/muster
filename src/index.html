@@ -125,7 +125,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div id=welcomeActions><button id=welcomeLogin>Sign in</button><button id=welcomeSignup>Sign up</button><button id=guestContinue>Continue as guest</button></div>
 </aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
-<nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account<small aria-hidden="true">Passkeys & player names</small></button><button onclick="library()">Rules &amp; favorites<small aria-hidden="true">Look up a rule</small></button><button onclick="briefing()">List tools<small aria-hidden="true">Copy an army list</small></button><button onclick="odds()">2D6 odds<small aria-hidden="true">Chance on two dice</small></button><button onclick="mathhammer()">Attack math<small aria-hidden="true">Estimate damage</small></button><button id=tts>Event rules &amp; LCT export<small aria-hidden="true">Tabletop Simulator</small></button></nav>
+<nav class=tools id=extraTools aria-label="More tools"><button id=sampleCampaign onclick="sampleCampaign()" aria-haspopup=dialog>Sample campaign<small aria-hidden="true">The Thirteenth Toll</small></button><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account<small aria-hidden="true">Passkeys & player names</small></button><button onclick="library()">Rules &amp; favorites<small aria-hidden="true">Look up a rule</small></button><button onclick="briefing()">List tools<small aria-hidden="true">Copy an army list</small></button><button onclick="odds()">2D6 odds<small aria-hidden="true">Chance on two dice</small></button><button onclick="mathhammer()">Attack math<small aria-hidden="true">Estimate damage</small></button><button id=tts>Event rules &amp; LCT export<small aria-hidden="true">Tabletop Simulator</small></button></nav>
 <nav class=steps aria-label="Army builder shortcuts"><a href="#setupPanel">Setup</a><a href="#rosterPanel">Roster</a><a href="#rulesPanel">Rules</a><a href="#downloadsPanel">Downloads</a></nav>
 <div class=grid>
 <section id=setupPanel><div class=title><span class=num>I</span><h2>Army setup</h2></div>
@@ -173,7 +173,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><button id=datasheets disabled>Download datasheets</button>
 <p id=msg aria-live=polite></p>
 </section></div>
-</main><footer><span>Muster 3.9.0 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.9.1 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -1260,6 +1260,60 @@ addEventListener('offline',updateSharedView)
 addEventListener('pagehide',stopWatch)
 addEventListener('pageshow',e=>{if(e.persisted)updateSharedView()})
 $('toolbox').addEventListener('close',()=>{if(!$('toolbox').open){stopWatch();syncView=null}})
+function sampleCampaign(){
+ const base='https://laforgiamatt.github.io/muster/campaign/'
+ const missions=[
+  ['The Thirteenth Toll','Hold your home for 5 VP, any middle site for 5 and at least two middle sites for another 5.'],
+  ['The Stolen Minute','Hold your home for 5 VP and any middle site for 5. Add 5 for the lit site. In rounds 2–5 that’s A, B, C, then either A or C (once).'],
+  ['The Price of a Year','Gain 5 VP each for A, B and C. Home objectives no longer score primary VP.']
+ ]
+ showTool('The Thirteenth Toll',`<section id="toll">
+ <style>
+ #toll a{color:#ebc486;text-decoration:underline;text-underline-offset:3px}
+ #toll img{width:100%;display:block;border-radius:6px;margin:12px 0}
+ #toll fieldset{margin:14px 0;border:1px solid #816741;min-width:0;padding:12px}
+ #toll legend,#toll summary{font-weight:bold;color:#e8c489}
+ #toll summary{cursor:pointer;padding:10px 0}
+ #toll .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #toll input,#toll textarea{display:block;min-width:0;width:100%;font-size:16px}
+ #toll output{display:block;padding:10px 0;color:#eac687}
+ #tollTotal{background:#28221b;border-left:3px solid #dca563;padding:12px}
+ </style>
+ <small>SAMPLE CAMPAIGN · 2–4 PLAYERS · 60″ × 44″</small>
+ <p>At midnight the bells of the Imperial Palace strike thirteen. Trajann remembers dying here. Across the broken dial, Magnus remembers killing him.</p>
+ <p><a target="_blank" rel="noopener" href="${base}guide.pdf">Campaign guide · 41 pages (58 MB)</a><br><a target="_blank" rel="noopener" href="${base}table-kit.pdf">Print the table kit · 5 pages (183 KB)</a></p>
+ <details><summary>Deployment map &amp; scoring</summary>
+ <a href="tolldial.jpg" target="_blank" rel="noopener"><img src="tolldial.jpg" alt="The Broken Dial. Open full-size deployment map"></a>
+ <p>Imperium defends with Custodes in the southwest and Grey Knights in the northeast. Chaos attacks with Thousand Sons in the northwest and Black Legion in the southeast. Use page 13 for deployment and pages 17–18 for the bell.</p>
+ <p>Score primary at the end of your Command phase in rounds 2–4 and at the end of your turn in round 5. Maximum 15 per check.</p>
+ <p>Each new bell site pays your team 5 VP once. Track Echoes separately. At the start of round 5 only the Echo leader gets 5 VP. On a tie neither scores. Include this bonus, Chorus and your vow in final VP (page 15).</p></details>
+ <h3>Campaign register</h3><p>Play in order. Reset the armies and all game effects between battles. A win earns 2 marks, a draw earns 1 each. If marks tie after three battles, most games with an Echo lead wins.</p>
+ <div id="tollTotal" role="status"></div>
+ ${missions.map(([name,goal],i)=>`<fieldset><legend>${i+1} · ${name}</legend><p>${goal}</p>
+ <div class="pair">${['Imperium','Chaos'].map(side=>`<div><strong>${side}</strong>${['Final VP','Echoes'].map((label,j)=>`<label>${label}<input aria-label="${name} ${side} ${label}" type="number" inputmode="numeric" min="0" max="${j?11:100}" placeholder="${j?'0–11':'0–100'}"></label>`).join('')}</div>`).join('')}</div>
+ <output></output><label>Battle notes<textarea rows="2" maxlength="1500"></textarea></label></fieldset>`).join('')}
+ <p id="tollSave">Saved on this device only. Everyone using this browser profile can see these results. They stay out of group history and the ladder.</p>
+ <button id="tollReset">Clear campaign register</button></section>`)
+ const key='toll.v3', panel=$('toll'), fields=[...panel.querySelectorAll('input,textarea')]
+ function unavailable(){$('tollSave').textContent='Device storage unavailable. These edits will be lost when you close this panel.'}
+ try{const saved=cacheGet(key,[]);fields.forEach((el,i)=>el.value=saved[i]??'')}catch{unavailable()}
+ function tally(){
+  let done=0,im=0,ch=0,lead=0
+  panel.querySelectorAll('fieldset').forEach(row=>{
+   const inputs=[...row.querySelectorAll('input')],out=row.querySelector('output')
+   if(inputs.some(el=>!el.validity.valid)){out.textContent='Use whole numbers from 0 to 100 VP and 0 to 11 Echoes.';return}
+   if(inputs.some(el=>el.value==='')){out.textContent='Enter all four totals to count this battle.';return}
+   const [a,b,c,d]=inputs.map(el=>el.valueAsNumber)
+   done++;im+=1+Math.sign(a-c);ch+=1+Math.sign(c-a);lead+=Math.sign(b-d)
+   out.textContent=a===c?'Draw · 1 mark each':(a>c?'Imperium':'Chaos')+' wins by '+Math.abs(a-c)+' VP · 2 marks'
+  })
+  let winner=im-ch||lead
+  $('tollTotal').textContent=done+' / 3 battles · Marks · Imperium '+im+' · Chaos '+ch+(done<3?'':!winner?' · Campaign draw':' · '+(winner>0?'Imperium':'Chaos')+' wins'+(im===ch?' on Echo leads':''))
+ }
+ panel.oninput=()=>{tally();try{cachePut(key,fields.map(el=>el.value))}catch{unavailable()}}
+ $('tollReset').onclick=()=>{if(confirm('Clear all three results and notes on this device?')){fields.forEach(el=>el.value='');panel.oninput()}}
+ tally()
+}
 function showTool(title,markup){
  stopWatch();syncView=null
  $('toolTitle').textContent=title;$('body').innerHTML=markup;$('toolError').textContent=''
@@ -2942,7 +2996,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.9.0'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.9.1'})
  }).catch(()=>{})
 }
 function usageOptions(){

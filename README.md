@@ -124,7 +124,14 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.9.0
+## The Thirteenth Toll
+
+Choose **More tools → Sample campaign**. No account, collection or roster is required. Open the [campaign guide](https://laforgiamatt.github.io/muster/campaign/guide.pdf) online and print the [table kit](https://laforgiamatt.github.io/muster/campaign/table-kit.pdf) before playing. Read page 10 aloud, then open **Deployment map & scoring** and tap the map to zoom.
+
+Play all three missions in order. Enter each side’s final VP including any bell bonus, then enter Echoes separately. A 65–65 draw gives one mark each even if Chaos has more Echoes. The register only uses Echo leads to break a tie in total marks after three complete games.
+
+Scores and notes stay in this browser profile on this device. They are visible to other people using it and do not affect group standings. Leave unfinished battles blank. **Clear campaign register** asks for confirmation and clears only these three entries.
+## Live play in 3.9.1
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -207,14 +214,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.9.0
+## Download Muster 3.9.1
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.9.0 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.9.0)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.9.1 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.9.1)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-3.9.0-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-3.9.0-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-3.9.0-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.9.1/Muster-3.9.1-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.9.1/Muster-3.9.1-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.9.1/Muster-3.9.1-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.9.0/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.9.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
