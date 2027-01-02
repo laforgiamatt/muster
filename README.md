@@ -12,9 +12,8 @@ Search units by keyword, open **Stratagems** on a unit and choose phone, printer
 
 Choose **Sign in** to use your passkey, **Sign up** to create a profile, or **Continue as guest** to dismiss the prompt on this browser. The header still lets guests sign in later. Opening a private invitation takes you straight to the invitation.
 
-Muster checks for a saved session when you reopen the app. A session lasts up to 30 days in the same browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
+Muster checks for a saved session when you reopen the app. Each successful profile check renews your login for another year on that browser or installed app. Your name appears in the header after verification. If you clear site data, switch browsers or use private browsing, you may need your passkey again. Sign out when using a shared device.
 
-An older session keeps its original expiry. Sign out and back in to start the longer period now. On shared devices, sign out when finished.
 
 Need a group code? Contact [the developer](https://github.com/laforgiamatt) privately or ask your group organizer. Keep invite codes out of public issues and screenshots.
 
