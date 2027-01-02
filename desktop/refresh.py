@@ -5,7 +5,7 @@ import hashlib, json, re, shutil, tempfile, urllib.request, zipfile
 REPO='laforgiamatt/muster'
 LIMIT=150*1024*1024
 PREFIX='Muster/Resources/'
-VERSION='3.9.0'
+VERSION='3.9.1'
 
 def version(value):
     if not re.fullmatch(r'3\.\d{1,3}\.\d{1,3}',value):

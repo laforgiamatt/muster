@@ -6,7 +6,14 @@
 
 [All faction issues](https://github.com/laforgiamatt/muster/issues/38) · [Friends lists](https://github.com/laforgiamatt/muster/issues/37) · [Automated checks](Checking-points.md) · [Add a model](Contributing.md)
 
-**Version 3.9.0** · Warhammer 40,000 · 11th Edition
+**Version 3.9.1** · Warhammer 40,000 · 11th Edition
+## The Thirteenth Toll
+
+Choose **More tools → Sample campaign**. No account, collection or roster is required. Open the [campaign guide](https://laforgiamatt.github.io/muster/campaign/guide.pdf) online and print the [table kit](https://laforgiamatt.github.io/muster/campaign/table-kit.pdf) before playing. Read page 10 aloud, then open **Deployment map & scoring** and tap the map to zoom.
+
+Play all three missions in order. Enter each side’s final VP including any bell bonus, then enter Echoes separately. A 65–65 draw gives one mark each even if Chaos has more Echoes. The register only uses Echo leads to break a tie in total marks after three complete games.
+
+Scores and notes stay in this browser profile on this device. They are visible to other people using it and do not affect group standings. Leave unfinished battles blank. **Clear campaign register** asks for confirmation and clears only these three entries.
 
 New to Muster? Start with [your first battle](First-battle.md). You can build, print and play as a guest. A [global profile](Global-profiles.md) brings your personal results together across playgroups.
 
