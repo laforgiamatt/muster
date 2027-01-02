@@ -27,6 +27,8 @@
 
 ## When two players edit together
 
+If another tab changes your device group, the editor refreshes to the new group. Unsaved quantities stay visible under the old group name with saving disabled. Note the edits, then choose **Switch to current group** to discard the draft. Check the group name before editing again.
+
 On the hosted site, the open editor picks up saved changes automatically. Updates pause in the background and resume when you return. If you see **Review latest counts**, make a note of your edits first. Confirming the reload discards unsaved changes. Check what your teammate saved, then apply any remaining edits and save again. Changes leave your current roster untouched.
 
 ## Build from shared models

@@ -82,6 +82,17 @@ footer{flex-wrap:wrap}footer .feedback{display:inline-flex;align-items:center;mi
 #toolbox .fold button{margin-top:10px;white-space:normal}
 #toolbox .toolBtns button{white-space:normal}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2cd89;outline-offset:3px}
+#welcome[hidden]{display:none}
+#welcome{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 20px;margin-bottom:16px;border:1px solid #796441;border-left:4px solid var(--gold);border-radius:6px;background:linear-gradient(115deg,#2c2620,#1d1c1e)}
+#welcome h2{font:20px C;margin:0 0 5px}
+#welcome p{font-size:15px;line-height:1.4;color:#ded6c8;margin:3px 0}
+#welcome a,.codeHelp a{color:#efcd90;text-underline-offset:3px}
+#welcomeActions{display:grid;grid-template-columns:1fr 1fr;min-width:242px;gap:4px 8px}
+#welcomeActions button{min-height:44px}
+#welcomeSignup{background:var(--gold);color:#211a10}
+#guestContinue{grid-column:1/-1;background:transparent;border-color:transparent;color:#e4d4bc}
+#guestContinue:hover{border-color:#907751}
+@media(max-width:800px){#welcome{display:block;padding:13px}#welcomeActions{margin-top:10px;min-width:0}#welcomeActions button{padding:9px 6px;letter-spacing:.6px}}
 #profilePanel{width:min(640px,96vw);max-width:none;height:min(880px,96dvh);max-height:96dvh;padding:0;overflow:hidden;background:#181719;border:1px solid #bb9660;color:#f2e7d3}
 #profilePanel[open]{display:flex;flex-direction:column}
 #profilePanel .profileTop{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #735c3b}
@@ -107,7 +118,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 #groupRows input{max-width:82px;margin-left:auto}#poolBar[hidden]{display:none}
 @media(max-width:620px){header{height:auto;flex-wrap:wrap;gap:4px;padding:10px 0}#access{width:100%;gap:5px;justify-content:space-between}#access button,#personalLogin{padding:6px 5px;min-height:44px;font-size:14px;letter-spacing:0}#collection svg{display:none}}
 </style>
-<main><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
+<main><aside id=welcome hidden aria-labelledby=welcomeTitle>
+<div><h2 id=welcomeTitle>Welcome to Muster</h2>
+<p>Sign in to use your collections and playgroups. This browser remembers your login for up to 7 days.</p>
+<p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
+<div id=welcomeActions><button id=welcomeLogin>Sign in</button><button id=welcomeSignup>Sign up</button><button id=guestContinue>Continue as guest</button></div>
+</aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
 <nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account<small aria-hidden="true">Passkeys & player names</small></button><button onclick="library()">Rules &amp; favorites<small aria-hidden="true">Look up a rule</small></button><button onclick="briefing()">List tools<small aria-hidden="true">Copy an army list</small></button><button onclick="odds()">2D6 odds<small aria-hidden="true">Chance on two dice</small></button><button onclick="mathhammer()">Attack math<small aria-hidden="true">Estimate damage</small></button><button id=tts>Event rules &amp; LCT export<small aria-hidden="true">Tabletop Simulator</small></button></nav>
 <div class=grid>
@@ -146,7 +162,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.5 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.6 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -1216,7 +1232,7 @@ function groupModels(){
   }
  }).catch(err=>status.textContent=err.message)
 }
-addEventListener('storage',e=>{if(!e.key||e.key==='muster.club')drawArmySource()})
+
 
 function groupForm(mode,models=false){
  const create=mode==='create',add=mode==='add',currentCode=currentClub()
@@ -1225,6 +1241,12 @@ function groupForm(mode,models=false){
  (add?'<label>Player name<input id=newPlayer required maxlength=32></label>':'<label>Invite code'+(create?' · optional':'')+'<input id=invite autocomplete=off autocapitalize=characters maxlength='+(create?7:32)+(create?' placeholder="Generate automatically"':' required placeholder="Enter your group code"')+'></label>')+
  '<p class=muted>'+(add?'Use a distinct nickname. Players are visible to the group.':'Use seven letters or digits. Anyone with the code can see results, edit group models, add players and record games. Keep it private.'+(create?'':' Older 32-character codes still work.'))+'</p><div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=confirmGroup class=goldAction>'+(create?'Create group':add?'Add player':'Join group')+'</button></div></form>')
  const form=$('groupForm')
+ if(!create&&!add){
+  const note=document.createElement('p')
+  note.className='codeHelp'
+  note.innerHTML='Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
+  $('invite').closest('label').after(note)
+ }
  form.onsubmit=async e=>{
   e.preventDefault()
   const invite=add?currentCode:$('invite').value.trim().toUpperCase()
@@ -1298,7 +1320,27 @@ setInterval(updatePlayers,15000)
 document.addEventListener('visibilitychange',updatePlayers)
 addEventListener('online',updatePlayers)
 addEventListener('offline',updatePlayers)
-addEventListener('storage',e=>{if(e.key==='muster.club'&&!selectedClub){visibleMember=null;if($('toolbox').open&&$('leagueTitle'))gameLog()}})
+addEventListener('storage',e=>{
+ if(selectedClub||e.key!=='muster.club')return
+ visibleMember=null
+ stopWatch()
+ drawArmySource()
+ if(!$('toolbox').open)return
+ if($('groupRows')||$('joinModels')){
+  if(!$('groupRows')?.dataset.dirty)return groupModels()
+  // A different tab chose a different group. Keep the draft readable,
+  // but never let it be published to the newly selected group.
+  for(const id of ['saveGroup','useGroup','copyCounts'])$(id).disabled=true
+  $('modelState').textContent='The group changed in another tab. These unsaved counts are for the previous group. Note your edits before switching.'
+  const reset=$('reloadCounts')
+  reset.hidden=false
+  reset.textContent='Switch to current group'
+  reset.onclick=()=>{if(confirm('Discard unsaved counts and switch groups?'))groupModels()}
+  $('modelState').scrollIntoView({block:'center'})
+ }else if($('sourceArmy'))chooseSource()
+ else if($('leagueTitle')||$('joinGroup')||$('tablesGroup')||$('liveGroup'))gameLog()
+ else if($('gameForm'))$('toolError').textContent='The group changed in another tab. Reopen Game history before sharing.'
+})
 function groupPanel(code){
  const panel=document.createElement('div')
  panel.innerHTML='<p id=onlinePlayers class=online>Checking who is online…</p><details class=fold><summary>My online status</summary><label>Show me as<select id=onlineName></select></label><p class=muted>Optional for this tab. Choose your own nickname. Names are self-reported. You disappear within 45 seconds of closing or hiding Muster.</p></details><details class=fold id=groupFeed><summary>Group activity</summary><ol id=feedList></ol></details>'
@@ -1959,6 +2001,21 @@ function accountView(path='/profile'){
  if(!panel.open)panel.showModal()
  return frame.contentWindow
 }
+const inviteLaunch=location.hash.startsWith('#join=')
+let welcomeTimer
+function showWelcome(){
+ clearTimeout(welcomeTimer)
+ $('welcome').hidden=inviteLaunch||!!profileTag||cacheGet('welcomeGuest',false)
+}
+$('guestContinue').onclick=()=>{
+ cachePut('welcomeGuest',true)
+ $('welcome').hidden=true
+}
+function welcomeAccount(path){
+ if(!accountView(path))$('personalLogin').focus()
+}
+$('welcomeLogin').onclick=()=>welcomeAccount('/profile')
+$('welcomeSignup').onclick=()=>welcomeAccount('/signup')
 function playerName(name){
  const link=$('personalLogin')
  link.textContent=name?'● '+name:'Sign in'
@@ -1977,6 +2034,7 @@ $('externalAccount').onclick=()=>{
  accountTab=window.open(accountOrigin+profilePath,'_blank')
  if(!accountTab){$('accountLoading').hidden=false;$('accountLoading').textContent='Allow pop-ups to open your profile.';return}
  if(transfer?.popup===frame.contentWindow)transfer.popup=accountTab
+ if(linkWindow?.popup===frame.contentWindow)linkWindow.popup=accountTab
  panel.close()
 }
 document.addEventListener('click',e=>{
@@ -1996,6 +2054,9 @@ addEventListener('message',e=>{
  externalSession=!inside&&!!e.data.name
  playerName(e.data.name)
  setClubs(e.data)
+ if(inside&&!panel.open&&e.data.name)frame.src='about:blank'
+ if(e.data.name)localStorage.removeItem('muster.welcomeGuest')
+ showWelcome()
  if(e.data.name&&linkWindow?.popup===e.source){
   const code=linkWindow.code
   linkWindow=null
@@ -2006,7 +2067,21 @@ function refreshPlayer(){
  if(!canEmbed||panel.open||externalSession||Date.now()-verifiedAt<60000)return
  try{if(localStorage.getItem('muster.checkProfile')==='1')frame.src=accountOrigin+'/profile'}catch{}
 }
+if(!canEmbed||localStorage.getItem('muster.checkProfile')!=='1')showWelcome()
+else welcomeTimer=setTimeout(showWelcome,12000)
 addEventListener('pageshow',refreshPlayer)
+addEventListener('online',refreshPlayer)
+addEventListener('storage',e=>{
+ if(!canEmbed||externalSession)return
+ if(e.key==='muster.checkProfile'||!e.key){
+  verifiedAt=0
+  if(!localStorage.getItem('muster.checkProfile')){
+   if(panel.open)panel.close()
+   playerName('');setClubs({});showWelcome()
+  }else refreshPlayer()
+ }
+ if(e.key==='muster.welcomeGuest')showWelcome()
+})
 addEventListener('focus',refreshPlayer)
 
 let transfer=null
@@ -2226,7 +2301,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.5'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.6'})
  }).catch(()=>{})
 }
 function usageOptions(){

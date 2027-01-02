@@ -15,9 +15,12 @@ const mobileRequest=(()=>{
   worker=new Worker('./worker.js?v=340b')
   worker.onerror=failure
   worker.onmessage=({data:{id,result,error}})=>{
+   if(failed)return
    if(id==='ready'){ready=true;boot().textContent=message;return}
    if(id==='failed'){failure();return}
-   const {route,resolve}=waiting.get(id)
+   const pending=waiting.get(id)
+   if(!pending)return
+   const {route,resolve}=pending
    waiting.delete(id)
    resolve(error?Response.json({error},{status:400}):new Response(result,{headers:{'Content-Type':['/pdf','/datasheets'].includes(route)?'application/pdf':'application/json'}}))
   }
