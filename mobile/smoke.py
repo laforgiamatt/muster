@@ -142,6 +142,23 @@ with sync_playwright() as pw:
     offline=b.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
     offline.goto('http://127.0.0.1:8090/?launch=home')
     offline.wait_for_function('valid && !!navigator.serviceWorker.controller')
+    # Distinguish the cached document from the network without timing assertions.
+    offline.evaluate("""async()=>{
+        const id=document.querySelector('meta[name=muster-build]').content
+        const cache=await caches.open('muster-shell-'+id)
+        const href=new URL('./',location.href)
+        const html=await (await cache.match(href)).text()
+        await cache.put(href,new Response(html,{headers:{
+            'Content-Type':'text/html;charset=utf-8','X-Muster-Test':'cached'
+        }}))
+    }""")
+    with offline.expect_response(lambda r:'/version.json?check=' in r.url) as check:
+        home=offline.reload()
+    assert home.headers.get('x-muster-test')=='cached' and check.value.ok
+    fresh=offline.goto('http://127.0.0.1:8090/?build=1234567890abcdef')
+    assert fresh.ok and 'x-muster-test' not in fresh.headers
+    offline.goto('http://127.0.0.1:8090/?launch=home')
+    offline.wait_for_function('valid')
     offline.select_option('#army','GK')
     offline.wait_for_function('valid && current.faction_id==="GK"')
     offline.wait_for_function("""async()=>{
