@@ -127,4 +127,6 @@ python tests/test_mobile_groups.py
 
 The [GitHub workflow](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) runs both browser engines independently. The tests use Pixel 5 and iPhone SE touch layouts, a simulated signed-in profile and two groups with distinct model counts. They check the save destination, standings, player selection, roster preservation, session restoration, sign-out, guest choices and cross-tab draft protection. A simulated roster engine failure also checks the response to late messages.
 
+The security checks verify that an unrelated frame cannot change the active player, even when served from the profile site. They also test the account frame after its origin changes. Signing out must clear linked group access in a second tab. Fixture tokens must stay out of request URLs, visible text, local storage and session storage.
+
 Building the mobile client and installing browsers requires network access. The test intercepts app requests and uses fictional data. It does not exercise physical devices, native passkey prompts or the production database.

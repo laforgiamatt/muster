@@ -180,7 +180,7 @@ The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia
 
 PDFs remain drafts. The public points service may refuse access. The Custodes Codex, later publications at new URLs, exact physical equipment, some special options and event-specific requirements require manual confirmation. Supported packages are a subset of possible builds. The app supports the 56 indexed detachments, one Leader per bodyguard and up to three copies of a repeatable Upgrade. Each attached formation can take one enhancement including upgrades. It is an unofficial player aid. Art is illustrative and AI-generated. The illustrated PDF renderer, local data, unit art and font licenses are included. External official source books remain linked. No Codex account or API key is required.
 
-The [Mobile playgroups checks](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) run on pull requests and pushes to main. They exercise group switching in Chromium and WebKit with isolated sample groups. See [how to run the tests](docs/wiki/Contributing.md#mobile-playgroup-tests).
+The [Mobile playgroups checks](https://github.com/laforgiamatt/muster/actions/workflows/mobile-groups.yml) run on pull requests and pushes to main. They check group switching, profile message handling, cross-tab sign-out and group token privacy in Chromium and WebKit with fictional accounts. See [how to run the tests](docs/wiki/Contributing.md#mobile-playgroup-tests).
 
 For developers, install src/engine/requirements.txt and run python tests/verify.py to exercise the builder and check example PDFs.
 

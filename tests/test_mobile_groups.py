@@ -20,8 +20,13 @@ def exercise(browser, device):
     }
     profile = dict(type='muster-player', name='North', tag='TEST', linked=list(groups.values()))
 
+    urls = []
+
     def route(r):
         url = r.request.url
+        urls.append(url)
+        if url in (SERVICE + '/other', 'https://example.invalid/other'):
+            return r.fulfill(content_type='text/html', body='<p>Other frame</p>')
         if url == HOME:
             return r.fulfill(content_type='text/html', path=INDEX)
         if url.startswith(SERVICE + '/profile') or url == SERVICE + '/signup':
@@ -78,6 +83,28 @@ def exercise(browser, device):
     expect(page.locator('#welcome')).to_be_hidden()
     page.tap('#personalLogin')
     expect(page.locator('#personalLogin')).to_contain_text('North')
+    # Only the designated account frame at the approved origin can set identity.
+    for url, designated in [(SERVICE + '/other', False), ('https://example.invalid/other', True)]:
+        page.evaluate("""([url, designated]) => {
+            const f = designated ? document.querySelector('#accountFrame') :
+                document.body.appendChild(document.createElement('iframe'))
+            window.received = false
+            function done(e) {
+                if (e.source === f.contentWindow && e.data === 'delivered') {
+                    window.received = true
+                    removeEventListener('message', done)
+                }
+            }
+            addEventListener('message', done)
+            f.src = url
+        }""", [url, designated])
+        page.frame_locator('iframe[src="' + url + '"]').locator('p').wait_for(state='attached')
+        page.frame(url=url).evaluate("""() => {
+            parent.postMessage({type:'muster-player',name:'Other'},'https://laforgiamatt.github.io')
+            parent.postMessage('delivered','https://laforgiamatt.github.io')
+        }""")
+        page.wait_for_function('window.received')
+        expect(page.locator('#personalLogin')).to_contain_text('North')
     page.tap('#closeAccount')
     page.tap('#activeShortcut')
     switch('a')
@@ -127,12 +154,27 @@ def exercise(browser, device):
     assert page.evaluate('snapshot().owned[1453]') == 4
     page.reload(wait_until='domcontentloaded')
     expect(page.locator('#activeShortcut')).to_contain_text('Alliance b')
-    assert 'fixture-' not in page.evaluate('JSON.stringify(localStorage)')
+    def check_private(tab):
+        serialized = tab.evaluate("""JSON.stringify([localStorage, sessionStorage,
+            document.body.innerText, location.href])""")
+        assert all(g['token'] not in serialized for g in groups.values())
+        assert all(g['token'] not in u for u in urls for g in groups.values())
+
+    check_private(page)
+    peer = ctx.new_page()
+    peer.goto(HOME, wait_until='domcontentloaded')
+    expect(peer.locator('#activeShortcut')).to_contain_text('Alliance b')
+    check_private(peer)
+    page.bring_to_front()
     page.tap('#personalLogin')
     page.frame_locator('#accountFrame').get_by_text('Logout').tap()
     expect(page.locator('#activeShortcut')).to_be_hidden()
     page.tap('#closeAccount')
 
+    expect(peer.locator('#activeShortcut')).to_be_hidden()
+    expect(peer.locator('#personalLogin')).not_to_contain_text('North')
+    check_private(peer)
+    peer.close()
     second = ctx.new_page()
     second.goto(HOME, wait_until='domcontentloaded')
     def guest(tab, k):
