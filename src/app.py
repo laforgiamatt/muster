@@ -102,7 +102,7 @@ def extra_covers(f):
 
 def gallery():
  variants=json.loads((E/'assets/variants.json').read_text())
- return [dict(name=stock[f][0],art=a) for f in stock for a in extra_covers(f)]+[dict(name=db['cards'][i]['name'],art=art)
+ return [dict(name=stock[f][0],art=a) for f in stock for a in (army_covers(f) if f in ('AE','QI','SM') else extra_covers(f))]+[dict(name=db['cards'][i]['name'],art=art)
          for n in range(5) for i,original in arts.items() if i in db['cards']
          for art in [original,*variants.get(i,[])][n:n+1]]
 def library_cards():
@@ -247,7 +247,7 @@ def embark(us):
    if k not in assigned or match(assigned[k],seen):
     assigned[k]=boat
     boat['passengers']=[w['id'] for w in group]
-    boat['gear']=[*boat['gear'],'Embark '+', '.join(w['name'] for w in group)]
+    boat['gear']=[g for g in boat['gear'] if not g.startswith('Embark ')] + ['Embark '+', '.join(w['name'] for w in group)]
     return True
   return False
  for b in us:

@@ -69,13 +69,13 @@ def audit():
                     else:raise AssertionError('Over-budget Phantom Titan')
                     remaining.remove(pin)
                     continue
-                if f=='AE' and 'ynnari' in app.flags(pin):args['detachments']=['Devoted of Ynnead']
+                if f=='AE' and 'ynnari' in app.flags(pin) and 'asuryani' not in app.flags(pin):args['detachments']=['Devoted of Ynnead']
                 pins=[pin]
                 if f!='DRU':
                     budget=1050-min(app.rates(pin,1).values())
                     for i in sorted(remaining-{pin}):
                         cost=min(app.rates(i,1).values())
-                        if i in app.CARRIERS or f=='SM' and app.chapter(i) or f=='AE' and 'ynnari' in app.flags(i):continue
+                        if i in app.CARRIERS or f=='SM' and app.chapter(i) or f=='AE' and 'ynnari' in app.flags(i) and 'asuryani' not in app.flags(i):continue
                         if cost>budget or app.summoned(i) or app.support(i) or i in app.orders.RHINOS:continue
                         if len(pins)>=10:break
                         pins.append(i)

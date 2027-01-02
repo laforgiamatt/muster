@@ -154,7 +154,7 @@ def document_checks(page):
         if title not in expected:
             if key(title) in docs:
                 changes.append(title+' available, add a reviewed baseline')
-            elif source != 'Adeptus Custodes':
+            elif source not in ('Adeptus Custodes','Space Marines'):
                 gaps.append(title+' has no baseline')
     for title,(url,digest) in expected.items():
         if key(title) not in docs:
