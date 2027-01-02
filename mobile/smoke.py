@@ -157,7 +157,7 @@ with sync_playwright() as pw:
     guest.tap('#sourceButton')
     guest.tap('#useActive')
     guest.tap('#applySource')
-    assert guest.inner_text('#sourceName')=='Phone league'
+    assert guest.text_content('#sourceName')=='Phone league'
     guest.tap('#sourceButton')
     guest.tap('#useDevice')
     guest.tap('#applySource')
