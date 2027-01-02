@@ -8,6 +8,14 @@
 | **My collection** | This browser | Edit local quantities. Use [account transfers](Account-collections.md) to save or restore your own counts. |
 | **Group models** | Playgroup code | Read and update the group’s list for the selected faction. |
 
+## First game with friends
+
+1. Each player [opens or installs Muster](Mobile-shortcuts.md) and selects **Sign in** to create a personal profile with a passkey. Players who only need the group on one device can skip sign-in.
+2. One player chooses **Group models → Create a group**, enters a group name and distinct nicknames separated by commas, and chooses **Create group**. Share the displayed invite code privately. Select **Group models** in Game history to open the editor.
+3. The organizer saves counts using the steps below. Everyone else chooses **Group models → Join a group**, enters the code and checks the same army and quantities. If the list is empty, confirm the organizer saved that faction.
+4. To use the group across devices, open **Sign in → My groups**, look up the invite code, select your nickname and choose **Link group**. Repeat with other groups as needed.
+5. Back in Army setup, choose [Build from → Linked groups](Account-collections.md). Check the group name and counts before starting your list. For code-only access use **Current group**.
+
 ## Start a shared collection
 
 1. Select an army and choose **Group models**. Join with the same code used for Game history, or create a group and keep the invitation private.
@@ -21,9 +29,9 @@ On the hosted site, the open editor picks up saved changes automatically. Update
 
 ## Build from shared models
 
-Save any unfinished roster first. Choose **Group models → Use group models** to start a fresh list with the displayed counts. A banner shows the group and army. Both automatic and manual builds use these quantities. **Use my models** starts a fresh build with your private counts. Changing armies or reloading also ends the temporary selection.
+Save any unfinished roster first. Choose **Group models → Use group models** to start a fresh list with the displayed counts. A banner shows the group and army. Both automatic and manual builds use these quantities. To switch back, choose **Change collection → This device → Start new list**. Changing armies or reloading also ends the temporary selection.
 
-The builder takes a snapshot. Reopen the editor and choose **Use group models** to pick up later changes. If someone saved first, reopen the editor and review their counts before retrying your changes. Keep track of shared Rhinos across factions yourself. Allied Knight availability and chassis settings come from your local settings.
+The builder takes a snapshot. Reopen the editor and choose **Use group models** to pick up later changes. If someone saved first, reopen the editor and review their counts before retrying your changes. Keep track of shared Rhinos across factions yourself. Save Chaos Knights in the same group for allied Knights to appear in Black Legion. Your shared chassis setting stays local.
 
 ## Restore earlier counts
 

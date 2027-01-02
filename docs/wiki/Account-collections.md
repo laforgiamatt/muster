@@ -1,5 +1,24 @@
 [Handbook](Home.md) / **Transfer a collection**
 
+## Build from a collection
+
+In **Army setup**, select an army and tap **Build from → Change**. Save unfinished work in **Rosters** first.
+
+| Choose | Where the counts come from |
+| --- | --- |
+| **This device** | Quantities in **My collection** on this browser |
+| **Personal account** | Your last **My collection → Save to account** for this army |
+| **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
+| **Current group** | The group joined in Game history on this device. If you haven't joined yet, enter a private invite code. |
+
+For an account or linked group, allow the profile tab, sign in if prompted, pick the collection and choose **Use this collection → Return to builder**. Check the quantities and choose **Start new list**. Both **Auto build** and **Build Your Own List** use this copy. Choosing a linked group leaves your Game history group and personal counts unchanged.
+
+Select the source again to pick up later edits. Changing armies or reloading returns to **This device**. For Black Legion, eligible allied Knights come from the same source’s Chaos Knights collection.
+
+See [Group models](Group-models.md) to set up shared counts or [Accounts and leagues](Global-profiles.md) to link a player.
+
+## Back up or restore counts
+
 1. Select the army and open **My collection**. Confirm each model count and export a CSV backup.
 2. Choose **Save to account**. Allow the profile window and sign in with your passkey. Confirm the transfer. Save your local edits separately with **Save collection**.
 3. On the other device, select the same army and choose **Restore from account**. Confirm in the profile window, review the counts and choose **Save collection**.

@@ -14,6 +14,21 @@ After an online visit, the [mobile app](docs/wiki/Mobile-shortcuts.md) can reope
 
 ## Personal and group collections
 
+In **Army setup**, select an army and tap **Build from → Change**. Save unfinished work in **Rosters** first.
+
+| Choose | Where the counts come from |
+| --- | --- |
+| **This device** | Quantities in **My collection** on this browser |
+| **Personal account** | Your last **My collection → Save to account** for this army |
+| **Linked groups** | A shared collection from any group linked under **My groups** on your profile |
+| **Current group** | The group joined in Game history on this device. If you haven't joined yet, enter a private invite code. |
+
+For an account or linked group, allow the profile tab, sign in if prompted, pick the collection and choose **Use this collection → Return to builder**. Check the quantities and choose **Start new list**. Both **Auto build** and **Build Your Own List** use this copy. Choosing a linked group leaves your Game history group and personal counts unchanged.
+
+Select the source again to pick up later edits. Changing armies or reloading returns to **This device**. For Black Legion, eligible allied Knights come from the same source’s Chaos Knights collection.
+
+[Set up shared models with friends](https://github.com/laforgiamatt/muster/wiki/Group-models)
+
 Choose **Sign in** on the main page to open your passkey profile. **Group models** uses your Game history code. Select an army, enter counts or copy your own, then confirm **Save to group**. Anyone with the code can edit them. **Use group models** starts a fresh list without replacing private counts. [Group guide](docs/wiki/Group-models.md)
 
 [Create a profile](https://muster-battle-log.aquatickite129.chatgpt.site/signup) with a passkey or join a group with its private code. Profiles, shared results and group collections run on the hosted service even when your computer is off. [Moving from the retired server edition](docs/wiki/Muster-Local.md)
@@ -32,11 +47,11 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The bundled collection includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.6.1
+## Live play in 3.6.2
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
-Each table tracks five rounds independently. Save scores as you play. Have one player per table choose **Record result** and share the finished game. Confirm it in Game history before clearing that table. The other game continues uninterrupted. Existing games stay on Table 1. Update all devices to 3.6.1 to see additional tables.
+Each table tracks five rounds independently. Save scores as you play. Have one player per table choose **Record result** and share the finished game. Confirm it in Game history before clearing that table. The other game continues uninterrupted. Existing games stay on Table 1. Update all devices to 3.6.1 or later to see additional tables.
 
 Shared games can queue offline and retry on reconnect. Open **My online status** to show your name, or stay hidden. **Group activity** shows recent changes. In **Group models → Revision history**, preview any of the last ten saves and load it for review.
 
@@ -106,14 +121,14 @@ A PR adding a new datasheet ID to the collection in `src/app.py` automatically o
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.6.1
+## Download Muster 3.6.2
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.1 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.1)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.6.2 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.6.2)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.1/Muster-3.6.1-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.1/Muster-3.6.1-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.1/Muster-3.6.1-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-3.6.2-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-3.6.2-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-3.6.2-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.1/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.6.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 

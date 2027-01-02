@@ -99,6 +99,8 @@ with sync_playwright() as pw:
     sent = []
     def mock_group(route):
         data = route.request.post_data_json
+        if data['action']=='models':
+            return route.fulfill(json={'counts':guest_counts,'revision':1})
         if data['action']=='presence':
             return route.fulfill(json={'online':[]})
         sent.append(data['action'])
@@ -113,6 +115,7 @@ with sync_playwright() as pw:
                 return route.abort()
             body={'current':1}
         route.fulfill(json=body)
+    guest_counts = {}
     guest.route('**/games',mock_group)
     guest.goto('http://127.0.0.1:8090/#join=EXAMPLE')
     guest.wait_for_selector('#acceptInvite')
@@ -149,4 +152,14 @@ with sync_playwright() as pw:
     offline.tap('#guideOpen')
     offline.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
     offline.context.close()
+    guest.wait_for_function('valid',timeout=120000)
+    guest_counts.update(guest.evaluate('snapshot().owned'))
+    guest.tap('#sourceButton')
+    guest.tap('#useActive')
+    guest.tap('#applySource')
+    assert guest.text_content('#sourceName')=='Phone league'
+    guest.tap('#sourceButton')
+    guest.tap('#useDevice')
+    guest.tap('#applySource')
+    assert guest.evaluate("groupPool===null && cacheGet('club','')==='EXAMPLE'")
     b.close()
