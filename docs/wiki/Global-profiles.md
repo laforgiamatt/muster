@@ -16,6 +16,8 @@ A **passkey** is a sign-in credential saved by your device or password manager. 
 
 On the welcome screen choose **Sign up** to create your first profile. Existing players can choose **Sign in**. Each successful profile check renews your login for another year. Sign out on shared devices. If your browser clears cookies or your login expires after a year of inactivity, use your passkey again. If you selected **Continue as guest**, use the header at any time.
 
+If your phone blocks the embedded sign-in, choose **Open in browser**. On your next visit, tap **Reconnect in browser** to check that browser’s saved session. Return to Muster after the profile opens. Use the same browser each time. Sign out in the profile you used, since the separate browser and embedded profile can have independent sessions.
+
 1. Select **Sign in** at the top of Muster. If you already see your name, tap it to open your profile.
 2. Under **New player?**, enter a display name and choose **Create profile**.
 3. Approve the passkey prompt. Choose a synced passkey provider if you want to use several devices. There is no email reset if you lose access to the passkey.

@@ -206,6 +206,66 @@ def exercise(browser, device):
     ctx.close()
 
 
+def check_restore(browser, device):
+    ctx = browser.new_context(**device, service_workers='block')
+    ctx.set_default_timeout(12000)
+    profile = dict(type='muster-player', name='Returning', tag='TEST', linked=[])
+    requests = []
+
+    def serve(r):
+        if r.request.url == HOME:
+            return r.fulfill(content_type='text/html', path=INDEX)
+        if r.request.url == SERVICE + '/profile':
+            requests.append(r.request.url)
+            return r.fulfill(content_type='text/html', body=f"""
+                <p id="ready">Profile</p>
+                <script>
+                function report() {{
+                    (opener || parent).postMessage({json.dumps(profile)}, 'https://laforgiamatt.github.io')
+                }}
+                if (opener) report()
+                </script>""")
+        return r.abort()
+
+    ctx.route('**/*', serve)
+    t = ctx.new_page()
+    t.goto(HOME, wait_until='domcontentloaded')
+    t.evaluate("localStorage.setItem('muster.checkProfile','1')")
+    t.reload(wait_until='domcontentloaded')
+    t.frame_locator('#accountFrame').locator('#ready').wait_for(state='attached')
+    peer = ctx.new_page()
+    peer.goto(HOME, wait_until='domcontentloaded')
+    peer.evaluate("localStorage.removeItem('muster.checkProfile')")
+    expect(t.locator('#welcome')).to_be_visible()
+    expect(t.locator('#accountFrame[src]')).to_have_count(0)
+    expect(t.locator('#personalLogin')).to_have_text('Sign in')
+    assert t.evaluate("localStorage.getItem('muster.checkProfile')") is None
+    peer.close()
+    t.bring_to_front()
+    t.tap('#welcomeLogin')
+    with t.expect_popup() as opened:
+        t.tap('#externalAccount')
+    popup = opened.value
+    expect(t.locator('#personalLogin')).to_contain_text('Returning')
+    popup.close()
+    before = len(requests)
+    t.reload(wait_until='domcontentloaded')
+    expect(t.locator('#welcomeLogin')).to_have_text('Reconnect in browser')
+    assert len(requests) == before
+    with t.expect_popup() as opened:
+        t.tap('#welcomeLogin')
+    popup = opened.value
+    expect(t.locator('#personalLogin')).to_contain_text('Returning')
+    peer = ctx.new_page()
+    peer.goto(HOME, wait_until='domcontentloaded')
+    peer.evaluate("localStorage.removeItem('muster.checkProfile')")
+    expect(t.locator('#personalLogin')).to_have_text('Sign in')
+    popup.evaluate("report()")
+    t.wait_for_function("typeof accountTab !== 'object' || accountTab === null")
+    expect(t.locator('#personalLogin')).to_have_text('Sign in')
+    ctx.close()
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         for engine, name in [(p.chromium, 'Pixel 5'), (p.webkit, 'iPhone SE')]:
@@ -216,5 +276,6 @@ if __name__ == '__main__':
                 options['executable_path'] = os.environ['CHROMIUM_PATH']
             with engine.launch(**options) as browser:
                 print(name, flush=True)
+                check_restore(browser, p.devices[name])
                 exercise(browser, p.devices[name])
                 print('Group switching, drafts, history, roster, session and offline checks passed')

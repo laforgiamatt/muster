@@ -1,4 +1,4 @@
-MUSTER 3.6.7   •   Personal edition
+MUSTER 3.6.8   •   Personal edition
 If updating, use Quit in the older version before launching this build. Use a current browser (Safari 15.4+, Chrome, Edge or Firefox).
 
 No Python installation, admin account or API key is required. The launcher starts a private service on this computer and opens the default browser. Use Quit in the app to stop it. Double-click the launcher again to reopen it. Browser storage is per profile and local port. Keep a copy of important lists with Share file.
