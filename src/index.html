@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
 <div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.6.9 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+</main><footer><span>Muster 3.6.10 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -667,8 +667,8 @@ function transferDetails(){
 function edit(reset){
  const armies=Object.entries(db).map(([f,a])=>[f,a.name])
  if(!reset){
+  syncDeviceModels()
   shelfRevision=localStorage.musterV1
-  storage=JSON.parse(shelfRevision||'{}')
   $('catalogQuery').value=''
   formOptions($('catalogFilter'),[['','All armies'],...armies],'')
   formOptions($('transferArmy'),armies,army)
@@ -728,13 +728,26 @@ $('save').onclick=()=>{
  }catch{$('notice').textContent='Could not save. Check your browser storage and try again.';return}
  storage=next
  $('inventory').close()
- if(!groupPool){
+ refreshDeviceRoster()
+}
+function refreshDeviceRoster(){
+ if(db&&army&&!groupPool){
   fixedPool=null
   pins=pins.filter(id=>owned(unit(id))>=min(unit(id)))
   if(army==='CSM')refreshAllies()
   update()
  }
 }
+function syncDeviceModels(){
+ const next=JSON.parse(localStorage.musterV1||'{}')
+ if(JSON.stringify(next)===JSON.stringify(storage))return
+ storage=next
+ refreshDeviceRoster()
+}
+addEventListener('storage',event=>{
+ if((event.key==='musterV1'||event.key===null)&&!$('inventory').open)syncDeviceModels()
+})
+$('inventory').addEventListener('close',syncDeviceModels)
 fetch('/data').then(r=>r.json()).then(d=>{db=d;startGallery();$('manualMode').disabled=$('generateMode').disabled=false;$('sourceButton').disabled=$('groupModelsBtn').disabled=$('collection').disabled=$('roll').disabled=false;$('army').innerHTML=Object.keys(db).map(k=>'<option value="'+k+'">'+db[k].name+'</option>').join('');$('army').onchange=selectArmy;selectArmy()}).catch(()=>{$('msg').textContent='Could not load armies. Reopen Muster and reload this page.'})
 let current,edits={},focusUnit
 function formOptions(el,opts,sel){
@@ -2403,6 +2416,12 @@ $('copyModels').onclick=async()=>{
   counts[u.id]=+input.value
  }
  const box=$('backupText')
+ if(!Object.values(counts).some(n=>n>0)){
+  box.value=''
+  $('notice').textContent='Add models for this army before copying. No counts were copied.'
+  $('notice').scrollIntoView({block:'center'})
+  return
+ }
  box.value=JSON.stringify({muster:1,army:shelfArmy,counts})
  try{await navigator.clipboard.writeText(box.value);$('notice').textContent='Copied. Choose Save to account and paste if prompted.'}
  catch{box.focus();box.select();$('notice').textContent='Copy the selected text, then choose Save to account.'}
@@ -2449,6 +2468,10 @@ addEventListener('message',e=>{
 })
 function fillCounts(saved){
  if(!db[shelfArmy].units.every(u=>Number.isInteger(saved?.[u.id])&&saved[u.id]>=0&&saved[u.id]<=200))return
+ if(!Object.values(saved).some(n=>n>0)){
+  $('notice').textContent='This copy has no models. Your current counts have been kept.'
+  return
+ }
  for(const u of db[shelfArmy].units){let q=$('q'+shelfId(u.id));q.value=saved[u.id];q.oninput?.()}
  $('notice').textContent='Restored for review. Choose Save collection to keep these counts on this device.'
 }
@@ -2517,7 +2540,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.9'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.6.10'})
  }).catch(()=>{})
 }
 function usageOptions(){
