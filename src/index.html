@@ -126,6 +126,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 </aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
 <nav class=tools id=extraTools aria-label="More tools"><button id=accountTools onclick="accountToolsDialog()" aria-haspopup=dialog>Set up account<small aria-hidden="true">Passkeys & player names</small></button><button onclick="library()">Rules &amp; favorites<small aria-hidden="true">Look up a rule</small></button><button onclick="briefing()">List tools<small aria-hidden="true">Copy an army list</small></button><button onclick="odds()">2D6 odds<small aria-hidden="true">Chance on two dice</small></button><button onclick="mathhammer()">Attack math<small aria-hidden="true">Estimate damage</small></button><button id=tts>Event rules &amp; LCT export<small aria-hidden="true">Tabletop Simulator</small></button></nav>
+<nav class=steps aria-label="Army builder shortcuts"><a href="#setupPanel">Setup</a><a href="#rosterPanel">Roster</a><a href="#rulesPanel">Rules</a><a href="#downloadsPanel">Downloads</a></nav>
 <div class=grid>
 <section id=setupPanel><div class=title><span class=num>I</span><h2>Army setup</h2></div>
 <div class="mode" role="group" aria-label="List building mode">
@@ -137,7 +138,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <button type=button id=sourceButton disabled aria-haspopup=dialog onclick="chooseSource()"><span id=sourceName>This device</span><span>Change ›</span></button>
 <div id=fastSources><button type=button disabled id=personalShortcut onclick="quickSource('useAccount')">Personal account</button><button type=button disabled id=activeShortcut hidden onclick="quickSource('useActive')"></button></div>
 <div id=firstModels hidden class=toolBtns><button id=addFirst>+ Add my models</button></div><label for=limit>Points limit</label><div class=presets id=presets></div><div class=field><input id=limit type=number value=1000 step=5 min=100 max=2000><span>PTS</span></div>
-<label for=selectDet>Detachments <em>Choose &amp; preview</em></label><button id=selectDet onclick="chooseDet()"><span id=detLabel>Select detachments</span> ›</button>
 <details id=filters><summary style="cursor:pointer;color:#eac583;padding:12px 0">Search units &amp; filter keywords</summary>
 <label for=findUnit>Search by name, role or keyword</label><input type=search id=findUnit style="width:100%" placeholder="Find a unit">
 <label for=keyword>Unit keyword</label><select id=keyword></select>
@@ -159,12 +159,19 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <p class=muted id=raidHint hidden>Include a Drukhari Character to lead the raid. Pin or manually add Legends only with your opponent’s permission. Each dedicated transport needs passengers. Text-only PDFs are available while artwork is pending.</p>
 <div id=pinOptions><label for=include>Must-bring units <em>Optional</em></label><select id=include></select><div class=tags id=tags></div>
 <div class=muted>Pick any units you want included every time you build.</div></div>
-<div id=allies hidden><label for=ally>Dreadblade <em>Optional</em></label><select id=ally></select></div><label for=dispo>Force Disposition <em>From detachments</em></label><select id=dispo></select><div class=muted>Choose one per pickup game or lock one for the whole event.</div><label for=enemy>Opponent’s disposition <em>Optional</em></label><select id=enemy></select><div class=muted id=mission></div><label class=option><input type=checkbox id=auto checked>Spend spare points on eligible enhancements</label><button class=plain hidden id=clear>Clear roster & equipment locks</button><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button id=datasheets disabled>Download datasheets</button>
-<p id=msg aria-live=polite></p>
-<div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
+<div id=allies hidden><label for=ally>Dreadblade <em>Optional</em></label><select id=ally></select></div><label class=option><input type=checkbox id=auto checked>Spend spare points on eligible enhancements</label><button class=plain hidden id=clear>Clear roster & equipment locks</button></section>
 <section id=rosterPanel><div id=seal></div><div class="row title"><div class=row><span class=num>II</span><h2>Roster</h2></div><button class=plain id=roll disabled><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>Reroll</button></div>
-<div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section></div>
-</main><footer><span>Muster 3.8.2 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
+<div id=lordPanel hidden><label for=lordChoice>Current Warlord</label><select id=lordChoice></select><div class=muted id=lordHint></div></div><div id=results aria-live=polite></div></section>
+<section id=rulesPanel><div class=title><span class=num>III</span><h2>Army rules</h2></div>
+<button id=raidJump disabled>Army rules and datasheets ›</button>
+<label for=selectDet>Detachments <em>Choose &amp; preview</em></label><button id=selectDet onclick="chooseDet()"><span id=detLabel>Select detachments</span> ›</button>
+<label for=dispo>Force Disposition <em>From detachments</em></label><select id=dispo></select><div class=muted>Choose one per pickup game or lock one for the whole event.</div><label for=enemy>Opponent’s disposition <em>Optional</em></label><select id=enemy></select><div class=muted id=mission></div><div class="muted bottom"><button class=plain onclick="$('match').textContent='';$('sources').showModal()">Rules &amp; points check ↗</button><div id=summary></div><p>Live official points unverified. Compare your app export here before play.</p></div></section>
+<section id=downloadsPanel><div class=title><span class=num>IV</span><h2>Downloads</h2></div>
+<p class=muted>Choose a format for both PDFs. The field manual includes missions and army rules. Datasheets focus on the units in your roster.</p>
+<label for=pdfLayout>PDF style · both downloads</label><select id=pdfLayout><option value=classic>Illustrated</option><option value=print>Printer friendly · low ink</option><option value=phone>Phone friendly · reading view</option></select><label class=option><input id=compact type=checkbox>One page per unit · datasheet summaries</label><button class=primary id=download disabled><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download field manual</button><button id=datasheets disabled>Download datasheets</button>
+<p id=msg aria-live=polite></p>
+</section></div>
+</main><footer><span>Muster 3.8.3 · Unofficial player aid &nbsp; · &nbsp; Powered by <a href="https://wahapedia.ru/wh40k11ed/">Wahapedia</a> &nbsp; · &nbsp; 30 Dec 2026</span><a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Official rules ↗</a><a id="featureRequest" class="feedback" target="_blank" rel="noopener noreferrer" href="https://github.com/laforgiamatt/muster/issues/new?template=feature.yml">Request a feature ↗</a><button onclick="usageOptions()">Usage reporting</button></footer>
 <style>
 #reader{width:min(850px,98vw);padding:12px;max-height:96dvh}
 #reader[open]{display:flex;flex-direction:column;gap:10px}
@@ -183,9 +190,42 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 #guideText{white-space:pre-line;line-height:1.5;padding:12px}
 @media(max-width:480px){#reader{padding:8px}#reader button{padding:7px}#reader h2{font-size:15px}}
 </style>
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #685138;margin-top:16px}
+.steps a{color:#eaca92;text-align:center;font:18px B;text-decoration:none;padding:13px 0}
+.steps a:hover,.steps a:focus-visible{background:#342c24;color:white}
+#rulesPanel,#downloadsPanel{min-width:0;scroll-margin:12px}
+#rulesPanel #raidJump,#selectDet,#downloadsPanel button{width:100%;min-height:46px;white-space:normal;letter-spacing:.6px}
+#rulesPanel #raidJump{margin:15px 0 0;text-align:center;color:var(--gold)}
+#turnCoach{width:min(520px,96vw);max-height:94dvh;overflow:auto;line-height:1.45;padding:clamp(13px,4vw,26px)}
+#turnCoach button,#reader #startTurn{min-height:44px;letter-spacing:0;white-space:normal;padding:7px 10px}
+#turnPosition,#turnSide,#turnRule{color:var(--gold)}
+#turnProgress{width:100%;height:8px;accent-color:#e8c98a}
+#turnTask{margin:10px 0 16px;font-size:24px}
+#turnCoach p{margin:5px 0 12px}
+#turnReact{background:#182728;border-left:3px solid #78c5bb;padding:12px 14px 2px}
+#turnOther{color:#a9e4dc}
+.turnActions{display:flex;gap:6px;margin:8px 0}
+#turnNext,#startTurn{background:#dfbd82;color:#211b13;flex:1}
+#reader #startTurn{flex:none}
+#turnRule{width:100%;text-align:left}
+#turnNotice{color:#c8c4bb}
+@media(max-width:480px){.steps a{font-size:15px}#turnCoach h2{font-size:21px}#turnCoach button{font-size:16px}#guideScroll{min-height:60px}}
+</style>
+<dialog id=turnCoach aria-labelledby=turnTask>
+<div class=row><strong>Guided turn</strong><button id=turnClose class=plain>Pause</button></div>
+<div aria-live=polite aria-atomic=true>
+<div id=turnPosition></div><progress id=turnProgress max=10></progress><h2 id=turnTask></h2>
+<strong id=turnSide></strong><p id=turnActive></p>
+<div id=turnReact><strong id=turnOther></strong><p id=turnResponse></p></div></div>
+<button id=turnRule class=plain></button>
+<div class=turnActions><button id=turnUndo>Undo</button><button id=turnSkip>Skip</button><button id=turnNext>Done · Next</button></div>
+<p id=turnStatus class=muted></p><div class=row><small id=turnNotice>Progress stays on this device. Scores stay separate.</small><button class=plain id=turnReset>Restart</button></div>
+</dialog>
 <dialog id="reader" aria-labelledby="guideTitle">
 <div class="row"><h2 id="guideTitle">How to play</h2><a href="/learn.pdf?download=1" download="Muster-How-to-Play.pdf">Download PDF</a><button id="guideClose" aria-label="Close guide">×</button></div>
 <div class="row"><button id="guidePrev" aria-label="Previous page">‹</button><select id="guidePages" aria-label="Guide page"></select><button id="guideNext" aria-label="Next page">›</button><button id="guideZoom" aria-label="Toggle zoom">Zoom</button><button id="guideMode">Text</button></div>
+<button id=startTurn disabled aria-haspopup=dialog>Guide me through a turn</button>
 <div id="guideError" role="alert"></div>
 <div id="guideScroll"><div id="guideSheet"></div><div id="guideText" hidden></div></div>
 <div class="muted">Use the downloaded PDF to fill in worksheets or print the pieces on page 40.</div>
@@ -260,7 +300,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <dialog id=inventory aria-labelledby=heading>
 <div class=shelf>
 <div class=shelfHead><h2 id=heading>My collection</h2><button id=close aria-label="Close">×</button></div>
-<button id=raidJump>Army rules and datasheets</button>
+
 <label for=catalogQuery>Find a model</label>
 <div class=catalogBar><input type=search id=catalogQuery placeholder="Search names or keywords" autocomplete=off><select id=catalogFilter aria-label="Filter model database by army"></select></div>
 <div class=muted id=catalogInfo aria-live=polite></div><div id=catalogMatches></div>
@@ -542,7 +582,7 @@ function refreshAllies(){
  if([...$('ally').options].some(o=>o.value===previous))$('ally').value=previous
  else{delete edits['1660-1'];delete edits['2567-1']}
 }
-function selectArmy(skip=false){drawArmySource();if(groupPool&&groupPool.army!==$('army').value)clearPool();$('added').textContent='';fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
+function selectArmy(skip=false){$('raidJump').disabled=false;drawArmySource();if(groupPool&&groupPool.army!==$('army').value)clearPool();$('added').textContent='';fixedPool=null;warlordSlot='';chosenDisposition=opponent="";
  army=$('army').value;detachments=[...cur().defaults];pins=[];edits={};$('exportText').value='';seed=0;$('seal').textContent=cur().name
  $('dispo').replaceChildren();$('enemy').replaceChildren()
  $('raidHint').hidden=army!=='DRU'
@@ -795,7 +835,7 @@ function showRaid(){
 }
 $('raidView').onchange=showRaid
 $('raidExit').onclick=()=>$('raid').close()
-$('raidJump').onclick=()=>openRaid('army',$('catalogFilter').value||army||'DRU')
+$('raidJump').onclick=()=>openRaid('army',army)
 
 const normalizeName=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()
 const searchArmy=f=>f==='CSM'?'Black Legion Chaos Space Marines CSM':shelfDb[f].name
@@ -2385,6 +2425,62 @@ function mathhammer(){
 function setupReader(){
  const dialog=$('reader'), menu=$('guidePages'), sheet=$('guideSheet'), scroll=$('guideScroll')
  let pages, index=0, zoom=false, text=false
+ // One shared practice turn sequence. No player details or scorecard data.
+ const steps=[
+  ['Command','Start the turn',10,'Resolve start-of-turn effects and any Tactical draws. Both players gain 1 core CP this Command phase.','Update your CP too. Check abilities that trigger in the opposing Command phase.'],
+  ['Command','Check Battle-shock',16,'Test units already Battle-shocked or at half Starting Strength or less, including reserves. For a unit that started with one model, use its wounds. Roll 2D6 against the best Leadership. Equal or higher passes.','Check modifiers together. Mark failures, resolve Command abilities and check end-of-phase scoring.'],
+  ['Movement','Move your units',13,'Choose a legal move for each unit. Measure from the correct base or hull, check terrain and keep the unit coherent. Mark units that Advanced or Fell Back.','Check movement-triggered abilities as each move happens. Agree which units are engaged.'],
+  ['Movement','Reserves and reactions',18,'Resolve any legal arrivals and disembarkations at their proper timing. At phase end, pause for your opponent.','Consider Rapid Ingress after round one or Fire Overwatch. Read the timing, eligible units and CP cost before spending anything.'],
+  ['Shooting','Declare attacks',13,'Resolve start effects. Decide which units will perform actions. Select a shooter and declare weapons and targets before rolling. Check range and visibility.','Review cover and defensive reactions when your unit is targeted.'],
+  ['Shooting','Resolve attacks',11,'Roll hits, then wounds. Resolve attacks one at a time when saves or damage differ. Check Hazardous and repeat for the next shooter.','Allocate attacks, roll saves, apply damage and remove casualties. Check any triggered abilities.'],
+  ['Charge','Attempt charges',14,'Declare an eligible charging unit within 12″ of an enemy. Roll 2D6, then select legal targets within both the modified roll and 12″. Complete a legal move before repeating.','Check engagement, coherency and charge reactions. Mark successful chargers for Fights First.'],
+  ['Fight','Pile in and fight',14,'Pile in with the turn player going first. Alternate eligible Fights First units starting with the turn player, then continue with the remaining fighters. Recheck priority after each fight.','You fight too. Check Counteroffensive after an enemy finishes its attacks. Mark each unit once it fights.'],
+  ['Fight','Consolidate',14,'After all fights, resolve consolidation with the turn player going first. Check objective control at phase end, as in every phase.','Resolve your consolidation and end-of-phase abilities. Check whether either side has lost control of a marker.'],
+  ['Turn end','Record results and pass play',20,'Finish end-of-turn actions and abilities. Check control and the mission scoring windows. Write down points on your scorecard.','Confirm the score together. Resolve any end-of-round effects after the second turn.']
+ ]
+ const coach=$('turnCoach'),key='muster.guidedTurn.v1',round=2*steps.length,finish=5*round
+ let turn={at:0,skips:[]}
+ function readTurn(){
+  try{
+   const v=JSON.parse(localStorage.getItem(key))
+   if(v&&Number.isInteger(v.at)&&v.at>=0&&v.at<=finish&&Array.isArray(v.skips)&&v.skips.length<=v.at&&v.skips.every((n,i)=>Number.isInteger(n)&&n>=0&&n<v.at&&(!i||n>v.skips[i-1])))turn=v
+  }catch{}
+ }
+ function showTurn(){
+  const n=turn.at,index=n%steps.length,first=n%round<steps.length,done=n===finish
+  const [phase,title,page,active,reaction]=steps[index]
+  $('turnPosition').textContent=done?'Five rounds complete':'Round '+(1+Math.floor(n/round))+' of 5 · '+phase+' · '+(index+1)+' / '+steps.length
+  $('turnTask').textContent=done?'Check the final result':title
+  $('turnActive').textContent=done?'Compare your scores using your mission rules. No points were awarded by this guide.':active
+  $('turnSide').textContent=done?'Both players':first?'Player A · Your turn':'Player B · Your turn'
+  $('turnOther').textContent=first?'Player B · Your response':'Player A · Your response'
+  $('turnReact').hidden=done
+  $('turnResponse').textContent=reaction
+  $('turnProgress').value=done?steps.length:index+1
+  $('turnUndo').disabled=!n
+  $('turnSkip').hidden=done
+  $('turnNext').textContent=done?'Close':n===finish-1?'Finish game':index===steps.length-1?(first?'Pass to B':'Next round'):'Done · Next'
+  const p=done?20:page
+  $('turnRule').textContent='Read page '+p+' · '+pages[p-1].title.slice(5).trim()
+  $('turnRule').onclick=()=>{coach.close();render(p-1);$('startTurn').focus()}
+  $('turnStatus').textContent=turn.skips.length+' skipped · '+(n?'Undo goes back one step.':'Player A takes the first turn. Check control after each phase.')
+  $('startTurn').textContent=n?'Resume guided turn':'Guide me through a turn'
+  coach.scrollTop=0
+ }
+ function saveTurn(){
+  try{localStorage.setItem(key,JSON.stringify(turn));$('turnNotice').textContent='Saved here automatically. Scores stay separate.'}
+  catch{$('turnNotice').textContent='Storage unavailable. Progress lasts until you reload.'}
+  showTurn()
+ }
+ $('startTurn').onclick=()=>{if(!pages)return;readTurn();showTurn();coach.showModal()}
+ $('turnClose').onclick=()=>coach.close()
+ $('turnNext').onclick=()=>{if(turn.at===finish)return coach.close();turn.at++;saveTurn()}
+ $('turnSkip').onclick=()=>{if(turn.at<finish){turn.skips.push(turn.at++);saveTurn()}}
+ $('turnUndo').onclick=()=>{if(turn.at){turn.at--;turn.skips=turn.skips.filter(n=>n<turn.at);saveTurn()}}
+ $('turnReset').onclick=()=>{if(!turn.at||confirm('Restart the guide at round one? Your scores will stay unchanged.')){turn={at:0,skips:[]};saveTurn()}}
+ readTurn()
+ if(turn.at)$('startTurn').textContent='Resume guided turn'
+
  function render(i){
   if(!pages?.[i])return
   index=i
@@ -2423,6 +2519,7 @@ function setupReader(){
    const data=await response.json()
    menu.replaceChildren(...data.pages.map(p=>new Option(p.title)))
    pages=data.pages
+   $('startTurn').disabled=false
    render(0)
   }catch{
    $('guideError').textContent='Could not load the guide. Download the PDF above or close and retry.'
@@ -2817,7 +2914,7 @@ function countUse(event){
  /iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'web'
  fetch('https://muster-battle-log.aquatickite129.chatgpt.site/usage',{
   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
-  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.2'})
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({event,platform,version:'3.8.3'})
  }).catch(()=>{})
 }
 function usageOptions(){

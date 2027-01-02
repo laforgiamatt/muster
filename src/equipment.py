@@ -135,6 +135,21 @@ def gear(i,n,c):
     if len(replacement)>85 or '*' in replacement or '(' in replacement:continue
     new=re.sub(r'^1 ','',replacement) if '1 '+match[1] in base else replacement
     add(replacement,re.sub(re.escape(match[1]),new,base,count=1,flags=re.I))
+ # Keep earlier kit numbers stable for saved rosters. Each swap is independent.
+ if i==1197:
+  add('Turbo-laser and missiles',base.replace('Thunderhawk heavy cannon','turbo-laser destructor').replace('Thunderhawk cluster bombs','hellstrike missile battery'))
+ if i==1099:
+  for label,text,_ in options[1:3]:
+   add(label+' + helios',text.replace('Acastus ironstorm missile pod','helios defence missiles'))
+ if i==1663:
+  claw='siege claw and rad cleanser'
+  g,v,l,b='graviton pulsar','volkite veuglaire','lightning lock','conversion beam cannon'
+  # First nine preserve the two original single-arm menu orders.
+  pairs=[(g,v),(claw,v),(l,v),(b,v),(v,v),(g,claw),(g,g),(g,l),(g,b)]
+  pairs.extend(itertools.combinations_with_replacement([claw,l,b],2))
+  options=[]
+  for a,z in pairs:
+   add(a+' + '+z,'This model is equipped with: '+a+'; '+z+'; armoured feet.')
  return options
 
 def norm(s):return re.sub('[^a-z0-9]','',s.lower())
@@ -158,6 +173,7 @@ def equip(u,c,k):
  for long,short in (('Haywire blaster','Blaster'),('Twin torturer’s tools','Torturer’s tool'),('Paired monstrous weapons','Monstrous weapons')):
   if i in (662,650,651) and long in selected and short in selected:selected.remove(short)
  if i==1479 and 'Dual Caestus Fists' in selected:selected.remove('Caestus Fist')
+ if i==1099 and 'lascannon' not in text.split('2 twin magna')[0] and 'Lascannon' in selected:selected.remove('Lascannon')
  if i==2572 and '2 lascannons' not in text:selected.remove('Lascannon')
  if selected:u['weapons']=selected
  u['exclude_rules']=[q['name'] for q in c['rules'] if q['type']=='Wargear' and norm(q['name'].split(' (')[0]) not in norm(text)]

@@ -6,6 +6,12 @@
 
 Open the link in Safari or Chrome. No installation is needed. Allow a moment for the first load, then choose your army and points limit. In Android Chrome choose **Install Muster** or **Menu → Add to Home screen → Install**. In iPhone Safari choose **Share → Add to Home Screen**, then **Open as Web App** if offered. [Installation and updates](https://github.com/laforgiamatt/muster/wiki/Mobile-shortcuts)
 
+Use **Setup**, **Roster**, **Rules** or **Downloads** to jump to that part of the builder. Select your army in Setup. Below the roster, open **Army rules and datasheets** for that army or choose **Detachments** to change the list. Choose your PDF layout under Downloads. My collection manages model counts and links to individual sheets.
+
+### Guided turns
+
+Open **How to play → Guide me through a turn**. Player A takes the first turn. Each step gives the active player a task and the other player a response. Tap the page link for details and **Resume guided turn** to return. Use **Done**, **Skip** or **Undo**. **Pause** saves your place on this device. Reopen the guide after going offline once the app has cached it. The five-round checklist keeps scores separate. Use your mission’s actual end conditions and enter scores yourself.
+
 ### Battle reference
 
 Build a list and select **Battle reference · Track models** above the points total. Search by unit or equipment, open **Datasheet** for profiles, or expand **Stratagems** and search for a phase. Check timing, cost and targets before spending CP. Use **Lost** and **Restore** for whole models. The counts stay on this device for the same unit lineup, separate from your collection, opponents and live scores. Choose **Reset casualties** before replaying that lineup.
@@ -89,7 +95,7 @@ On phones, **More tools** opens rules, comparison, calculators and Tabletop Simu
 
 **Current Warlord** shows the selected model. Change it when multiple choices are legal. Under Core Rules section 25 ([11th Edition reference](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)), an eligible compulsory Warlord takes priority. If several must lead, choose one of those models. A prohibition takes precedence. The model database includes compulsory rules for Trajann Valoris, Abaddon and Magnus. A CP benefit alone does not require selection. An allied Dreadblade cannot lead Black Legion.
 
-## Live play in 3.8.2
+## Live play in 3.8.3
 
 Four players can run two games in the same group. Open **Game history → Live scorecards**. One player from each pair picks a different free table, taps **Choose players**, selects both names and taps **Start scorecard**. Teammates tap the matching table to follow the score or enter points.
 
@@ -172,14 +178,14 @@ A PR adding a new datasheet ID to `src/engine/references/model-library-11.json` 
 
 Choose your army, points and equipment, then select **Download datasheets** below **Download field manual**. The PDF contains only the units in your current roster, with profiles, weapons, abilities and selected upgrades. Use the PDF bookmarks or footer links to jump between units. Choose the full manual for army rules, missions and worksheets.
 
-## Download Muster 3.8.2
+## Download Muster 3.8.3
 
-Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.2 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.2)
+Choose your computer below and extract the entire ZIP. Python is included. [All 3.8.3 downloads](https://github.com/laforgiamatt/muster/releases/tag/v3.8.3)
 
-- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-3.8.2-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
-- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-3.8.2-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-3.8.2-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
+- [Windows x64](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Windows-x64.zip) — open the Muster folder and double-click Muster.exe.
+- [Mac Apple Silicon](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Mac-Apple-Silicon.zip) or [Mac Intel](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-3.8.3-Mac-Intel.zip) — open Muster.app. The app is not Apple-notarized.
 
-Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.2/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
+Quit an older version before launching the new one. Choose **How to play** in the toolbar to read the guide, or [download the PDF](https://github.com/laforgiamatt/muster/releases/download/v3.8.3/Muster-How-to-Play.pdf) for fillable worksheets. Start on page 2 and print page 40 at actual size.
 
 This unofficial app opens in your browser and runs locally. Consult the [official downloads](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) for rules updates. The optional engine lookup script expects local copies of the core and universal rules PDFs in src/engine/references/official. The app does not require those files.
 
@@ -209,11 +215,15 @@ Each field manual opens with an original narrated scene and a character perspect
 
 Muster supports 252 entries across six armies. The [five-faction update](https://github.com/laforgiamatt/muster/issues/38) covers 36 Adeptus Custodes, 31 Grey Knights, 85 Chaos Space Marines under Black Legion, 34 Thousand Sons and 20 Chaos Knights. The Drukhari library includes 30 native entries and 16 allied sheets.
 
-Choose an army in **My collection** and tap a unit name for its rules. Open **Army rules and datasheets** for detachments, enhancements and Stratagems. New entries start at zero and use text layouts until illustrated. Pin or manually select Legends only by agreement. For automatic builds, pin Support units to reserve a bodyguard. A formation can have one Leader and one Support. Support must attach.
+Choose an army in **My collection** and tap a unit name for its rules. Under the main roster, open **Army rules and datasheets** for detachments, enhancements and Stratagems. New entries start at zero and use text layouts until illustrated. Pin or manually select Legends only by agreement. For automatic builds, pin Support units to reserve a bodyguard. A formation can have one Leader and one Support. Support must attach.
 
 The shared Chaos Rhino appears once in My collection. Counts include the Apostle’s two Disciples and Bile’s acolyte. Guard and Sentinel Guard are separate pools. The Custodes Land Raider and Coronus share one hull unless you change the setting. Black Legion can take an available Desecrator or Abominant as a Dreadblade. The shared Chaos Rhino pool can be split in My collection. Other models are not reserved between builds.
 
-The official v1.7 points lists include twelve Forge World entries with no edition assigned in the secondary export. Check the current profiles for the Ares, Orion, Grey Knights Thunderhawk, Chaos Acastus, Cerastus and Questoris variants and War Dog Moirax before play. Automatic checks compare points and attachment lists. They cannot confirm every profile or rules interpretation.
+### Imperial Armour and Custodes sources
+
+The [official comparison](https://github.com/laforgiamatt/muster/actions/runs/53333474452) checks public prices and available rules files. For the 9 December 2026 update, see [Chaos Knights v1.3, pp. 7–24](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_knights-bhrr78q4tc-a8ipwgohad.pdf#page=7) and [Grey Knights v1.3, pp. 7–8](https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_grey_knights-r8eqv1lhwz-eowsyoemht.pdf#page=7). The Magaera and Styrix use 4 strike or 12 sweep attacks. The later 5/15 updates name other Knights. The Moirax needs a successful hit for Conversion. The Lancer’s printed Shock Charge names Tank Shock. Ask the organiser before applying it to Crushing Impact. The Thunderhawk sheet omits Frame and permits both weapon swaps.
+
+[Wahapedia’s Custodes index](https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/) cites app 2.9.0, December 2026. Its [Ares](https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Ares-Gunship) and [Orion](https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Orion-Assault-Dropship) pages explicitly identify 11th Edition. All 36 entries and 13 detachments were checked against the secondary source. Null Maiden Vigil permits an Anathema Psykana Character as Warlord. Trajann still takes priority. The full Custodes Codex and its private app text remain independently unverified.
 
 The library uses the 30 December 2026 11th Edition snapshot powered by Wahapedia. On desktop, at startup and before PDF export, the local server checks the Warhammer Community download index, known official PDF contents, official points service availability and secondary price, detachment and stratagem files. Results are cached for one hour. Check again has a one-minute cooldown. The first check may download over 100 MB. The server sends only public file requests to the publishers. No roster or pasted text is sent to them. If all sources are offline the app displays a dated previous result when available. Run python src/checks.py in the app folder to refresh that local cache separately. A changed source is flagged for review, never silently installed.
 

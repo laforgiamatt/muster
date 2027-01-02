@@ -56,7 +56,19 @@ with sync_playwright() as pw:
     page.tap('#moreTools')
     page.tap('#guideOpen')
     page.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
+    page.tap('#startTurn')
+    page.tap('#turnSkip')
+    page.tap('#turnNext')
+    page.tap('#turnUndo')
+    page.tap('#turnRule')
+    assert page.evaluate('guidePages.selectedIndex')==15
     page.tap('#guideClose')
+    assert page.locator('#inventory #raidJump').count()==0
+    assert page.locator('#rulesPanel #selectDet').count()==1
+    assert page.locator('#downloadsPanel #download').count()==1
+    page.tap('#raidJump')
+    page.wait_for_selector('#raidBody details')
+    page.tap('#raidExit')
     page.wait_for_function("valid",timeout=120000)
     assert page.evaluate('document.body.scrollWidth<=390')
     for faction in ['GK','TS','CSM','QT','AC']:
@@ -219,6 +231,13 @@ with sync_playwright() as pw:
     offline.tap('#moreTools')
     offline.tap('#guideOpen')
     offline.wait_for_function("document.querySelector('#guideSheet img')?.naturalWidth > 0")
+    offline.tap('#startTurn')
+    offline.tap('#turnNext')
+    offline.reload(wait_until='domcontentloaded')
+    offline.tap('#guideOpen')
+    offline.tap('#startTurn')
+    assert 'Battle-shock' in offline.inner_text('#turnTask')
+    assert offline.evaluate('turnCoach.scrollWidth<=turnCoach.clientWidth+1')
     offline.context.close()
     use_saved_collection(guest)
     guest.wait_for_function('valid',timeout=120000)

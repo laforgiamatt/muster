@@ -2,6 +2,8 @@
 
 Choose an army, then use [Build from](Account-collections.md) to select this device, your personal account or a playgroup before picking units.
 
+Use **Setup**, **Roster**, **Rules** or **Downloads** to jump to that part of the builder. Select your army in Setup. Below the roster, open **Army rules and datasheets** for that army or choose **Detachments** to change the list. Choose your PDF layout under Downloads. My collection manages model counts and links to individual sheets.
+
 ## Build Your Own List
 
 Choose **Build Your Own List**, an army and a points limit. Choose a unit, squad size and **Weapons & equipment** package. Check the equipped price and select **Add unit**. The points display tracks what you picked. Add an eligible Character to unlock the full roster. Configure gear and attachments, choose your detachments, then save or export as usual. **Auto build** can still fill a budget for you.
