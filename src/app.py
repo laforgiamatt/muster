@@ -71,9 +71,13 @@ def name_warlord(r,requested):
  r['warlordRequired']=bool(mandatory)
  r['story'][0]['text']=r['story'][0]['text'].replace(r['units'][0]['name'],selected['name'])
 
+def extra_covers(f):
+ key={'CSM':'bl'}.get(f,f.lower())
+ return [dict(asset='cover'+key+'.jpg',grid=[2,2],cell=i,focus=[.5,.22]) for i in range(4)]
+
 def gallery():
  variants=json.loads((E/'assets/variants.json').read_text())
- return [dict(name=db['cards'][i]['name'],art=art)
+ return [dict(name=stock[f][0],art=a) for f in stock for a in extra_covers(f)]+[dict(name=db['cards'][i]['name'],art=art)
          for n in range(5) for i,original in arts.items() if i in db['cards']
          for art in [original,*variants.get(i,[])][n:n+1]]
 def public():
@@ -200,6 +204,7 @@ def plan(x):
  r=dict(edition=11,format='Incursion' if limit<=1000 else 'Strike Force',faction=name,faction_id=f,points=total[0],models=sum(z[1] for z in rows),units=us,disposition=d['force_disposition'].split(',')[0].strip(),detachments=[dict(name=det,dp=int(d['dp']))],title=titles[f],series='Muster   /   Collection field manual',source='Collection draft. Indexed base costs as of '+db['as_of']+'. Confirm current points, detachment restrictions, equipment and attachments before play. Extra wargear and enhancements are excluded.',briefing='Budget '+str(limit)+' points. '+str(limit-total[0])+' unspent. Confirm your weapons, mandatory assignments and Warlord eligibility before play. No paid upgrades included.',story=[dict(title=titles[f],text=lore[f]+'\n\nThe vox broke its silence. The first name on the order of battle was '+lord+'. The second transmission was a recitation of coordinates, repeated until the guns drowned it out.',after='Identify the route to your first objective. Check lines of sight from the actual models before deploying.')],trackers=[dict(title=det,instructions='Record your chosen effects, eligible units and remaining command points at the end of each round.',columns=['Active effect','Unit','Result','CP left'])])
  if f=='QT':r['cover']=arts.get(sid(1660))
  else:r['cover']={'asset':pic}
+ r['coverOptions']=[r['cover'],*extra_covers(f)]
  r['detachments']=[dict(name=t['name'],dp=int(t['dp'])) for t in dets]
  counter=collections.Counter()
  for u in us:

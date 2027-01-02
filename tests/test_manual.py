@@ -81,6 +81,14 @@ for faction,(_,_,_,units) in app.stock.items():
     raw=plan(dict(army=faction,limit=2000))
     r=app.resolve(raw,app.db)[0]
     plan_art(raw,r,app.ROOT)
+    covers=raw['coverOptions']
+    assert len({(a['asset'],a.get('cell',0)) for a in covers})==5
+    assert covers[1:]==app.extra_covers(faction)
+    assert all((app.E/'assets'/a['asset']).is_file() for a in covers)
+    chosen=r['cover']
+    assert chosen in covers and 'coverOptions' not in r
+    plan_art(r,r,app.ROOT)
+    assert r['cover']==chosen
     write_voices(r)
     assert all(u['voice'].split('—')[-1].strip() in [v['name'] for v in r['units']] for u in r['units'])
     assert len({(u['art']['asset'],u['art']['cell']) for u in r['units']})==len(r['units'])
