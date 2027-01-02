@@ -152,7 +152,7 @@ def reference(f):
          'CSM':{'Dark Pacts','Cult of the Dark Gods'},'QT':{'Harbingers of Dread','Super-heavy Walker','Dreadblades'}}
  notes=['Pin or manually select Legends only by agreement. Check current event restrictions.']
  if f=='SM':notes.append('Check Codex: Space Marines and current chapter restrictions. Separate supplement armies are outside this list.')
- if f=='AE':notes.append('Check Devoted of Ynnead requirements and allied profiles. The Phantom Titan exceeds the supported 2,000 point maximum.')
+ if f=='AE':notes.append('Check Devoted of Ynnead requirements and allied profiles. For a Phantom Titan, choose No limit or budget for the Titan plus a Warlord.')
  if f=='AC':notes.append('Check the current Custodes Codex. The official public downloads do not include every Codex rule.')
  if f=='AC':notes.append('Anathema Psykana Characters can lead the army only with Null Maiden Vigil. A compulsory Warlord still takes priority. Ares and Orion profiles use the 11th Edition Wahapedia pages.')
  if f=='GK':notes.append('Thunderhawk Gunship · Grey Knights Faction Pack v1.3, pp. 7–8. The printed sheet omits Frame.')
@@ -256,8 +256,10 @@ def chapter(i):
  return next((k['keyword'] for k in card(i)['keywords'] if k.get('is_faction_keyword')=='true' and k['keyword']!='Adeptus Astartes'),None)
 
 def plan(x):
- f=x['army'];name,det,pic,units=stock[f];limit=int(x['limit'])
- require(100<=limit<=2000,'Choose a budget between 100 and 2,000 points.')
+ f=x['army'];name,det,pic,units=stock[f]
+ unlimited=x.get('unlimited') is True
+ limit=float('inf') if unlimited else x.get('limit')
+ require(unlimited or type(limit) is int and limit>0,'Enter a positive whole number or choose No limit.')
  own={i:int(x.get('owned',{}).get(str(i),0)) for i in units}
  require(all(0<=v<=200 for v in own.values()),'Use model counts from 0 to 200.')
  pins={int(i) for i in x.get('pins',[])}
@@ -442,7 +444,7 @@ def plan(x):
  # Resolve mandatory reserves last, pinned Aircraft first. Fly alone does not qualify.
  aircraft={i for i in units if 'aircraft' in flags(i)}
  groups.sort(key=lambda g:0 if g[0] not in aircraft else 1 if g[0] in pins else 2)
- reserve_cap=500 if limit<=1000 else 1000
+ reserve_cap=500 if limit<=1000 else 1000 if limit<=2000 else limit if unlimited else limit//2
  dp={(surcharge+fee,False,(0,0) if f=='GK' else 0):(0,[])}
  for group in groups:
   allied=raid and group[0]>=4158
@@ -503,6 +505,14 @@ def plan(x):
   if raid and not nxt:
    if allied:raise ValueError(f'Check the {allowance} point ally limit and Starweaver passengers.')
    if group[0] in RAID_BOATS:raise ValueError('Allow points for eligible passengers in each dedicated transport.')
+  # No budget means lower totals with identical eligibility cannot win.
+  # Preserve separate allied / daemon totals while spending their own allowances.
+  if unlimited and not (allied or (f=='TS' and summoned(group[0]))):
+   best={}
+   for key in nxt:
+    state=key[1:]
+    if state not in best or key[0]>best[state][0]:best[state]=key
+   nxt={key:nxt[key] for key in best.values()}
   dp=nxt
  valid=[k for k in dp if k[1] and (raid or (min(k[2])>=0 if f=='GK' else k[2]>=(3 if pack else 0)))]
  if not valid and not manual and not supports:
@@ -591,6 +601,13 @@ def plan(x):
   u['note']='Follow the selected equipment above. Check individual bearers and declare attack modes before rolling.'
  r['briefing']=f"Budget {limit} points. {limit-r['points']} unspent. {sum('joins' in u for u in us)} attached Leaders or Support units. Selected equipment and enhancements are included in the totals."
  r['source']='Indexed costs from 30 December 2026. Confirm current points and any changes to the active Codex or faction pack before play.'
+ if limit>2000:
+  r['format']='Custom'
+  summary='No points limit' if unlimited else str(limit)+' point budget'
+  source=summary+'. Agreed game using Strike Force copy limits, 3 DP, 4 enhancements and Strike Force ally allowances. '+('Agree reserves before deploying.' if unlimited else 'Reserve ceiling is half your budget.')
+  r['limits']=dict(source=source,points=r['points'] if unlimited else limit,dp=3,enhancements=4,copies=3,reserves=r['points'] if unlimited else reserve_cap)
+  r['briefing']=source+' Confirm format rules with your opponent.'
+  r['source']+=' '+source
  r['comparison']=compare(x.get('export',''),r)
  rr,selected,calc,choices,warnings=resolve(r,db)
  tabletop.add_event(r,selected,choices,x,rr["units"])
@@ -643,7 +660,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_POST(self):
   try:
    require(self.headers.get_content_type()=='application/json','Expected JSON.')
-   n=int(self.headers['Content-Length']);require(0<n<32768,'Request too large.')
+   n=int(self.headers['Content-Length']);require(0<n<524288,'Request too large.')
    r=plan(json.loads(self.rfile.read(n)))
    if self.path=='/plan':return self.send(json.dumps(r).encode())
    if self.path=='/tts':return self.send(json.dumps(tabletop.export(r,db,resolve),ensure_ascii=False).encode())

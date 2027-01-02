@@ -27,3 +27,14 @@ for f in ['AE','SM','QI']:
         r=app.plan(dict(args,pins=[3914],detachments=['Devoted of Ynnead']))
         assert next(int(u['sheet_id']) for u in r['units'] if u['id']==r['warlord']) in (2542,2544)
 print('New army and equipment checks passed')
+
+for points,unlimited in [(2500,False),(10000,False),(0,True)]:
+    opts=dict(army='AE',owned={'631':1,'582':1},auto=False,limit=points,unlimited=unlimited)
+    auto=app.plan(dict(opts,pins=[631]))
+    exact=app.plan(dict(opts,manual=True,edits={'582-1':dict(size=1),'631-1':dict(size=1)}))
+    assert auto['points']==exact['points']>2100 and exact['format']=='Custom'
+    assert 'inf ' not in str(exact)
+print('Custom points and unlimited Titan lists passed')
+for faction in app.stock:
+    sources=app.checks.relevant({'items':[{'name':n} for n in app.checks.manifest]},faction,False)
+    assert sources and (faction!='SM' or not any('Chaos Space Marines' in s['name'] for s in sources))

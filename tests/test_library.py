@@ -67,8 +67,7 @@ def audit():
                     try:app.plan(dict(args,pins=[pin]))
                     except ValueError:pass
                     else:raise AssertionError('Over-budget Phantom Titan')
-                    remaining.remove(pin)
-                    continue
+                    args['limit']=3000
                 if f=='AE' and 'ynnari' in app.flags(pin) and 'asuryani' not in app.flags(pin):args['detachments']=['Devoted of Ynnead']
                 pins=[pin]
                 if f!='DRU':

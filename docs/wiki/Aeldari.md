@@ -1,6 +1,6 @@
 [Handbook](Home.md) / **Army references**
 
-Check the army keyword before taking Ynnari. Allied profiles in Drukhari use separate roster identifiers. Count shared physical models only once. The Phantom Titan exceeds both supported game sizes.
+Check the army keyword before taking Ynnari. Allied profiles in Drukhari use separate roster identifiers. Count shared physical models only once. Select **No limit** to include the Phantom Titan alongside a Warlord.
 
 <!-- collection -->
 ## Detachment reference

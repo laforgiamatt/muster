@@ -40,7 +40,10 @@ def check(force=False):
    except (OSError,ValueError,KeyError,TypeError):pass
   return dict(cache)
 def relevant(status,f,ally):
- keys={'DRU':'Drukhari','GK':'Grey Knights','CSM':'Chaos Space Marines','AC':'Adeptus Custodes','TS':'Thousand Sons','QT':'Chaos Knights'}
- return [z for z in status['items'] if 'faction pack' not in z['name'].lower() or keys[f] in z['name'] or (f=='CSM' and ally and 'Chaos Knights' in z['name'])]
+ armies=json.loads((Path(__file__).parent/'engine/references/model-library-11.json').read_text(encoding='utf8'))['armies']
+ names={armies[f].get('officialName',armies[f]['name'])}
+ if f=='CSM' and ally:names.add('Chaos Knights')
+ if f=='DRU' and ally:names.add('Aeldari')
+ return [z for z in status['items'] if 'faction pack' not in z['name'].lower() or z['name'].removeprefix('Official Faction Pack: ') in names or f=='DRU' and 'Drukhari' in z['name']]
 if __name__=='__main__':
  for x in check()['items']:print(x['name'],x['status'])

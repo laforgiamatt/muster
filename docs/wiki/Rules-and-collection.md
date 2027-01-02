@@ -10,11 +10,17 @@ For a proposed unit, add its numeric datasheet ID to the faction’s **pending**
 
 See [Check official points](Checking-points.md) for faction links, pricing examples and instructions for comparing an app export.
 
+### Custom points and No limit
+
+Enter any positive whole points budget or select **No limit**. Both builders show the actual cost. No limit builds from available models and retains normal unit eligibility, Warlord and copy checks. Save and reload the setting with your roster. Choose a preset to return to a fixed budget.
+
+Above 2,000 points or without a limit, Muster marks the game **Custom**. It keeps Strike Force copies, allies, 3 detachment points and 4 enhancements as house rules. Fixed custom budgets reserve up to half the budget. For unlimited games agree a reserve allowance with your opponent.
+
 ### Three new armies
 
 Aeldari (99), Imperial Knights (22) and Space Marines (116) are available in personal and group collections. Start with **My collection**, search for a unit and enter the number of models you own. Select **Army setup**, choose your collection and build automatically or by hand.
 
-- **Aeldari** · Use Devoted of Ynnead for Ynnari and bring Yvraine or The Yncarne to lead them. The 2,100-point Phantom Titan is available for collection tracking only. The Drukhari allies retain their own roster IDs. Avoid counting the same miniatures twice.
+- **Aeldari** · Use Devoted of Ynnead for Ynnari and bring Yvraine or The Yncarne to lead them. For the 2,100-point Phantom Titan, allow room for an eligible Warlord or select **No limit**. The Drukhari allies retain their own roster IDs. Avoid counting the same miniatures twice.
 - **Imperial Knights** · Choose a Character and record your oath. Check Bondsman abilities and timing on each sheet.
 - **Space Marines** · Keep a single Chapter. This collection covers the main Space Marines list. Separate supplement armies are outside this release.
 

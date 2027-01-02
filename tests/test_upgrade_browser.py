@@ -27,6 +27,7 @@ def check(pw,device):
     t.add_init_script("""if(!sessionStorage.seeded){const seed="""+json.dumps(saved)+""";for(const [k,v] of Object.entries(seed))localStorage[k]=k==='muster.metrics'||k==='muster.checkProfile'?v:JSON.stringify(v);sessionStorage.seeded='1'}""")
     t.goto(url+'?launch=home#roster',wait_until='commit')
     t.wait_for_function("document.querySelector('meta[name=muster-build]')?.content==='"+build+"'",timeout=12000)
+    t.wait_for_function("!new URL(location.href).searchParams.has('build') && document.readyState!=='loading'",timeout=12000)
     assert t.url.endswith('?launch=home#roster'),t.url
     for key,value in saved.items():
         v=t.evaluate('key=>localStorage[key]',key)

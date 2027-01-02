@@ -21,6 +21,7 @@ jobs:
       - run: python -BS tests/test_official.py
       - run: python -BS tests/test_expansion.py
       - run: python -BS tests/test_new_armies.py
+      - run: python -BS tests/test_intake.py
       - run: python mobile/build.py
       - run: python scripts/pack.py "$RUNNER_TEMP/Muster.zip"
       - run: python -u tests/test_library.py

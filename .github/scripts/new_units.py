@@ -36,7 +36,19 @@ def additions(old, new, cards, text):
 
 
 def extend(body, units):
-    for k, name in units.items():
+    pending=[(k,name) for k,name in units.items() if f'<!-- unit-{k} -->' not in body]
+    # Leave room for reviewer notes under the GitHub issue body limit.
+    if len(body)+sum(340+len(k)+len(name) for k,name in pending)>60000:
+        if not pending:return body
+        header='\n\n### Bulk intake\nVerify sources, 11th Edition points and rules, weapons, attachments and Warlord eligibility. Check portrait permissions and mapping. Test both builders and both PDF layouts for each entry.\n'
+        rows=''.join(f'\n- [ ] {name} <!-- unit-{k} -->' for k,name in pending)
+        if len(body+header+rows)<=60000:return body+header+rows
+        import hashlib
+        digest=hashlib.sha256(rows.encode()).hexdigest()[:16]
+        notice=f'\n\n- [ ] Review the full database diff on the linked pull request. Checklist exceeds the display limit. <!-- bulk-{digest} -->'
+        if notice in body or len(body+notice)>65530:return body
+        return body+notice
+    for k, name in pending:
         marker = f'<!-- unit-{k} -->'
         if marker not in body:
             body += f"""
@@ -100,7 +112,7 @@ def compare(number):
         if len(issues)<100:
             break
         page += 1
-    api('issues', {'title':f'Unit data and images for PR #{number}',
+    api('issues', {'labels':['artwork','rules'],'title':f'Unit data and images for PR #{number}',
                    'body':extend(f'{tag}\nIntake checklist for #{number}. See the [faction roadmap](https://github.com/laforgiamatt/muster/issues/38) for related work. Mark withdrawn proposals in the notes.',units)})
 
 
