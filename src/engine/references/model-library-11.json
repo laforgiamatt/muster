@@ -87,7 +87,8 @@
     },
     "DRU": {
       "name": "Drukhari",
-      "referenceOnly": true,
+      "detachment": "Realspace Raiders",
+      "cover": null,
       "datasheets": [
         634,
         664,

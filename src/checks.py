@@ -40,7 +40,7 @@ def check(force=False):
    except (OSError,ValueError,KeyError,TypeError):pass
   return dict(cache)
 def relevant(status,f,ally):
- keys={'GK':'Grey Knights','CSM':'Chaos Space Marines','AC':'Adeptus Custodes','TS':'Thousand Sons','QT':'Chaos Knights'}
- return [z for z in status['items'] if 'Faction Pack' not in z['name'] or keys[f] in z['name'] or (ally and 'Chaos Knights' in z['name'])]
+ keys={'DRU':'Drukhari','GK':'Grey Knights','CSM':'Chaos Space Marines','AC':'Adeptus Custodes','TS':'Thousand Sons','QT':'Chaos Knights'}
+ return [z for z in status['items'] if 'faction pack' not in z['name'].lower() or keys[f] in z['name'] or (f=='CSM' and ally and 'Chaos Knights' in z['name'])]
 if __name__=='__main__':
  for x in check()['items']:print(x['name'],x['status'])

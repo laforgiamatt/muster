@@ -17,7 +17,9 @@ LINES = {
  1036:("I traded a century of memory for the hour in which {unit} must strike. I wonder whose face I lost.", "I wear the face that {unit} remembers. It will serve until the last seal breaks."),
  'QT':("I hear my ancestors through the throne. They are wagering on whether {unit} will reach the walls before I do.", "I have marked the horizon for {unit}. Everything closer belongs to my guns.", "The throne howls for a hunt. I give {unit} a head start and loose the hounds.")
 }
+LINES['DRU']=("I promised them a fair contest. I neglected to mention {unit}.","The first gate is mine. I leave the governor and his brave little guard to {unit}.","I have a buyer for the entire garrison. Tell {unit} to leave the officers alive.")
 SOLO={
+ 'DRU':("I paid for the names of every sentry. The last one was my own.", "The governor asked what a sunrise costs. Tonight I collect."),
  'AC':("I have no need of a relief watch. I gave my oath before this city had a name.", "I have stood at this door for nine nights. Tonight something knocked from within."),
  'GK':("I have sealed the last ward from the wrong side. May my brothers forgive the choice.", "I shall speak its name only once. The silence afterwards will tell me if I was right."),
  'CSM':("I remember this fortress when it flew our colours. I have come for the banner.", "They asked for my terms. I told them to open the gates and count the skulls on my armour."),
@@ -32,7 +34,7 @@ def write_voices(r):
     used=set()
     def say(speaker,target):
         fid=speaker.get('faction_id',r['faction_id'])
-        lines=LINES.get(int(speaker['sheet_id']),LINES['QT']) if target else SOLO[fid]
+        lines=LINES.get(int(speaker['sheet_id']),LINES.get(fid,LINES['QT'])) if target else SOLO[fid]
         # Prefer unused lines for each speaker, then vary the addressed formation.
         options=[s for s in lines if (speaker['id'],s) not in used] or lines
         line=rng.choice(options)
@@ -43,8 +45,9 @@ def write_voices(r):
         others=[v for v in units if v['id']!=speaker['id']]
         bonds=[v for v in others if v['id']==speaker.get('joins') or v.get('joins')==speaker['id']]
         return rng.choice(bonds or others) if others else None
-    r['story']=[dict(title='Words before battle',text=say(lord,companion(lord)),art=lord['art'],
+    r['story']=[dict(title='Words before battle',text=say(lord,companion(lord)),art=lord.get('art'),
                      after=r['disposition']+'   /   '+', '.join(d['name'] for d in r['detachments']))]
+    if r['faction_id']=='DRU':r['story'][0]['text']="The governor had paid for one more dawn. A blade cut the last cable of the orbital mirror. Sunlight swept across the prison yards. Only then did the raiders open the gates.\n\n"+r['story'][0]['text']
     for u in units:
         if u.get('character'):
             u['voice']=say(u,companion(u))

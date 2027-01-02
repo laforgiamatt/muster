@@ -31,6 +31,8 @@ for f,army in library['armies'].items():
 orders.setup(db,stock)
 titles={'AC':'The Auric Watch','GK':'The Silver Vigil','CSM':'The Iron Debt','TS':'The Ninth Seal','QT':'The Dread March'}
 lore={'AC':'The order came on a strip of vellum bearing the oldest seal on Terra. One gate was to remain open until the last pilgrim had crossed. The rest of the wall could fall.','GK':'A dead astropath spoke through the teeth of every man in the choir. By the third word the silver warriors had sealed the doors. By the fourth they had drawn their blades.','CSM':'The governor offered his crown in exchange for the lives of his sons. The warriors in black and gold had come for the names engraved inside it.','TS':'Dust rose from the books before the shelves caught fire. Each grain carried a syllable of the spell that had bound a legion to its armour.','QT':'Each stride drove another foundation stone into the mud. Inside the first engine, a choir of long-dead pilots argued over who would take the honour of breaking the keep.'}
+titles['DRU']='The Price of Dawn'
+lore['DRU']='The governor had paid for one more dawn. In the dark over his capital, a blade cut the last cable of the orbital mirror. Sunlight swept across the prison yards. Only then did the raiders open the gates.'
 def card(i):return db['cards'][sid(i)]
 def flags(i):return {a.get('keyword','').lower() for a in card(i)['keywords']}
 def char(i):return 'character' in flags(i)
@@ -41,11 +43,14 @@ def rates(i,n):
   if s.startswith('YOUR'):
    m=re.match(r'YOUR (\d+)',s);tier=int(m[1]) if m else 1
   m=re.fullmatch(r'(\d+) models?',s)
+  span=re.fullmatch(r'(\d+)[–-](\d+) models',s)
+  if span and tier<=n:
+   for size in range(int(span[1]),int(span[2])+1):out[size]=int(a['cost'])
   if m and tier<=n:out[int(m[1])]=int(a['cost'])
  return out
 def copy_cap(i,limit,names):
  if 'epic hero' in flags(i):return 1
- double='battleline' in flags(i) or i in orders.RHINOS or orders.battleline(i,names)
+ double='battleline' in flags(i) or i in orders.RHINOS or i in RAID_BOATS or orders.battleline(i,names)
  return (2 if limit<=1000 else 3)*(2 if double else 1)
 def unit_info(i,num):
  c=card(i)
@@ -73,6 +78,7 @@ def name_warlord(r,requested):
  r['story'][0]['text']=r['story'][0]['text'].replace(r['units'][0]['name'],selected['name'])
 
 def extra_covers(f):
+ if f=='DRU':return []
  key={'CSM':'bl'}.get(f,f.lower())
  return [dict(asset='cover'+key+'.jpg',grid=[2,2],cell=i,focus=[.5,.22]) for i in range(4)]
 
@@ -90,11 +96,9 @@ def category(c):
 
 def collection_data():
  data=public()
- data['DRU']=dict(name='Drukhari',referenceOnly=True,units=[
-  dict(id=int(c['id']),name=c['name'],role=c['role'],category=category(c),
-       keywords=sorted({k['keyword'] for k in c['keywords'] if k.get('keyword')}),
-       sizes=' / '.join(dict.fromkeys(q['description'] for q in c['prices'] if re.fullmatch(r'[0-9–-]+ models?',q['description']))))
-  for c in library_cards()])
+ for u in data['DRU']['units']:
+  u['category']=category(card(u['id']))
+  if u['id']>=4158:u['keywords']=[k for k in u['keywords'] if k!='Drukhari']
  return data
 
 def drukhari_rules():
@@ -110,6 +114,46 @@ def public():
  return {f:dict(name=name,cover=pic,det=det,library=orders.menu(db,f),defaults=orders.defaults(f,det),title=titles[f],units=[unit_info(i,num) for i,num in units.items()]) for f,(name,det,pic,units) in stock.items()}
 def require(test,msg):
  if not test:raise ValueError(msg)
+# Resolve the same embarkation constraints during search and on the final manifest.
+RAID_BOATS=(4162,657,656)
+def passenger(i,n,leaders):
+ if 'infantry' not in flags(i) or 'jump pack' in flags(i):return ''
+ if i>=4158:return 'h' if 'harlequins' in flags(i) and n+leaders<=6 else ''
+ if i in (644,646,4156) and n==10 and leaders<=1:return 's'
+ size=n*(3 if i==651 else 1)+leaders
+ return 'v' if size<=6 else 'r' if size<=11 else ''
+def board(pool,boat):
+ for kind in {4162:'h',657:'xvs',656:'rxvs'}[boat]:
+  if kind in pool:
+   value=pool[kind].pop()
+   if not pool[kind]:del pool[kind]
+   if kind=='s' and boat==657:pool.setdefault('x',[]).append(value)
+   return kind,value
+ return None,None
+def raid_manifest(us):
+ boats=[u for i in RAID_BOATS for u in us if int(u['sheet_id'])==i]
+ if not boats:return
+ for retry in (False,True):
+  if retry:
+   for u in us:
+    if u['target']=='auto':u.pop('joins',None)
+  pool={}
+  for v in us:
+   if v.get('joins'):continue
+   leaders=[u for u in us if u.get('joins')==v['id']]
+   kind=passenger(int(v['sheet_id']),v['models'],sum(l['models'] for l in leaders))
+   if kind:pool.setdefault(kind,[]).append([v]+leaders)
+  manifest=[board(pool,int(b['sheet_id'])) for b in boats]
+  if all(k for k,g in manifest):break
+ require(all(k for k,g in manifest),'Every dedicated transport needs an eligible passenger. Check attachments and sizes.')
+ for b,(kind,g) in zip(boats,manifest):
+  split=kind=='s' and int(b['sheet_id'])==657
+  if kind=='x':g=g[:1]
+  b['passengers']=[u['id'] for u in g]
+  label='Second half (5)' if kind=='x' else 'First half (5) plus any attached Leader' if split else 'Start embarked'
+  b['gear'].append(label+' • '+', '.join('#'+u['id']+' '+u['name'] for u in g))
+  g[0]['gear'].append(label+' in '+b['name']+' #'+b['id'])
+  if split:g[0]['gear'].append('Split before attaching Leaders. Record the five models in each half. Deploy the other half separately unless assigned a transport.')
 def plan(x):
  f=x['army'];name,det,pic,units=stock[f];limit=int(x['limit'])
  require(100<=limit<=2000,'Choose a budget between 100 and 2,000 points.')
@@ -136,13 +180,17 @@ def plan(x):
  names={q['name'] for q in dets}
  pack='Houndpack Lance' in names
  det=dets[0]['name']
- fee=0; chosen={}
+ raid=f=='DRU'
+ wager='Reaper’s Wager' in names
+ allowance=(250 if limit<=1000 else 500)*(2 if wager else 1)
+ fee=ally_fee=0; chosen={}
  for slot,a in edits.items():
   i,seq=map(int,slot.split('-'))
   require(slot==f'{i}-{seq}' and (i in units or i==ally and ally) and 1<=seq<=6,'Reconfigure the selected unit.')
   if i in units:
    pins.add(i);required[i]=max(required[i],seq)
   else:require(seq==1,'Only one allied Knight.')
+  prior=fee
   n=int(a['size']);require(n in rates(i,seq),'Unknown squad size.')
   fee+=equip(dict(base=0,models=n),card(i),int(a.get('kit',0)))
   if a.get('enh'):
@@ -151,6 +199,7 @@ def plan(x):
    e=next((q for q in orders.offers(i,card,flags,dets,mark,pack and i in orders.DOGS) if q['name']==a['enh']),None)
    require(e and sum(v['name']==e['name'] for v in chosen.values())<orders.repeats(e),'Invalid or duplicate enhancement.')
    chosen[slot]=e;fee+=int(e['cost'])
+  if raid and i>=4158:ally_fee+=fee-prior
   if a.get('target','auto') not in ('auto',''):
    j,num=map(int,a['target'].split('-'));require(j in units,'Invalid attachment.')
    pins.add(j);required[j]=max(required[j],num)
@@ -176,8 +225,38 @@ def plan(x):
     slot=f'{i}-{j}'
     if edits.get(slot,{}).get('target','auto') in ('auto','') and n+attached[slot]<=12:result+=1
   return result
+ if raid:
+  require(not wager or not any(i>=4168 for i in pins),'Reaper’s Wager allows Harlequins only as allies.')
+  groups=[g for g in groups if g[0] in pins or ('Legends' not in category(card(g[0])) and (not wager or g[0]<4168))]
+  # Close the passenger search before considering unrelated vehicles.
+  def priority(g):
+   i=g[0]
+   return i<4158,RAID_BOATS.index(i)+1 if i in RAID_BOATS else 0 if 'infantry' in flags(i) else 4
+  groups.sort(key=priority)
+  seats_needed=min(6,own[657])+min(6,own[656])+min(6,own[4162])
+ def tokens(rows):
+  if not raid or not seats_needed:return ''
+  return ''.join(passenger(i,n,attached[f'{i}-{j}']) for j,(i,n,_) in enumerate(rows,1)
+                 if edits.get(f'{i}-{j}',{}).get('target','auto') in ('','auto'))
+ from functools import lru_cache
+ @lru_cache(None)
+ def capacity_after(count,riders,i,copies):
+  count=(count or '')+riders
+  if i in RAID_BOATS:
+   pool={k:[True]*count.count(k) for k in set(count)}
+   if not all(board(pool,i)[0] for _ in range(copies)):return None
+   count=''.join(k*len(v) for k,v in pool.items())
+  if i==4162 or i==656:return ''
+  if i>=4158:return 'h'*min(count.count('h'),own[4162],6)
+  v=min(own[657],6)
+  r=min(own[656],6)
+  if i==657:return 'r'*min(len(count),r)
+  if count.count('v')>=v and len(count)>=r+v:return 'v'*(r+v)
+  return ''.join(k*min(count.count(k),cap) for k,cap in [('v',v+r),('r',r),('s',v+r)])
  dp={(surcharge+fee,False,0):(0,[])}
  for group in groups:
+  allied=raid and group[0]>=4158
+  if raid and not own[group[0]] and group[0] not in RAID_BOATS and group[0] not in pins:continue
   options=[] if pins.intersection(group) else [(0,False,0,[])]
   for i in group:
    if pins.intersection(group) and i not in pins:continue
@@ -194,32 +273,49 @@ def plan(x):
     for sizes in ([tuple(int(edits[f'{i}-{j}']['size']) for j in range(1,count+1))] if manual else itertools.product(*costs)):
      if sum(sizes)>own[i] or any(int(edits.get(f'{i}-{j}',{}).get('size',n))!=n for j,n in enumerate(sizes,1)):continue
      rows=[(i,n,c[n]) for n,c in zip(sizes,costs)]
-     options.append((sum(z[2] for z in rows),char(i) and warlord_rule(card(i))!='barred',bias+sum(sizes)*.45-3*(count-1),rows))
+     options.append((sum(z[2] for z in rows),not allied and char(i) and warlord_rule(card(i))!='barred',bias+sum(sizes)*.45-3*(count-1),rows))
   require(options,'Not enough models for a full unit of '+card(group[0])['name']+'.')
   nxt={}
-  options=[(*o,seats(o[-1])) for o in options]
+  options=[(*o,seats(o[-1]),tokens(o[-1])) for o in options]
+  if raid:
+   unique={}
+   for o in options:
+    key=o[0],o[1],o[-1],len(o[3]) if group[0] in RAID_BOATS else 0
+    if key not in unique or unique[key][2]<o[2]:unique[key]=o
+   options=list(unique.values())
   for (spent,leader,counted),(score,rows) in dp.items():
-   for add,isleader,weight,units2,capacity in options:
+   for add,isleader,weight,units2,capacity,riders in options:
     count=counted
+    if raid:
+     if allied and spent+add-fee+ally_fee>allowance:continue
+     count=capacity_after(counted,riders,group[0],len(units2))
+     if count is None:continue
     if pack:count=min(3,counted+sum(v[0] in orders.DOGS for v in units2))
     if f in ('CSM','TS'):
      count=min(6,counted+capacity)
     k=(spent+add,leader or isleader or (pack and count>=3),count)
     if k[0]<=limit and (k not in nxt or nxt[k][0]<score+weight):nxt[k]=(score+weight,rows+units2)
+  if raid and not nxt:
+   if allied:raise ValueError(f'Check the {allowance} point ally limit and Starweaver passengers.')
+   if group[0] in RAID_BOATS:raise ValueError('Allow points for eligible passengers in each dedicated transport.')
   dp=nxt
- valid=[k for k in dp if k[1] and k[2]>=(3 if pack else 0)]
+ valid=[k for k in dp if k[1] and (raid or k[2]>=(3 if pack else 0))]
  if pins & orders.RHINOS:require(valid,'Allow enough points and eligible passenger units for every Rhino and a Warlord.')
  if pack:require(valid,'Houndpack Lance needs three War Dog units within budget.')
  if manual:require(valid,'Add an eligible Character from your faction to lead this army.')
  require(valid,'No fit with a Warlord. Raise the limit, check your collection or remove a required unit.')
  total=max(valid,key=lambda k:(k[0],dp[k][0]));rows=dp[total][1]
- rows.sort(key=lambda z:(warlord_rule(card(z[0]))!='required',not char(z[0])))
+ rows.sort(key=lambda z:(raid and z[0]>=4158,warlord_rule(card(z[0]))!='required',not char(z[0])))
  if ally:rows=rows+[(ally,1,surcharge)]
  d=dets[0]
  us=[]
  for pos,(i,count,cost) in enumerate(rows,1):
   u=card(i)
   us.append(dict(id=str(pos),sheet_id=sid(i),models=count,base=cost,name=u['name'],gear=[u.get('loadout') or 'Check the standard weapons on the model.'],lore=u.get('legend') or 'The warriors of this formation bear the campaign mark of '+titles[f]+'.',note='Use only weapons carried by the models. Check paid options before play.'))
+ if raid:
+  for u in us:
+   i=int(u['sheet_id'])
+   if i>=4158:u.update(allied=True,ally_rule=('Reaper’s Wager' if wager else 'Corsairs and Travelling Players')+' • Aeldari ally. Cannot be Warlord. Do not apply Drukhari-only effects.')
  if ally:
   us[-1].update(allied=True,faction_id='QT',ally_rule='Dreadblade. Use eligible datasheet abilities and ordinary Vehicle movement. This model gains neither Dark Pacts nor Focus of Hatred.')
   if ally==2567:
@@ -229,14 +325,19 @@ def plan(x):
  lord=us[0]['name']
  r=dict(edition=11,format='Incursion' if limit<=1000 else 'Strike Force',faction=name,faction_id=f,points=total[0],models=sum(z[1] for z in rows),units=us,disposition=d['force_disposition'].split(',')[0].strip(),detachments=[dict(name=det,dp=int(d['dp']))],title=titles[f],series='Muster   /   Collection field manual',source='Collection draft. Indexed base costs as of '+db['as_of']+'. Confirm current points, detachment restrictions, equipment and attachments before play. Extra wargear and enhancements are excluded.',briefing='Budget '+str(limit)+' points. '+str(limit-total[0])+' unspent. Confirm your weapons, mandatory assignments and Warlord eligibility before play. No paid upgrades included.',story=[dict(title=titles[f],text=lore[f]+'\n\nThe vox broke its silence. The first name on the order of battle was '+lord+'. The second transmission was a recitation of coordinates, repeated until the guns drowned it out.',after='Identify the route to your first objective. Check lines of sight from the actual models before deploying.')],trackers=[dict(title=det,instructions='Record your chosen effects, eligible units and remaining command points at the end of each round.',columns=['Active effect','Unit','Result','CP left'])])
  if f=='QT':r['cover']=arts.get(sid(1660))
- else:r['cover']={'asset':pic}
- r['coverOptions']=[r['cover'],*extra_covers(f)]
+ elif pic:r['cover']={'asset':pic}
+ if raid:
+  r['credits']='Unofficial field fiction. Text edition for the Drukhari.'
+  r['army_rules']=[dict(name=q['name'],text=q['description']) for q in drukhari_rules()['army'] if not wager or q['name']!='Corsairs and Travelling Players']
+  r['trackers'].append(dict(title='Power from Pain',instructions='Begin with two Pain tokens. Track gains and spending as they happen.',columns=['Gained','Spent','Empowered unit','Balance']))
+ else:r['coverOptions']=[r['cover'],*extra_covers(f)]
  r['detachments']=[dict(name=t['name'],dp=int(t['dp'])) for t in dets]
  counter=collections.Counter()
  for u in us:
   i=int(u['sheet_id']);counter[i]+=1
   slot=u['slot']=f'{i}-{counter[i]}'
   equip(u,card(i),int(edits.get(slot,{}).get('kit',0)))
+  if raid and 'Legends' in category(card(i)):u['gear'].append('Legends • confirm permission before play.')
   if i==924:
    pack_url=json.loads((ROOT/'sources.json').read_text(encoding='utf8'))['Official Faction Pack: Chaos Space Marines'][0]
    u['notes']=[dict(name='Dark Destiny • updated rule',meta='Rules update',
@@ -244,8 +345,9 @@ def plan(x):
      source=pack_url+'#page=38')]
  orders.assign(us,edits,names,card,flags,dets,x.get('warlordSlot'))
  name_warlord(r,x.get('warlordSlot'))
- if manual:require({u['slot'] for u in us if not u.get('allied')}=={s for s in edits if int(s.split('-')[0])!=ally},'Check selected units.')
+ if manual:require({u['slot'] for u in us if raid or not u.get('allied')}=={s for s in edits if int(s.split('-')[0])!=ally},'Check selected units.')
  attach(us,card,edits)
+ if raid:raid_manifest(us)
  orders.embark(us,edits)
  spent=collections.Counter(e['name'] for e in chosen.values())
  groups={u['slot']:u.get('joins',u['id']) for u in us}
@@ -254,7 +356,7 @@ def plan(x):
  require(all(any(e['name']==chosen[u['slot']]['name'] for e in u['offers']) for u in us if u['slot'] in chosen),'Invalid enhancement bearer.')
  for u in us:
   slot=u['slot'];e=chosen.get(slot)
-  if not e and x.get('auto',not manual) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
+  if not e and not u.get('allied') and x.get('auto',not manual) and 'enh' not in edits.get(slot,{}) and groups[slot] not in used:
    e=max((e for e in u['offers'] if spent[e['name']]<orders.repeats(e) and (spent[e['name']] or len(spent)<(2 if limit<=1000 else 4)) and int(e['cost'])<=limit-r['points']),key=lambda a:int(a['cost']),default=None)
    if e:
     spent[e['name']]+=1;used.add(groups[slot]);r['points']+=int(e['cost']);u['automatic']=True

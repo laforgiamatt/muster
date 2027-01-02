@@ -58,7 +58,7 @@ def export(r,db,resolve):
    name+=' • Warlord'
    label+=' • Warlord'
   if u.get('joins'):label+=' • Leads #'+u['joins']
-  if u.get('allied'):label+=' • Dreadblade'
+  if u.get('allied'):label+=' • Dreadblade' if r['faction_id']=='CSM' else ' • Aeldari ally'
   lines.append(label+'\n'+' / '.join(u['gear'])+('\n'+u['enhancement']['name'] if 'enhancement' in u else ''))
   stats=['M / T / Sv / Inv / W / Ld / OC']+[m['name']+' • '+' / '.join((plus(m.get(k)) if k=='inv_sv' else str(m.get(k,'–'))) for k in ['M','T','Sv','inv_sv','W','Ld','OC']) for m in c['profiles']]
   for m in c['profiles']:
