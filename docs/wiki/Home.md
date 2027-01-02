@@ -2,6 +2,8 @@
 
 ## Muster player handbook
 
+[Doing · Active work](https://github.com/laforgiamatt/muster/issues?q=is%3Aopen%20label%3ADoing)
+
 [All faction issues](https://github.com/laforgiamatt/muster/issues/38) · [Friends lists](https://github.com/laforgiamatt/muster/issues/37) · [Automated checks](Checking-points.md) · [Add a model](Contributing.md)
 
 **Version 3.9.0** · Warhammer 40,000 · 11th Edition

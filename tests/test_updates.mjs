@@ -41,3 +41,14 @@ await simulate({ios:true})
 await simulate({standalone:true})
 await simulate({installed:true})
 console.log('Update and installation checks passed')
+
+// Manual entries are never sent verbatim, and winners are always first.
+const html=readFileSync(new URL('../src/index.html',import.meta.url),'utf8')
+const game=vm.runInNewContext(html.slice(html.indexOf('const reportArmies='),html.indexOf('function recordGame('))+';resultEvent')
+const a={army:'Black Legion · 2,195 pts',vp:84}
+const b={army:'T’au Empire',vp:65}
+assert.equal(game(a,b),'match:black-legion:tau-empire:19')
+assert.equal(game(b,a),'match:black-legion:tau-empire:19')
+assert.equal(game(a,{army:'Secret notes',vp:84}),'match:black-legion:other:0')
+assert.equal(game({army:'Grey Knights',vp:0},{army:'Aeldari',vp:100}),'match:aeldari:grey-knights:100')
+console.log('Winner, exact VP difference, draw and private text checks passed')

@@ -2,6 +2,8 @@
 
 40K Army Builder · [Player guide](docs/wiki/Home.md) · [Wiki](https://github.com/laforgiamatt/muster/wiki) · [Global profiles](docs/wiki/Global-profiles.md) · [Shared game history](#shared-game-history) · [How to open a pull request](#how-to-open-a-pull-request) · [Git commands](#open-a-pr-from-the-command-line)
 
+[**Doing · Active work**](https://github.com/laforgiamatt/muster/issues?q=is%3Aopen%20label%3ADoing) · [All open issues](https://github.com/laforgiamatt/muster/issues) · [Pull requests](https://github.com/laforgiamatt/muster/pulls)
+
 ## [Launch Muster on your phone](https://laforgiamatt.github.io/muster/?launch=home)
 
 You can use Muster in your browser or put it on your home screen. **Open the [Muster link](https://laforgiamatt.github.io/muster/?launch=home) on your phone.** If it opens inside a chat app, use the menu to open it in Chrome or Safari.
@@ -45,7 +47,7 @@ Build a list and select **Battle reference · Track models** above the points to
 
 When starting an army, **Add my models** opens its collection filter. A new squad starts at its minimum size. Older backups leave unlisted model counts alone. Save a manual draft in **Rosters** before switching armies.
 
-Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or control **Usage reporting**. Anonymous counts and broad victory margins start on. Existing opt-outs and Global Privacy Control are respected. [What gets reported](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
+Search units by keyword, open **Stratagems** on a unit and choose phone, printer or illustrated PDFs. **Rosters** offers PNG sharing and private device notes. The [handbook](https://github.com/laforgiamatt/muster/wiki) covers the new glossary and compact datasheets. Use the footer to request features or control **Usage reporting**. Feature counts, faction matchups and exact VP differences start on. Existing opt-outs and Global Privacy Control are respected. [What gets reported](https://github.com/laforgiamatt/muster/wiki/Usage-reporting)
 
 ### First visit
 

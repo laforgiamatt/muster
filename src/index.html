@@ -121,7 +121,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f2
 <main><aside id=welcome hidden aria-labelledby=welcomeTitle>
 <div><h2 id=welcomeTitle>Welcome to Muster</h2>
 <p>Sign in to use your collections and playgroups. Muster keeps you signed in. Sign out when using a shared device.</p>
-<p><button class=plain onclick="usageOptions()">Usage and anonymous game margins · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
+<p><button class=plain onclick="usageOptions()">Usage and game results · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.</p></div>
 <div id=welcomeActions><button id=welcomeLogin>Sign in</button><button id=welcomeSignup>Sign up</button><button id=guestContinue>Continue as guest</button></div>
 </aside><div class=hero><div class=art id=hero></div><div class=stamp>Warhammer 40,000 &nbsp; / &nbsp; 11th edition</div><h1>Field Manual</h1><p>Build an army from your collection and take it to the table.</p><div id=gallery><span id=artName></span><button id=artBack aria-label="Previous artwork">‹</button><button id=artPause>Pause</button><button id=artNext aria-label="Next artwork">›</button></div></div>
 <nav class=tools aria-label="Build and play"><button id=guideOpen aria-haspopup=dialog>How to play</button><button id=rosterTool onclick="rosters()">Rosters</button><button id=packingTool onclick="packing()">Packing</button><button id=scoreTool onclick="score()">Score</button><button id=historyTool onclick="gameLog()">Game history</button><button id=moreTools aria-expanded=false aria-controls=extraTools>More tools +</button><button hidden id=quit>Quit</button></nav>
@@ -1542,12 +1542,27 @@ document.addEventListener('visibilitychange',()=>refreshQueue(true))
 addEventListener('storage',e=>{
  if(e.key==='muster.club'||e.key?.startsWith('muster.'+queuePrefix))refreshQueue()
 })
+// Only indexed identifiers may leave the device. Manual text stays private.
+const reportArmies={"adepta-sororitas": "Adepta Sororitas", "adeptus-custodes": "Adeptus Custodes", "adeptus-mechanicus": "Adeptus Mechanicus", "aeldari": "Aeldari", "astra-militarum": "Astra Militarum", "black-templars": "Black Templars", "blood-angels": "Blood Angels", "chaos-daemons": "Chaos Daemons", "chaos-knights": "Chaos Knights", "chaos-space-marines": "Chaos Space Marines", "chaos-titan-legions": "Chaos Titan Legions", "dark-angels": "Dark Angels", "death-guard": "Death Guard", "deathwatch": "Deathwatch", "drukhari": "Drukhari", "emperors-children": "Emperor’s Children", "genestealer-cults": "Genestealer Cults", "grey-knights": "Grey Knights", "imperial-agents": "Imperial Agents", "imperial-knights": "Imperial Knights", "leagues-of-votann": "Leagues of Votann", "necrons": "Necrons", "orks": "Orks", "space-marines": "Space Marines", "space-wolves": "Space Wolves", "tau-empire": "T’au Empire", "thousand-sons": "Thousand Sons", "titan-legions": "Titan Legions", "tyranids": "Tyranids", "world-eaters": "World Eaters", "black-legion": "Black Legion", "other": "Other"}
+function reportArmy(input){
+ const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ const name=normalize(input.split(' · ')[0].replace(/\s*[(-]?\d+\s*(?:pts?|points?)\)?\s*$/i,''))
+ const alias=new Map([['custodes','adeptus-custodes'],['gk','grey-knights'],['ts','thousand-sons'],['csm','chaos-space-marines'],['tau','tau-empire'],['eldar','aeldari'],['darkeldar','drukhari'],['adeptusastartes','space-marines']])
+ return alias.get(name)||Object.keys(reportArmies).find(k=>normalize(reportArmies[k])===name)||'other'
+}
+function resultEvent(a,b){
+ const margin=Math.abs(a.vp-b.vp)
+ const pair=[reportArmy(a.army),reportArmy(b.army)]
+ if(!margin)pair.sort()
+ else if(b.vp>a.vp)pair.reverse()
+ return ['match',...pair,margin].join(':')
+}
 function recordGame(cardId){
  // Manual game entry works before the roster engine starts.
  let code=currentClub(),saved=db?cacheGet('rosters',[]):[],choices=valid?[{title:'Current roster',roster:freeze()},...saved]:saved
  const group=groupState(code)
- const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
- showTool('Record game','<form id=gameForm><p class=muted>'+(resultReporting()?'Anonymous margin reporting is on. Change it under Usage reporting in the footer.':'Anonymous margin reporting is off.')+'</p><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
+ const side=i=>'<fieldset><legend>'+(i?'Opponent':'Your force')+'</legend>'+(code?'<label>Player<select id="player'+i+'"><option value="">Choose a member</option></select></label>':'')+'<label>Roster<select id="roster'+i+'"><option value="">Enter manually</option></select></label><label>Army<input required maxlength=80 list=knownArmies id="force'+i+'"></label><label>Units and model counts<textarea required rows=4 maxlength=3000 id="pieces'+i+'"></textarea></label><label>Victory points<input type=number required min=0 max=100 id="vp'+i+'"></label></fieldset>'
+ showTool('Record game','<form id=gameForm><datalist id=knownArmies>'+Object.values(reportArmies).map(name=>'<option value="'+name+'"></option>').join('')+'</datalist><p class=muted>'+(resultReporting()?'The private dashboard receives both faction names and the exact VP difference. Custom names appear as Other. Change it under Usage reporting in the footer.':'Faction and margin reporting is off.')+'</p><h3 id=gameDestination></h3><label>Played on<input required type=date id=played></label><p class=muted>Scores start from the current scorecard. Check both sides before saving.</p>'+side(0)+side(1)+'<div class=toolBtns><button type=button onclick="gameLog()">Cancel</button><button id=saveGame>Save on device</button>'+(code?'<button id=sendGame class=goldAction>Share with group</button>':'')+'</div><p class=muted>'+(code?'Sharing sends both player names, date, armies, units and scores to this group. If offline, Muster saves the result here and sends it when the app is open and this group is active again.':'Create or join a group in Game history to share results.')+'</p></form>')
  $('gameDestination').textContent=code?group.name+' · '+(group.members.length<2?'Add players in Game history first':'Choose both players to update the ladder'):'On this device'
  const now=new Date()
  $('played').value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
@@ -1584,8 +1599,7 @@ function recordGame(cardId){
     pending=!await sendPending(code,id)
    }else cachePut('games',[{...game,id:token32()},...cacheGet('games',[])])
    if(resultReporting()){
-    const margin=Math.abs(game.a.vp-game.b.vp)
-    countUse(!margin?'result_draw':margin<=5?'result_close':margin<=15?'result_clear':'result_wide')
+    countUse(resultEvent(game.a,game.b))
    }
    if(form.isConnected){
     gameLog()
@@ -1765,7 +1779,7 @@ function groupForm(mode,models=false){
  if(!create&&!add){
   const note=document.createElement('p')
   note.className='codeHelp'
-  note.innerHTML='<button class=plain onclick="usageOptions()">Usage and anonymous game margins · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
+  note.innerHTML='<button class=plain onclick="usageOptions()">Usage and game results · Settings</button></p><p>Need a group code? Contact <a href="https://github.com/laforgiamatt" target="_blank" rel="noopener noreferrer">the developer</a> privately. Keep codes out of public posts.'
   $('invite').closest('label').after(note)
  }
  form.onsubmit=async e=>{
@@ -2932,7 +2946,7 @@ function countUse(event){
  }).catch(()=>{})
 }
 function usageOptions(){
- showTool('Usage reporting','<p>On by default unless disabled here or blocked by your browser privacy signal. Help improve Muster by sharing feature counts and broad error categories, along with the app version and platform. Reports go to the private Muster dashboard.</p><p>Game totals report only draws or a winning margin of 1–5, 6–15 or 16+ VP. No names, exact scores, armies, group codes or error text are sent. Recurring error categories may trigger public bug reports. Reports are counted by day. The dashboard covers the last 30 days.</p><label class=option><input type=checkbox id=allowUsage>Share usage on this device</label><label class=option><input id=allowResults type=checkbox>Include anonymous game margins</label><p role=status id=usageState></p>')
+ showTool('Usage reporting','<p>On by default unless disabled here or blocked by your browser privacy signal. Help improve Muster by sharing feature counts and broad error categories, along with the app version and platform. Reports go to the private Muster dashboard.</p><p>The private dashboard groups results by winning and opposing faction and exact VP difference. Draws show 0 VP. Only recognised faction labels are sent. Player names, individual scores, units, custom text, group codes and error text are excluded. Recurring error categories may trigger public bug reports. Reports are counted by day. The dashboard covers the last 30 days.</p><label class=option><input type=checkbox id=allowUsage>Share usage on this device</label><label class=option><input id=allowResults type=checkbox>Include factions and exact winning margins</label><p role=status id=usageState></p>')
  const box=$('allowUsage'), state=$('usageState')
  box.checked=usageAllowed()
  box.disabled=navigator.globalPrivacyControl===true
